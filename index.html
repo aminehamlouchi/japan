@@ -1457,6 +1457,27 @@ body.frx-on{overflow:hidden}
 .act-pp.on i{background:var(--green,#47663f);border-color:var(--green,#47663f);color:#fff}
 .act-pp.mine{cursor:pointer;border-style:dashed}
 .act-pp.mine.on{border-style:solid}
+/* ---- v77 Amine's alarms (H-0072) ---- */
+.al-row{padding:10px 2px;border-bottom:1px solid var(--line)}
+.al-row:last-child{border-bottom:0}
+.al-row.off .al-t b{color:var(--muted);text-decoration:line-through}
+.al-row.past{opacity:.6}
+.al-h{display:flex;gap:10px;align-items:flex-start}
+.al-t{flex:1;min-width:0}
+.al-t b{display:block;font-size:15px;line-height:1.3}
+.al-t span{display:block;margin-top:2px}
+.al-list{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.al-list li{margin-bottom:6px}
+.al-sw{position:relative;flex:none;width:46px;height:28px;cursor:pointer}
+.al-sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.al-sw span{position:absolute;inset:0;border-radius:999px;background:var(--line2);transition:background .15s}
+.al-sw span::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.al-sw input:checked+span{background:var(--green,#47663f)}
+.al-sw input:checked+span::after{transform:translateX(18px)}
+.al-sw input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.al-today{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;background:var(--card);border:2px solid var(--red);border-radius:14px;padding:12px 14px;margin:12px 0}
+.al-today>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px}
+.al-today b{font-size:15px}
 </style>
 </head>
 <body>
@@ -1490,7 +1511,7 @@ body.frx-on{overflow:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 76;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 77;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -2384,7 +2405,7 @@ const TABS = [
  {id:"frames", label:"Frames", k:"画"},
  {id:"more", label:"More", k:"他", mobile:true, only:"mobile"},
 ];
-const MORE_IDS = ["flights","stays","book","info","days","bags","frames"];
+const MORE_IDS = ["flights","stays","book","info","days","bags","frames","alarms"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pic = (id, cls="thumb", set="one") => (id && typeof PICS!=="undefined" && PICS[id]) ? `<img class="${cls}" src="img/${id}.webp" alt="" loading="lazy" decoding="async" data-lb="${id}" data-lbset="${set}" role="button" tabindex="0">` : "";
@@ -2677,7 +2698,7 @@ function viewHome(){
   }
   const upcoming = DEADLINES.filter(d=>Date.parse(dlMoment(d))>=now).sort((a,b)=>(isMine(b)-isMine(a)) || (Date.parse(dlMoment(a))-Date.parse(dlMoment(b)))).slice(0,3);
   const votes = VOTES.map(v=>fold(`<span class="hanko sm" aria-hidden="true">決</span><span style="flex:1">${esc(v.t)}<span class="tiny muted" style="display:block;font-weight:500">Decide by ${esc(v.by)}</span></span>`, `<p class="small" style="margin:0">${esc(v.n)}</p>${v.go?`<div class="daylinks"><a class="btn ghost" href="${v.go}">Go there</a></div>`:""}`, false, "plain")).join("");
-  return hero + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + forYou
+  return hero + alarmToday() + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + forYou
    + (ti<0 && upcoming.length ? secHead("Next up","次","<a href='#book'>All deadlines</a>") + `<div class="card tight">${upcoming.map(dlFold).join("")}</div>` : "")
    + secHead("Open decisions","決める") + `<div class="card tight">${votes}</div>`
    + `<div style="margin-top:14px">${fold(`${ICON.ppl} Who's in Japan when`, timeline())}</div>`
@@ -3695,7 +3716,7 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 function viewMore(){
-  const items = [["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]];
+  const items = [["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
   return secHead("More","他") + `<div class="morelist">${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>`;
 }
 
@@ -3988,7 +4009,7 @@ function openPicker(){
 let keepScroll = false;
 function render(){
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:viewCal, day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {alarms:viewAlarms, frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:viewCal, day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   setNav(v); document.body.dataset.view = v;
@@ -5557,6 +5578,66 @@ document.addEventListener("click", async e => {
     try{ await crewFetch("/frames", {person:me.name, del:id}); fr.ideas = (fr.ideas || []).filter(x => x.id !== id); toast("Deleted."); keepScroll = true; render(); }catch(_){ toast("Couldn't delete it. Try again."); }
   }
 });
+
+/* ---- Your alarms (v77, H-0072). Timed pushes for Amine only, for the tasks where he has to be at his laptop:
+   a morning push that day and one 10 minutes before. The schedule lives in D1 (table alarms, vote server v15);
+   the Worker's cron sends them every minute. Amine can turn a task's alarms on or off here. All times Eastern. ---- */
+const al = {all: null, loading: false, err: false};
+const alET = (iso, o) => new Date(iso).toLocaleString("en-US", Object.assign({timeZone: "America/New_York"}, o));
+const alTime = iso => alET(iso, {hour: "numeric", minute: "2-digit"});
+const alDay = iso => alET(iso, {weekday: "short", month: "short", day: "numeric"});
+const alDayKey = iso => alET(iso, {year: "numeric", month: "2-digit", day: "2-digit"});
+const alIsAmine = () => { const me = meP(); return !!(me && me.name === "Amine"); };
+async function alLoad(force){
+  if(al.loading || ((al.all || al.err) && !force)) return;
+  al.loading = true;
+  try{ al.all = (await crewFetch("/alarms")).alarms || []; al.err = false; }catch(_){ al.err = true; }
+  al.loading = false; keepScroll = true; render();
+}
+/* one entry per task: its pushes, when it starts, who is with Amine, on or off */
+function alItems(){
+  const m = {};
+  (al.all || []).filter(r => r.item !== "test-setup").forEach(r => { (m[r.item] = m[r.item] || {item: r.item, task: r.task, task_at: r.task_at, with_who: r.with_who, on: !!r.enabled, rows: []}).rows.push(r); });
+  return Object.values(m).map(x => Object.assign(x, {first: x.rows[0].at, day: alDayKey(x.task_at || x.rows[0].at)})).sort((a, b) => (a.task_at || a.first).localeCompare(b.task_at || b.first));
+}
+const alKind = {morning: "Morning push", pre: "10 minutes before", reminder: "Reminder"};
+function alRow(x){
+  const past = Date.parse(x.task_at || x.rows[x.rows.length - 1].at) < Date.now() - 3600e3;
+  const pushes = x.rows.map(r => `<li><b>${alKind[r.kind] || "Push"}</b>, ${alDay(r.at)} at ${alTime(r.at)}${r.sent && r.sent !== "missed" && !/^failed/.test(r.sent) ? ` <span class="chip c-green">sent</span>` : r.sent === "missed" ? ` <span class="chip c-line">missed</span>` : ""}<div class="small muted">${esc(r.body)}</div></li>`).join("");
+  return `<div class="al-row${x.on ? "" : " off"}${past ? " past" : ""}">
+    <div class="al-h"><div class="al-t"><b>${esc(x.task)}</b><span class="small muted">${alDay(x.task_at || x.first)}${x.task_at ? `, ${alTime(x.task_at)}` : x.rows.every(r => r.kind === "reminder") ? `, reminder at ${alTime(x.first)}` : ", sale time to come from Puran"}${x.with_who ? ` · with ${esc(x.with_who)}` : ""}</span></div>
+    ${alIsAmine() && !past ? `<label class="al-sw"><input type="checkbox" data-alon="${esc(x.item)}"${x.on ? " checked" : ""} aria-label="Alarms for ${esc(x.task)}"><span></span></label>` : ""}</div>
+    ${fold(`<span class="small muted">${x.rows.length} push${x.rows.length === 1 ? "" : "es"}${x.on ? "" : ", turned off"}</span>`, `<ul class="al-list">${pushes}</ul>`, false, "plain")}</div>`;
+}
+function viewAlarms(){
+  alLoad();
+  const head = secHead("Your alarms", "鐘", "Eastern time");
+  if(!alIsAmine()) return head + `<div class="card"><p class="small" style="margin:0">These are Amine's alarms for the bookings he has to do himself. Nothing here for you.</p></div>`;
+  if(!al.all) return head + (al.err ? `<div class="card"><p class="small" style="margin:0">Couldn't load the alarms. <button class="linkbtn" data-alreload>Try again</button></p></div>` : `<p class="small muted">Loading...</p>`);
+  const items = alItems(), up = items.filter(x => Date.parse(x.task_at || x.rows[x.rows.length - 1].at) >= Date.now() - 3600e3), done = items.filter(x => !up.includes(x));
+  return head + `<p class="small muted" style="margin:-4px 2px 10px">A push the morning of each task and one 10 minutes before it starts, to your phones only. Turn a task off and both of its pushes stop.</p>`
+    + `<div class="card tight">${up.map(alRow).join("") || `<p class="small muted" style="margin:0">Nothing coming up.</p>`}</div>`
+    + (done.length ? fold(`<span class="small muted">Done: ${done.length}</span>`, `<div class="card tight">${done.map(alRow).join("")}</div>`, false, "plain") : "");
+}
+/* the card on Today when a task is today (Amine only) */
+function alarmToday(){
+  if(!alIsAmine()) return "";
+  alLoad();
+  if(!al.all) return "";
+  const today = alDayKey(new Date().toISOString());
+  const list = alItems().filter(x => x.on && x.day === today && Date.parse(x.task_at || x.first) >= Date.now() - 3600e3);
+  if(!list.length) return "";
+  return `<a class="al-today" href="#alarms"><span class="hanko sm" aria-hidden="true">鐘</span><span>${list.map(x => `<b>${x.task_at ? alTime(x.task_at) : "Today"}: ${esc(x.task)}</b><span class="small muted">${x.with_who ? `With ${esc(x.with_who)}. ` : ""}Be on your laptop.</span>`).join("")}</span><span aria-hidden="true">›</span></a>`;
+}
+document.addEventListener("change", async e => {
+  const c = e.target.closest("[data-alon]"); if(!c) return;
+  const me = meP(); if(!me || me.name !== "Amine") return;
+  c.disabled = true;
+  try{ al.all = (await crewFetch("/alarms", {person: me.name, item: c.dataset.alon, on: c.checked})).alarms || al.all; toast(c.checked ? "Alarm on." : "Alarm off."); }
+  catch(_){ c.checked = !c.checked; toast("Couldn't save. Try again."); }
+  keepScroll = true; render();
+});
+document.addEventListener("click", e => { if(e.target.closest("[data-alreload]")) alLoad(true); });
 
 /* ---- log hunt reward: the sakura garden ---- */
 let skBusy = false;
