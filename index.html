@@ -1478,6 +1478,27 @@ body.frx-on{overflow:hidden}
 .al-today{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;background:var(--card);border:2px solid var(--red);border-radius:14px;padding:12px 14px;margin:12px 0}
 .al-today>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px}
 .al-today b{font-size:15px}
+/* v78 (H-0077): update trail on every item */
+.upd-line{display:block;margin:4px 0 0;font-weight:400;line-height:1.4}
+.upd-tag{font-size:11px;padding:1px 7px;vertical-align:1px}
+.upd-trail{list-style:none;margin:0 0 8px;padding:0;font-size:13.5px}
+.upd-trail li{padding:6px 0;border-top:1px solid var(--line);line-height:1.45}
+.upd-trail li:first-child{border-top:0;padding-top:0}
+.upd-qs{margin:4px 0 8px;padding-left:18px;font-size:13.5px}
+.upd-qs li{margin-bottom:5px}
+.upd-ask{display:flex;gap:8px;margin-top:6px}
+.upd-ask input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line2);border-radius:10px;background:var(--paper);color:var(--ink)}
+.upd-fold{margin-top:4px}
+.upd-card{padding:10px 0;border-top:1px solid var(--line)}
+.upd-today{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:10px 14px;margin:10px 0}
+.upd-today>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.upd-feed{list-style:none;margin:0;padding:0}
+.upd-feed li+li{border-top:1px solid var(--line)}
+.upd-feed a{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;text-decoration:none;color:inherit}
+.upd-feed a>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.upd-feed .upd-tag{align-self:flex-start}
+.upd-fd{font-size:12px;color:var(--muted);min-width:44px;padding-top:2px}
+.upd-amine{border:2px solid var(--gold);margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -1511,7 +1532,7 @@ body.frx-on{overflow:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 77;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 78;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -1549,7 +1570,7 @@ const P = {
  lakeland:[35.5115,138.7495,"Lakeland ryokan (lake option)","stay"], bunny:[35.4985,138.7605,"Bunny Villa (lake option)","stay"], fujinokura:[35.4972,138.7640,"Fujinokura house (lake option)","stay"],
  tamachi:[35.6444,139.7480,"Villa Fontaine Tamachi","stay"],
  shibuya:[35.6595,139.7005,"Shibuya crossing","sight"], gyoen:[35.6852,139.7100,"Shinjuku Gyoen garden","park"], harajuku:[35.6716,139.7031,"Harajuku, Takeshita St","shop"],
- nakano:[35.7092,139.6656,"Nakano Broadway","shop"], shinjuku:[35.6938,139.7034,"Shinjuku at night","sight"], akiba:[35.6984,139.7731,"Akihabara","shop"],
+ nakano:[35.7092,139.6656,"Nakano Broadway","shop"], shinjuku:[35.6938,139.7034,"Shinjuku at night","sight"], akiba:[35.6984,139.7731,"Akihabara","shop"], reze:[35.69775,139.75738,"Reze phone booth, Jinbocho","fun"],
  sky:[35.6584,139.7022,"Shibuya Sky","view"], jojo:[35.6618,139.6987,"JoJo World Shibuya (PARCO)","fun"], camii:[35.6680,139.6747,"Tokyo Camii mosque","mosque"],
  asakusa:[35.7148,139.7967,"Asakusa, Senso-ji","temple"], panga:[35.704854,139.781011,"Panga halal wagyu","food"],
  shinagawa:[35.6285,139.7387,"Shinagawa station","station"], shinosaka:[34.7335,135.5003,"Shin-Osaka station","station"],
@@ -1599,8 +1620,8 @@ const PATHS = {
  pokepark_line:{mode:"train", c:"tok", label:"Train to Yomiuriland, about 1 hour, Jan 4", trip:true, via:["shinjukust","meidaimae","chofu","keiotamagawa","yomiuriland"]},
  hnd_home:{mode:"train", c:"tok", label:"Asakusa and Keikyu line to Haneda, Jan 5", via:["tamachi","mita","sengakuji","shinagawa","kamata","hnd"]},
 };
-const DAY_PATHS = {"dec-28":["yamanote"],"dec-29":["nrt_asakusa"],"dec-30":["daimon_shinagawa","tokaido_osaka","midosuji"],"dec-31":["kyoto_line","keihan_back"],"jan-1":["nara_line","kobe_line","hanshin_back"],"jan-2":["midosuji","tokaido_fuji","fuji_bus"],"jan-3":["tokyo_bus","yamanote"],"jan-4":["pokepark_line"],"jan-5":["hnd_home"]};
-const JOURNEY = ["hnd_daimon","daimon_shinagawa","tokaido_osaka","midosuji","kyoto_line","keihan_back","nara_line","kobe_line","hanshin_back","tokaido_fuji","fuji_bus","tokyo_bus","yamanote","pokepark_line","hnd_home","nrt_asakusa"];
+const DAY_PATHS = {"dec-28":["yamanote"],"dec-29":["nrt_asakusa"],"dec-30":["daimon_shinagawa","tokaido_osaka","midosuji"],"dec-31":["kyoto_line","keihan_back"],"jan-1":["nara_line","kobe_line","hanshin_back"],"jan-2":["midosuji","tokaido_fuji","fuji_bus"],"jan-3":["tokyo_bus","yamanote"],"jan-4":["yamanote"],"jan-5":["hnd_home"]};
+const JOURNEY = ["hnd_daimon","daimon_shinagawa","tokaido_osaka","midosuji","kyoto_line","keihan_back","nara_line","kobe_line","hanshin_back","tokaido_fuji","fuji_bus","tokyo_bus","yamanote","hnd_home","nrt_asakusa"];
 
 /* tags: book = needs booking, lottery, optional, group = all 6 */
 const DAYS = [
@@ -1637,11 +1658,12 @@ const DAYS = [
  },
  { id:"dec-27", pic:"akihabara", city:"Tokyo", cc:"tok", kan:"東京", short:"Akihabara, Nakano", title:"Akihabara and Nakano Broadway", stay:"tokyo1", people:4,
    pray:"No mosque on today's route. Pray at the stay before heading out, or ask a quiet corner at a hotel lobby.",
-   travel:"Akihabara to Nakano is about 20 min on the Chuo line (rapid).",
-   pins:["akiba","nakano"],
+   travel:"Akihabara to Nakano is about 20 min on the Chuo line (rapid). Akihabara to Ochanomizu 1 stop (Chuo-Sobu), then Chuo rapid to Nakano.",
+   pins:["akiba","reze","nakano"],
    items:[
     {t:"Morning", b:"Akihabara", pic:"akihabara", n:"Electronics, anime, retro games, arcades. Shops open 10 to 11 AM.", link:"https://www.japan-guide.com/e/e3003.html", key:true},
     {t:"Lunch", b:"Hangry Joe's", n:"Halal-certified fried chicken in Akihabara, 11 AM to 11 PM."},
+    {t:"12:30 PM", k:"reze-walk", b:"Chainsaw Man Reze walk (Jinbocho)", n:"The phone booth where Denji meets Reze, the Onnazaka stairs, the street by the Aoi Building and the café that stands in for Café Futamichi. All within a 10 min walk. Akihabara to Ochanomizu is 1 stop on the Chuo-Sobu line; from Ochanomizu the Chuo rapid goes straight to Nakano (about 15 min). About an hour. The booth is a working public phone: keep it quick and leave no flowers.", map:"Kanda Jinbocho 1-44", key:true},
     {t:"Afternoon", b:"Nakano Broadway", pic:"nakano", n:"Retro anime and manga mall (Mandarake). Shops open around noon.", link:"https://www.japan-guide.com/e/e3069.html", key:true},
    ],
    food:[
@@ -1649,12 +1671,12 @@ const DAYS = [
    ],
    notes:["Hadey lands at Narita at 5:55 PM and reaches the stay in the evening, roughly 8 to 9:30 PM."],
  },
- { id:"dec-28", pic:"shibuya-sky", city:"Tokyo", cc:"tok", kan:"東京", short:"Capybaras, Shibuya Sky, JoJo", title:"Capybara cafe, Shibuya Sky, JoJo World", stay:"tokyo1", people:5,
+ { id:"dec-28", pic:"shibuya-sky", city:"Tokyo", cc:"tok", kan:"東京", short:"JJK walk, Shibuya Sky, JoJo", title:"Jujutsu Kaisen walk, Shibuya Sky, JoJo World", stay:"tokyo1", people:5,
    pray:"Shibuya PARCO has a prayer room with a wudu area on 5F, one floor below JoJo World and the Pokémon Center.",
    travel:"Harajuku to Shibuya is one stop on the Yamanote line, or a 15 min walk. Sam takes the Keisei line in from Narita.",
    pins:["harajuku","sky","jojo","shibuya","nrt"],
    items:[
-    {t:"Late morning", b:"Capybara Cafe moffu, Harajuku", n:"30 minutes with capybaras, all-you-can-drink, ¥4,000 each. Booked ahead: bookings open 30 days before and can't be refunded. Capybaras aren't always all out.", link:"https://www.tablecheck.com/en/shops/capibaramoffu-takeshitastreet/reserve", map:"Capybara Cafe moffu Harajuku", key:true},
+    {t:"Late morning", b:"Free morning in Harajuku", n:"The capybara cafe moved to Mon Jan 4 so all six can come.", k:"capybara"},
     {t:"Early afternoon", b:"Jujutsu Kaisen walk: the Shibuya Incident spots", n:"About 1.5 hours on foot from Harajuku down to Shibuya, matching scenes from the anime: Meiji-jingumae Station Exit 2, south on Meiji-dori, the Miyashita Park footbridge, the JR New South Exit and Shibuya Stream (Nanami), Hikarie and the B5F Fukutoshin line Platform 5 where Gojo gets sealed, the B4F and B3F concourses, the B2F Hachiko gate, Hachiko and the Scramble, then Mark City (the Taro Okamoto mural), Dogenzaka and 109. The platform is inside the fare gates, so tap in with Suica. Dhuhr fits at the PARCO 5F prayer room. The breakup KFC (Gojo and Geto) is on Dec 26, not today.", map:"Shibuya Station", go:"#frames/dec-28", goLabel:"Today's frames"},
     {t:"3:15 PM", b:"Sam lands at Narita", n:"He reaches central Tokyo around 6 PM and meets us in Shibuya."},
     {t:"4:00 PM", b:"Shibuya Sky at sunset", pic:"shibuya-sky", n:"Sunset is 4:35 PM. Aim for the 4:00 entry. Sunset-time tickets are ¥3,400 online and go on sale 2 weeks ahead.", link:"https://www.shibuya-scramble-square.com/sky/", key:true},
@@ -1750,7 +1772,7 @@ const DAYS = [
    items:[
     {t:"About 6:50 AM", b:"Check out in Osaka", n:"Out the door about 6:50 AM for the 7:36 train. Anyone who shipped their big bag sent it yesterday, so today is backpacks only."},
     {t:"7:36 AM", b:"Hikari 640, Shin-Osaka to Mishima", pic:"shinkansen", n:"Booked for all 6, arriving 9:57 AM. Leave the Osaka house about 6:50 AM. Seats are assigned a month ahead.", key:true},
-    {t:"After 9:57 AM", b:"Fujikyu bus, Mishima to Kawaguchiko", n:"Reserved seats only. Bus time to follow.", link:"https://bus.fujikyu.co.jp/en/highway/mishima/"},
+    {t:"After 9:57 AM", k:"bus-jan2", b:"Fujikyu bus, Mishima to Kawaguchiko", n:"Reserved seats only. Bus time to follow.", link:"https://bus.fujikyu.co.jp/en/highway/mishima/"},
     {t:"Afternoon", b:"Bikes around the lake", pic:"bikes", n:"Rent at the station and ride the shore with Fuji in view. Last rental is 3 PM in winter, with a 2-hour minimum; Soranoshita, across from the station, takes online reservations.", map:"bicycle rental Kawaguchiko Station", key:true},
     {t:"Afternoon", b:"Mt Fuji Panoramic Ropeway", pic:"ropeway", n:"Last ride up 4:20 PM in winter, last ride down 4:40 PM. ¥1,200 round trip from Nov 1.", link:"https://www.mtfujiropeway.jp/en/"},
     {t:"5 to 6 PM", b:"Check in at the lake stay", pic:"ryokan", n:"Be there by 6: dinner needs us in by 7, and book the private hot spring the moment we check in.", key:true},
@@ -1769,7 +1791,7 @@ const DAYS = [
     {t:"6:55 AM", b:"Sunrise over the lake", pic:"sunrise", key:true},
     {t:"Morning", b:"Fuji Lawson photo", pic:"lawson", n:"The low tarp barrier doesn't block the shot. Chureito Pagoda too if there's time (400 steps).", map:"Lawson Kawaguchiko Ekimae"},
     {t:"Morning", b:"Fuji-Q Highland", pic:"fujiq", n:"1 stop from Kawaguchiko. Big coasters and a Naruto area. Undecided whether it's worth the morning.", link:"https://www.fujiq.jp/en/"},
-    {t:"By noon", b:"Highway bus, Kawaguchiko to Shinjuku", n:"Show the live ticket screen to the driver; screenshots get refused. Last year the expressway into Tokyo jammed from about 11 AM, worst around 4 PM, so earlier is better.", link:"https://www.highwaybus.com/gp/index"},
+    {t:"By noon", k:"bus-jan3", b:"Highway bus, Kawaguchiko to Shinjuku", n:"Show the live ticket screen to the driver; screenshots get refused. Last year the expressway into Tokyo jammed from about 11 AM, worst around 4 PM, so earlier is better.", link:"https://www.highwaybus.com/gp/index"},
     {t:"~3 PM", b:"Check in at Tamachi", n:"Drop bags, rest and change. Check-in is 3 PM, and the desk holds bags if we're early. Leave by about 4:50 PM for the karts: Shibuya is about 20 minutes away, and check-in there is 5:30. Shipped bags should be waiting at the desk."},
     {t:"5:30 PM", b:"Street karts in costume, Shibuya", pic:"karts", n:"Booked and paid: Street Kart's Shibuya #1 shop, all 6 of us. Check in at 5:30 PM and we leave at 6, all 6 together in one group with one guide, for 45 to 60 minutes past Shibuya Crossing, Harajuku and Omotesando. ¥19,000 each with full insurance. Bring your original AAA permit (the paper booklet) and your passport, plus your US license. Copies and phone photos are refused, and without them you can't drive and there's no refund. Pick a costume at the shop or bring your own, but no Mario costumes. Wear warm layers: it's open-air and cold at night.", link:"https://streetkart.com/en/", key:true},
     {t:"After", b:"Cab or train back", n:"6 of us fit in 2 taxis, about ¥1,000 to ¥1,500 each to Tamachi, 20% more after 10 PM. Trains run until about midnight."},
@@ -1777,14 +1799,14 @@ const DAYS = [
    ],
    food:["Dinner after the karts: Shinjuku-tei Shibuya (halal ramen) or Gyumon in Shibuya.","Breakfast at the lake: konbini fish or kombu onigiri if the stay has no breakfast."],
  },
- { id:"jan-4", pic:"pokepark", city:"Tokyo", cc:"tok", kan:"東京", short:"PokéPark KANTO", title:"PokéPark KANTO, last full day", stay:"tokyo2", people:6,
-   pray:"No prayer room found at Yomiuriland yet; we'll ask at the gate.",
-   travel:"Yomiuriland is in Inagi, about 40 min from Shinjuku by train.",
-   pins:["pokepark"],
+ { id:"jan-4", pic:"capybara", city:"Tokyo", cc:"tok", kan:"東京", short:"Free day in Tokyo", title:"Free day in Tokyo, last full day", stay:"tokyo2", people:6,
+   pray:"Pray at the hotel before heading out; the rest depends on the plan we pick.",
+   travel:"Harajuku is on the Yamanote line from Tamachi, the same loop as everything else today.",
+   pins:["harajuku"],
    items:[
-    {t:"11:00", b:"PokéPark KANTO at Yomiuriland", pic:"pokepark", n:"Lottery applied, waiting for the draw. We entered on Oct 3 for 6 Town Passes, entry 11:00 (the pass runs 11:00 to 19:00). The result comes by email around the end of October. The Town Pass covers Sedge Town and gets you into Yomiuriland. Bring your passport: it is scanned at the gate. Outside food isn't allowed except for dietary needs, so tell staff at the gate. Inside there are fish onigiri and a vegetable baguette, nothing labeled halal, and it's cashless only.", link:"https://www.pokepark-kanto.co.jp/ppark/top/index?languageKind=en_US", key:true},
-    {t:"Backup", b:"If the draw doesn't pick us", n:"First-come tickets go on sale Nov 4 at 7 PM Japan time (5 AM for us): at most 2 per purchase and 6 per person, so a few of us buy at once. Otherwise Ghibli Museum (open Jan 4; closed Dec 27 to Jan 2), teamLab Borderless, or Akihabara round two.", link:"https://www.ghibli-museum.jp/en/"},
-    {t:"Dinner", b:"Last dinner together", n:"We pick the place on the Vote tab. Ginza Kagari is off: its bowls are chicken broth with pork and chicken chashu. We're back from PokéPark around 7:30 to 8 PM, so the place has to take a booking and stay open late."},
+    {t:"All day", k:"jan4", b:"Free day in Tokyo, the plan is being picked", n:"PokéPark didn't work out (we weren't picked in the draw). The plan for today is being picked from Ghibli Museum, teamLab Borderless, geocaching, Akihabara round two, and wanko soba for lunch. Answers by Sun Dec 6, and the Vote tab has a card for each.", go:"#vote/plan", goLabel:"Vote on the options"},
+    {t:"About 6 PM", b:"Capybara cafe, all six", pic:"capybara", n:"Moved here from Dec 28 so all six can come. 30 minutes with capybaras, all-you-can-drink, ¥4,000 each, no refunds. Amine books when bookings open on Fri Dec 4 at 10 AM ET.", map:"Capybara Cafe moffu Harajuku", key:true},
+    {t:"Dinner", b:"Last dinner together", n:"We pick the place on the Vote tab. Ginza Kagari is off: its bowls are chicken broth with pork and chicken chashu. The place has to take a booking and stay open late."},
    ],
  },
  { id:"jan-5", pic:"nezu", city:"Tokyo", cc:"tok", kan:"東京", short:"teamLab, last day", title:"teamLab Planets, last day all together", stay:"tokyo2", people:6,
@@ -2127,7 +2149,6 @@ const OTHER_COSTS = [
  ["Street karts, Jan 3","Booked: ¥19,000 each with full insurance. Amine paid for everyone, so it's on your tab above.",19000,null],
  ["Shibuya Sky, Dec 28","¥3,400 online for the sunset slot we want, ¥2,700 earlier in the day.",2700,3400],
  ["teamLab Planets, Jan 5","Booked: ¥4,800 each. Amine paid for everyone, so it's on your tab above.",4800,null],
- ["PokéPark, Jan 4","Town Pass, ¥5,500. Only if the lottery picks us; nothing is charged before then.",0,5500],
  ["Lake extras","A share of the private hot spring at Lakeland (¥2,750 per room for 40 minutes), if we book it at the desk. The ¥150 hot spring tax is paid in cash at the desk.",0,400],
 ];
 
@@ -2184,23 +2205,29 @@ const VOTE_KEY = "cc605414628e1894f282bd08988d8ab22cee27434ef74ae6";
 const VOTE_ITEMS = [
  /* still undecided */
  {id:"fujiq", name:"Fuji-Q Highland", when:"Jan 3 morning, before the bus to Tokyo", open:true, n:"Big coasters and the Naruto village area. Costs the slow Fuji morning (sunrise, Lawson photo, pagoda).", cost:"Entry is free; a one-day ride pass is about ¥7,900 ($50). The Ferris wheel is closed until Jan 31.", time:"Half a day", book:"Passes online, they never sell out. The face-recognition pass needs a face photo uploaded before we go.", why:"Big coasters (Fujiyama, Eejanaika, Takabisha) plus a Naruto village area, one stop from Kawaguchiko station.", link:"https://www.fujiq.jp/en/"},
- {id:"ghibli", name:"Ghibli Museum", when:"Jan 4 if PokéPark falls through", open:true, n:"Tickets Dec 10, gone in minutes. Closed Dec 27 to Jan 2, open Jan 4 and 5.", cost:"¥1,000 ($6)", time:"2 hours, plus 30 min each way from Shinjuku", book:"Tickets go on sale Dec 10 at 10 AM Japan time (8 PM Dec 9 for us) and sell out in minutes.", why:"Studio Ghibli's museum in Mitaka: original art, the short film, the Catbus room. No photos inside.", link:"https://www.ghibli-museum.jp/en/"},
- {id:"teamlab", name:"teamLab Borderless", when:"Jan 4 backup, or squeezed into a Tokyo evening", open:true, n:"Azabudai. January dates open early Nov.", cost:"About ¥4,000 to ¥4,800 ($25 to $30)", time:"2 hours", book:"January dates open in early November; weekend evenings go first.", why:"Walk-through digital art rooms at Azabudai Hills. Very photogenic, very crowded.", link:"https://borderless.teamlab.art/"},
+ {id:"ghibli", name:"Ghibli Museum", when:"Jan 4 option", open:true, n:"Tickets Dec 10, gone in minutes. Closed Dec 27 to Jan 2, open Jan 4 and 5.", cost:"¥1,000 ($6)", time:"2 hours, plus 30 min each way from Shinjuku", book:"Tickets go on sale Dec 10 at 10 AM Japan time (8 PM Dec 9 for us) and sell out in minutes.", why:"Studio Ghibli's museum in Mitaka: original art, the short film, the Catbus room. No photos inside.", link:"https://www.ghibli-museum.jp/en/"},
+ {id:"teamlab", name:"teamLab Borderless (Azabudai)", when:"Jan 4 option, or a Tokyo evening", open:true, n:"Azabudai. January dates open early Nov.", cost:"About ¥4,000 to ¥4,800 ($25 to $30)", time:"2 hours", book:"January dates open in early November; weekend evenings go first.", why:"Walk-through digital art rooms at Azabudai Hills. Very photogenic, very crowded.", link:"https://borderless.teamlab.art/"},
  {id:"pokecafe", name:"Pokémon Cafe", when:"Wherever we get a table (Tokyo or Osaka)", open:true, n:"Booking opens Dec 1 and sells out fast.", cost:"About ¥2,500 to ¥3,500 ($16 to $22) for a themed meal", time:"90 minutes", book:"Reservations open Dec 1 at 6 PM Japan time (4 AM for us) and go in minutes. One booking takes at most 6, so all of us fit in one.", why:"Themed cafe in Nihonbashi (Tokyo) or Shinsaibashi (Osaka). It's about the plates and the Pikachu visit, not the food.", link:"https://www.pokemon-cafe.jp/en/cafe/"},
- {id:"capybara", name:"Capybara cafe", day:"dec-28", when:"Mon Dec 28, Harajuku", n:"", cost:"¥4,000 ($25) for 30 minutes with drinks", time:"30 min", book:"Puran books it when bookings open (30 days ahead). Non-refundable.", why:"Sit with capybaras. There are a few in Tokyo (Kichijoji, Harajuku area) and one in Osaka.", link:""},
+ {id:"capybara", name:"Capybara cafe", day:"jan-4", when:"Mon Jan 4, about 6 PM, Harajuku, all six", n:"", cost:"¥4,000 ($25) for 30 minutes with drinks", time:"30 min", book:"Puran books it when bookings open (30 days ahead). Non-refundable.", why:"Sit with capybaras. There are a few in Tokyo (Kichijoji, Harajuku area) and one in Osaka.", link:""},
  {id:"nintendo", name:"Nintendo Museum (Kyoto)", when:"Only Dec 27 or 28 work, and we're in Tokyo then", open:true, n:"Would need a day swap to happen at all.", cost:"¥3,300 ($21)", time:"3 hours, plus 30 min from Kyoto", book:"Ticket lottery about 3 months ahead. The only days that work for us are Dec 27 or 28, when we're in Tokyo, so this needs a day swap to happen at all.", why:"Nintendo's history museum in Uji, with giant controllers you play with a partner.", link:"https://museum.nintendo.com/en/index.html"},
  {id:"matcha", name:"Make your own matcha", when:"Kyoto, Dec 31, if we trade something", open:true, n:"", cost:"About ¥2,500 to ¥3,500 ($16 to $22)", time:"45 to 60 minutes", book:"Book a few days ahead; several tea houses in Kyoto run English sessions.", why:"Whisk your own bowl of matcha the proper way. Fits the Kyoto day if we trade something.", link:""},
  {id:"chopsticks", name:"Make your own chopsticks", when:"Any free hour", open:true, n:"", cost:"About ¥3,000 to ¥4,000 ($19 to $25)", time:"1 to 1.5 hours", book:"Book ahead; workshops in Kyoto and Tokyo.", why:"Carve and finish a pair of chopsticks to take home.", link:""},
  {id:"kurama", name:"Kurama and Kibune mountain shrines", when:"Would replace part of the Kyoto day", open:true, n:"Quieter than Fushimi Inari, about an hour north of Kyoto.", cost:"Train about ¥430 each way, temple ¥500 ($3)", time:"3 to 4 hours", book:"No booking. 30 min by train from Demachiyanagi in Kyoto.", why:"Mountain temple and the Kibune shrine lane, a hike between them. Far quieter than Fushimi Inari, but it would replace part of the Kyoto day.", link:"https://www.japan-guide.com/e/e3963.html"},
  {id:"sumiyoshi", name:"Sumiyoshi Taisha", when:"Needs a free hour in Osaka; Jan 1 morning is now Nara", open:true, n:"Big New Year's shrine crowd. Jan 1 morning is now Nara, so this needs another slot.", cost:"Free", time:"1 hour", book:"No booking. 20 min from Namba.", why:"Osaka's big New Year's shrine, with the arched red bridge. On Jan 1 it's a proper crowd, which is the point.", link:"https://www.google.com/maps/search/?api=1&query=Sumiyoshi+Taisha"},
- {id:"dinner-gyumon", name:"Last dinner: Gyumon Yakiniku Shibuya", when:"Jan 4 dinner, after PokéPark", open:true, n:"Halal A5 wagyu, grilled at the table.", cost:"Price to check", time:"1.5 hours", book:"Phone booking. Open noon to 11 PM, 45 seats.", why:"The one Gyumon shop that is halal-certified (Malaysia Halal Corporation), and the latest-open of the three. 5 min walk from Shibuya station.", link:"https://gyumon-group.com/shop/yakiniku-shibuya"},
- {id:"dinner-nirvanam", name:"Last dinner: Nirvanam (South Indian)", when:"Jan 4 dinner, after PokéPark", open:true, n:"Halal South Indian, Toranomon or Kamiyacho.", cost:"Price to check", time:"1.5 hours", book:"Dinner bookings taken. 5:30 to 10 PM, last order 9:45.", why:"Curries and dosa at a halal South Indian restaurant, a short subway ride from Tamachi. Something other than wagyu for the last night.", link:"https://www.nirvanam.jp/en"},
- {id:"dinner-diyafa", name:"Last dinner: Diyafa (halal wagyu sukiyaki)", when:"Jan 4 dinner, after PokéPark", open:true, n:"The splurge, near the hotel.", cost:"¥12,000 to ¥22,000 ($76 to $139) a course", time:"2 hours", book:"Book on TableCheck. 2F, 2-18-4 Shiba, about 6 min walk from Mita station, next to our Tamachi hotel.", why:"Certified halal A5 wagyu sukiyaki a few minutes from where we sleep on the last night.", link:"https://www.tablecheck.com/en/diyafa"},
+ {id:"dinner-gyumon", name:"Last dinner: Gyumon Yakiniku Shibuya", when:"Jan 4 dinner", open:true, n:"Halal A5 wagyu, grilled at the table.", cost:"Price to check", time:"1.5 hours", book:"Phone booking. Open noon to 11 PM, 45 seats.", why:"The one Gyumon shop that is halal-certified (Malaysia Halal Corporation), and the latest-open of the three. 5 min walk from Shibuya station.", link:"https://gyumon-group.com/shop/yakiniku-shibuya"},
+ {id:"dinner-nirvanam", name:"Last dinner: Nirvanam (South Indian)", when:"Jan 4 dinner", open:true, n:"Halal South Indian, Toranomon or Kamiyacho.", cost:"Price to check", time:"1.5 hours", book:"Dinner bookings taken. 5:30 to 10 PM, last order 9:45.", why:"Curries and dosa at a halal South Indian restaurant, a short subway ride from Tamachi. Something other than wagyu for the last night.", link:"https://www.nirvanam.jp/en"},
+ {id:"dinner-diyafa", name:"Last dinner: Diyafa (halal wagyu sukiyaki)", when:"Jan 4 dinner", open:true, n:"The splurge, near the hotel.", cost:"¥12,000 to ¥22,000 ($76 to $139) a course", time:"2 hours", book:"Book on TableCheck. 2F, 2-18-4 Shiba, about 6 min walk from Mita station, next to our Tamachi hotel.", why:"Certified halal A5 wagyu sukiyaki a few minutes from where we sleep on the last night.", link:"https://www.tablecheck.com/en/diyafa"},
  {id:"meiji", name:"Meiji Jingu hatsumode", when:"Only if we were in Tokyo Jan 1 to 3 (we're not)", open:true, n:"", cost:"Free", time:"1 to 2 hours", book:"No booking.", why:"The New Year's shrine visit in Tokyo, millions of people over three days. We're in Osaka and at Fuji those days, so this only works if the whole plan moved.", link:"https://www.japan-guide.com/e/e3002.html"},
+ /* added after voting closed Oct 31: open to vote on (the vote server lists these ids in LATE_VOTES) */
+ {id:"wanko-soba", late:true, name:"Wanko soba (all you can eat)", when:"Jan 4 lunch idea, Shinjuku", open:true, n:"The shop says the ingredients are halal-friendly with halal-trained staff, not certified. Mirin still to confirm before we book.", cost:"¥4,700 (about $30)", time:"40 minutes", book:"Book online (ActivityJapan); free cancellation until the day before, at most 4 per booking. Open daily, last entry 6:30 PM.", why:"Kuru Kuru Wanko in Kabukicho: servers keep topping up your little bowl of soba until you put the lid on. The broth is bonito (fish).", link:""},
+ {id:"geocaching", late:true, name:"Geocaching in Tokyo", when:"Jan 4 option", open:true, n:"Hadey's pick.", cost:"Free", time:"2 to 3 hours", book:"Nothing to book. Uses the Geocaching app.", why:"A treasure hunt for hidden caches around Tokyo, found with GPS.", link:"https://www.geocaching.com/"},
+ {id:"psfa-jojo", late:true, name:"P.S.FA JoJo suit stop (Shinjuku East)", when:"Dec 28 late morning in Shinjuku, if we want it", open:true, n:"Puran asked the shop if Shinjuku East sells the JoJo collab and its Dec 26 to 28 hours.", cost:"Free to look; the suits cost extra", time:"30 to 45 minutes", book:"Nothing to book. Open 11 AM to 9 PM.", why:"Eb's find: P.S.FA's JoJo's Bizarre Adventure suit collab (out Nov 26). The Shinjuku East shop has photo spots.", link:""},
+ {id:"pokepark", name:"PokéPark KANTO", dropped:true, when:"Off for Jan 4", n:"Not picked in the draw (Nov 3). Leftover tickets are only sold on the Japanese site, which needs a Japanese phone number, so it is off for Jan 4.", cost:"Town Pass ¥5,500 (about $35)", time:"Most of the day. The pass runs 11:00 to 19:00", book:"Applied Oct 3 for 6 Town Passes, Mon Jan 4, entry 11:00. The result comes by email around the end of October. Pay by Oct 31 if picked. Hadey enters on his own by Oct 10. If the draw misses us, first-come tickets go on sale Nov 4 at 7 PM Japan time (5 AM for us), at most 2 per purchase and 6 per person.", why:"The new Pokémon park inside Yomiuriland, about 40 min from Shinjuku. Our Town Pass covers Sedge Town and entry to Yomiuriland. It does not include the Pokémon Forest, and a few rides and shows need their own tickets from the official app. Passports are scanned at the gate.", link:"https://www.pokepark-kanto.co.jp/ppark/top/index?languageKind=en_US"},
  /* on the schedule */
  {id:"shibuya-night", name:"Shibuya crossing at night", day:"dec-28", when:"Mon Dec 28 evening, and Jan 3 night with all 6", cost:"Free", time:"30 minutes", book:"No booking.", why:"The world's busiest crossing, lit up at night", link:""},
  {id:"gyoen", name:"Shinjuku Gyoen garden", day:"dec-26", when:"Dec 26 morning", cost:"¥500 ($3)", time:"1.5 to 2 hours", book:"No booking. Opens 9 AM, last entry 4 PM. Closed Mondays and Dec 28 to Jan 3, so Dec 26 is the day.", why:"Big botanical garden with a greenhouse, right by Shinjuku. The one calm green stop in Tokyo.", link:"https://fng.or.jp/shinjuku/en/"},
  {id:"harajuku", name:"Harajuku and Omotesando", day:"dec-26", when:"Dec 26 midday", cost:"Free", time:"1.5 hours", book:"Nothing to book. 10 min walk from the garden.", why:"Takeshita Street (crepes, vintage, chaos) and Omotesando (the designer avenue).", link:"https://www.japan-guide.com/e/e3006.html"},
+ {id:"reze-walk", late:true, name:"Chainsaw Man Reze walk", day:"dec-27", when:"Sun Dec 27, 12:30 PM, between Akihabara and Nakano", cost:"Free", time:"About an hour", book:"Nothing to book. Akihabara to Ochanomizu is 1 stop.", why:"The phone booth where Denji meets Reze, the Onnazaka stairs, the Aoi Building street and the Café Futamichi stand-in, all within a 10 min walk in Jinbocho.", link:""},
  {id:"nakano", name:"Nakano Broadway", day:"dec-27", when:"Dec 27 afternoon", cost:"Free", time:"1.5 to 2 hours", book:"Shops open around noon.", why:"Retro anime and manga mall: Mandarake floors, figures, old games. Where the collectors go instead of Akihabara.", link:"https://www.japan-guide.com/e/e3069.html"},
  {id:"shinjuku-night", name:"Shinjuku at night", day:"dec-26", when:"Dec 26 night", cost:"Free, food extra", time:"2 hours", book:"Nothing to book.", why:"Omoide Yokocho alleys, the Godzilla head, Kabukicho lights. Dinner nearby at Gyumon (halal wagyu ramen) or AIN SOPH (vegan).", link:"https://www.japan-guide.com/e/e3011.html"},
  {id:"akihabara", name:"Akihabara", day:"dec-27", when:"Dec 27 morning", cost:"Free", time:"2 to 3 hours", book:"Shops open 10 to 11 AM.", why:"Electronics, anime, retro games, arcades. Multi-floor shops like Super Potato and the Radio Kaikan.", link:"https://www.japan-guide.com/e/e3003.html"},
@@ -2232,10 +2259,9 @@ const VOTE_ITEMS = [
  {id:"chureito", name:"Chureito Pagoda", day:"jan-3", when:"Jan 3 morning, 400 steps", cost:"Free", time:"1 hour, 400 steps", book:"No booking. Only if the morning has room.", why:"The five-story pagoda with Fuji behind it, the postcard shot.", link:"https://www.japan-guide.com/e/e6917.html"},
  {id:"karts", name:"Street karts in costume", day:"jan-3", when:"Sun Jan 3, check in 5:30 PM in Shibuya, leave at 6", cost:"¥19,000 each, insurance included, paid ($121.27 each on Amine's card)", time:"45 to 60 minutes on the road", book:"Booked and paid Oct 23. Free to drop a driver until Dec 27, no refunds after. Needs your original AAA International Driving Permit and your passport.", why:"Go-karts in costume through Shibuya, Harajuku and Omotesando, in real traffic, at night. Non-negotiable per the wants list.", link:"https://streetkart.com/en/"},
  {id:"shibuya-all", name:"Shibuya crossing with all 6", day:"jan-3", when:"Jan 3 night", cost:"Free, dinner extra", time:"1 hour", book:"Nothing to book.", why:"The crossing again, this time with all 6, then dinner in Shibuya.", link:""},
- {id:"pokepark", name:"PokéPark KANTO", day:"jan-4", when:"Jan 4, entry 11:00", n:"Lottery applied Oct 3. Waiting for the draw.", cost:"Town Pass ¥5,500 (about $35), only if we're picked", time:"Most of the day. The pass runs 11:00 to 19:00", book:"Applied Oct 3 for 6 Town Passes, Mon Jan 4, entry 11:00. The result comes by email around the end of October. Pay by Oct 31 if picked. Hadey enters on his own by Oct 10. If the draw misses us, first-come tickets go on sale Nov 4 at 7 PM Japan time (5 AM for us), at most 2 per purchase and 6 per person.", why:"The new Pokémon park inside Yomiuriland, about 40 min from Shinjuku. Our Town Pass covers Sedge Town and entry to Yomiuriland. It does not include the Pokémon Forest, and a few rides and shows need their own tickets from the official app. Passports are scanned at the gate.", link:"https://www.pokepark-kanto.co.jp/ppark/top/index?languageKind=en_US"},
  {id:"planets", name:"teamLab Planets", day:"jan-5", when:"Jan 5, 8 AM", cost:"¥4,800 (about $31)", time:"1.5 to 2 hours", book:"Booked: entry 8:00 to 8:30 AM. Amine shares the QR tickets before the day. No refunds.", why:"The teamLab you wade through: knee-deep water rooms and a floating flower garden. It opens at 8 AM, which fits our last morning, and it's a different show from Borderless.", link:"https://www.teamlab.art/e/planets/"},
  {id:"nezu", name:"Nezu Shrine and Yanaka walk", day:"jan-5", when:"Jan 5 afternoon", cost:"Free", time:"1.5 hours", book:"Nothing to book.", why:"A small tunnel of torii gates and the old-town Yanaka walk, a calm last afternoon before the airport.", link:"https://www.google.com/maps/search/?api=1&query=Nezu+Shrine+Tokyo"},
- {id:"akiba2", name:"Akihabara round two", day:"jan-5", when:"Jan 5 afternoon, instead of Nezu", cost:"Free", time:"1.5 hours", book:"Nothing to book.", why:"Last shopping run in Akihabara instead of the Nezu walk, for whoever still has yen.", link:"https://www.japan-guide.com/e/e3003.html"},
+ {id:"akiba2", name:"Akihabara round two", day:"jan-5", when:"Jan 5 afternoon instead of Nezu, or a Jan 4 option", cost:"Free", time:"1.5 hours", book:"Nothing to book.", why:"Last shopping run in Akihabara instead of the Nezu walk, for whoever still has yen.", link:"https://www.japan-guide.com/e/e3003.html"},
 ];
 
 /* Live actions: what we need from each person right now. Amine and Puran manage this list. level: now, soon, later. who: "Everyone" or a name. */
@@ -2405,7 +2431,7 @@ const TABS = [
  {id:"frames", label:"Frames", k:"画"},
  {id:"more", label:"More", k:"他", mobile:true, only:"mobile"},
 ];
-const MORE_IDS = ["flights","stays","book","info","days","bags","frames","alarms"];
+const MORE_IDS = ["flights","stays","book","info","days","bags","frames","alarms","updates"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pic = (id, cls="thumb", set="one") => (id && typeof PICS!=="undefined" && PICS[id]) ? `<img class="${cls}" src="img/${id}.webp" alt="" loading="lazy" decoding="async" data-lb="${id}" data-lbset="${set}" role="button" tabindex="0">` : "";
@@ -2698,7 +2724,7 @@ function viewHome(){
   }
   const upcoming = DEADLINES.filter(d=>Date.parse(dlMoment(d))>=now).sort((a,b)=>(isMine(b)-isMine(a)) || (Date.parse(dlMoment(a))-Date.parse(dlMoment(b)))).slice(0,3);
   const votes = VOTES.map(v=>fold(`<span class="hanko sm" aria-hidden="true">決</span><span style="flex:1">${esc(v.t)}<span class="tiny muted" style="display:block;font-weight:500">Decide by ${esc(v.by)}</span></span>`, `<p class="small" style="margin:0">${esc(v.n)}</p>${v.go?`<div class="daylinks"><a class="btn ghost" href="${v.go}">Go there</a></div>`:""}`, false, "plain")).join("");
-  return hero + alarmToday() + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + forYou
+  return hero + alarmToday() + updToday() + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + forYou
    + (ti<0 && upcoming.length ? secHead("Next up","次","<a href='#book'>All deadlines</a>") + `<div class="card tight">${upcoming.map(dlFold).join("")}</div>` : "")
    + secHead("Open decisions","決める") + `<div class="card tight">${votes}</div>`
    + `<div style="margin-top:14px">${fold(`${ICON.ppl} Who's in Japan when`, timeline())}</div>`
@@ -2745,10 +2771,11 @@ function itemsHtml(d){
     const tags = (it.tags||[]).map(t=>TAG[t]).join("");
     const link = (it.link ? `<a class="btn ghost sm" href="${it.link}" target="_blank" rel="noopener">${ICON.link}Website</a>` : it.map ? `<a class="btn ghost sm" href="${mapUrl(it.map)}" target="_blank" rel="noopener">${ICON.map}Map</a>` : "")
       + (it.go ? `<a class="btn ghost sm" href="${it.go}">${ICON.link}${esc(it.goLabel||"Open")}</a>` : "");   // go: a page on this site
-    const hasMore = it.n || link;
-    const head = `<b>${menace(esc(it.b))}</b>${tags?`<span class="row" style="margin-top:3px">${tags}</span>`:""}`;
+    const uk = it.k || (VOTE_ITEMS.some(v=>v.id===it.pic) ? it.pic : "");   // v78: the item's update-trail key
+    const hasMore = it.n || link || uk;
+    const head = `<b>${menace(esc(it.b))}</b>${tags?`<span class="row" style="margin-top:3px">${tags}</span>`:""}${uk?updLine(uk):""}`;
     const th = pic(it.pic, "thumb sm", "day:"+d.id);
-    return `<li class="${it.key?'key':''} ${th?'haspic':''}" data-ctx="sched|${d.id}:${d.items.indexOf(it)}|${esc(it.b)}"><div class="t">${esc(it.t)}</div><div class="x">${hasMore?`<details class="it"><summary>${head}</summary>${it.n?`<div class="n">${esc(it.n)}</div>`:""}${link?`<div class="daylinks">${link}</div>`:""}</details>`:head}</div>${th}</li>`;
+    return `<li class="${it.key?'key':''} ${th?'haspic':''}" data-ctx="sched|${d.id}:${d.items.indexOf(it)}|${esc(it.b)}"><div class="t">${esc(it.t)}</div><div class="x">${hasMore?`<details class="it"${uk?` data-keep="it-${uk}"${foldOpen["it-"+uk]?" open":""}`:""}><summary>${head}</summary>${it.n?`<div class="n">${esc(it.n)}</div>`:""}${link?`<div class="daylinks">${link}</div>`:""}${uk?updFold(uk, it.b):""}</details>`:head}</div>${th}</li>`;
   }).join("");
 }
 function foodHtml(d){ return d.food ? fold(`<span class="hanko sm ind" aria-hidden="true">食</span>Food (${d.food.length})`, `<ul class="plainlist">${d.food.map(f=>Array.isArray(f)?`<li>${f[1]?`<a href="${f[1]}" target="_blank" rel="noopener"><b>${esc(f[0])}</b></a>`:`<b>${esc(f[0])}</b>`} ${FOODTAG[f[2]]||""}<div class="small">${esc(f[3])}</div></li>`:`<li>${esc(f)}</li>`).join("")}</ul><p class="tiny muted" style="margin:6px 0 0">Our rule: fish, vegetarian or halal.</p>`, false, "", `data-ctx="food|${d.id}|Food on ${esc(d.short)}"`) : ""; }
@@ -2973,16 +3000,17 @@ function voteStats(id){
   const vs = itemVotes(id); const g = vAgg(id), n = g.n;
   if(!n) return `<span class="small muted">No votes yet</span>`;
   const avg = g.avg;
-  return `<span class="vavg" style="--vc:${vcol(avg)}">${avg>0?"+":""}${avg.toFixed(1)}</span><span class="small muted">${verdict(avg,n)} · ${n} of ${VOTE_FROZEN.voters}</span>${faceTrack(vs)}${whoVoted(id)}`;
+  return `<span class="vavg" style="--vc:${vcol(avg)}">${avg>0?"+":""}${avg.toFixed(1)}</span><span class="small muted">${verdict(avg,n)} · ${n} of ${VOTE_FROZEN.items[id]?VOTE_FROZEN.voters:PEOPLE.length}</span>${faceTrack(vs)}${whoVoted(id)}`;
 }
 function voteRow(it){
   const me = meP(); const mine = me ? itemVotes(it.id).find(v=>v.person===me.name) : null;
   const val = mine ? mine.score : 0;
   return `<div class="vi" data-vi="${it.id}" data-ctx="vote|${it.id}|${esc(it.name)}">
-    <div class="vi-head">${pic(it.id,"thumb",it.open?"vote:open":"vote:"+it.day)}<div class="vi-top"><b>${esc(it.name)}</b><span class="small muted">${esc(it.when||"")}</span><span class="vi-meta">${esc(it.cost||"")}${it.time?` · ${esc(it.time)}`:""}</span></div></div>
+    <div class="vi-head">${pic(it.id,"thumb",it.open?"vote:open":"vote:"+it.day)}<div class="vi-top"><b>${esc(it.name)}</b>${it.late?`<span class="chip c-gold" style="align-self:flex-start">New, voting open</span>`:""}<span class="small muted">${esc(it.when||"")}</span><span class="vi-meta">${esc(it.cost||"")}${it.time?` · ${esc(it.time)}`:""}</span></div></div>${updLine(it.id)}
     ${fold(`<span class="small">What it is, cost, time, booking</span>`, `<p class="small" style="margin:0 0 6px">${esc(it.why||"")}</p><dl class="facts2"><dt>Cost</dt><dd>${esc(it.cost||"")}</dd><dt>Time</dt><dd>${esc(it.time||"")}</dd><dt>Booking</dt><dd>${esc(it.book||"")}</dd>${it.n?`<dt>Note</dt><dd>${esc(it.n)}</dd>`:""}</dl>${it.link?`<div class="daylinks"><a class="btn ghost sm" href="${it.link}" target="_blank" rel="noopener">${ICON.link}Open the site</a></div>`:""}`, false, "plain mini")}
+    ${updFold(it.id, it.name)}
     <div class="vi-stats">${voteStats(it.id)}</div>
-    ${me ? `<div class="vslide ${mine?'':'unset'}"><input type="range" min="-5" max="5" step="1" value="${val}" ${votesLocked()?"disabled":""} data-vote="${it.id}" aria-label="Your vote for ${esc(it.name)}" style="--vc:${mine?vcol(val):'var(--muted)'}"><div class="vlab ${mine?'':'muted'}" data-vlab="${it.id}">${mine ? `You: ${VLAB[val]}` : "No vote yet. Slide, or tap the bar."}</div></div>` : ""}
+    ${me ? `<div class="vslide ${mine?'':'unset'}"><input type="range" min="-5" max="5" step="1" value="${val}" ${votesLocked()&&!it.late?"disabled":""} data-vote="${it.id}" aria-label="Your vote for ${esc(it.name)}" style="--vc:${mine?vcol(val):'var(--muted)'}"><div class="vlab ${mine?'':'muted'}" data-vlab="${it.id}">${mine ? `You: ${VLAB[val]}` : "No vote yet. Slide, or tap the bar."}</div></div>` : ""}
   </div>`;
 }
 function verdictHtml(){
@@ -3701,11 +3729,12 @@ function viewVote(sub){
   const segs = `<div class="vseg" role="tablist" aria-label="What to vote on">
     <a role="tab" href="#vote/stays" aria-selected="${seg==="stays"}"><span class="hanko sm ${seg==="stays"?"":"ind"}" aria-hidden="true">宿</span><span><b>Where we stay</b><small id="vsegStays">${staysSet() ? "Picked" : me?`${nRanked} of ${stops.length} ranked`:`${stops.length} stops`}</small></span></a>
     <a role="tab" href="#vote/plan" aria-selected="${seg==="plan"}"><span class="hanko sm ${seg==="plan"?"":"ind"}" aria-hidden="true">票</span><span><b>What we do</b><small>${me?`${nOpenVoted} of ${open.length} voted`:`${VOTE_ITEMS.length} things`}</small></span></a></div>`;
-  const plan = () => (votesLocked() ? `<div class="soft" style="margin-bottom:10px"><b>Voting closed Sat Oct 31.</b> These are the final votes, and the plan goes ahead with them.</div>` : "") + `<p class="lead">Minus 5 means you couldn't be paid to go. Plus 5 means it's non-negotiable. Everyone sees everyone's votes, and you can change yours any time.</p>`
+  const plan = () => (votesLocked() ? `<div class="soft" style="margin-bottom:10px"><b>Voting closed Sat Oct 31.</b> These are the final votes, and the plan goes ahead with them. Cards marked <b>New</b> were added since and are open to vote on.</div>` : "") + `<p class="lead">Minus 5 means you couldn't be paid to go. Plus 5 means it's non-negotiable. Everyone sees everyone's votes, and you can change yours any time.</p>`
     + `<div class="card"><h3 style="margin:0 0 8px">Group verdict</h3><div id="verdict">${verdictHtml()}</div><button class="btn ghost sm" data-board style="margin-top:10px">See everyone's votes side by side</button></div>`
     + `<div class="card" style="margin-top:10px" data-ctx="awards|crew|Crew awards"><h3 style="margin:0 0 8px">Crew awards <span class="jp" aria-hidden="true" style="font-family:var(--display);color:var(--red);font-size:15px">賞</span></h3><div id="awards">${crewAwards()}</div></div>`
     + fold(`<span class="hanko sm" aria-hidden="true">未</span>Still undecided <span class="chip c-gold" style="margin-left:6px">${open.length}</span>`, open.map(voteRow).join(""), true, "big")
-    + byDay.map(x=>fold(`<span class="hanko sm ind" aria-hidden="true">${esc(x.d.kan)}</span>${dayLabel(x.i)} · ${esc(x.d.short)}`, x.items.map(voteRow).join(""), false, "big")).join("");
+    + byDay.map(x=>fold(`<span class="hanko sm ind" aria-hidden="true">${esc(x.d.kan)}</span>${dayLabel(x.i)} · ${esc(x.d.short)}`, x.items.map(voteRow).join(""), false, "big")).join("")
+    + updDropped();
   return secHead("Vote","投票", vote.all ? `<button class="linkbtn" data-votereload>Refresh</button>` : "")
     + segs + status + who
     + (seg==="stays" ? rankSection() : plan());
@@ -3716,7 +3745,7 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 function viewMore(){
-  const items = [["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
+  const items = [["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
   return secHead("More","他") + `<div class="morelist">${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>`;
 }
 
@@ -4009,7 +4038,7 @@ function openPicker(){
 let keepScroll = false;
 function render(){
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {alarms:viewAlarms, frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:viewCal, day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:viewCal, day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   setNav(v); document.body.dataset.view = v;
@@ -4365,7 +4394,7 @@ function whoVoted(id){
     <em class="vc-t" style="top:${y(5)}px">+5</em><em class="vc-t" style="top:${y(0)}px">0</em><em class="vc-t" style="top:${y(-5)}px">-5</em>
     <i class="vc-al" style="top:${y(avg)}px"></i>
     <div class="vc-cols">${yes.map(col).join("")}${avgCol}</div></div>`;
-  const body = `<p class="vc-sum"><b>Average ${a1}</b> from ${g.n} of ${VOTE_FROZEN.voters} · ${esc(word)}${VOTE_FROZEN.items[id]?` · as counted when voting closed Oct 31`:""}</p>${chart}${no.length?`<p class="tiny muted vw-no">No vote yet: ${faces(no.map(p=>p.name),"xs")} ${no.map(p=>esc(p.name)).join(", ")}</p>`:""}`;
+  const body = `<p class="vc-sum"><b>Average ${a1}</b> from ${g.n} of ${VOTE_FROZEN.items[id]?VOTE_FROZEN.voters:PEOPLE.length} · ${esc(word)}${VOTE_FROZEN.items[id]?` · as counted when voting closed Oct 31`:""}</p>${chart}${no.length?`<p class="tiny muted vw-no">No vote yet: ${faces(no.map(p=>p.name),"xs")} ${no.map(p=>esc(p.name)).join(", ")}</p>`:""}`;
   return fold(`<span class="small">Who voted what</span>`, body, !!foldOpen["vw-"+id], "plain mini vwho", `data-keep="vw-${id}"`);
 }
 
@@ -5617,7 +5646,8 @@ function viewAlarms(){
   const items = alItems(), up = items.filter(x => Date.parse(x.task_at || x.rows[x.rows.length - 1].at) >= Date.now() - 3600e3), done = items.filter(x => !up.includes(x));
   return head + `<p class="small muted" style="margin:-4px 2px 10px">A push the morning of each task and one 10 minutes before it starts, to your phones only. Turn a task off and both of its pushes stop.</p>`
     + `<div class="card tight">${up.map(alRow).join("") || `<p class="small muted" style="margin:0">Nothing coming up.</p>`}</div>`
-    + (done.length ? fold(`<span class="small muted">Done: ${done.length}</span>`, `<div class="card tight">${done.map(alRow).join("")}</div>`, false, "plain") : "");
+    + (done.length ? fold(`<span class="small muted">Done: ${done.length}</span>`, `<div class="card tight">${done.map(alRow).join("")}</div>`, false, "plain") : "")
+    + updQsForAmine();
 }
 /* the card on Today when a task is today (Amine only) */
 function alarmToday(){
@@ -5638,6 +5668,119 @@ document.addEventListener("change", async e => {
   keepScroll = true; render();
 });
 document.addEventListener("click", e => { if(e.target.closest("[data-alreload]")) alLoad(true); });
+
+/* ---- What happened to each item (v78, H-0077). The agents write a short update (a status and a line) into D1
+   (vote server v16, /updates). Every card shows the newest status as a tag with its line, and "See updates" opens
+   the whole trail, newest first. Anyone can ask about an item; Puran answers by adding an update.
+   Item keys: the VOTE_ITEMS id, or a day item's k (or its pic). Keys with no card show on #updates/<key>. ---- */
+const upd = {all: null, q: null, loading: false, err: false, draft: {}};
+const UPD_CLS = {Booked: "c-green", Waiting: "c-gold", Deciding: "c-ind", Dropped: "c-line", Moved: "c-red"};
+async function updLoad(force){
+  if(upd.loading || ((upd.all || upd.err) && !force)) return;
+  upd.loading = true;
+  try{ const r = await crewFetch("/updates"); upd.all = r.updates || []; upd.q = r.questions || []; upd.err = false; }catch(_){ upd.err = true; }
+  upd.loading = false; keepScroll = true; render();
+}
+const updFor = k => (upd.all || []).filter(u => u.item_key === k);            /* newest first, as the server sends them */
+const updQs = k => (upd.q || []).filter(q => q.item_key === k).slice().reverse();
+const updLast = k => updFor(k)[0];
+const updDate = iso => new Date(iso).toLocaleDateString("en-US", {timeZone: "America/New_York", month: "short", day: "numeric"});
+const updChip = s => `<span class="chip ${UPD_CLS[s] || "c-line"} upd-tag">${esc(s)}</span>`;
+/* the day item that carries this key, if any */
+function updDayItem(k){
+  for(const d of DAYS) for(const it of d.items) if((it.k || it.pic) === k) return {d, it};
+  return null;
+}
+function updTitle(k){
+  const v = VOTE_ITEMS.find(x => x.id === k); if(v) return v.name;
+  const di = updDayItem(k); if(di) return di.it.b;
+  const u = (upd.all || []).find(x => x.item_key === k && x.title); return u ? u.title : k;
+}
+function updWhere(k){
+  const v = VOTE_ITEMS.find(x => x.id === k);
+  if(v && v.day) return {href: "#day/" + v.day, label: "See the day"};
+  const di = updDayItem(k); if(di) return {href: "#day/" + di.d.id, label: "See the day"};
+  if(v) return {href: "#vote/plan", label: v.dropped ? "See its card" : "Vote on it"};
+  return null;
+}
+/* the status line under a card's title: tag, newest line, date */
+function updLine(k){
+  updLoad();
+  const u = updLast(k); if(!u) return "";
+  return `<p class="upd-line small">${updChip(u.status)} ${esc(u.text)} <span class="muted">${updDate(u.created_at)}</span></p>`;
+}
+function updBody(k, title){
+  const us = updFor(k), qs = updQs(k), me = meP();
+  const trail = us.length ? `<ol class="upd-trail">${us.map(u => `<li>${updChip(u.status)} <b>${updDate(u.created_at)}</b> ${esc(u.text)} <span class="tiny muted">${esc(u.author)}</span></li>`).join("")}</ol>` : `<p class="small muted" style="margin:0 0 6px">No updates yet.</p>`;
+  const ql = qs.length ? `<ul class="upd-qs">${qs.map(q => `<li><b>${esc(q.person)}</b> asked: ${esc(q.text)} <span class="tiny muted">${updDate(q.created_at)}</span> ${q.answered_update_id ? `<span class="chip c-green">answered above</span>` : `<span class="tiny muted">Puran will answer here.</span>`}${!q.answered_update_id && me && q.person === me.name ? ` <button class="linkbtn tiny" data-updqdel="${q.id}">Remove</button>` : ""}</li>`).join("")}</ul>` : "";
+  const ask = me ? `<form class="upd-ask" data-updask="${esc(k)}"><input name="q" maxlength="280" autocomplete="off" placeholder="Ask about this" value="${esc(upd.draft[k] || "")}" aria-label="Ask about ${esc(title)}"><button class="btn sm" type="submit">Ask</button></form>`
+    : `<p class="tiny muted" style="margin:4px 0 0">Pick who you are to ask about this.</p>`;
+  return trail + ql + ask;
+}
+function updFold(k, title){
+  updLoad();
+  const n = updFor(k).length;
+  return fold(`<span class="small">${n ? `See updates (${n})` : "Ask about this"}</span>`, updBody(k, title), !!foldOpen["up-" + k], "plain mini upd-fold", `data-keep="up-${esc(k)}"`);
+}
+/* Vote tab: everything whose newest status is Dropped or Moved, so nothing just disappears */
+function updDropped(){
+  updLoad();
+  if(!upd.all) return "";
+  const seen = new Set(), keys = [];
+  upd.all.forEach(u => { if(seen.has(u.item_key)) return; seen.add(u.item_key); if(u.status === "Dropped" || u.status === "Moved") keys.push(u.item_key); });
+  if(!keys.length) return "";
+  const rows = keys.map(k => { const v = VOTE_ITEMS.find(x => x.id === k); return v ? voteRow(v) : `<div class="vi upd-card"><b>${esc(updTitle(k))}</b>${updLine(k)}${updFold(k, updTitle(k))}</div>`; }).join("");
+  return fold(`<span class="hanko sm ind" aria-hidden="true">変</span>Dropped or changed <span class="chip c-line" style="margin-left:6px">${keys.length}</span>`, `<p class="small muted" style="margin:0 0 8px">Things that came off the plan or moved, and why.</p>` + rows, !!foldOpen.updDrop, "big", 'data-keep="updDrop"');
+}
+const updOpenQs = () => (upd.q || []).filter(q => !q.answered_update_id);
+/* Amine: questions people asked that nobody has answered yet */
+function updQsForAmine(){
+  if(!alIsAmine()) return "";
+  updLoad();
+  const qs = updOpenQs(); if(!qs.length) return "";
+  return `<div class="card upd-amine"><h3 style="margin:0 0 6px">Questions waiting <span class="chip c-gold">${qs.length}</span></h3><ul class="upd-qs">${qs.map(q => `<li><a href="#updates/${esc(q.item_key)}"><b>${esc(updTitle(q.item_key))}</b></a>: ${esc(q.person)} asked "${esc(q.text)}" <span class="tiny muted">${updDate(q.created_at)}</span></li>`).join("")}</ul><p class="tiny muted" style="margin:6px 0 0">Puran answers by adding an update to the item.</p></div>`;
+}
+/* Today: one quiet line to the feed, and Amine's open questions */
+function updToday(){
+  updLoad();
+  if(!upd.all) return "";
+  const wk = Date.now() - 7 * 864e5, n = upd.all.filter(u => Date.parse(u.created_at) >= wk).length;
+  const line = n ? `<a class="upd-today" href="#updates"><span class="hanko sm ind" aria-hidden="true">新</span><span><b>What changed</b><span class="small muted">${n} update${n === 1 ? "" : "s"} this week. Latest: ${esc(updTitle(upd.all[0].item_key))}, ${esc(upd.all[0].status.toLowerCase())}.</span></span><span aria-hidden="true">›</span></a>` : "";
+  const qn = alIsAmine() ? updOpenQs().length : 0;
+  return line + (qn ? `<a class="upd-today" href="#updates"><span class="hanko sm" aria-hidden="true">問</span><span><b>${qn} question${qn === 1 ? "" : "s"} waiting</b><span class="small muted">People asked about the plan. Puran answers on the item.</span></span><span aria-hidden="true">›</span></a>` : "");
+}
+/* #updates: the last 14 days across every item. #updates/<key>: one item's whole story. */
+function viewUpdates(sub){
+  updLoad();
+  const head = secHead("What changed", "新", upd.all ? `<button class="linkbtn" data-updreload>Refresh</button>` : "");
+  if(!upd.all) return head + (upd.err ? `<div class="card"><p class="small" style="margin:0">Couldn't load the updates. <button class="linkbtn" data-updreload>Try again</button></p></div>` : `<p class="small muted">Loading...</p>`);
+  if(sub){
+    const k = decodeURIComponent(sub), t = updTitle(k), w = updWhere(k);
+    return head + `<p class="small"><a href="#updates">‹ All updates</a></p><div class="card"><h3 style="margin:0 0 8px">${esc(t)}</h3>${updBody(k, t)}${w ? `<p style="margin:10px 0 0"><a class="btn ghost sm" href="${w.href}">${esc(w.label)}</a></p>` : ""}</div>`;
+  }
+  const since = Date.now() - 14 * 864e5, recent = upd.all.filter(u => Date.parse(u.created_at) >= since);
+  const list = recent.length ? `<ul class="upd-feed">${recent.map(u => `<li><a href="#updates/${esc(u.item_key)}"><span class="upd-fd">${updDate(u.created_at)}</span><span><b>${esc(updTitle(u.item_key))}</b> ${updChip(u.status)}<span class="small">${esc(u.text)}</span></span><span aria-hidden="true">›</span></a></li>`).join("")}</ul>` : `<p class="small muted" style="margin:0">Nothing changed in the last two weeks.</p>`;
+  return head + `<p class="small muted" style="margin:-4px 2px 10px">The latest on every part of the plan from the last two weeks, newest first. Tap one for its whole story, or to ask about it.</p>`
+    + updQsForAmine() + `<div class="card tight">${list}</div>`;
+}
+document.addEventListener("input", e => { const f = e.target.closest("[data-updask]"); if(f) upd.draft[f.dataset.updask] = e.target.value; });
+document.addEventListener("submit", async e => {
+  const f = e.target.closest("[data-updask]"); if(!f) return;
+  e.preventDefault();
+  const me = meP(); if(!me) return;
+  const k = f.dataset.updask, inp = f.querySelector("input"), text = (inp.value || "").trim(); if(!text) return;
+  const b = f.querySelector("button"); b.disabled = true;
+  try{ const r = await crewFetch("/updates", {person: me.name, item: k, text}); upd.all = r.updates || upd.all; upd.q = r.questions || upd.q; upd.draft[k] = ""; toast("Sent. Puran will answer here."); }
+  catch(err){ toast(String(err.message) === "429" ? "That's 10 questions today. Try again tomorrow." : "Couldn't send. Try again."); }
+  b.disabled = false; keepScroll = true; render();
+});
+document.addEventListener("click", async e => {
+  if(e.target.closest("[data-updreload]")){ updLoad(true); return; }
+  const d = e.target.closest("[data-updqdel]"); if(!d) return;
+  const me = meP(); if(!me) return;
+  try{ const r = await crewFetch("/updates", {person: me.name, del: +d.dataset.updqdel}); upd.all = r.updates || upd.all; upd.q = r.questions || upd.q; toast("Removed."); }catch(_){ toast("Couldn't remove it."); }
+  keepScroll = true; render();
+});
 
 /* ---- log hunt reward: the sakura garden ---- */
 let skBusy = false;
