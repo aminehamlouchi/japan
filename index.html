@@ -1547,6 +1547,8 @@ body.frx-on{overflow:hidden}
 .ph-row:first-child{border-top:0}
 .ph-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px}
 .ph-amt{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+/* v81: the notifications nag sits right under the hero, in red */
+.push-card:not(.off){border:2px solid var(--red)!important}
 </style>
 </head>
 <body>
@@ -1581,7 +1583,7 @@ body.frx-on{overflow:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 80;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 81;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -2775,7 +2777,7 @@ function viewHome(){
   }
   const upcoming = DEADLINES.filter(d=>Date.parse(dlMoment(d))>=now).sort((a,b)=>(isMine(b)-isMine(a)) || (Date.parse(dlMoment(a))-Date.parse(dlMoment(b)))).slice(0,3);
   const votes = VOTES.map(v=>fold(`<span class="hanko sm" aria-hidden="true">決</span><span style="flex:1">${esc(v.t)}<span class="tiny muted" style="display:block;font-weight:500">Decide by ${esc(v.by)}</span></span>`, `<p class="small" style="margin:0">${esc(v.n)}</p>${v.go?`<div class="daylinks"><a class="btn ghost" href="${v.go}">Go there</a></div>`:""}`, false, "plain")).join("");
-  return hero + alarmToday() + pbTodayCard() + updToday() + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + forYou
+  return hero + pushCard() + alarmToday() + pbTodayCard() + updToday() + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + forYou
    + (ti<0 && upcoming.length ? secHead("Next up","次","<a href='#book'>All deadlines</a>") + `<div class="card tight">${upcoming.map(dlFold).join("")}</div>` : "")
    + secHead("Open decisions","決める") + `<div class="card tight">${votes}</div>`
    + `<div style="margin-top:14px">${fold(`${ICON.ppl} Who's in Japan when`, timeline())}</div>`
@@ -3658,7 +3660,7 @@ function actionsHub(){
   const open = me ? now.filter(a=>!actDone(a.id, me.name)) : now;
   const head = me ? (open.length ? `${open.length} thing${open.length>1?"s":""} we need from you` : "You're all caught up") : "What we need from everyone";
   const pnd = planOn() ? dparts(PLAN_NEWS.on) : null;
-  return secHead("Needs you","今すぐ", me ? `<span class="small muted">tick it when it's done</span>` : "") + installCard() + pushCard() + aiCard() + (pnd ? `<button class="pn-open" data-plannews><span class="hanko sm" aria-hidden="true">新</span><span><b>What changed in the plan</b><span class="small muted">The ${pnd.mon} ${pnd.d} update, with the details</span></span><span aria-hidden="true">›</span></button>` : "") + `<div class="card tight hub"><div class="hub-h">${head}${vote.err?` <span class="chip c-line">offline</span>`:""}</div>${now.map(actionRow).join("")}${soon.length?fold(`<span class="small muted">Later: ${soon.length} more</span>`, soon.map(actionRow).join(""), false, "plain"):""}</div>`;
+  return secHead("Needs you","今すぐ", me ? `<span class="small muted">tick it when it's done</span>` : "") + installCard() + aiCard() + (pnd ? `<button class="pn-open" data-plannews><span class="hanko sm" aria-hidden="true">新</span><span><b>What changed in the plan</b><span class="small muted">The ${pnd.mon} ${pnd.d} update, with the details</span></span><span aria-hidden="true">›</span></button>` : "") + `<div class="card tight hub"><div class="hub-h">${head}${vote.err?` <span class="chip c-line">offline</span>`:""}</div>${now.map(actionRow).join("")}${soon.length?fold(`<span class="small muted">Later: ${soon.length} more</span>`, soon.map(actionRow).join(""), false, "plain"):""}</div>`;
 }
 document.addEventListener("change", e=>{ const c=e.target.closest("[data-actdone]"); if(c) setActionDone(c.dataset.actdone, c.checked); });
 document.addEventListener("click", e=>{ const b=e.target.closest("[data-acttoggle]"); if(!b) return; const me=meP(); if(!me) return; e.preventDefault(); setActionDone(b.dataset.acttoggle, !actDone(b.dataset.acttoggle, me.name)); });
@@ -4796,15 +4798,19 @@ function pushCard(){
   return `<button class="pn-open push-card" data-pushon><span class="push-ic" aria-hidden="true">${bellIcon()}</span><span><b>Turn on notifications</b><span class="small muted">Plan changes, replies to your notes, and what's due. Tap, then Allow.</span></span><span aria-hidden="true">›</span></button>`;
 }
 function bellIcon(){ return `<svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`; }
-/* the ask, once on opening the app, then every 3 days until it's answered */
+/* the ask: on opening the app, and again every 6 hours until notifications are on (Amine, Dec 1: "nag anyone who hasn't turned on notifications") */
+const pushMissing = () => { const p = pushPerm(); return p === "default" || p === "denied" || (p === "granted" && store.get("j26-push", {}).person !== ME); };
 function maybePush(){
-  if(pushPerm() !== "default" || !meP() || document.querySelector(".who-ov.open, .bd-ov.open, .rp-ov.open")) return false;
-  const st = store.get("j26-pushask", 0); if(Date.now() - st < 3*86400000) return false;
+  if(!pushMissing() || !meP() || document.querySelector(".who-ov.open, .bd-ov.open, .rp-ov.open")) return false;
+  const st = store.get("j26-pushask", 0); if(Date.now() - st < 6*3600000) return false;
   const ov = document.getElementById("pushOv") || (()=>{ const d = document.createElement("div"); d.id = "pushOv"; d.className = "who-ov"; document.body.appendChild(d); return d; })();
   ov.innerHTML = `<div class="who-card guide inst" role="dialog" aria-modal="true" aria-labelledby="puT"><span class="push-ic big" aria-hidden="true">${bellIcon()}</span><h2 id="puT">${esc(ME)}, turn on notifications</h2>
     <p class="small" style="margin:6px 0 0">So you hear about it when the plan changes, when an agent answers your note, and when something is due. Only things that matter, not every vote.</p>
     <p class="small" style="margin:8px 0 0">Tap the button, then tap <b>Allow</b>.</p>
     <div class="inst-b"><button class="btn red" data-pushon id="puGo">Turn on notifications</button><button class="btn ghost" data-pushlater>Not now</button></div></div>`;
+  if(pushPerm() === "denied") ov.innerHTML = `<div class="who-card guide inst" role="dialog" aria-modal="true" aria-labelledby="puT"><span class="push-ic big" aria-hidden="true">${bellIcon()}</span><h2 id="puT">${esc(ME)}, your notifications are off</h2>
+    <p class="small" style="margin:6px 0 0">Payment reminders, plan changes and replies can't reach you. Open your phone's <b>Settings</b>, tap <b>Notifications</b>, then <b>Japan</b>, and turn on <b>Allow Notifications</b>.</p>
+    <div class="inst-b"><button class="btn red" data-pushlater id="puGo">OK, I'll do it</button></div></div>`;
   ov.classList.add("open"); document.getElementById("puGo").focus({preventScroll:true});
   return true;
 }
@@ -6034,7 +6040,7 @@ function freshen(force){
   try{ if(al.all) alLoad(true); }catch(_){}
   try{ inbLoad(true); }catch(_){}
 }
-document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") freshen(); });
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible"){ freshen(); setTimeout(() => { try{ maybePush(); }catch(_){} }, 800); } });
 window.addEventListener("pageshow", e => { if(e.persisted) freshen(true); });
 if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if(e.data && e.data.go) freshen(true); });
 document.addEventListener("click", e => {
