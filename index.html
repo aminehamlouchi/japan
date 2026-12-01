@@ -1583,7 +1583,7 @@ body.frx-on{overflow:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 81;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 82;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -1824,7 +1824,7 @@ const DAYS = [
    items:[
     {t:"About 6:50 AM", b:"Check out in Osaka", n:"Out the door about 6:50 AM for the 7:36 train. Anyone who shipped their big bag sent it yesterday, so today is backpacks only."},
     {t:"7:36 AM", b:"Hikari 640, Shin-Osaka to Mishima", pic:"shinkansen", n:"Booked for all 6, arriving 9:57 AM. Leave the Osaka house about 6:50 AM. Seats are assigned a month ahead.", key:true},
-    {t:"After 9:57 AM", k:"bus-jan2", b:"Fujikyu bus, Mishima to Kawaguchiko", n:"Reserved seats only. Bus time to follow.", link:"https://bus.fujikyu.co.jp/en/highway/mishima/"},
+    {t:"10:20 AM", k:"bus-jan2", b:"Fujikyu bus, Mishima to Kawaguchiko", n:"Fujikyu bus 10:20 AM from Mishima Station South Exit (stop 2) to Kawaguchiko Station, arrives 11:50. Booked for all 6, seats together. Be at the stop by 10:05.", map:"Mishima Station South Exit bus stop", key:true},
     {t:"Afternoon", b:"Bikes around the lake", pic:"bikes", n:"Rent at the station and ride the shore with Fuji in view. Last rental is 3 PM in winter, with a 2-hour minimum; Soranoshita, across from the station, takes online reservations.", map:"bicycle rental Kawaguchiko Station", key:true},
     {t:"Afternoon", b:"Mt Fuji Panoramic Ropeway", pic:"ropeway", n:"Last ride up 4:20 PM in winter, last ride down 4:40 PM. ¥1,200 round trip from Nov 1.", link:"https://www.mtfujiropeway.jp/en/"},
     {t:"5 to 6 PM", b:"Check in at the lake stay", pic:"ryokan", n:"Be there by 6: dinner needs us in by 7, and book the private hot spring the moment we check in.", key:true},
@@ -2195,7 +2195,7 @@ const STOPS = [
 const OTHER_COSTS = [
  ["Bullet train Dec 30, Shinagawa to Shin-Osaka","Booked: Nozomi 335, ¥14,920 each. Amine paid for everyone, so it's on your tab above.",14920,null],
  ["Bullet train Jan 2, Shin-Osaka to Mishima","Booked: Hikari 640, ¥12,500 each. Amine paid for everyone, so it's on your tab above.",12500,null],
- ["Bus Jan 2, Mishima to Kawaguchiko","Fujikyu highway bus, web price.",2500,null],
+ ["Bus Jan 2, Mishima to Kawaguchiko","Booked: Fujikyu bus 10:20 AM, ¥2,500 each. Amine paid for everyone, so it's on your tab above.",2500,null],
  ["Bus Jan 3, Kawaguchiko to Shinjuku","highwaybus.com price.",2000,null],
  ["Kyoto and back, Dec 31","Subway and Hankyu out, about ¥650; Keihan and subway back, about ¥700; plus Kyoto buses.",1500,null],
  ["Nara and Kobe, Jan 1","Kintetsu to Nara ¥680, the through train to Kobe ¥1,100, Hanshin back ¥420.",2200,null],
@@ -2220,7 +2220,7 @@ const DEADLINES = [
  {utc:"2026-12-13T15:00:00Z", t:"Shibuya Sky for Dec 28", n:"Web tickets go on sale 2 weeks ahead, at midnight Japan time. Sunset slots (¥3,400) go first. Puran rechecks the rule in November.", who:"Puran", s:"open", link:"https://www.shibuya-scramble-square.com/sky/ticket/"},
  {utc:"2026-12-01T09:00:00Z", t:"Pokémon Cafe, all of January", n:"Sells out in minutes. One booking takes at most 6, so all of us fit in one.", who:"Puran", s:"open", link:"https://reserve.pokemon-cafe.jp/"},
  {date:"2026-11-07", t:"Bullet train Jan 2, Shin-Osaka to Mishima", n:"Booked Nov 7: Hikari 640 at 7:36 AM, all 6 in one booking. Seats are assigned a month ahead, and Puran moves them to the Fuji side.", who:"Amine and Puran", s:"done"},
- {date:"2026-12-02", t:"Bus Jan 2, Mishima to Kawaguchiko", n:"Fujikyu bus, opens one month ahead, 6 seats. The train now gets to Mishima at 9:57 AM.", who:"Puran", s:"open", link:"https://bus.fujikyu.co.jp/en/highway/mishima/"},
+ {date:"2026-12-01", t:"Bus Jan 2, Mishima to Kawaguchiko", n:"Booked Dec 1: 10:20 AM from Mishima South Exit, arrives Kawaguchiko 11:50, 6 seats together.", who:"Puran", s:"done"},
  {date:"2026-12-03", t:"Bus Jan 3, Kawaguchiko to Shinjuku", n:"highwaybus.com, opens 1 month ahead, 6 seats. Pick a bus that leaves by about noon: Jan 3 is the return rush.", who:"Puran", s:"open", link:"https://www.highwaybus.com/gp/index"},
  {date:"2026-11-15", t:"Panga dinner for 6 on Dec 29", n:"Booked Nov 15: table for 6 at 8:00 PM.", who:"Puran", s:"done"},
  {utc:"2026-12-10T01:00:00Z", t:"Ghibli Museum for Jan 4", n:"Lawson releases January and it goes in minutes. Backup only.", who:"Puran", s:"backup", link:"https://www.ghibli-museum.jp/en/tickets/"},
