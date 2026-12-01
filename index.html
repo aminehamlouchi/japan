@@ -1499,6 +1499,22 @@ body.frx-on{overflow:hidden}
 .upd-feed .upd-tag{align-self:flex-start}
 .upd-fd{font-size:12px;color:var(--muted);min-width:44px;padding-top:2px}
 .upd-amine{border:2px solid var(--gold);margin-bottom:10px}
+/* v79 (H-0075): pay Amine back by a date */
+.pb-sum{margin:8px 0 0;font-size:14px;line-height:1.45}
+.pb-over{color:var(--red);font-weight:700}
+.pb-row{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.pb-row:first-child{border-top:0}
+.pb-who{flex:1;display:flex;flex-direction:column;min-width:0}
+.pb-amt{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right}
+.pb-card{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:10px 0;border:2px solid var(--gold)}
+.pb-card.over{border-color:var(--red)}
+.pb-card>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pb-card .btn{flex:none}
+.pb-block{padding:10px 0;border-top:1px solid var(--line)}
+.pb-block:first-child{border-top:0;padding-top:2px}
+.pb-bh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pb-who-list{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:13.5px}
+.pb-who-list>span{display:inline-flex;align-items:center;gap:5px}
 </style>
 </head>
 <body>
@@ -1532,7 +1548,7 @@ body.frx-on{overflow:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 78;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 79;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -1799,14 +1815,15 @@ const DAYS = [
    ],
    food:["Dinner after the karts: Shinjuku-tei Shibuya (halal ramen) or Gyumon in Shibuya.","Breakfast at the lake: konbini fish or kombu onigiri if the stay has no breakfast."],
  },
- { id:"jan-4", pic:"capybara", city:"Tokyo", cc:"tok", kan:"東京", short:"Free day in Tokyo", title:"Free day in Tokyo, last full day", stay:"tokyo2", people:6,
+ { id:"jan-4", pic:"capybara", city:"Tokyo", cc:"tok", kan:"東京", short:"Wanko soba, capybaras", title:"Free morning, wanko soba, capybaras", stay:"tokyo2", people:6,
    pray:"Pray at the hotel before heading out; the rest depends on the plan we pick.",
    travel:"Harajuku is on the Yamanote line from Tamachi, the same loop as everything else today.",
    pins:["harajuku"],
    items:[
-    {t:"All day", k:"jan4", b:"Free day in Tokyo, the plan is being picked", n:"PokéPark didn't work out (we weren't picked in the draw). The plan for today is being picked from Ghibli Museum, teamLab Borderless, geocaching, Akihabara round two, and wanko soba for lunch. Answers by Sun Dec 6, and the Vote tab has a card for each.", go:"#vote/plan", goLabel:"Vote on the options"},
-    {t:"About 6 PM", b:"Capybara cafe, all six", pic:"capybara", n:"Moved here from Dec 28 so all six can come. 30 minutes with capybaras, all-you-can-drink, ¥4,000 each, no refunds. Amine books when bookings open on Fri Dec 4 at 10 AM ET.", map:"Capybara Cafe moffu Harajuku", key:true},
-    {t:"Dinner", b:"Last dinner together", n:"We pick the place on the Vote tab. Ginza Kagari is off: its bowls are chicken broth with pork and chicken chashu. The place has to take a booking and stay open late."},
+    {t:"Morning to 2 PM", k:"jan4", b:"Free time in Tokyo, the plan is being picked", n:"PokéPark didn't work out (we weren't picked in the draw). The morning is being picked from Ghibli Museum, teamLab Borderless, geocaching and Akihabara round two. Answers by Sun Dec 6, and the Vote tab has a card for each. Keep midday light: wanko soba is a late lunch.", go:"#vote/plan", goLabel:"Vote on the options"},
+    {t:"3:00 PM", k:"wanko-soba", b:"Wanko soba challenge (Kuru Kuru Wanko, Shinjuku)", n:"All-you-can-eat bite-size soba for 40 minutes off a conveyor belt; stack your bowls to count your score. Standing counter, one soft drink or topping included. Be there by 2:50 PM; Amine shows the booking on his phone. We can eat it: no alcohol in the broth, fish-based broth. J Gold Bldg 5F, 1-22-9 Kabukicho, 4 min from JR Shinjuku east exit.", map:"Kuru Kuru Wanko Kabukicho", key:true},
+    {t:"About 5 PM", b:"Capybara cafe, all six", pic:"capybara", n:"Moved here from Dec 28 so all six can come. 30 minutes with capybaras, all-you-can-drink, ¥4,000 each, no refunds. Amine books when bookings open on Fri Dec 4 at 10 AM ET.", map:"Capybara Cafe moffu Harajuku", key:true},
+    {t:"About 8 PM", b:"Last dinner together", n:"We pick the place on the Vote tab. Ginza Kagari is off: its bowls are chicken broth with pork and chicken chashu. The place has to take a booking and stay open late."},
    ],
  },
  { id:"jan-5", pic:"nezu", city:"Tokyo", cc:"tok", kan:"東京", short:"teamLab, last day", title:"teamLab Planets, last day all together", stay:"tokyo2", people:6,
@@ -2219,7 +2236,7 @@ const VOTE_ITEMS = [
  {id:"dinner-diyafa", name:"Last dinner: Diyafa (halal wagyu sukiyaki)", when:"Jan 4 dinner", open:true, n:"The splurge, near the hotel.", cost:"¥12,000 to ¥22,000 ($76 to $139) a course", time:"2 hours", book:"Book on TableCheck. 2F, 2-18-4 Shiba, about 6 min walk from Mita station, next to our Tamachi hotel.", why:"Certified halal A5 wagyu sukiyaki a few minutes from where we sleep on the last night.", link:"https://www.tablecheck.com/en/diyafa"},
  {id:"meiji", name:"Meiji Jingu hatsumode", when:"Only if we were in Tokyo Jan 1 to 3 (we're not)", open:true, n:"", cost:"Free", time:"1 to 2 hours", book:"No booking.", why:"The New Year's shrine visit in Tokyo, millions of people over three days. We're in Osaka and at Fuji those days, so this only works if the whole plan moved.", link:"https://www.japan-guide.com/e/e3002.html"},
  /* added after voting closed Oct 31: open to vote on (the vote server lists these ids in LATE_VOTES) */
- {id:"wanko-soba", late:true, name:"Wanko soba (all you can eat)", when:"Jan 4 lunch idea, Shinjuku", open:true, n:"The shop says the ingredients are halal-friendly with halal-trained staff, not certified. Mirin still to confirm before we book.", cost:"¥4,700 (about $30)", time:"40 minutes", book:"Book online (ActivityJapan); free cancellation until the day before, at most 4 per booking. Open daily, last entry 6:30 PM.", why:"Kuru Kuru Wanko in Kabukicho: servers keep topping up your little bowl of soba until you put the lid on. The broth is bonito (fish).", link:""},
+ {id:"wanko-soba", late:true, name:"Wanko soba (all you can eat)", day:"jan-4", when:"Mon Jan 4, 3 PM, Shinjuku, booked for all six", n:"We can eat it: no alcohol in the broth, fish-based broth.", cost:"¥4,700 (about $30)", time:"40 minutes", book:"Booked by Amine in two bookings (the site takes 4 at a time): 4 confirmed, 2 waiting for the shop to accept. Free to cancel until the day before.", why:"Kuru Kuru Wanko in Kabukicho: bite-size soba off a conveyor belt for 40 minutes; stack your bowls to count your score.", link:""},
  {id:"geocaching", late:true, name:"Geocaching in Tokyo", when:"Jan 4 option", open:true, n:"Hadey's pick.", cost:"Free", time:"2 to 3 hours", book:"Nothing to book. Uses the Geocaching app.", why:"A treasure hunt for hidden caches around Tokyo, found with GPS.", link:"https://www.geocaching.com/"},
  {id:"psfa-jojo", late:true, name:"P.S.FA JoJo suit stop (Shinjuku East)", when:"Dec 28 late morning in Shinjuku, if we want it", open:true, n:"Puran asked the shop if Shinjuku East sells the JoJo collab and its Dec 26 to 28 hours.", cost:"Free to look; the suits cost extra", time:"30 to 45 minutes", book:"Nothing to book. Open 11 AM to 9 PM.", why:"Eb's find: P.S.FA's JoJo's Bizarre Adventure suit collab (out Nov 26). The Shinjuku East shop has photo spots.", link:""},
  {id:"pokepark", name:"PokéPark KANTO", dropped:true, when:"Off for Jan 4", n:"Not picked in the draw (Nov 3). Leftover tickets are only sold on the Japanese site, which needs a Japanese phone number, so it is off for Jan 4.", cost:"Town Pass ¥5,500 (about $35)", time:"Most of the day. The pass runs 11:00 to 19:00", book:"Applied Oct 3 for 6 Town Passes, Mon Jan 4, entry 11:00. The result comes by email around the end of October. Pay by Oct 31 if picked. Hadey enters on his own by Oct 10. If the draw misses us, first-come tickets go on sale Nov 4 at 7 PM Japan time (5 AM for us), at most 2 per purchase and 6 per person.", why:"The new Pokémon park inside Yomiuriland, about 40 min from Shinjuku. Our Town Pass covers Sedge Town and entry to Yomiuriland. It does not include the Pokémon Forest, and a few rides and shows need their own tickets from the official app. Passports are scanned at the gate.", link:"https://www.pokepark-kanto.co.jp/ppark/top/index?languageKind=en_US"},
@@ -2724,7 +2741,7 @@ function viewHome(){
   }
   const upcoming = DEADLINES.filter(d=>Date.parse(dlMoment(d))>=now).sort((a,b)=>(isMine(b)-isMine(a)) || (Date.parse(dlMoment(a))-Date.parse(dlMoment(b)))).slice(0,3);
   const votes = VOTES.map(v=>fold(`<span class="hanko sm" aria-hidden="true">決</span><span style="flex:1">${esc(v.t)}<span class="tiny muted" style="display:block;font-weight:500">Decide by ${esc(v.by)}</span></span>`, `<p class="small" style="margin:0">${esc(v.n)}</p>${v.go?`<div class="daylinks"><a class="btn ghost" href="${v.go}">Go there</a></div>`:""}`, false, "plain")).join("");
-  return hero + alarmToday() + updToday() + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + forYou
+  return hero + alarmToday() + pbTodayCard() + updToday() + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + forYou
    + (ti<0 && upcoming.length ? secHead("Next up","次","<a href='#book'>All deadlines</a>") + `<div class="card tight">${upcoming.map(dlFold).join("")}</div>` : "")
    + secHead("Open decisions","決める") + `<div class="card tight">${votes}</div>`
    + `<div style="margin-top:14px">${fold(`${ICON.ppl} Who's in Japan when`, timeline())}</div>`
@@ -4964,6 +4981,7 @@ function tabReceipt(d, p, me, live, net){
   const paid = d.pays.filter(x=>x.status==="confirmed" && x.person===p), got = d.pays.filter(x=>x.status==="confirmed" && x.payee===p);
   const line = (x, who) => `<div class="rc-item"><div class="rc-row"><span>${esc(x.label)} <span class="muted">· ${who}</span></span><b>${cents$(x.cents)}</b></div>`
     + `<div class="rc-sub">${[x.paid_on ? tabDate(x.paid_on) : "", x.yen != null ? yen(x.yen) : ""].filter(Boolean).join(" · ")}</div>`
+    + (x.creditor === "Amine" ? `<div class="rc-sub">${pbChip(d, x)}</div>` : "")
     + String(x.detail || "").split("\n").filter(Boolean).map(l=>`<div class="rc-sub">${esc(l)}</div>`).join("") + `</div>`;
   const sum = a => a.reduce((t,x)=>t+x.cents,0);
   const sec = (h, list, f) => list.length ? `<div class="rc-sec">${h}<span>${cents$(sum(list))}</span></div>${list.map(f).join("")}` : "";
@@ -5060,9 +5078,11 @@ function tabCard(){
     const head = `${face(p,"md")}<span style="flex:1">${p===M?"You":esc(p)}</span><b class="amt">${n<0?`Owes ${cents$(-n)}`:n>0?`Owed ${cents$(n)}`:"Square"}</b>`;
     return fold(head, tabReceipt(d, p, M, live, net), p===M ? foldOpen["tabr-"+p] !== false : !!foldOpen["tabr-"+p], "plain", `data-keep="tabr-${esc(p)}"`); }).join("");
   return `<div class="card tab-card"><div class="tab-top"><div>${big}<span class="small muted">${mineTxt ? "To settle: " + mineTxt : "Nothing for you to pay"}${todo ? ` · ${todo} to OK below` : ""}</span></div></div>
+    ${pbMine(d, M)}
     ${todoRows ? `<div class="tab-todo"><b class="small">Needs your OK</b>${todoRows}</div>` : ""}
     ${settle}
     <div class="tight" style="margin-top:10px">
+    ${M === "Amine" ? pbAmine(d) : ""}
     ${live ? fold(`<span class="hanko sm ind" aria-hidden="true">払</span>Record a payment`, tabPayForm(M), !!foldOpen.tabpay, "plain", 'data-keep="tabpay"') + fold(`<span class="hanko sm ind" aria-hidden="true">割</span>I paid for something`, tabExpenseForm(M), !!foldOpen.tabexp, "plain", 'data-keep="tabexp"') : ""}
     ${fold(`<span class="hanko sm ind" aria-hidden="true">領</span>Everyone's receipts`, `<p class="small muted" style="margin:0 0 6px">Every charge and payment on the trip, person by person.</p><div class="tight">${receipts}</div>`, foldOpen.tabrc !== false, "plain", 'data-keep="tabrc"')}
     </div>${live ? "" : tabLinkLine(me, dev)}</div>`;
@@ -5630,7 +5650,10 @@ function alItems(){
   return Object.values(m).map(x => Object.assign(x, {first: x.rows[0].at, day: alDayKey(x.task_at || x.rows[0].at)})).sort((a, b) => (a.task_at || a.first).localeCompare(b.task_at || b.first));
 }
 const alKind = {morning: "Morning push", pre: "10 minutes before", reminder: "Reminder"};
+const alPb = x => x.rows[0].kind === "payback";
 function alRow(x){
+  if(alPb(x)) return `<div class="al-row${x.on ? "" : " off"}"><div class="al-h"><div class="al-t"><b>${esc(x.task)}</b><span class="small muted">${esc(x.rows[0].body)}</span></div>
+    ${alIsAmine() ? `<label class="al-sw"><input type="checkbox" data-alon="${esc(x.item)}"${x.on ? " checked" : ""} aria-label="Reminders for ${esc(x.task)}"><span></span></label>` : ""}</div></div>`;
   const past = Date.parse(x.task_at || x.rows[x.rows.length - 1].at) < Date.now() - 3600e3;
   const pushes = x.rows.map(r => `<li><b>${alKind[r.kind] || "Push"}</b>, ${alDay(r.at)} at ${alTime(r.at)}${r.sent && r.sent !== "missed" && !/^failed/.test(r.sent) ? ` <span class="chip c-green">sent</span>` : r.sent === "missed" ? ` <span class="chip c-line">missed</span>` : ""}<div class="small muted">${esc(r.body)}</div></li>`).join("");
   return `<div class="al-row${x.on ? "" : " off"}${past ? " past" : ""}">
@@ -5643,8 +5666,8 @@ function viewAlarms(){
   const head = secHead("Your alarms", "鐘", "Eastern time");
   if(!alIsAmine()) return head + `<div class="card"><p class="small" style="margin:0">These are Amine's alarms for the bookings he has to do himself. Nothing here for you.</p></div>`;
   if(!al.all) return head + (al.err ? `<div class="card"><p class="small" style="margin:0">Couldn't load the alarms. <button class="linkbtn" data-alreload>Try again</button></p></div>` : `<p class="small muted">Loading...</p>`);
-  const items = alItems(), up = items.filter(x => Date.parse(x.task_at || x.rows[x.rows.length - 1].at) >= Date.now() - 3600e3), done = items.filter(x => !up.includes(x));
-  return head + `<p class="small muted" style="margin:-4px 2px 10px">A push the morning of each task and one 10 minutes before it starts, to your phones only. Turn a task off and both of its pushes stop.</p>`
+  const items = alItems(), up = items.filter(x => alPb(x) || Date.parse(x.task_at || x.rows[x.rows.length - 1].at) >= Date.now() - 3600e3), done = items.filter(x => !up.includes(x));
+  return head + `<p class="small muted" style="margin:-4px 2px 10px">A push the morning of each task and one 10 minutes before it starts, to your phones only. Turn a task off and both of its pushes stop. Pay-back reminders go to whoever still owes you; turn a date off and they stop.</p>`
     + `<div class="card tight">${up.map(alRow).join("") || `<p class="small muted" style="margin:0">Nothing coming up.</p>`}</div>`
     + (done.length ? fold(`<span class="small muted">Done: ${done.length}</span>`, `<div class="card tight">${done.map(alRow).join("")}</div>`, false, "plain") : "")
     + updQsForAmine();
@@ -5655,7 +5678,7 @@ function alarmToday(){
   alLoad();
   if(!al.all) return "";
   const today = alDayKey(new Date().toISOString());
-  const list = alItems().filter(x => x.on && x.day === today && Date.parse(x.task_at || x.first) >= Date.now() - 3600e3);
+  const list = alItems().filter(x => !alPb(x) && x.on && x.day === today && Date.parse(x.task_at || x.first) >= Date.now() - 3600e3);
   if(!list.length) return "";
   return `<a class="al-today" href="#alarms"><span class="hanko sm" aria-hidden="true">鐘</span><span>${list.map(x => `<b>${x.task_at ? alTime(x.task_at) : "Today"}: ${esc(x.task)}</b><span class="small muted">${x.with_who ? `With ${esc(x.with_who)}. ` : ""}Be on your laptop.</span>`).join("")}</span><span aria-hidden="true">›</span></a>`;
 }
@@ -5780,6 +5803,100 @@ document.addEventListener("click", async e => {
   const me = meP(); if(!me) return;
   try{ const r = await crewFetch("/updates", {person: me.name, del: +d.dataset.updqdel}); upd.all = r.updates || upd.all; upd.q = r.questions || upd.q; toast("Removed."); }catch(_){ toast("Couldn't remove it."); }
   keepScroll = true; render();
+});
+
+/* ---- Pay Amine back by a date (v79, H-0075). Each tab line owed to Amine carries payback_by (YYYY-MM-DD, Eastern),
+   set by the lead. The site only ever says "Pay Amine back by <date>"; if Amine AI is asked why that date, Amine set it.
+   What someone has paid Amine (and anything Amine owes him) pays off his earliest-dated line first, the same way the
+   vote server's 9 AM reminders count it (vote server v17, runPaybacks). Settle up still nets across the group. ---- */
+const pbTodayStr = () => new Date().toLocaleDateString("en-CA", {timeZone: "America/New_York"});
+const pbDays = d => Math.round((Date.parse(d) - Date.parse(pbTodayStr())) / 864e5);
+const pbDay = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", {timeZone: "UTC", weekday: "short", month: "short", day: "numeric"}).replace(",", "");
+const PB_WHAT = {"Street karts": "the karts", "Shinkansen": "the trains", "teamLab Planets": "teamLab", "Wanko soba": "wanko soba"};
+const pbWhat = labels => [...new Set(labels.map(l => { const b = String(l).split(",")[0].trim(); return PB_WHAT[b] || b; }))].join(" and ");
+function pbLines(d, p){
+  const lines = d.items.filter(x => x.status === "ok" && x.person === p && x.creditor === "Amine")
+    .sort((a, b) => (a.payback_by || "9999").localeCompare(b.payback_by || "9999") || a.id - b.id);
+  let credit = d.pays.filter(x => x.status === "confirmed" && x.person === p && x.payee === "Amine").reduce((t, x) => t + x.cents, 0)
+    - d.pays.filter(x => x.status === "confirmed" && x.person === "Amine" && x.payee === p).reduce((t, x) => t + x.cents, 0)
+    + d.items.filter(x => x.status === "ok" && x.person === "Amine" && x.creditor === p).reduce((t, x) => t + x.cents, 0);
+  return lines.map(x => { const paid = Math.max(0, Math.min(x.cents, credit)); credit -= paid; return Object.assign({}, x, {left: x.cents - paid}); });
+}
+let pbCache = {d: null, left: {}};
+function pbLeft(d){
+  if(pbCache.d === d) return pbCache.left;
+  const left = {}; PEOPLE.forEach(p => { if(p.name !== "Amine") pbLines(d, p.name).forEach(x => left[x.id] = x.left); });
+  pbCache = {d, left}; return left;
+}
+/* one person's unpaid lines owed to Amine, grouped by date, earliest first (lines with no date yet go last) */
+function pbGroups(d, p){
+  const by = {};
+  pbLines(d, p).filter(x => x.left > 0).forEach(x => { const k = x.payback_by || ""; const g = by[k] = by[k] || {date: x.payback_by || null, c: 0, labels: []}; g.c += x.left; g.labels.push(x.label); });
+  return Object.values(by).sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
+}
+/* "$121.87 overdue since Sun Nov 22, $174.42 due by Mon Dec 7, $30.45 by Tue Dec 22" */
+function pbSummary(gs){
+  let first = true;
+  return gs.map(g => {
+    if(!g.date) return `${cents$(g.c)}, date coming`;
+    const n = pbDays(g.date);
+    if(n < 0) return `<span class="pb-over">${cents$(g.c)} overdue since ${pbDay(g.date)}</span>`;
+    if(n === 0) return `<span class="pb-over">${cents$(g.c)} due today</span>`;
+    const t = `${cents$(g.c)} ${first ? "due " : ""}by ${pbDay(g.date)}`; first = false; return t;
+  }).join(", ");
+}
+function pbDateChip(date, cents, left){
+  const part = left > 0 && left < cents ? `, ${cents$(left)} left` : "";
+  if(!date) return `<span class="chip c-line">Pay-back date coming</span>`;
+  const n = pbDays(date);
+  if(n < 0) return `<span class="chip c-red">Overdue since ${pbDay(date)}${part}</span>`;
+  if(n === 0) return `<span class="chip c-red">Pay Amine back today${part}</span>`;
+  return `<span class="chip ${n <= 7 ? "c-gold" : "c-line"}">Pay Amine back by ${pbDay(date)}${part}</span>`;
+}
+/* the chip on a receipt line owed to Amine */
+function pbChip(d, x){
+  if(x.creditor !== "Amine" || x.status !== "ok") return "";
+  const left = pbLeft(d)[x.id];
+  if(left === 0) return `<span class="chip c-green">Paid back</span>`;
+  return pbDateChip(x.payback_by, x.cents, left);
+}
+/* Money, for someone who owes Amine: the dates under the big number */
+function pbMine(d, me){
+  if(me === "Amine") return "";
+  const gs = pbGroups(d, me); if(!gs.length) return "";
+  return `<div class="pb-sum"><b>Pay Amine back:</b> ${pbSummary(gs)}</div>`;
+}
+/* Money, for Amine: who owes what by which date, overdue first, one block per date */
+function pbAmine(d){
+  const by = {};
+  PEOPLE.filter(p => p.name !== "Amine").forEach(p => pbGroups(d, p.name).forEach(g => { const k = g.date || ""; const b = by[k] = by[k] || {date: g.date, c: 0, who: [], labels: []}; b.c += g.c; b.who.push([p.name, g.c]); b.labels.push(...g.labels); }));
+  const ks = Object.keys(by).sort((a, b) => (a || "9999").localeCompare(b || "9999"));
+  const body = ks.length ? ks.map(k => { const b = by[k];
+    return `<div class="pb-block"><div class="pb-bh">${pbDateChip(b.date, b.c, b.c)}<b>${cents$(b.c)}</b></div><div class="tiny muted">${esc(pbWhat(b.labels))}</div>`
+      + `<div class="pb-who-list">${b.who.map(([n, c]) => `<span>${face(n, "xs")}${esc(n)} <b>${cents$(c)}</b></span>`).join("")}</div></div>`; }).join("")
+    : `<p class="small muted" style="margin:0">Nobody owes you anything right now.</p>`;
+  return fold(`<span class="hanko sm ind" aria-hidden="true">期</span>Who owes you, by date`, body, foldOpen.pbAmine !== false, "plain", 'data-keep="pbAmine"');
+}
+/* Today: a card when something is overdue or due within 7 days */
+function pbTodayCard(){
+  const me = meP(); if(!me || !tabSt.data || tabSt.for !== me.name) return "";
+  const d = tabSt.data;
+  if(me.name === "Amine"){
+    const over = {}, soon = {};
+    PEOPLE.filter(p => p.name !== "Amine").forEach(p => pbGroups(d, p.name).forEach(g => { if(!g.date) return; const n = pbDays(g.date); const m = n < 0 ? over : n <= 7 ? soon : null; if(m){ m[p.name] = (m[p.name] || 0) + g.c; } }));
+    const txt = (m, how) => { const ks = Object.keys(m); return ks.length ? `${cents$(ks.reduce((t, k) => t + m[k], 0))} ${how} (${ks.join(", ")})` : ""; };
+    const line = [txt(over, "overdue"), txt(soon, "due this week")].filter(Boolean).join(". ");
+    return line ? `<a class="upd-today pb-today" href="#money"><span class="hanko sm" aria-hidden="true">期</span><span><b>Owed to you</b><span class="small muted">${line}.</span></span><span aria-hidden="true">›</span></a>` : "";
+  }
+  const gs = pbGroups(d, me.name).filter(g => g.date && pbDays(g.date) <= 7); if(!gs.length) return "";
+  const total = gs.reduce((t, g) => t + g.c, 0), over = gs.some(g => pbDays(g.date) < 0);
+  return `<div class="card pb-card${over ? " over" : ""}"><div><b>Pay Amine back</b><span class="small">${pbSummary(gs)}</span><span class="tiny muted">For ${esc(pbWhat(gs.flatMap(g => g.labels)))}. Pay him, then mark it so it counts.</span></div><a class="btn red sm" href="#money" data-pbpay="${total}">I paid it</a></div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-pbpay]"); if(!b) return;
+  tabSt.pay = {who: "Amine", amt: (+b.dataset.pbpay / 100).toFixed(2), note: "", dir: "sent"}; foldOpen.tabpay = true;
+  setTimeout(() => { const el = document.querySelector('[data-keep="tabpay"]'); if(el) el.scrollIntoView({behavior: "smooth", block: "center"}); }, 350);
+  toast('Check the amount, then tap "I paid Amine".');
 });
 
 /* ---- log hunt reward: the sakura garden ---- */
