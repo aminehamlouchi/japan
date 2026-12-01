@@ -1549,6 +1549,17 @@ body.frx-on{overflow:hidden}
 .ph-amt{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 /* v81: the notifications nag sits right under the hero, in red */
 .push-card:not(.off){border:2px solid var(--red)!important}
+/* v83 (H-0081): Puran's look, always small */
+.pu-face{width:1.25em;height:1.25em;border-radius:50%;object-fit:cover;vertical-align:-.3em;margin-right:4px;background:var(--paper2);border:1px solid var(--line2)}
+.rp-face{display:block;border-radius:50%;object-fit:cover;background:#dfe6f3;border:1.5px solid var(--line2)}
+.rp-bub .rp-face{width:30px;height:30px}
+.rp-head .rp-face{width:46px;height:46px}
+.rp-agface .rp-face{width:26px;height:26px}
+.nt-r .rp-agface{flex:none}
+.nt-r .rp-agface .rp-face{width:24px;height:24px}
+.pu-moment{display:flex;gap:12px;align-items:center;padding:8px 0}
+.pu-moment p{margin:0}
+.pu-pose{flex:none;width:auto;height:110px;border-radius:10px;border:1px solid var(--line2)}
 </style>
 </head>
 <body>
@@ -1583,7 +1594,7 @@ body.frx-on{overflow:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 82;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 83;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -2569,7 +2580,7 @@ const SCHIP = {open:'<span class="chip c-gold">To do</span>', vote:'<span class=
 function dlFold(d){
   const past = Date.parse(dlMoment(d)) < Date.now();
   const sum = `<div class="dl ${past?'past':''}" style="flex:1">${dlWhenBox(d)}<div class="what"><b>${esc(d.t)}</b><div class="row" style="margin-top:3px">${SCHIP[d.s]||""}${isMine(d)?'<span class="chip c-ind">You</span>':""}${past?'<span class="chip c-line">Passed</span>':""}</div></div></div>`;
-  const body = `<div class="small muted">${esc(dlTime(d))} · ${esc(d.who)}</div><p class="small" style="margin:6px 0 0">${esc(d.n)}</p>${d.go||d.link?`<div class="daylinks">${d.go?`<a class="btn red" href="${d.go}">Open</a>`:""}${d.link?`<a class="btn ghost" href="${d.link}" target="_blank" rel="noopener">${ICON.link}Open the site</a>`:""}</div>`:""}`;
+  const body = `<div class="small muted">${esc(dlTime(d))} · ${puranBy(d.who)}</div><p class="small" style="margin:6px 0 0">${esc(d.n)}</p>${d.go||d.link?`<div class="daylinks">${d.go?`<a class="btn red" href="${d.go}">Open</a>`:""}${d.link?`<a class="btn ghost" href="${d.link}" target="_blank" rel="noopener">${ICON.link}Open the site</a>`:""}</div>`:""}`;
   return fold(sum, body, false, "plain", `data-ctx="deadline|${esc(String(d.t).toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,40))}|Deadline: ${esc(d.t)}"`);
 }
 
@@ -4324,6 +4335,10 @@ function focusCtx(kind, id, again){
 }
 
 /* ---- notes to the agents ---- */
+/* v83 (H-0081): Puran's drawn look. A small round face where Puran is named, and at most one small pose on a screen. */
+const puranFace = (cls = "pu-face") => `<img class="${cls}" src="img/puran/face.webp" alt="" width="20" height="20" loading="lazy" decoding="async">`;
+const puranPose = n => `<img class="pu-pose" src="img/puran/${n}.webp" alt="" width="180" height="240" loading="lazy" decoding="async">`;
+const puranBy = name => /^puran/i.test(String(name || "")) ? `${puranFace()}${esc(name)}` : esc(name);
 const RP_AGENTS = [
   {id:"Puran", k:"計", name:"Puran-sama", does:"The plan, food, tickets", eg:"Can we swap this for something else? The time here looks wrong. Add ramen near the hotel."},
   {id:"Chekku", k:"宿", name:"Chekku-chan", does:"Where we sleep", eg:"I'd rather have my own room here. Is there laundry? How far is the station?"},
@@ -4351,22 +4366,23 @@ function noteRow(n){
   const about = c && c.label ? `<button class="nt-ctx" data-rpgo="${esc(n.page||"#home")}" data-rpitem="${c.item?esc(c.item.kind+"|"+c.item.id):""}">${esc(c.label)}${c.item&&c.item.label?` › ${esc(c.item.label)}`:""}</button>` : "";
   const stat = n.status==="done" ? `<span class="chip c-green">Done</span>` : n.status==="seen" ? `<span class="chip c-ind">Seen</span>` : n.status==="no" ? `<span class="chip c-line">Not doing</span>` : "";
   return `<div class="nt">${face(n.person, "md")}<div class="nt-b"><div class="nt-h"><b>${esc(n.person)}</b><span class="muted"> to ${esc(a.name)} · ${timeAgo(n.created)}</span> ${stat}</div>${about}<p>${esc(n.text)}</p>
-    ${n.reply?`<div class="nt-r"><span class="hanko sm" aria-hidden="true">${ra.k}</span><div><b>${esc(ra.name)}</b>${n.replied?`<span class="muted small"> · ${timeAgo(n.replied)}</span>`:""}<p>${esc(n.reply)}</p></div></div>`:""}
+    ${n.reply?`<div class="nt-r">${ra.id==="Puran" ? `<span class="rp-agface" aria-hidden="true">${puranFace("rp-face")}</span>` : `<span class="hanko sm" aria-hidden="true">${ra.k}</span>`}<div><b>${esc(ra.name)}</b>${n.replied?`<span class="muted small"> · ${timeAgo(n.replied)}</span>`:""}<p>${esc(n.reply)}</p></div></div>`:""}
     ${n.person===ME?`<button class="linkbtn tiny" data-rpdel="${n.id}">Delete</button>`:""}</div></div>`;
 }
 function rpFeed(){
   const el = document.getElementById("rpFeed"); if(!el) return;
-  el.innerHTML = rp.err ? `<div class="soft small">Couldn't load the notes. <button class="linkbtn" data-rpreload>Try again</button></div>` : !rp.all ? `<p class="small muted">Loading…</p>` : rp.all.length ? rp.all.map(noteRow).join("") : `<p class="small muted">No notes yet. Be the first.</p>`;
+  const sent = rp.justSent ? `<div class="pu-moment">${puranPose("done")}<p class="small"><b>Sent to ${esc(rp.justSent)}. Thanks!</b><br>The agents read these and answer here.</p></div>` : "" + (rp.sendErr ? `<div class="pu-moment">${puranPose("confused")}<p class="small"><b>That didn't send.</b><br>Check your connection and tap Send again. Your note is still in the box.</p></div>` : "");
+  el.innerHTML = rp.err ? `<div class="pu-moment">${puranPose("confused")}<p class="small">Couldn't load the notes. <button class="linkbtn" data-rpreload>Try again</button></p></div>` : !rp.all ? `<div class="pu-moment">${puranPose("searching")}<p class="small muted">Loading the notes...</p></div>` : rp.all.length ? sent + rp.all.map(noteRow).join("") : `<div class="pu-moment">${puranPose("reading")}<p class="small muted">No notes yet. Be the first.</p></div>`;
 }
 function rpRender(){
   const ov = document.getElementById("rpOv"); if(!ov) return; const me = meP(); const a = rpAgent(rp.agent); const c = rp.ctx;
   const about = c ? `<div class="rp-about"><span class="muted">About:</span> <b>${esc(c.label)}</b>${c.item && rp.useItem ? ` › ${esc(c.item.label)} <button class="rp-x" data-rpnoitem aria-label="Not about this item">×</button>` : ""}</div>` : "";
-  const form = me ? `${aiOn() ? `<button class="rp-ai" data-aiopen><span class="ai-av sm" aria-hidden="true">AI</span><span><b>Just a question?</b> Ask Amine AI and get an answer now.</span><span aria-hidden="true">›</span></button>` : ""}<div class="rp-to" role="group" aria-label="Send to">${RP_AGENTS.map(x=>`<button data-rpagent="${x.id}" aria-pressed="${x.id===rp.agent}"><span class="hanko sm ${x.id===rp.agent?'':'ind'}" aria-hidden="true">${x.k}</span><span><b>${esc(x.name)}</b><small>${esc(x.does)}</small></span></button>`).join("")}</div>
+  const form = me ? `${aiOn() ? `<button class="rp-ai" data-aiopen><span class="ai-av sm" aria-hidden="true">AI</span><span><b>Just a question?</b> Ask Amine AI and get an answer now.</span><span aria-hidden="true">›</span></button>` : ""}<div class="rp-to" role="group" aria-label="Send to">${RP_AGENTS.map(x=>`<button data-rpagent="${x.id}" aria-pressed="${x.id===rp.agent}">${x.id==="Puran" ? `<span class="rp-agface" aria-hidden="true">${puranFace("rp-face")}</span>` : `<span class="hanko sm ${x.id===rp.agent?'':'ind'}" aria-hidden="true">${x.k}</span>`}<span><b>${esc(x.name)}</b><small>${esc(x.does)}</small></span></button>`).join("")}</div>
       ${about}
       <textarea id="rpText" maxlength="600" rows="3" placeholder="${esc(a.eg)}" aria-label="Your note to ${esc(a.name)}">${esc(rp.draft)}</textarea>
       <div class="row" style="justify-content:space-between;margin-top:8px"><span class="tiny muted" style="flex:1;min-width:150px">Everyone on the trip can see notes. No passwords, card or passport details.</span><button class="btn red" id="rpSend" ${rp.sending?"disabled":""}>${rp.sending?"Sending…":`Send to ${esc(a.name)}`}</button></div>`
     : `<div class="soft" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="flex:1;min-width:160px">Pick who you are to send a note</b><button class="btn red sm" data-pickme>Who's this?</button></div>`;
-  ov.innerHTML = `<div class="rp-card" role="dialog" aria-modal="true" aria-labelledby="rpT"><div class="rp-head"><span class="rp-e" aria-hidden="true">🤗</span><div style="flex:1"><h2 id="rpT">Report to Puran-sama</h2><div class="small muted">A change, a question, a bug, an idea. The agents read these and act on them.</div></div><button class="rp-close" data-rpclose aria-label="Close">×</button></div>
+  ov.innerHTML = `<div class="rp-card" role="dialog" aria-modal="true" aria-labelledby="rpT"><div class="rp-head"><span class="rp-e" aria-hidden="true">${puranFace("rp-face")}</span><div style="flex:1"><h2 id="rpT">Report to Puran-sama</h2><div class="small muted">A change, a question, a bug, an idea. The agents read these and act on them.</div></div><button class="rp-close" data-rpclose aria-label="Close">×</button></div>
     ${form}
     <div class="rp-fh"><h3>Notes from the crew</h3><button class="linkbtn" data-rpreload>Refresh</button></div><div id="rpFeed"></div></div>`;
   rpFeed();
@@ -4390,8 +4406,8 @@ async function sendNote(){
   rp.sending = true; rpRender();
   try{
     const r = await crewFetch("/notes", {person:me.name, agent:a.id, text, page:c.page, ctx:{label:c.label, item:rp.useItem ? c.item : null, how:c.how, w:c.w}});
-    rp.all = [r.note].concat(rp.all || []); rp.draft = ""; toast(`Sent to ${a.name}.`); badgeSoon();
-  }catch(e){ toast("Couldn't send. Check your connection and try again."); }
+    rp.all = [r.note].concat(rp.all || []); rp.draft = ""; rp.justSent = a.name; setTimeout(()=>{ rp.justSent = null; }, 8000); toast(`Sent to ${a.name}.`); badgeSoon();
+  }catch(e){ toast("Couldn't send. Check your connection and try again."); rp.sendErr = true; setTimeout(()=>{ rp.sendErr = false; }, 8000); }
   rp.sending = false; rpRender();
 }
 document.addEventListener("input", e=>{ if(e.target.id === "rpText") rp.draft = e.target.value; });
@@ -4413,7 +4429,7 @@ document.addEventListener("keydown", e=>{ if(e.key !== "Escape") return; const r
 function mountBubble(){
   if(document.getElementById("rpBub")) return;
   const b = document.createElement("button"); b.id = "rpBub"; b.className = "rp-bub"; b.setAttribute("aria-label", "Report to Puran-sama. Send a note to the agents.");
-  b.innerHTML = `<span class="rp-e" aria-hidden="true">🤗</span><span class="rp-t">Report to Puran-sama</span><i class="badge" hidden></i>`;
+  b.innerHTML = `<span class="rp-e" aria-hidden="true">${puranFace("rp-face")}</span><span class="rp-t">Report to Puran-sama</span><i class="badge" hidden></i>`;
   document.body.appendChild(b);
   let last = scrollY, tick = false;
   addEventListener("scroll", ()=>{ if(tick) return; tick = true; requestAnimationFrame(()=>{ const y = scrollY; if(y > last+6 && y > 140) b.classList.add("mini"); else if(y < last-6 || y < 80) b.classList.remove("mini"); last = y; tick = false; }); }, {passive:true});
@@ -5776,7 +5792,7 @@ function updLine(k){
 }
 function updBody(k, title){
   const us = updFor(k), qs = updQs(k), me = meP();
-  const trail = us.length ? `<ol class="upd-trail">${us.map(u => `<li>${updChip(u.status)} <b>${updDate(u.created_at)}</b> ${esc(u.text)} <span class="tiny muted">${esc(u.author)}</span></li>`).join("")}</ol>` : `<p class="small muted" style="margin:0 0 6px">No updates yet.</p>`;
+  const trail = us.length ? `<ol class="upd-trail">${us.map(u => `<li>${updChip(u.status)} <b>${updDate(u.created_at)}</b> ${esc(u.text)} <span class="tiny muted upd-by">${puranBy(u.author)}</span></li>`).join("")}</ol>` : `<p class="small muted" style="margin:0 0 6px">No updates yet.</p>`;
   const ql = qs.length ? `<ul class="upd-qs">${qs.map(q => `<li><b>${esc(q.person)}</b> asked: ${esc(q.text)} <span class="tiny muted">${updDate(q.created_at)}</span> ${q.answered_update_id ? `<span class="chip c-green">answered above</span>` : `<span class="tiny muted">Puran will answer here.</span>`}${!q.answered_update_id && me && q.person === me.name ? ` <button class="linkbtn tiny" data-updqdel="${q.id}">Remove</button>` : ""}</li>`).join("")}</ul>` : "";
   const ask = me ? `<form class="upd-ask" data-updask="${esc(k)}"><input name="q" maxlength="280" autocomplete="off" placeholder="Ask about this" value="${esc(upd.draft[k] || "")}" aria-label="Ask about ${esc(title)}"><button class="btn sm" type="submit">Ask</button></form>`
     : `<p class="tiny muted" style="margin:4px 0 0">Pick who you are to ask about this.</p>`;
