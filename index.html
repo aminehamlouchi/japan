@@ -1560,6 +1560,26 @@ body.frx-on{overflow:hidden}
 .pu-moment{display:flex;gap:12px;align-items:center;padding:8px 0}
 .pu-moment p{margin:0}
 .pu-pose{flex:none;width:auto;height:110px;border-radius:10px;border:1px solid var(--line2)}
+/* v84 (H-0082): the tab at a glance */
+.tl-top{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.tl-top .big{font-size:34px;line-height:1.1}
+.tl-next{font-size:15px;line-height:1.4}
+.tl-wrap{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.tl-g{margin-top:8px}
+.tl-gh{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--line2);font-weight:600}
+.tl-gh span:last-child{text-align:right;font-weight:400}
+.tl{border-bottom:1px solid var(--line)}
+.tl>summary{list-style:none;display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:8px 0;cursor:pointer}
+.tl>summary::-webkit-details-marker{display:none}
+.tl-n{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.tl-a{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
+.tl-tag{font-size:11px;padding:1px 7px}
+.tl[open]{padding-bottom:6px}
+.tl-people{margin-top:8px}
+.tl-pr{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.tl-tag{align-self:flex-start}
+.tl-a .tl-tag{align-self:flex-end}
+.tl-gh span:first-child{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1594,7 +1614,7 @@ body.frx-on{overflow:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 83;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 84;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -5134,11 +5154,13 @@ function tabCard(){
   const receipts = order.map(p=>{ const n = net[p] || 0;
     const head = `${face(p,"md")}<span style="flex:1">${p===M?"You":esc(p)}</span><b class="amt">${n<0?`Owes ${cents$(-n)}`:n>0?`Owed ${cents$(n)}`:"Square"}</b>`;
     return fold(head, tabReceipt(d, p, M, live, net), p===M ? foldOpen["tabr-"+p] !== false : !!foldOpen["tabr-"+p], "plain", `data-keep="tabr-${esc(p)}"`); }).join("");
-  return `<div class="card tab-card"><div class="tab-top"><div>${big}<span class="small muted">${mineTxt ? "To settle: " + mineTxt : "Nothing for you to pay"}${todo ? ` · ${todo} to OK below` : ""}</span></div></div>
-    ${pbMine(d, M)}
+  const top = M === "Amine" ? tabAmineTop(d) : tabTop(d, M, live);
+  return `<div class="card tab-card">${top || `<div class="tab-top"><div>${big}<span class="small muted">${mineTxt ? "To settle: " + mineTxt : "Nothing for you to pay"}</span></div></div>`}
+    ${todo ? `<p class="small" style="margin:6px 0 0"><b>${todo} to OK below.</b></p>` : ""}
+    ${M === "Amine" ? "" : tabMyLines(d, M)}
     ${todoRows ? `<div class="tab-todo"><b class="small">Needs your OK</b>${todoRows}</div>` : ""}
-    ${settle}
     <div class="tight" style="margin-top:10px">
+    ${fold(`<span class="hanko sm ind" aria-hidden="true">算</span>Settle up (the whole group)`, settle, !!foldOpen.tabSettle, "plain", 'data-keep="tabSettle"')}
     ${M === "Amine" ? pbAmine(d) : ""}
     ${payHistory(d, M, live ? M : null)}
     ${live ? fold(`<span class="hanko sm ind" aria-hidden="true">払</span>Record a payment`, tabPayForm(M), !!foldOpen.tabpay, "plain", 'data-keep="tabpay"') + fold(`<span class="hanko sm ind" aria-hidden="true">割</span>I paid for something`, tabExpenseForm(M), !!foldOpen.tabexp, "plain", 'data-keep="tabexp"') : ""}
@@ -5956,6 +5978,58 @@ document.addEventListener("click", e => {
   setTimeout(() => { const el = document.querySelector('[data-keep="tabpay"]'); if(el) el.scrollIntoView({behavior: "smooth", block: "center"}); }, 350);
   toast('Check the amount, then tap "I paid Amine".');
 });
+
+/* ---- v84 (H-0082): the tab at a glance. Amine, Dec 1: "the payments page clearly is hard to track if even I don't get it."
+   Top: what you owe Amine, what's due next, paid so far. Then your lines grouped by due date, one row each, estimate or
+   final, "New" until you've opened the tab once since the line was added. Amine sees one row per person instead. ---- */
+const tlEst = x => x.estimate ? `<span class="chip c-gold tl-tag">Estimate</span>` : `<span class="chip c-line tl-tag">Final</span>`;
+function tlSeen(M){
+  if(tabSt.seenFor !== M){ tabSt.seenFor = M; tabSt.seenPrev = store.get("j26-tabseen-" + M, ""); setTimeout(() => store.set("j26-tabseen-" + M, new Date().toISOString()), 1500); }
+  return tabSt.seenPrev;
+}
+function tlNew(x, seen){ const c = x.created || ""; return seen ? c > seen : Date.now() - Date.parse(c) < 3 * 864e5; }
+function tlRow(x, seen){
+  const part = x.left > 0 && x.left < x.cents ? `<span class="tiny muted">${cents$(x.left)} left of ${cents$(x.cents)}</span>` : "";
+  const meta = [x.paid_on ? "bought " + tabDate(x.paid_on) : "", x.yen != null ? yen(x.yen) : ""].filter(Boolean).join(" · ");
+  const det = String(x.detail || "").split("\n").filter(Boolean).map(l => `<div class="rc-sub">${esc(l)}</div>`).join("");
+  return `<details class="tl"><summary><span class="tl-n"><b>${esc(x.label)}</b>${tlNew(x, seen) ? ` <span class="chip c-red tl-tag">New</span>` : ""}<span class="tiny muted">${meta}</span>${part}</span><span class="tl-a"><b>${cents$(x.left > 0 ? x.left : x.cents)}</b>${tlEst(x)}</span></summary>${det || `<div class="rc-sub">No more detail.</div>`}</details>`;
+}
+function tlNext(gs){
+  const over = gs.filter(g => g.date && pbDays(g.date) < 0), up = gs.filter(g => g.date && pbDays(g.date) >= 0), none = gs.filter(g => !g.date);
+  const parts = [];
+  if(over.length) parts.push(`<span class="pb-over">Overdue: ${cents$(over.reduce((t, g) => t + g.c, 0))} since ${pbDay(over[0].date)}</span>`);
+  if(up.length) parts.push(`${over.length ? "Then" : "Next payment:"} <b>${cents$(up[0].c)}</b> ${pbDays(up[0].date) === 0 ? "due today" : "by " + pbDay(up[0].date)}`);
+  if(!over.length && !up.length && none.length) parts.push(`Pay-back date coming`);
+  return parts.join(". ");
+}
+/* the top of Money for someone who owes Amine */
+function tabTop(d, M, live){
+  const lines = pbLines(d, M); if(!lines.length) return "";
+  const total = lines.reduce((t, x) => t + x.cents, 0), left = lines.reduce((t, x) => t + x.left, 0), gs = pbGroups(d, M);
+  const nextAmt = gs.filter(g => g.date && pbDays(g.date) <= 7).reduce((t, g) => t + g.c, 0) || (gs[0] ? gs[0].c : 0);
+  const head = left ? `<span class="small muted">You owe Amine</span><b class="big">${cents$(left)}</b><span class="tl-next">${tlNext(gs)}.</span>` : `<span class="small muted">You owe Amine</span><b class="big green">Nothing</b><span class="tl-next">All paid back.</span>`;
+  return `<div class="tl-top">${head}<span class="tiny muted">Paid so far ${cents$(total - left)} of ${cents$(total)}</span>${live && left ? `<button class="btn red sm" data-pbpay="${nextAmt}" style="margin-top:8px">I paid Amine</button>` : ""}</div>`;
+}
+/* your lines owed to Amine, grouped by when they're due */
+function tabMyLines(d, M){
+  const lines = pbLines(d, M); if(!lines.length) return "";
+  const seen = tlSeen(M), open = lines.filter(x => x.left > 0), paid = lines.filter(x => x.left === 0);
+  const by = {}; open.forEach(x => (by[x.payback_by || ""] = by[x.payback_by || ""] || []).push(x));
+  const ks = Object.keys(by).sort((a, b) => (a || "9999").localeCompare(b || "9999"));
+  const grp = ks.map(k => { const ls = by[k], c = ls.reduce((t, x) => t + x.left, 0), n = k ? pbDays(k) : null;
+    const h = !k ? "Date coming" : n < 0 ? `<span class="pb-over">Overdue since ${pbDay(k)}</span>` : n === 0 ? `<span class="pb-over">Due today</span>` : `Due ${pbDay(k)}`;
+    return `<div class="tl-g"><div class="tl-gh"><span>${h}</span><span>${ls.length > 1 ? ls.map(x => esc(x.label.replace(",", ""))).join(" + ") + " = " : ""}<b>${cents$(c)}</b></span></div>${ls.map(x => tlRow(x, seen)).join("")}</div>`; }).join("");
+  const pd = paid.length ? fold(`<span class="small">Paid (${paid.length}) · ${cents$(paid.reduce((t, x) => t + x.cents, 0))}</span>`, paid.map(x => tlRow(x, seen)).join(""), !!foldOpen.tlPaid, "plain mini", 'data-keep="tlPaid"') : "";
+  return `<div class="tl-wrap"><b class="small">What you owe Amine, by due date</b>${grp || `<p class="small muted" style="margin:4px 0 0">Nothing left to pay.</p>`}${pd}<p class="tiny muted" style="margin:6px 0 0">Tap a line for the details. <b>Estimate</b> means the card charge hasn't posted yet, so the dollars may move a little.</p></div>`;
+}
+/* Amine's top: one row per person */
+function tabAmineTop(d){
+  const rows = PEOPLE.filter(p => p.name !== "Amine").map(p => { const gs = pbGroups(d, p.name), left = gs.reduce((t, g) => t + g.c, 0);
+    const nx = left ? tlNext(gs) : "All paid back";
+    return `<div class="tl-pr">${face(p.name, "xs")}<span class="tl-n"><span><b>${esc(p.name)}</b> ${left ? `owes you <b>${cents$(left)}</b>` : ""}</span><span class="tiny muted">${nx}</span></span></div>`; }).join("");
+  const all = PEOPLE.filter(p => p.name !== "Amine").reduce((t, p) => t + pbGroups(d, p.name).reduce((s, g) => s + g.c, 0), 0);
+  return `<div class="tl-top"><span class="small muted">Owed to you</span><b class="big green">${cents$(all)}</b></div><div class="tl-people">${rows}</div>`;
+}
 
 /* ---- Guide (v80): every activity, food stop and option in one place, to look through and read what each one is.
    No voting here. Built from VOTE_ITEMS (its "why" line is what the thing is) plus each item's update trail (H-0077). ---- */
