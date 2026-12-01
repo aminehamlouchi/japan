@@ -1515,6 +1515,38 @@ body.frx-on{overflow:hidden}
 .pb-bh{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .pb-who-list{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:13.5px}
 .pb-who-list>span{display:inline-flex;align-items:center;gap:5px}
+/* v80: Guide */
+.gd-search{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink);margin:0 0 10px}
+.gd-h{display:flex;align-items:center;gap:8px;font-size:15px;margin:18px 2px 8px}
+.gd-card{display:flex;gap:12px;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:10px;margin:0 0 10px}
+.gd-img{flex:none;width:96px;height:96px;object-fit:cover;border-radius:10px;cursor:zoom-in}
+.gd-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gd-name{font-size:16px;line-height:1.25}
+.gd-why{margin:4px 0 2px;font-size:14px;line-height:1.45}
+.gd-facts{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--muted);margin:2px 0}
+.gd-facts span+span::before{content:"·";margin-right:10px}
+@media (max-width:380px){.gd-img{width:72px;height:72px}}
+/* v80: notifications, receipts, payment history */
+.bell-btn{position:relative;margin-left:8px;border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;flex:none}
+.bell-btn[hidden]{display:none}
+.bell-n{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center}
+.bell-n[hidden]{display:none}
+.inb-list{list-style:none;margin:0;padding:0}
+.inb-list li+li{border-top:1px solid var(--line)}
+.inb-list a{display:flex;flex-direction:column;gap:3px;padding:10px 2px;text-decoration:none;color:inherit}
+.inb-list li.new a{padding-left:10px;border-left:3px solid var(--red)}
+.inb-t{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.proof-thumb{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--line2)}
+.proof-pick{cursor:pointer}
+.tab-proof{display:flex;flex-direction:column;gap:6px}
+.proof-ov{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px}
+.proof-ov[hidden]{display:none}
+.proof-box{background:var(--card);border-radius:14px;padding:12px;max-width:min(92vw,520px);max-height:88vh;display:flex;flex-direction:column;gap:10px;align-items:center}
+.proof-box img{max-width:100%;max-height:74vh;object-fit:contain;border-radius:8px}
+.ph-row{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.ph-row:first-child{border-top:0}
+.ph-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.ph-amt{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 </style>
 </head>
 <body>
@@ -1526,6 +1558,7 @@ body.frx-on{overflow:hidden}
     </a>
     <nav class="tabs-top" aria-label="Sections"></nav>
     <button class="mebtn" id="meBtn" aria-label="Who are you? Tap to switch"></button>
+    <button class="bell-btn" id="bellBtn" aria-label="Notifications" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg><span class="bell-n" hidden>0</span></button>
     <button class="theme-btn" id="themeBtn" aria-label="Switch light or dark">
       <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.4A5.5 5.5 0 0 1 13.4 3.1C13 3 12.5 3 12 3z"/></svg>
     </button>
@@ -1548,7 +1581,7 @@ body.frx-on{overflow:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 79;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 80;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -1692,6 +1725,7 @@ const DAYS = [
    travel:"Harajuku to Shibuya is one stop on the Yamanote line, or a 15 min walk. Sam takes the Keisei line in from Narita.",
    pins:["harajuku","sky","jojo","shibuya","nrt"],
    items:[
+    {t:"11 AM", b:"P.S.FA JoJo suit stop (Shinjuku East)", n:"Eb's find. P.S.FA's JoJo collab came out Nov 26. Shinjuku East has the photo spots; whether it sells the collab suits there is not confirmed yet (we asked the shop). Opens 11 AM. About 30 to 45 minutes, free to look. Then Yamanote line 2 stops to Harajuku.", pic:"psfa-jojo", key:true},
     {t:"Late morning", b:"Free morning in Harajuku", n:"The capybara cafe moved to Mon Jan 4 so all six can come.", k:"capybara"},
     {t:"Early afternoon", b:"Jujutsu Kaisen walk: the Shibuya Incident spots", n:"About 1.5 hours on foot from Harajuku down to Shibuya, matching scenes from the anime: Meiji-jingumae Station Exit 2, south on Meiji-dori, the Miyashita Park footbridge, the JR New South Exit and Shibuya Stream (Nanami), Hikarie and the B5F Fukutoshin line Platform 5 where Gojo gets sealed, the B4F and B3F concourses, the B2F Hachiko gate, Hachiko and the Scramble, then Mark City (the Taro Okamoto mural), Dogenzaka and 109. The platform is inside the fare gates, so tap in with Suica. Dhuhr fits at the PARCO 5F prayer room. The breakup KFC (Gojo and Geto) is on Dec 26, not today.", map:"Shibuya Station", go:"#frames/dec-28", goLabel:"Today's frames"},
     {t:"3:15 PM", b:"Sam lands at Narita", n:"He reaches central Tokyo around 6 PM and meets us in Shibuya."},
@@ -1821,7 +1855,7 @@ const DAYS = [
    pins:["harajuku"],
    items:[
     {t:"Morning to 2 PM", k:"jan4", b:"Free time in Tokyo, the plan is being picked", n:"PokéPark didn't work out (we weren't picked in the draw). The morning is being picked from Ghibli Museum, teamLab Borderless, geocaching and Akihabara round two. Answers by Sun Dec 6, and the Vote tab has a card for each. Keep midday light: wanko soba is a late lunch.", go:"#vote/plan", goLabel:"Vote on the options"},
-    {t:"3:00 PM", k:"wanko-soba", b:"Wanko soba challenge (Kuru Kuru Wanko, Shinjuku)", n:"All-you-can-eat bite-size soba for 40 minutes off a conveyor belt; stack your bowls to count your score. Standing counter, one soft drink or topping included. Be there by 2:50 PM; Amine shows the booking on his phone. We can eat it: no alcohol in the broth, fish-based broth. J Gold Bldg 5F, 1-22-9 Kabukicho, 4 min from JR Shinjuku east exit.", map:"Kuru Kuru Wanko Kabukicho", key:true},
+    {t:"3:00 PM", k:"wanko-soba", b:"Wanko soba challenge (Kuru Kuru Wanko, Shinjuku)", n:"All-you-can-eat bite-size soba for 40 minutes off a conveyor belt; stack your bowls to count your score. Standing counter, one soft drink or topping included. Booked for all six. Be there by 2:50 PM; Amine shows the booking on his phone. We can eat it: no alcohol in the broth, fish-based broth. J Gold Bldg 5F, 1-22-9 Kabukicho, 4 min from JR Shinjuku east exit.", map:"Kuru Kuru Wanko Kabukicho", key:true},
     {t:"About 5 PM", b:"Capybara cafe, all six", pic:"capybara", n:"Moved here from Dec 28 so all six can come. 30 minutes with capybaras, all-you-can-drink, ¥4,000 each, no refunds. Amine books when bookings open on Fri Dec 4 at 10 AM ET.", map:"Capybara Cafe moffu Harajuku", key:true},
     {t:"About 8 PM", b:"Last dinner together", n:"We pick the place on the Vote tab. Ginza Kagari is off: its bowls are chicken broth with pork and chicken chashu. The place has to take a booking and stay open late."},
    ],
@@ -2236,9 +2270,9 @@ const VOTE_ITEMS = [
  {id:"dinner-diyafa", name:"Last dinner: Diyafa (halal wagyu sukiyaki)", when:"Jan 4 dinner", open:true, n:"The splurge, near the hotel.", cost:"¥12,000 to ¥22,000 ($76 to $139) a course", time:"2 hours", book:"Book on TableCheck. 2F, 2-18-4 Shiba, about 6 min walk from Mita station, next to our Tamachi hotel.", why:"Certified halal A5 wagyu sukiyaki a few minutes from where we sleep on the last night.", link:"https://www.tablecheck.com/en/diyafa"},
  {id:"meiji", name:"Meiji Jingu hatsumode", when:"Only if we were in Tokyo Jan 1 to 3 (we're not)", open:true, n:"", cost:"Free", time:"1 to 2 hours", book:"No booking.", why:"The New Year's shrine visit in Tokyo, millions of people over three days. We're in Osaka and at Fuji those days, so this only works if the whole plan moved.", link:"https://www.japan-guide.com/e/e3002.html"},
  /* added after voting closed Oct 31: open to vote on (the vote server lists these ids in LATE_VOTES) */
- {id:"wanko-soba", late:true, name:"Wanko soba (all you can eat)", day:"jan-4", when:"Mon Jan 4, 3 PM, Shinjuku, booked for all six", n:"We can eat it: no alcohol in the broth, fish-based broth.", cost:"¥4,700 (about $30)", time:"40 minutes", book:"Booked by Amine in two bookings (the site takes 4 at a time): 4 confirmed, 2 waiting for the shop to accept. Free to cancel until the day before.", why:"Kuru Kuru Wanko in Kabukicho: bite-size soba off a conveyor belt for 40 minutes; stack your bowls to count your score.", link:""},
+ {id:"wanko-soba", late:true, name:"Wanko soba (all you can eat)", day:"jan-4", when:"Mon Jan 4, 3 PM, Shinjuku, booked for all six", n:"We can eat it: no alcohol in the broth, fish-based broth.", cost:"¥4,700 (about $30)", time:"40 minutes", book:"Booked by Amine for all six in two bookings (the site takes 4 at a time), both confirmed. Free to cancel until the day before.", why:"Kuru Kuru Wanko in Kabukicho: bite-size soba off a conveyor belt for 40 minutes; stack your bowls to count your score.", link:""},
  {id:"geocaching", late:true, name:"Geocaching in Tokyo", when:"Jan 4 option", open:true, n:"Hadey's pick.", cost:"Free", time:"2 to 3 hours", book:"Nothing to book. Uses the Geocaching app.", why:"A treasure hunt for hidden caches around Tokyo, found with GPS.", link:"https://www.geocaching.com/"},
- {id:"psfa-jojo", late:true, name:"P.S.FA JoJo suit stop (Shinjuku East)", when:"Dec 28 late morning in Shinjuku, if we want it", open:true, n:"Puran asked the shop if Shinjuku East sells the JoJo collab and its Dec 26 to 28 hours.", cost:"Free to look; the suits cost extra", time:"30 to 45 minutes", book:"Nothing to book. Open 11 AM to 9 PM.", why:"Eb's find: P.S.FA's JoJo's Bizarre Adventure suit collab (out Nov 26). The Shinjuku East shop has photo spots.", link:""},
+ {id:"psfa-jojo", late:true, name:"P.S.FA JoJo suit stop (Shinjuku East)", day:"dec-28", when:"Mon Dec 28, 11 AM in Shinjuku", n:"Puran asked the shop if Shinjuku East sells the JoJo collab and its Dec 26 to 28 hours.", cost:"Free to look; the suits cost extra", time:"30 to 45 minutes", book:"Nothing to book. Open 11 AM to 9 PM.", why:"Eb's find: P.S.FA's JoJo's Bizarre Adventure suit collab (out Nov 26). The Shinjuku East shop has photo spots.", link:""},
  {id:"pokepark", name:"PokéPark KANTO", dropped:true, when:"Off for Jan 4", n:"Not picked in the draw (Nov 3). Leftover tickets are only sold on the Japanese site, which needs a Japanese phone number, so it is off for Jan 4.", cost:"Town Pass ¥5,500 (about $35)", time:"Most of the day. The pass runs 11:00 to 19:00", book:"Applied Oct 3 for 6 Town Passes, Mon Jan 4, entry 11:00. The result comes by email around the end of October. Pay by Oct 31 if picked. Hadey enters on his own by Oct 10. If the draw misses us, first-come tickets go on sale Nov 4 at 7 PM Japan time (5 AM for us), at most 2 per purchase and 6 per person.", why:"The new Pokémon park inside Yomiuriland, about 40 min from Shinjuku. Our Town Pass covers Sedge Town and entry to Yomiuriland. It does not include the Pokémon Forest, and a few rides and shows need their own tickets from the official app. Passports are scanned at the gate.", link:"https://www.pokepark-kanto.co.jp/ppark/top/index?languageKind=en_US"},
  /* on the schedule */
  {id:"shibuya-night", name:"Shibuya crossing at night", day:"dec-28", when:"Mon Dec 28 evening, and Jan 3 night with all 6", cost:"Free", time:"30 minutes", book:"No booking.", why:"The world's busiest crossing, lit up at night", link:""},
@@ -2448,7 +2482,7 @@ const TABS = [
  {id:"frames", label:"Frames", k:"画"},
  {id:"more", label:"More", k:"他", mobile:true, only:"mobile"},
 ];
-const MORE_IDS = ["flights","stays","book","info","days","bags","frames","alarms","updates"];
+const MORE_IDS = ["flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pic = (id, cls="thumb", set="one") => (id && typeof PICS!=="undefined" && PICS[id]) ? `<img class="${cls}" src="img/${id}.webp" alt="" loading="lazy" decoding="async" data-lb="${id}" data-lbset="${set}" role="button" tabindex="0">` : "";
@@ -3762,7 +3796,7 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 function viewMore(){
-  const items = [["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
+  const items = [["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
   return secHead("More","他") + `<div class="morelist">${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>`;
 }
 
@@ -4055,7 +4089,7 @@ function openPicker(){
 let keepScroll = false;
 function render(){
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:viewCal, day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:viewCal, day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   setNav(v); document.body.dataset.view = v;
@@ -5027,6 +5061,7 @@ function tabPayForm(me){
     <div style="flex-basis:100%"><span class="small">With</span><div class="tab-who">${others.map(p=>`<button class="tab-chip ${f.who===p?"on":""}" data-tabpaywho="${esc(p)}" aria-pressed="${f.who===p}">${face(p,"xs")}${esc(p)}</button>`).join("")}</div></div>
     <label class="small"><span>Amount ($)</span><input type="number" inputmode="decimal" step="0.01" min="0.01" data-tabpayf="amt" value="${esc(f.amt)}"></label>
     <label class="small"><span>Note (optional)</span><input type="text" maxlength="120" data-tabpayf="note" placeholder="Zelle, cash…" value="${esc(f.note)}"></label>
+    ${proofField()}
     <div class="tab-form-b" style="flex-basis:100%"><button class="btn red sm" data-tabpaygo="sent" ${tabSt.busy||!f.who?"disabled":""}>I paid ${f.who ? esc(f.who) : "him"}</button><button class="btn ghost sm" data-tabpaygo="got" ${tabSt.busy||!f.who?"disabled":""}>${f.who ? esc(f.who) : "He"} paid me</button></div></div>`;
 }
 /* "I paid for something": split it between people */
@@ -5083,6 +5118,7 @@ function tabCard(){
     ${settle}
     <div class="tight" style="margin-top:10px">
     ${M === "Amine" ? pbAmine(d) : ""}
+    ${payHistory(d, M, live ? M : null)}
     ${live ? fold(`<span class="hanko sm ind" aria-hidden="true">払</span>Record a payment`, tabPayForm(M), !!foldOpen.tabpay, "plain", 'data-keep="tabpay"') + fold(`<span class="hanko sm ind" aria-hidden="true">割</span>I paid for something`, tabExpenseForm(M), !!foldOpen.tabexp, "plain", 'data-keep="tabexp"') : ""}
     ${fold(`<span class="hanko sm ind" aria-hidden="true">領</span>Everyone's receipts`, `<p class="small muted" style="margin:0 0 6px">Every charge and payment on the trip, person by person.</p><div class="tight">${receipts}</div>`, foldOpen.tabrc !== false, "plain", 'data-keep="tabrc"')}
     </div>${live ? "" : tabLinkLine(me, dev)}</div>`;
@@ -5092,7 +5128,7 @@ document.addEventListener("input", e=>{
   if(x && tabSt.exp){ tabSt.exp[x.dataset.tabexp] = x.value; const el = document.getElementById("tabExpEach"); if(el) el.innerHTML = tabEachTxt(tabSt.exp); }
   if(y && tabSt.pay){ tabSt.pay[y.dataset.tabpayf] = y.value; }
 });
-const TAB_ERR = {link:"Link this phone first.", amount:"Enter an amount from $0.01 to $5,000 a person.", "too many":"Too many are waiting. Wait for the other side to confirm.", gone:"That one already changed. Refreshed.", nope:"You can't do that one.", label:"Say what it was for.", people:"Pick who it's for."};
+const TAB_ERR = {image:"That picture is too big or not a photo. Try a screenshot.", link:"Link this phone first.", amount:"Enter an amount from $0.01 to $5,000 a person.", "too many":"Too many are waiting. Wait for the other side to confirm.", gone:"That one already changed. Refreshed.", nope:"You can't do that one.", label:"Say what it was for.", people:"Pick who it's for."};
 async function tabDo(body, ok, after){
   if(tabSt.busy) return; tabSt.busy = true;
   try{ const j = await tabCall(body); if(after) after(); if(tabShape(j)){ tabSt.data = j; tabSt.for = (meP()||{}).name; } else { tabSt.busy = false; await tabLoad(true); } toast(ok); }
@@ -5113,7 +5149,7 @@ document.addEventListener("click", async e=>{
     const cents = Math.round(parseFloat(f.amt) * 100);
     if(!f.who){ toast("Pick who it was with."); return; }
     if(!(cents >= 1 && cents <= 500000)){ toast(TAB_ERR.amount); return; }
-    tabDo({act:"pay", other:f.who, dir, cents, note:f.note}, `Marked. ${f.who} confirms on his side.`, ()=>{ tabSt.pay = null; foldOpen.tabpay = false; });
+    tabDo({act:"pay", other:f.who, dir, cents, note:f.note, proof:f.proof || undefined}, `Marked. ${f.who} confirms on his side.`, ()=>{ tabSt.pay = null; foldOpen.tabpay = false; });
     return; }
   const an = e.target.closest("[data-tabans]"); if(an){ const [id, ok] = an.dataset.tabans.split(":"); tabDo({act:"answer", id:+id, ok: ok==="1"}, ok==="1" ? "Confirmed." : "Marked as disputed. Kodu will sort it out."); return; }
   const wd = e.target.closest("[data-tabwd]"); if(wd){ tabDo({act:"withdraw", id:+wd.dataset.tabwd}, "Taken back."); return; }
@@ -5898,6 +5934,169 @@ document.addEventListener("click", e => {
   setTimeout(() => { const el = document.querySelector('[data-keep="tabpay"]'); if(el) el.scrollIntoView({behavior: "smooth", block: "center"}); }, 350);
   toast('Check the amount, then tap "I paid Amine".');
 });
+
+/* ---- Guide (v80): every activity, food stop and option in one place, to look through and read what each one is.
+   No voting here. Built from VOTE_ITEMS (its "why" line is what the thing is) plus each item's update trail (H-0077). ---- */
+const guide = {f: "all", q: ""};
+const GUIDE_FOOD = /^(dinner-|panga$|sushi$|wanko-soba$|nishiki$|pokecafe$)/;
+const gdDayIdx = it => it.day ? DAYS.findIndex(d => d.id === it.day) : -1;
+function gdCard(it){
+  const di = gdDayIdx(it);
+  const when = di >= 0 ? `${dayLabel(di)} · ${esc(DAYS[di].short)}` : esc(it.when || "");
+  const facts = [it.cost, it.time].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("");
+  const more = [it.n ? `<p class="small" style="margin:0 0 6px">${esc(it.n)}</p>` : "", it.book ? `<p class="small" style="margin:0 0 6px"><b>Booking:</b> ${esc(it.book)}</p>` : "",
+    `<p class="row" style="gap:8px;margin:4px 0 0">${di >= 0 ? `<a class="btn ghost sm" href="#day/${DAYS[di].id}">See the day</a>` : ""}${it.link ? `<a class="btn ghost sm" href="${esc(it.link)}" target="_blank" rel="noopener">Website</a>` : ""}</p>`].join("");
+  const q = (it.name + " " + (it.why || "") + " " + (it.when || "") + " " + (di >= 0 ? DAYS[di].short + " " + DAYS[di].city : "")).toLowerCase();
+  return `<article class="gd-card" id="g-${it.id}" data-gdq="${esc(q)}">${pic(it.id, "gd-img", "guide")}<div class="gd-body">
+    <b class="gd-name">${esc(it.name)}</b><span class="tiny muted">${when}</span>
+    ${it.why ? `<p class="gd-why">${esc(it.why)}</p>` : ""}${updLine(it.id)}
+    ${facts ? `<div class="gd-facts">${facts}</div>` : ""}
+    ${fold(`<span class="small">More</span>`, more, !!foldOpen["gd-" + it.id], "plain mini", `data-keep="gd-${it.id}"`)}
+    ${updFold(it.id, it.name)}</div></article>`;
+}
+function viewGuide(){
+  updLoad();
+  if(guide.q) setTimeout(gdFilter, 0);
+  const all = VOTE_ITEMS.filter(it => it.name);
+  const plan = all.filter(it => !it.dropped && gdDayIdx(it) >= 0).sort((a, b) => gdDayIdx(a) - gdDayIdx(b));
+  const open = all.filter(it => !it.dropped && gdDayIdx(it) < 0);
+  const food = all.filter(it => !it.dropped && GUIDE_FOOD.test(it.id));
+  const dropped = all.filter(it => it.dropped);
+  const F = [["all", "Everything", all.length], ["plan", "On the plan", plan.length], ["open", "Not decided", open.length], ["food", "Food", food.length], ["dropped", "Dropped", dropped.length]];
+  const chips = `<div class="fr-shows gd-chips" role="group" aria-label="Show">${F.filter(f => f[2]).map(f => `<button class="fr-chip" data-gdf="${f[0]}" aria-pressed="${guide.f === f[0]}">${f[1]} <small>${f[2]}</small></button>`).join("")}</div>`;
+  const byDay = list => { let out = "", last = null; list.forEach(it => { const i = gdDayIdx(it); if(i !== last){ out += `<h3 class="gd-h">${dayLabel(i)} · ${esc(DAYS[i].city)}</h3>`; last = i; } out += gdCard(it); }); return out; };
+  const sec = (t, list) => list.length ? `<h3 class="gd-h">${t}</h3>` + list.map(gdCard).join("") : "";
+  let body;
+  if(guide.f === "plan") body = byDay(plan);
+  else if(guide.f === "open") body = sec("Not decided yet", open);
+  else if(guide.f === "food") body = food.map(gdCard).join("");
+  else if(guide.f === "dropped") body = sec("Dropped", dropped);
+  else body = byDay(plan) + sec("Not decided yet", open) + sec("Dropped", dropped);
+  return secHead("Guide", "案", `${all.length} things`)
+    + `<p class="small muted" style="margin:-4px 2px 10px">Everything on the plan and everything we could still do, with what it is, what it costs and how long it takes. Voting stays on the Vote tab.</p>`
+    + `<input class="gd-search" type="search" placeholder="Search, like ramen, temple or Osaka" value="${esc(guide.q)}" data-gdsearch aria-label="Search the guide">`
+    + chips + `<div class="gd-list">${body}</div><p class="small muted gd-none" hidden>Nothing matches that.</p>`;
+}
+function gdFilter(){
+  const t = guide.q.trim().toLowerCase(); let n = 0;
+  document.querySelectorAll(".gd-card").forEach(c => { const on = !t || c.dataset.gdq.includes(t); c.hidden = !on; if(on) n++; });
+  document.querySelectorAll(".gd-h").forEach(h => { let el = h.nextElementSibling, any = false; while(el && !el.classList.contains("gd-h")){ if(el.classList.contains("gd-card") && !el.hidden) any = true; el = el.nextElementSibling; } h.hidden = !any; });
+  const none = document.querySelector(".gd-none"); if(none) none.hidden = n > 0;
+}
+document.addEventListener("input", e => { if(e.target.matches("[data-gdsearch]")){ guide.q = e.target.value; gdFilter(); } });
+document.addEventListener("click", e => { const b = e.target.closest("[data-gdf]"); if(!b) return; guide.f = b.dataset.gdf; keepScroll = true; render(); });
+
+/* ---- Notifications, payment receipts and history (v80). Amine, Dec 1: "I got a notification that Eb paid me ... I don't
+   see the notification anywhere in the site", "I had to restart the app to see it in the money page", "I should be able
+   to add a receipt screenshot to a payment and see a payment history".
+   Every push the vote server sends is also logged (v18, push_log), so it shows here even for phones without push.
+   The bell in the header opens #inbox. Opening the app, or a notification, reloads the money, updates and alarms. ---- */
+const inb = {all: null, loading: false, err: false, for: null};
+const inbSeenKey = () => "j26-inbox-seen-" + ((meP() || {}).name || "");
+async function inbLoad(force){
+  const me = meP(); if(!me || inb.loading) return;
+  if(inb.all && inb.for === me.name && !force) return;
+  inb.loading = true;
+  try{ inb.all = (await crewFetch("/inbox?person=" + encodeURIComponent(me.name))).inbox || []; inb.for = me.name; inb.err = false; }catch(_){ inb.err = true; }
+  inb.loading = false; bellPaint();
+  if((location.hash.replace("#", "").split("/")[0] || "home") === "inbox"){ keepScroll = true; render(); }
+}
+const inbNew = () => { const me = meP(); if(!me || !inb.all || inb.for !== me.name) return 0; const seen = store.get(inbSeenKey(), 0); return inb.all.filter(x => x.id > seen).length; };
+function bellPaint(){
+  const b = document.getElementById("bellBtn"); if(!b) return;
+  const me = meP(); b.hidden = !me;
+  const n = inbNew(); const dot = b.querySelector(".bell-n");
+  if(dot){ dot.textContent = n > 9 ? "9+" : String(n); dot.hidden = !n; }
+  b.setAttribute("aria-label", n ? `Notifications, ${n} new` : "Notifications");
+}
+const inbWhen = iso => { const d = new Date(iso), mins = Math.round((Date.now() - d) / 60000);
+  if(mins < 1) return "just now"; if(mins < 60) return `${mins} min ago`; if(mins < 24 * 60) return `${Math.round(mins / 60)} h ago`;
+  return d.toLocaleString("en-US", {timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit"}); };
+function viewInbox(){
+  const me = meP(); inbLoad();
+  const head = secHead("Notifications", "知", inb.all ? `<button class="linkbtn" data-inbreload>Refresh</button>` : "");
+  if(!me) return head + `<div class="card"><p class="small" style="margin:0">Pick who you are first, then your notifications show up here.</p></div>`;
+  if(!inb.all) return head + (inb.err ? `<div class="card"><p class="small" style="margin:0">Couldn't load them. <button class="linkbtn" data-inbreload>Try again</button></p></div>` : `<p class="small muted">Loading...</p>`);
+  const seen = store.get(inbSeenKey(), 0);
+  if(inb.all.length && inb.all[0].id > seen){ store.set(inbSeenKey(), inb.all[0].id); setTimeout(bellPaint, 0); }
+  const list = inb.all.length ? `<ul class="inb-list">${inb.all.map(x => { const h = (x.url || "").replace(/^\.\//, "") || "#home";
+      return `<li${x.id > seen ? ' class="new"' : ""}><a href="${esc(h.startsWith("#") ? h : "#home")}"><span class="inb-t"><b>${esc(x.title || "Japan")}</b><span class="tiny muted">${esc(inbWhen(x.at))}</span></span><span class="small">${esc(x.body || "")}</span></a></li>`; }).join("")}</ul>`
+    : `<p class="small muted" style="margin:0">Nothing yet. Every notification the site sends you shows up here, even if your phone has push turned off.</p>`;
+  return head + `<p class="small muted" style="margin:-4px 2px 10px">Everything the site has sent you, newest first. Tap one to open it.</p><div class="card tight">${list}</div>`;
+}
+/* fresh data when the app comes back to the front or a notification opens it */
+let freshAt = Date.now();
+function freshen(force){
+  if(!force && Date.now() - freshAt < 15000) return;
+  freshAt = Date.now();
+  try{ if(tabSt.data) tabLoad(true); }catch(_){}
+  try{ if(upd.all) updLoad(true); }catch(_){}
+  try{ if(al.all) alLoad(true); }catch(_){}
+  try{ inbLoad(true); }catch(_){}
+}
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") freshen(); });
+window.addEventListener("pageshow", e => { if(e.persisted) freshen(true); });
+if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if(e.data && e.data.go) freshen(true); });
+document.addEventListener("click", e => {
+  if(e.target.closest("#bellBtn")){ location.hash = "#inbox"; return; }
+  if(e.target.closest("[data-inbreload]")) inbLoad(true);
+});
+setTimeout(() => { bellPaint(); inbLoad(); }, 1200);
+setInterval(() => { if(document.visibilityState === "visible") inbLoad(true); }, 5 * 60e3);
+
+/* ---- receipt screenshots on payments ---- */
+async function proofShrink(file){
+  const url = URL.createObjectURL(file);
+  try{
+    const im = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });
+    let w = im.naturalWidth, h = im.naturalHeight; const k = Math.min(1, 1400 / Math.max(w, h)); w = Math.round(w * k); h = Math.round(h * k);
+    const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h);
+    let q = 0.8, data = cv.toDataURL("image/jpeg", q);
+    while(data.length > 400000 && q > 0.35){ q -= 0.1; data = cv.toDataURL("image/jpeg", q); }
+    if(data.length > 400000){ const c2 = document.createElement("canvas"); c2.width = Math.round(w * .6); c2.height = Math.round(h * .6); c2.getContext("2d").drawImage(cv, 0, 0, c2.width, c2.height); data = c2.toDataURL("image/jpeg", 0.6); }
+    return data.length <= 400000 ? data : null;
+  } finally { URL.revokeObjectURL(url); }
+}
+function proofField(){
+  const f = tabSt.pay || {};
+  return `<div class="small tab-proof" style="flex-basis:100%"><span>Receipt screenshot (optional)</span>${f.proof
+    ? `<span class="row" style="gap:10px;align-items:center"><img class="proof-thumb" src="${f.proof}" alt="Your receipt screenshot"><button class="linkbtn" data-proofclear>Remove</button></span>`
+    : `<label class="btn ghost sm proof-pick">Add a screenshot<input type="file" accept="image/*" data-proofpick hidden></label>`}</div>`;
+}
+document.addEventListener("change", async e => {
+  const inp = e.target.closest("[data-proofpick]"); if(inp && inp.files && inp.files[0]){
+    toast("Adding the screenshot...");
+    const data = await proofShrink(inp.files[0]).catch(() => null);
+    if(!data){ toast("Couldn't use that picture. Try a screenshot."); return; }
+    if(inp.dataset.proofpay){ tabDo({act: "proof-add", id: +inp.dataset.proofpay, proof: data}, "Receipt added."); return; }
+    if(tabSt.pay){ tabSt.pay.proof = data; keepScroll = true; render(); }
+  }
+});
+document.addEventListener("click", async e => {
+  if(e.target.closest("[data-proofclear]") && tabSt.pay){ tabSt.pay.proof = null; keepScroll = true; render(); return; }
+  const v = e.target.closest("[data-proofview]"); if(!v) return;
+  const ov = document.getElementById("proofOv") || Object.assign(document.body.appendChild(document.createElement("div")), {id: "proofOv", className: "proof-ov"});
+  ov.innerHTML = `<div class="proof-box"><p class="small muted">Loading...</p></div>`; ov.hidden = false;
+  try{ const j = await tabCall({act: "proof-get", id: +v.dataset.proofview}); ov.innerHTML = `<div class="proof-box"><img src="${j.proof}" alt="Receipt screenshot"><button class="btn ghost sm" data-proofclose>Close</button></div>`; }
+  catch(_){ ov.innerHTML = `<div class="proof-box"><p class="small">Couldn't load the receipt.</p><button class="btn ghost sm" data-proofclose>Close</button></div>`; }
+});
+document.addEventListener("click", e => { const ov = document.getElementById("proofOv"); if(ov && !ov.hidden && (e.target === ov || e.target.closest("[data-proofclose]"))) ov.hidden = true; });
+
+/* ---- payment history: every payment between anyone, newest first ---- */
+const PAY_ST = {confirmed: ["c-green", "Confirmed"], waiting: ["c-gold", "Waiting for OK"], disputed: ["c-red", "Disputed"]};
+function payHistory(d, me, live){
+  const pays = (d.pays || []).filter(p => p.status !== "withdrawn").slice().sort((a, b) => b.id - a.id);
+  const body = pays.length ? pays.map(p => {
+    const st = PAY_ST[p.status] || ["c-line", p.status];
+    const mine = live && (live === p.person || live === p.payee);
+    const rc = p.has_proof ? `<button class="linkbtn tiny" data-proofview="${p.id}">See receipt</button>`
+      : mine ? `<label class="linkbtn tiny proof-pick">Add receipt<input type="file" accept="image/*" data-proofpick data-proofpay="${p.id}" hidden></label>` : "";
+    return `<div class="ph-row">${face(p.person, "xs")}<span class="ph-main"><span><b>${esc(p.person === me ? "You" : p.person)}</b> paid <b>${esc(p.payee === me ? "you" : p.payee)}</b></span>`
+      + `<span class="tiny muted">${esc(new Date(p.created).toLocaleDateString("en-US", {timeZone: "America/New_York", month: "short", day: "numeric"}))}${p.note ? " · " + esc(p.note) : ""}</span>${rc ? `<span>${rc}</span>` : ""}</span>`
+      + `<span class="ph-amt"><b>${cents$(p.cents)}</b><span class="chip ${st[0]}">${st[1]}</span></span></div>`; }).join("")
+    : `<p class="small muted" style="margin:0">No payments yet.</p>`;
+  return fold(`<span class="hanko sm ind" aria-hidden="true">歴</span>Payment history <span class="chip c-line" style="margin-left:6px">${pays.length}</span>`, body, !!foldOpen.payHist, "plain", 'data-keep="payHist"');
+}
 
 /* ---- log hunt reward: the sakura garden ---- */
 let skBusy = false;
