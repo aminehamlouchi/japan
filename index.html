@@ -1603,6 +1603,10 @@ body.frx-on{overflow:hidden}
 @media (min-width:720px){.lk-cmp{column-gap:24px;padding:16px}.lk-nm{font-size:19px}.lk-v{font-size:15px}}
 /* v88: the bell (v80) pushed the theme button off the right edge on laptop widths. Let the top tabs give up a little room. */
 @media (min-width:760px){.tabs-top{min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:2px}.tabs-top a{padding:8px 7px}}
+/* v91: "Send this page to my app" on the Home Screen gate */
+.gate-send{margin:12px 0 0}
+.gate-who{display:flex;flex-wrap:wrap;gap:8px}
+.gate-who .btn{display:inline-flex;align-items:center;gap:6px}
 </style>
 </head>
 <body>
@@ -1637,7 +1641,7 @@ body.frx-on{overflow:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 90;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 91;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -4817,10 +4821,10 @@ function gatePath(){ const [v, sub] = (location.hash.replace("#", "") || "home")
 function showGate(){
   const ov = document.getElementById("gateOv") || (()=>{ const d = document.createElement("div"); d.id = "gateOv"; d.className = "gate-ov"; document.body.appendChild(d); return d; })();
   ov.innerHTML = `<div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gtT"><img class="inst-app" src="icon.png" alt="" width="64" height="64">
-    <h2 id="gtT">Open Japan from your Home Screen</h2>
+    <h2 id="gtT">Open Japan from your Home Screen</h2>${gateHere() ? `<p class="small gate-al" style="margin:10px 0 0"><b>Already have the app?</b> This page is at ${gatePath().replace(/^ This page is at /, "")}</p>${gateSend()}<h3 class="guide-h">Don't have it yet?</h3>` : ""}
     <p class="small" style="margin:6px 0 0">The trip site now works as an app on your Home Screen. That's how we can send you a heads up when the plan changes, when an agent answers your note, or when something is due. It also works without signal in Japan. It's free and takes about a minute.</p>
     <h3 class="guide-h">How</h3>${installSteps()}
-    <p class="small gate-al"><b>Already added it?</b> Close this tab and open <b>Japan</b> from your Home Screen.${gatePath()}</p>
+    ${gateHere() ? "" : `<p class="small gate-al"><b>Already added it?</b> Close this tab and open <b>Japan</b> from your Home Screen.</p>`}
     <p class="tiny muted" style="margin:8px 0 0">Your votes, rankings, notes and photo are saved with your name, so they're all there in the app.</p>
     ${fold("Can't add it?", `<p class="small" style="margin:6px 0 0">Text Amine in the group chat and he'll help you get it on your phone.</p>`, false, "inst-f")}</div>`;
   ov.classList.add("open"); document.body.classList.add("gated");
@@ -6200,6 +6204,42 @@ function inAppPath(view, sub){
   return P[view] || "Today";
 }
 
+/* v91 (Amine, Dec 2: "can you make a button to open this page in app"). Safari can't open a Home Screen app, so the
+   button sends this person a notification instead (vote server v23, /push/me). Tapping it opens the app on the page. */
+const gs = {busy: false};
+const gateHere = () => { const h = (location.hash || "").toLowerCase(); return /^#[a-z0-9\-\/]{1,60}$/.test(h) && h !== "#home" ? h : ""; };
+function gateSend(){
+  if(!gateHere()) return "";
+  return `<div class="gate-send" id="gateSend"><button class="btn red" data-gatesend>Send this page to my app</button>
+    <p class="tiny muted" style="margin:6px 0 0">You get a notification. Tap it and the app opens right on this page.</p></div>`;
+}
+function gateMsg(html){ const d = document.getElementById("gateSend"); if(d) d.innerHTML = html; }
+async function gateGo(name){
+  if(gs.busy) return; gs.busy = true;
+  const [v, sub] = gateHere().slice(1).split("/"), where = inAppPath(v, sub);
+  const fallback = `Open <b>Japan</b> from your Home Screen and go to <b>${esc(where)}</b>.`;
+  gateMsg(`<p class="small" style="margin:0">Sending...</p>`);
+  try{
+    const r = await fetch(VOTE_API.replace(/\/votes$/, "/push/me"), {method: "POST", headers: {"X-Key": VOTE_KEY, "Content-Type": "application/json"},
+      body: JSON.stringify({person: name, url: "./" + gateHere(), where})});
+    const j = await r.json().catch(() => ({}));
+    if(r.status === 429) gateMsg(`<p class="small" style="margin:0">That's a lot of tries. Wait a few minutes, or ${fallback.charAt(0).toLowerCase() + fallback.slice(1)}</p>`);
+    else if(!r.ok) throw new Error(r.status);
+    else if(j.sent > 0) gateMsg(`<p class="small" style="margin:0"><b>Sent to ${esc(name)}.</b> Check your notifications and tap <b>Open in the app</b>. Then you can close this tab.</p>`);
+    else gateMsg(`<p class="small" style="margin:0">Notifications aren't turned on in your app yet, so this can't reach it. ${fallback} To get these, tap <b>Turn on notifications</b> on Today in the app.</p>`);
+  }catch(_){ gateMsg(`<p class="small" style="margin:0">Couldn't send. ${fallback}</p>`); }
+  gs.busy = false;
+}
+document.addEventListener("click", e => {
+  if(e.target.closest("[data-gatesend]")){
+    const me = typeof meP === "function" ? meP() : null;
+    if(me){ gateGo(me.name); return; }
+    gateMsg(`<p class="small" style="margin:0 0 8px"><b>Who are you?</b> The notification goes to your phone.</p><div class="gate-who">${PEOPLE.map(p => `<button class="btn ghost sm" data-gatewho="${esc(p.name)}">${face(p.name, "xs")}${esc(p.name)}</button>`).join("")}</div>`);
+    return;
+  }
+  const w = e.target.closest("[data-gatewho]"); if(w) gateGo(w.dataset.gatewho);
+});
+
 /* ---- Notifications, payment receipts and history (v80). Amine, Dec 1: "I got a notification that Eb paid me ... I don't
    see the notification anywhere in the site", "I had to restart the app to see it in the money page", "I should be able
    to add a receipt screenshot to a payment and see a payment history".
@@ -6571,6 +6611,47 @@ function sakuraReward(){
   }
   raf = requestAnimationFrame(frame);
 }
+
+/* ---- v91: the bottom bar floating halfway up the screen (Amine, Dec 2, iPhone, iOS 27.2, Home Screen app).
+   This is a WebKit bug that has been around since iOS 26 (WebKit bug 297779 and Apple forum thread 800125). After the
+   keyboard closes, or on some scrolls, Safari leaves its "visual viewport" out of step with the page, and everything
+   that is position:fixed (the tab bar, Puran's button) is drawn too high. The page can't stop the bug. This file
+   notices when the viewport is out of step and nudges Safari to lay the page out again, which puts the bar back. It
+   only runs on iPhone and iPad, and never while someone is typing. ---- */
+(function(){
+  const vv = window.visualViewport;
+  const ua = navigator.userAgent || "";
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if(!vv || !ios) return;
+  const typing = () => { const a = document.activeElement; if(!a) return false;
+    if(a.isContentEditable || a.tagName === "TEXTAREA" || a.tagName === "SELECT") return true;
+    return a.tagName === "INPUT" && !/^(button|checkbox|radio|range|file|submit|reset|color)$/.test(a.type); };
+  /* out of step: the visible area is shorter than the page's window, or shifted, while not zoomed in */
+  const off = () => vv.scale < 1.01 && (Math.abs(window.innerHeight - vv.height) > 40 || Math.abs(vv.offsetTop) > 2);
+  function relayout(){
+    const y = window.scrollY, x = window.scrollX;
+    try{ window.scrollTo({left: x, top: y + 1, behavior: "instant"}); window.scrollTo({left: x, top: y, behavior: "instant"}); }
+    catch(_){ window.scrollTo(x, y + 1); window.scrollTo(x, y); }
+    document.querySelectorAll(".tabbar, .rp-bub").forEach(el => { el.style.display = "none"; void el.offsetHeight; el.style.display = ""; });
+  }
+  let t = null, last = 0, tries = 0;
+  function check(delay){
+    clearTimeout(t);
+    t = setTimeout(() => {
+      if(typing() || !off()){ tries = 0; return; }
+      const now = Date.now(); if(now - last < 1500 || tries >= 3) return;   /* no loops if a nudge doesn't help */
+      last = now; tries++; relayout();
+    }, delay == null ? 250 : delay);
+  }
+  vv.addEventListener("resize", () => check());
+  vv.addEventListener("scroll", () => check());
+  window.addEventListener("scroll", () => check(), {passive: true});
+  window.addEventListener("orientationchange", () => check(600));
+  document.addEventListener("focusout", () => check(400));
+  document.addEventListener("toggle", () => check(), true);       /* a fold (details) opening or closing */
+  document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") check(400); });
+  window.addEventListener("pageshow", () => check(400));
+})();
 
 /* ---- boot ---- */
 if("serviceWorker" in navigator && location.protocol==="https:"){
