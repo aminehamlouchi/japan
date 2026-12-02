@@ -1641,7 +1641,7 @@ body.frx-on{overflow:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 91;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 92;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -1724,7 +1724,7 @@ const PATHS = {
  hanshin_back:{mode:"train", c:"kob", label:"Hanshin line back to Namba, Jan 1", trip:true, via:["sannomiya","rokkomichi","sumiyoshi","ashiya","nishinomiya","amagasaki","nishikujo","namba"]},
  tokaido_fuji:{mode:"shinkansen", c:"fuj", label:"Tokaido Shinkansen, Shin-Osaka to Mishima, Jan 2", via:TOKAIDO.slice(TOKAIDO.indexOf("mishima")).reverse()},
  fuji_bus:{mode:"bus", c:"fuj", label:"Fujikyu bus, Mishima to Kawaguchiko, Jan 2", via:["mishima","nagaizumi","gotemba","subashiri","yamanakako","fujisan","kawaguchiko"]},
- tokyo_bus:{mode:"bus", c:"tok", label:"Highway bus, Kawaguchiko to Shinjuku, Jan 3", via:["kawaguchiko","kawaguchikoic","otsuki","uenohara","sagamiko","hachioji","fuchu","chofuic","takaido","bus"]},
+ tokyo_bus:{mode:"bus", c:"tok", label:"Keio bus 11:50 AM, Kawaguchiko to Shinjuku, Jan 3", via:["kawaguchiko","kawaguchikoic","otsuki","uenohara","sagamiko","hachioji","fuchu","chofuic","takaido","bus"]},
  yamanote:{mode:"train", c:"tok", label:"JR Yamanote line, Shinjuku to Tamachi", via:["shinjukust","harajukust","shibuyast","ebisu","meguro","gotanda","osaki","shinagawa","tamachist"]},
  pokepark_line:{mode:"train", c:"tok", label:"Train to Yomiuriland, about 1 hour, Jan 4", trip:true, via:["shinjukust","meidaimae","chofu","keiotamagawa","yomiuriland"]},
  hnd_home:{mode:"train", c:"tok", label:"Asakusa and Keikyu line to Haneda, Jan 5", via:["tamachi","mita","sengakuji","shinagawa","kamata","hnd"]},
@@ -1901,7 +1901,7 @@ const DAYS = [
     {t:"6:55 AM", b:"Sunrise over the lake", pic:"sunrise", key:true},
     {t:"Morning", b:"Fuji Lawson photo", pic:"lawson", n:"The low tarp barrier doesn't block the shot. Chureito Pagoda too if there's time (400 steps).", map:"Lawson Kawaguchiko Ekimae"},
     {t:"Morning", b:"Fuji-Q Highland", pic:"fujiq", n:"1 stop from Kawaguchiko. Big coasters and a Naruto area. Undecided whether it's worth the morning.", link:"https://www.fujiq.jp/en/"},
-    {t:"By noon", k:"bus-jan3", b:"Highway bus, Kawaguchiko to Shinjuku", n:"Show the live ticket screen to the driver; screenshots get refused. Last year the expressway into Tokyo jammed from about 11 AM, worst around 4 PM, so earlier is better.", link:"https://www.highwaybus.com/gp/index"},
+    {t:"11:50 AM", k:"bus-jan3", b:"Keio bus, Kawaguchiko to Shinjuku", n:"Keio bus 11:50 AM from Kawaguchiko Station to Busta Shinjuku (South Exit), arrives 1:35 PM. Booked for all 6, front two rows (1A to 2B). Be at the stop by 11:35. Amine shows the phone ticket.", map:"Kawaguchiko Station bus stop", key:true},
     {t:"~3 PM", b:"Check in at Tamachi", n:"Drop bags, rest and change. Check-in is 3 PM, and the desk holds bags if we're early. Leave by about 4:50 PM for the karts: Shibuya is about 20 minutes away, and check-in there is 5:30. Shipped bags should be waiting at the desk."},
     {t:"5:30 PM", b:"Street karts in costume, Shibuya", pic:"karts", n:"Booked and paid: Street Kart's Shibuya #1 shop, all 6 of us. Check in at 5:30 PM and we leave at 6, all 6 together in one group with one guide, for 45 to 60 minutes past Shibuya Crossing, Harajuku and Omotesando. ¥19,000 each with full insurance. Bring your original AAA permit (the paper booklet) and your passport, plus your US license. Copies and phone photos are refused, and without them you can't drive and there's no refund. Pick a costume at the shop or bring your own, but no Mario costumes. Wear warm layers: it's open-air and cold at night.", link:"https://streetkart.com/en/", key:true},
     {t:"After", b:"Cab or train back", n:"6 of us fit in 2 taxis, about ¥1,000 to ¥1,500 each to Tamachi, 20% more after 10 PM. Trains run until about midnight."},
@@ -2254,7 +2254,7 @@ const OTHER_COSTS = [
  ["Bullet train Dec 30, Shinagawa to Shin-Osaka","Booked: Nozomi 335, ¥14,920 each. Amine paid for everyone, so it's on your tab above.",14920,null],
  ["Bullet train Jan 2, Shin-Osaka to Mishima","Booked: Hikari 640, ¥12,500 each. Amine paid for everyone, so it's on your tab above.",12500,null],
  ["Bus Jan 2, Mishima to Kawaguchiko","Booked: Fujikyu bus 10:20 AM, ¥2,500 each. Amine paid for everyone, so it's on your tab above.",2500,null],
- ["Bus Jan 3, Kawaguchiko to Shinjuku","highwaybus.com price.",2000,null],
+ ["Bus Jan 3, Kawaguchiko to Shinjuku","Booked: Keio bus 11:50 AM, ¥2,000 each. Amine paid for everyone, so it's on your tab above.",2000,null],
  ["Kyoto and back, Dec 31","Subway and Hankyu out, about ¥650; Keihan and subway back, about ¥700; plus Kyoto buses.",1500,null],
  ["Nara and Kobe, Jan 1","Kintetsu to Nara ¥680, the through train to Kobe ¥1,100, Hanshin back ¥420.",2200,null],
  ["Street karts, Jan 3","Booked: ¥19,000 each with full insurance. Amine paid for everyone, so it's on your tab above.",19000,null],
@@ -2280,7 +2280,7 @@ const DEADLINES = [
  {date:"2026-11-07", t:"Bullet train Jan 2, Shin-Osaka to Mishima", n:"Booked Nov 7: Hikari 640 at 7:36 AM, all 6 in one booking. Seats moved to the Fuji side on Dec 1: Car 14, 5 C to E and 6 C to E.", who:"Amine and Puran", s:"done"},
  {date:"2026-12-01", t:"Bus Jan 2, Mishima to Kawaguchiko", n:"Booked Dec 1: 10:20 AM from Mishima South Exit, arrives Kawaguchiko 11:50, 6 seats together.", who:"Puran", s:"done"},
  {date:"2026-12-05", t:"Pick the lake stay", n:"Lakeland or Bunny Villa for Jan 2. Compare them side by side, then answer Puran in the group chat by Sat Dec 5.", who:"Everyone", s:"vote", go:"#lake"},
- {date:"2026-12-03", t:"Bus Jan 3, Kawaguchiko to Shinjuku", n:"highwaybus.com, opens 1 month ahead, 6 seats. Pick a bus that leaves by about noon: Jan 3 is the return rush.", who:"Puran", s:"open", link:"https://www.highwaybus.com/gp/index"},
+ {date:"2026-12-03", t:"Bus Jan 3, Kawaguchiko to Shinjuku", n:"Booked Dec 2 on highwaybus.com: Keio bus 11:50 AM from Kawaguchiko Station, arrives Busta Shinjuku 1:35 PM, 6 seats in the front two rows.", who:"Puran", s:"done"},
  {date:"2026-11-15", t:"Panga dinner for 6 on Dec 29", n:"Booked Nov 15: table for 6 at 8:00 PM.", who:"Puran", s:"done"},
  {utc:"2026-12-10T01:00:00Z", t:"Ghibli Museum for Jan 4", n:"Lawson releases January and it goes in minutes. Backup only.", who:"Puran", s:"backup", link:"https://www.ghibli-museum.jp/en/tickets/"},
  {date:"2026-11-03", t:"The stays are picked", n:"Rankings locked Sat Oct 31. Kita-Shinjuku, Kishinosato, Lakeland and Tamachi won, and nobody objected, so it's final since 10 AM ET Tue Nov 3.", who:"Everyone", s:"done", go:"#where", label:"Nov 3"},
