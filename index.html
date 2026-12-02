@@ -1637,7 +1637,7 @@ body.frx-on{overflow:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 89;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 90;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -2180,7 +2180,7 @@ const STOPS = [
    notes:[{on:"2026-10-06", t:"The Resort Hotel was removed on Oct 6. Its meals are a buffet it could not adapt for us, and it has no private bath to reserve. If you had ranked it, the rest of your order still counts."}],
    options:[
     { key:"lakeland", name:"Lakeland Hotel Mizunosato", short:"Lakeland ryokan", kind:"Ryokan (Japanese inn)", rating:"8.6", yen:184695,
-      hook:"The trip's only ryokan. Hot spring, dinner and breakfast included.", catch:"The priciest night of the trip. Only 2 real beds, so 5 of us sleep on futons.", reviews:1615, scores:[["Staff", 9.4], ["Location", 9.0], ["Clean", 8.9], ["Value", 8.2]], say:{up:"Fuji and lake views, hot spring, meals, lovely staff.", down:"An older building that shows its age in places."},
+      hook:"The trip's only ryokan. Hot spring, dinner and breakfast included.", catch:"The priciest night of the trip. Only 2 real beds, so 4 of us sleep on futons.", reviews:1615, scores:[["Staff", 9.4], ["Location", 9.0], ["Clean", 8.9], ["Value", 8.2]], say:{up:"Fuji and lake views, hot spring, meals, lovely staff.", down:"An older building that shows its age in places."},
       bk:"lakeland-mizunosato",
       pics:[["23884193","e4f9b1ec2d0ebe4681fb8c5ab985e1a20a4930415a537b11118933069be96df6","The inn, the lake and Mt Fuji"], ["629179128","aabbf8cebc388b92fdfffe3da2b65ad9e1d2f8c3c5d17d200a2a5d3c67356e31","Tatami room"], ["143624180","517472605607d26fbe869cd61113912dd83b8ada2f43331df23fff6b45f0fad6","Hot spring bath"], ["117436807","ad60aafc99cbbbf97bf96142b13028174f1bcd4f21ee0cef91a785752799da2c","Mt Fuji from a window"]],
       am:{wifi:true, bath:"One per room", tub:true, beds:"!Beds and futons", kitchen:false, lounge:false, desk:"Staffed, check in 3 to 7 PM", bags:"The desk holds them if we arrive before 3 PM", meals:"Dinner and breakfast, made with no meat and no alcohol", onsen:"Shared baths, and a private one to rent", view:"Lake"},
@@ -2207,7 +2207,7 @@ const STOPS = [
       station:"17 min walk from Kawaguchiko station. Free host pickup after 2 PM if we send our arrival time ahead.",
       inout:"Check-in 3 to 10 PM. Check-out 10 AM. Keys at the on-site reception.",
       cancel:"Dec 27",
-      pros:["Saves about $770 for the group (but no meals)","Mt Fuji view (the ryokan is lake view)","All 6 of us together in one place"],
+      pros:["Mt Fuji view (the ryokan is lake view)","All 6 of us together in one place"],
       good:["No hot spring and no meals. Many restaurants are closed for New Year; konbini stay open.","One bathroom for all 6."]},
     { key:"fujinokura", name:"Fujinokura Village, building B", short:"Fujinokura house", kind:"Whole house", rating:"9.1", yen:55000,
       hook:"Cheapest at the lake. A real bed each, 2 bathrooms.", catch:"No meals or hot spring. Trains pass close by from 5:15 AM.", reviews:274, scores:[["Clean", 9.4], ["Comfort", 9.3], ["Location", 9.3], ["Staff", 9.2]], say:{up:"Mt Fuji from the bedroom, roomy, a short walk to the station.", down:"Trains pass close by from about 5:15 AM."},
@@ -2275,7 +2275,7 @@ const DEADLINES = [
  {utc:"2026-12-01T09:00:00Z", t:"Pokémon Cafe, all of January", n:"Sells out in minutes. One booking takes at most 6, so all of us fit in one.", who:"Puran", s:"open", link:"https://reserve.pokemon-cafe.jp/"},
  {date:"2026-11-07", t:"Bullet train Jan 2, Shin-Osaka to Mishima", n:"Booked Nov 7: Hikari 640 at 7:36 AM, all 6 in one booking. Seats moved to the Fuji side on Dec 1: Car 14, 5 C to E and 6 C to E.", who:"Amine and Puran", s:"done"},
  {date:"2026-12-01", t:"Bus Jan 2, Mishima to Kawaguchiko", n:"Booked Dec 1: 10:20 AM from Mishima South Exit, arrives Kawaguchiko 11:50, 6 seats together.", who:"Puran", s:"done"},
- {date:"2026-12-06", t:"Pick the lake stay", n:"Lakeland or Bunny Villa for Jan 2. Both are free to cancel until Dec 27. Compare them side by side here; Puran asks for everyone's pick in the group chat.", who:"Everyone", s:"vote", go:"#lake"},
+ {date:"2026-12-05", t:"Pick the lake stay", n:"Lakeland or Bunny Villa for Jan 2. Compare them side by side, then answer Puran in the group chat by Sat Dec 5.", who:"Everyone", s:"vote", go:"#lake"},
  {date:"2026-12-03", t:"Bus Jan 3, Kawaguchiko to Shinjuku", n:"highwaybus.com, opens 1 month ahead, 6 seats. Pick a bus that leaves by about noon: Jan 3 is the return rush.", who:"Puran", s:"open", link:"https://www.highwaybus.com/gp/index"},
  {date:"2026-11-15", t:"Panga dinner for 6 on Dec 29", n:"Booked Nov 15: table for 6 at 8:00 PM.", who:"Puran", s:"done"},
  {utc:"2026-12-10T01:00:00Z", t:"Ghibli Museum for Jan 4", n:"Lawson releases January and it goes in minutes. Backup only.", who:"Puran", s:"backup", link:"https://www.ghibli-museum.jp/en/tickets/"},
@@ -4812,13 +4812,15 @@ document.addEventListener("click", e=>{
    work. It has no close button. Agents testing in a phone-sized browser add #nogate once; it lasts for that tab only. */
 (function(){ try{ if(location.hash === "#nogate"){ sessionStorage.setItem("j26-nogate", "1"); history.replaceState(null, "", location.pathname + location.search); } }catch(_){} })();
 function gateOn(){ try{ if(sessionStorage.getItem("j26-nogate")) return false; }catch(_){} return installWanted(); }
+/* v90 (H-0085): links in texts open in Safari, never in the Home Screen app, so the gate names where the linked page is in the app. */
+function gatePath(){ const [v, sub] = (location.hash.replace("#", "") || "home").split("/"); if(!v || v === "home") return ""; try{ return ` This page is at <b>${esc(inAppPath(v, sub))}</b>.`; }catch(_){ return ""; } }
 function showGate(){
   const ov = document.getElementById("gateOv") || (()=>{ const d = document.createElement("div"); d.id = "gateOv"; d.className = "gate-ov"; document.body.appendChild(d); return d; })();
   ov.innerHTML = `<div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gtT"><img class="inst-app" src="icon.png" alt="" width="64" height="64">
     <h2 id="gtT">Open Japan from your Home Screen</h2>
     <p class="small" style="margin:6px 0 0">The trip site now works as an app on your Home Screen. That's how we can send you a heads up when the plan changes, when an agent answers your note, or when something is due. It also works without signal in Japan. It's free and takes about a minute.</p>
     <h3 class="guide-h">How</h3>${installSteps()}
-    <p class="small gate-al"><b>Already added it?</b> Close this tab and open <b>Japan</b> from your Home Screen.</p>
+    <p class="small gate-al"><b>Already added it?</b> Close this tab and open <b>Japan</b> from your Home Screen.${gatePath()}</p>
     <p class="tiny muted" style="margin:8px 0 0">Your votes, rankings, notes and photo are saved with your name, so they're all there in the app.</p>
     ${fold("Can't add it?", `<p class="small" style="margin:6px 0 0">Text Amine in the group chat and he'll help you get it on your phone.</p>`, false, "inst-f")}</div>`;
   ov.classList.add("open"); document.body.classList.add("gated");
@@ -6173,8 +6175,29 @@ function viewLake(){
   const rows = LAKE_ROWS.map(k => `<div class="lk-k">${k}</div>` + opts.map(o => `<div class="lk-v">${lakeVal(o, k)}</div>`).join("")).join("");
   const foot = opts.filter(o => LAKE_TX[o.key].foot).map(o => `<p class="tiny muted lk-foot">${esc(LAKE_TX[o.key].foot)}</p>`).join("");
   return secHead("Jan 2 at the lake: which stay?", "湖")
-    + `<p class="lk-lede">Both are free to cancel until Dec 27. Puran will ask for everyone's pick in the group chat.</p>`
+    + `<p class="lk-lede">Both are free to cancel until Dec 27. Answer Puran in the group chat by Sat Dec 5.</p>`
     + `<div class="card lk-cmp">${heads}${rows}</div>${foot}`;
+}
+
+/* ---- Opened in a browser, not the Home Screen app (v90, H-0085 from Puran). Amine, Dec 2: "the link opened to the
+   site online but i have it saved to home screen as an app." On iPhone a link tapped in Messages always opens in Safari,
+   and Safari keeps its own storage, apart from the app. A phone browser tab already gets the Home Screen gate
+   (v49, no close button), so the gate names where the linked page is inside the app. inAppPath() is also the list
+   Puran writes into texts. ---- */
+function inAppPath(view, sub){
+  const day = id => { const i = DAYS.findIndex(d => d.id === id); return i >= 0 ? `Calendar › ${dayLabel(i)}` : "Calendar"; };
+  const upd = k => { try{ return `More › What changed › ${updTitle(decodeURIComponent(k))}`; }catch(_){ return "More › What changed"; } };
+  const P = {
+    home: "Today", cal: "Calendar", map: "Map", money: "Money", more: "More",
+    vote: sub === "stays" ? "Vote › Where we stay" : "Vote › What we do",
+    day: day(sub), days: "More › All days",
+    flights: "More › Flights", stays: "More › Stays", where: "More › Stays", book: "More › Book ahead", info: "More › Good to know",
+    bags: "More › Your bags", frames: "More › Frames", alarms: "More › Your alarms", guide: "More › Guide",
+    updates: sub ? upd(sub) : "More › What changed",
+    inbox: "the bell at the top",
+    lake: "More › Book ahead › Pick the lake stay › Open"
+  };
+  return P[view] || "Today";
 }
 
 /* ---- Notifications, payment receipts and history (v80). Amine, Dec 1: "I got a notification that Eb paid me ... I don't
