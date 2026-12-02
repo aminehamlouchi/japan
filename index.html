@@ -1580,6 +1580,10 @@ body.frx-on{overflow:hidden}
 .tl-tag{align-self:flex-start}
 .tl-a .tl-tag{align-self:flex-end}
 .tl-gh span:first-child{white-space:nowrap}
+/* v86: wish list box */
+.wish{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.wish-row{display:flex;gap:8px;margin-top:6px}
+.wish-row input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 11px;border:1.5px solid var(--line2);border-radius:10px;background:var(--paper);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1614,7 +1618,7 @@ body.frx-on{overflow:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 85;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 86;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -1796,7 +1800,7 @@ const DAYS = [
    pins:["shinagawa","shinosaka","jojoosaka","dotonbori","denden","shinsekai"],
    items:[
     {t:"Early morning", b:"Check out of the Tokyo stay", n:"Out of the Kita-Shinjuku apartment early for the 8:49 train from Shinagawa (check-out is 10 AM, so no rush otherwise). Choice B bags go to Tamachi from a konbini on the way, if they didn't go yesterday."},
-    {t:"8:49 AM", b:"Nozomi 335, Shinagawa to Shin-Osaka", pic:"shinkansen", n:"Booked for all 6, arriving 11:09 AM. Seats: Car 2, row 13 C, D, E and row 14 C, D, E. D and E face Mt Fuji (E is the window), so swap halfway if you like. Leave Kita-Shinjuku in time to be on the platform at Shinagawa before 8:49.", key:true},
+    {t:"8:49 AM", k:"train-dec30", b:"Nozomi 335, Shinagawa to Shin-Osaka", pic:"shinkansen", n:"Booked for all 6, arriving 11:09 AM. Seats: Car 2, row 13 C, D, E and row 14 C, D, E. D and E face Mt Fuji (E is the window), so swap halfway if you like. Leave Kita-Shinjuku in time to be on the platform at Shinagawa before 8:49.", key:true},
     {t:"Midday", b:"Drop bags at the Osaka stay", n:"The Kishinosato house takes bags around noon, and the host will try to let us in early."},
     {t:"Afternoon", b:"JoJo World Osaka", pic:"jojo-osaka", n:"LUCUA South 10F at Umeda, villain themed and bigger than Shibuya. Plan 2 hours. Umeda is one stop from Shin-Osaka. The Mugiwara Store (One Piece) and Nintendo OSAKA are in the same building, on 13F.", link:"https://bandainamco-am.co.jp/official_shop/jojo/osaka/", key:true},
     {t:"Afternoon", b:"Dotonbori and Den Den Town", pic:"dotonbori", n:"Neon canal and the Glico sign, then Osaka's Akihabara 10 min away.", link:"https://www.japan-guide.com/e/e4001.html"},
@@ -1854,7 +1858,7 @@ const DAYS = [
    pins:["shinosaka","mishima","kawaguchiko","ropeway"],
    items:[
     {t:"About 6:50 AM", b:"Check out in Osaka", n:"Out the door about 6:50 AM for the 7:36 train. Anyone who shipped their big bag sent it yesterday, so today is backpacks only."},
-    {t:"7:36 AM", b:"Hikari 640, Shin-Osaka to Mishima", pic:"shinkansen", n:"Booked for all 6, arriving 9:57 AM. Seats: Car 14, row 5 C, D, E and row 6 C, D, E. D and E face Mt Fuji (E is the window). Leave the Osaka house about 6:50 AM.", key:true},
+    {t:"7:36 AM", k:"train-jan2", b:"Hikari 640, Shin-Osaka to Mishima", pic:"shinkansen", n:"Booked for all 6, arriving 9:57 AM. Seats: Car 14, row 5 C, D, E and row 6 C, D, E. D and E face Mt Fuji (E is the window). Leave the Osaka house about 6:50 AM.", key:true},
     {t:"10:20 AM", k:"bus-jan2", b:"Fujikyu bus, Mishima to Kawaguchiko", n:"Fujikyu bus 10:20 AM from Mishima Station South Exit (stop 2) to Kawaguchiko Station, arrives 11:50. Booked for all 6, seats together. Be at the stop by 10:05.", map:"Mishima Station South Exit bus stop", key:true},
     {t:"Afternoon", b:"Bikes around the lake", pic:"bikes", n:"Rent at the station and ride the shore with Fuji in view. Last rental is 3 PM in winter, with a 2-hour minimum; Soranoshita, across from the station, takes online reservations.", map:"bicycle rental Kawaguchiko Station", key:true},
     {t:"Afternoon", b:"Mt Fuji Panoramic Ropeway", pic:"ropeway", n:"Last ride up 4:20 PM in winter, last ride down 4:40 PM. ¥1,200 round trip from Nov 1.", link:"https://www.mtfujiropeway.jp/en/"},
@@ -2291,7 +2295,7 @@ const VOTE_ITEMS = [
  {id:"fujiq", name:"Fuji-Q Highland", when:"Jan 3 morning, before the bus to Tokyo", open:true, n:"Big coasters and the Naruto village area. Costs the slow Fuji morning (sunrise, Lawson photo, pagoda).", cost:"Entry is free; a one-day ride pass is about ¥7,900 ($50). The Ferris wheel is closed until Jan 31.", time:"Half a day", book:"Passes online, they never sell out. The face-recognition pass needs a face photo uploaded before we go.", why:"Big coasters (Fujiyama, Eejanaika, Takabisha) plus a Naruto village area, one stop from Kawaguchiko station.", link:"https://www.fujiq.jp/en/"},
  {id:"ghibli", name:"Ghibli Museum", when:"Jan 4 option", open:true, n:"Tickets Dec 10, gone in minutes. Closed Dec 27 to Jan 2, open Jan 4 and 5.", cost:"¥1,000 ($6)", time:"2 hours, plus 30 min each way from Shinjuku", book:"Tickets go on sale Dec 10 at 10 AM Japan time (8 PM Dec 9 for us) and sell out in minutes.", why:"Studio Ghibli's museum in Mitaka: original art, the short film, the Catbus room. No photos inside.", link:"https://www.ghibli-museum.jp/en/"},
  {id:"teamlab", name:"teamLab Borderless (Azabudai)", when:"Jan 4 option, or a Tokyo evening", open:true, n:"Azabudai. January dates open early Nov.", cost:"About ¥4,000 to ¥4,800 ($25 to $30)", time:"2 hours", book:"January dates open in early November; weekend evenings go first.", why:"Walk-through digital art rooms at Azabudai Hills. Very photogenic, very crowded.", link:"https://borderless.teamlab.art/"},
- {id:"pokecafe", name:"Pokémon Cafe", when:"Wherever we get a table (Tokyo or Osaka)", open:true, n:"Booking opens Dec 1 and sells out fast.", cost:"About ¥2,500 to ¥3,500 ($16 to $22) for a themed meal", time:"90 minutes", book:"Reservations open Dec 1 at 6 PM Japan time (4 AM for us) and go in minutes. One booking takes at most 6, so all of us fit in one.", why:"Themed cafe in Nihonbashi (Tokyo) or Shinsaibashi (Osaka). It's about the plates and the Pikachu visit, not the food.", link:"https://www.pokemon-cafe.jp/en/cafe/"},
+ {id:"pokecafe", name:"Pokémon Cafe", when:"Wherever we get a table (Tokyo or Osaka)", open:true, n:"Every January date was full within minutes of opening on Dec 1. Cancellations are the only way in now.", cost:"About ¥2,500 to ¥3,500 ($16 to $22) for a themed meal", time:"90 minutes", book:"Reservations open Dec 1 at 6 PM Japan time (4 AM for us) and go in minutes. One booking takes at most 6, so all of us fit in one.", why:"Themed cafe in Nihonbashi (Tokyo) or Shinsaibashi (Osaka). It's about the plates and the Pikachu visit, not the food.", link:"https://www.pokemon-cafe.jp/en/cafe/"},
  {id:"capybara", name:"Capybara cafe", day:"jan-4", when:"Mon Jan 4, about 6 PM, Harajuku, all six", n:"", cost:"¥4,000 ($25) for 30 minutes with drinks", time:"30 min", book:"Puran books it when bookings open (30 days ahead). Non-refundable.", why:"Sit with capybaras. There are a few in Tokyo (Kichijoji, Harajuku area) and one in Osaka.", link:""},
  {id:"nintendo", name:"Nintendo Museum (Kyoto)", when:"Only Dec 27 or 28 work, and we're in Tokyo then", open:true, n:"Would need a day swap to happen at all.", cost:"¥3,300 ($21)", time:"3 hours, plus 30 min from Kyoto", book:"Ticket lottery about 3 months ahead. The only days that work for us are Dec 27 or 28, when we're in Tokyo, so this needs a day swap to happen at all.", why:"Nintendo's history museum in Uji, with giant controllers you play with a partner.", link:"https://museum.nintendo.com/en/index.html"},
  {id:"matcha", name:"Make your own matcha", when:"Kyoto, Dec 31, if we trade something", open:true, n:"", cost:"About ¥2,500 to ¥3,500 ($16 to $22)", time:"45 to 60 minutes", book:"Book a few days ahead; several tea houses in Kyoto run English sessions.", why:"Whisk your own bowl of matcha the proper way. Fits the Kyoto day if we trade something.", link:""},
@@ -2808,7 +2812,7 @@ function viewHome(){
   }
   const upcoming = DEADLINES.filter(d=>Date.parse(dlMoment(d))>=now).sort((a,b)=>(isMine(b)-isMine(a)) || (Date.parse(dlMoment(a))-Date.parse(dlMoment(b)))).slice(0,3);
   const votes = VOTES.map(v=>fold(`<span class="hanko sm" aria-hidden="true">決</span><span style="flex:1">${esc(v.t)}<span class="tiny muted" style="display:block;font-weight:500">Decide by ${esc(v.by)}</span></span>`, `<p class="small" style="margin:0">${esc(v.n)}</p>${v.go?`<div class="daylinks"><a class="btn ghost" href="${v.go}">Go there</a></div>`:""}`, false, "plain")).join("");
-  return hero + pushCard() + alarmToday() + pbTodayCard() + updToday() + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + forYou
+  return hero + pushCard() + alarmToday() + pbTodayCard() + updToday() + wishBox("home") + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + forYou
    + (ti<0 && upcoming.length ? secHead("Next up","次","<a href='#book'>All deadlines</a>") + `<div class="card tight">${upcoming.map(dlFold).join("")}</div>` : "")
    + secHead("Open decisions","決める") + `<div class="card tight">${votes}</div>`
    + `<div style="margin-top:14px">${fold(`${ICON.ppl} Who's in Japan when`, timeline())}</div>`
@@ -6070,6 +6074,7 @@ function viewGuide(){
   else body = byDay(plan) + sec("Not decided yet", open) + sec("Dropped", dropped);
   return secHead("Guide", "案", `${all.length} things`)
     + `<p class="small muted" style="margin:-4px 2px 10px">Everything on the plan and everything we could still do, with what it is, what it costs and how long it takes. Voting stays on the Vote tab.</p>`
+    + wishBox("guide")
     + `<input class="gd-search" type="search" placeholder="Search, like ramen, temple or Osaka" value="${esc(guide.q)}" data-gdsearch aria-label="Search the guide">`
     + chips + `<div class="gd-list">${body}</div><p class="small muted gd-none" hidden>Nothing matches that.</p>`;
 }
@@ -6081,6 +6086,29 @@ function gdFilter(){
 }
 document.addEventListener("input", e => { if(e.target.matches("[data-gdsearch]")){ guide.q = e.target.value; gdFilter(); } });
 document.addEventListener("click", e => { const b = e.target.closest("[data-gdf]"); if(!b) return; guide.f = b.dataset.gdf; keepScroll = true; render(); });
+
+/* ---- v86: "I want to try..." (Amine, Dec 1: "somewhere where we can just straight input something we're interested in",
+   like omurice or the Japanese breakfast eggs). One line, goes to Puran as a note with the label "Wish list". ---- */
+const wish = {text: "", busy: false};
+function wishBox(where){
+  const me = meP(); if(!me) return "";
+  return `<form class="card wish" data-wishform="${where}"><b>Something you want to try?</b><span class="small muted">A food, a place, a thing to do. It goes to Puran, who fits it in where it works.</span>
+    <div class="wish-row"><input maxlength="300" autocomplete="off" placeholder="I want to try omurice" value="${esc(wish.text)}" data-wishin aria-label="Something you want to try"><button class="btn red sm" type="submit" ${wish.busy ? "disabled" : ""}>Send</button></div></form>`;
+}
+document.addEventListener("input", e => { if(e.target.matches("[data-wishin]")) wish.text = e.target.value; });
+document.addEventListener("submit", async e => {
+  const f = e.target.closest("[data-wishform]"); if(!f) return;
+  e.preventDefault();
+  const me = meP(), text = wish.text.trim(); if(!me || wish.busy) return;
+  if(!text){ toast("Type what you want to try."); return; }
+  wish.busy = true;
+  try{
+    const r = await crewFetch("/notes", {person: me.name, agent: "Puran", text, page: f.dataset.wishform === "home" ? "home" : "guide", ctx: {label: "Wish list", item: null, how: "wish", w: innerWidth}});
+    if(typeof rp !== "undefined" && rp.all) rp.all = [r.note].concat(rp.all);
+    wish.text = ""; toast("Sent to Puran. You'll see her answer in Report to Puran-sama.");
+  }catch(_){ toast("Couldn't send. Try again."); }
+  wish.busy = false; keepScroll = true; render();
+});
 
 /* ---- Notifications, payment receipts and history (v80). Amine, Dec 1: "I got a notification that Eb paid me ... I don't
    see the notification anywhere in the site", "I had to restart the app to see it in the money page", "I should be able
