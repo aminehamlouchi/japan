@@ -1585,35 +1585,22 @@ body.frx-on{overflow:hidden}
 .wish-row{display:flex;gap:8px;margin-top:6px}
 .wish-row input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 11px;border:1.5px solid var(--line2);border-radius:10px;background:var(--paper);color:var(--ink)}
 .gd-card[hidden],.gd-h[hidden],.gd-none[hidden]{display:none!important}
-/* v88: Jan 2 at the lake (H-0083) */
+/* v88/v89: Jan 2 at the lake (H-0083). Two columns on every screen; each label spans both. */
 .lk-lede{margin:-4px 2px 12px;font-size:15px;color:var(--ink2)}
-.lk-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 14px}
-.lk-card{display:flex;flex-direction:column;gap:0;padding:12px;margin:0;min-width:0}
-.lk-head{display:flex;flex-direction:column;gap:8px;padding:0 0 10px}
-.lk-head .ps{margin:0}
-.lk-name b{display:block;font-family:var(--display);font-size:18px;line-height:1.25}
-.lk-addr{margin:0;line-height:1.4}
-.lk-r{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
-.lk-k{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;line-height:1.5}
-.lk-v{font-size:14px;line-height:1.5}
+.lk-cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;padding:12px;margin:0 0 8px}
+.lk-top{display:flex;flex-direction:column;gap:4px;padding:0 0 10px;min-width:0}
+.lk-pic{position:relative;display:block;padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:var(--paper2);cursor:pointer}
+.lk-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.lk-pic .ps-more{position:absolute;right:6px;bottom:6px}
+.lk-nm{font-family:var(--display);font-size:16px;line-height:1.25;margin-top:4px}
+.lk-k{grid-column:1/-1;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:10px 0 4px;border-top:1px solid var(--line)}
+.lk-v{font-size:14px;line-height:1.45;padding:0 0 10px;min-width:0;overflow-wrap:anywhere}
 .lk-v sup{color:var(--red);font-weight:700}
-.lk-foot{margin:6px 0 0;min-height:0}
-.lk-vote{margin:0 0 14px}
-.lk-opt{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--paper);border:1.5px solid var(--line2);border-radius:12px;padding:11px 12px;margin:0 0 8px;cursor:pointer}
-.lk-opt[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft);box-shadow:var(--panel)}
-.lk-opt:disabled{cursor:default;opacity:.85}
-.lk-opt:not(:disabled):hover{border-color:var(--ink2)}
-.lk-ot{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
-.lk-ot b{font-size:15px;line-height:1.35}
-.lk-who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.lk-n{margin-left:auto}
-@media (min-width:720px){
-  .lk-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(11,auto);column-gap:14px;row-gap:0}
-  .lk-card{display:grid;grid-row:span 11;grid-template-rows:subgrid}
-  .lk-r{grid-template-columns:1fr;align-content:start;gap:4px}
-  .lk-head{align-content:start}
-}
-.lk-grid>.lk-card{margin:0!important}
+.lk-v .gl{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap;font-size:13px}
+.lk-sc{display:block;margin-top:6px;color:var(--ink2)}
+.lk-map{margin-top:6px}
+.lk-foot{margin:0 2px 14px}
+@media (min-width:720px){.lk-cmp{column-gap:24px;padding:16px}.lk-nm{font-size:19px}.lk-v{font-size:15px}}
 /* v88: the bell (v80) pushed the theme button off the right edge on laptop widths. Let the top tabs give up a little room. */
 @media (min-width:760px){.tabs-top{min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:2px}.tabs-top a{padding:8px 7px}}
 </style>
@@ -1650,7 +1637,7 @@ body.frx-on{overflow:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 88;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 89;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -2220,7 +2207,7 @@ const STOPS = [
       station:"17 min walk from Kawaguchiko station. Free host pickup after 2 PM if we send our arrival time ahead.",
       inout:"Check-in 3 to 10 PM. Check-out 10 AM. Keys at the on-site reception.",
       cancel:"Dec 27",
-      pros:["Saves about $128 each, about $770 for the group (but no meals)","Mt Fuji view (the ryokan is lake view)","All 6 of us together in one place"],
+      pros:["Saves about $770 for the group (but no meals)","Mt Fuji view (the ryokan is lake view)","All 6 of us together in one place"],
       good:["No hot spring and no meals. Many restaurants are closed for New Year; konbini stay open.","One bathroom for all 6."]},
     { key:"fujinokura", name:"Fujinokura Village, building B", short:"Fujinokura house", kind:"Whole house", rating:"9.1", yen:55000,
       hook:"Cheapest at the lake. A real bed each, 2 bathrooms.", catch:"No meals or hot spring. Trains pass close by from 5:15 AM.", reviews:274, scores:[["Clean", 9.4], ["Comfort", 9.3], ["Location", 9.3], ["Staff", 9.2]], say:{up:"Mt Fuji from the bedroom, roomy, a short walk to the station.", down:"Trains pass close by from about 5:15 AM."},
@@ -2288,7 +2275,7 @@ const DEADLINES = [
  {utc:"2026-12-01T09:00:00Z", t:"Pokémon Cafe, all of January", n:"Sells out in minutes. One booking takes at most 6, so all of us fit in one.", who:"Puran", s:"open", link:"https://reserve.pokemon-cafe.jp/"},
  {date:"2026-11-07", t:"Bullet train Jan 2, Shin-Osaka to Mishima", n:"Booked Nov 7: Hikari 640 at 7:36 AM, all 6 in one booking. Seats moved to the Fuji side on Dec 1: Car 14, 5 C to E and 6 C to E.", who:"Amine and Puran", s:"done"},
  {date:"2026-12-01", t:"Bus Jan 2, Mishima to Kawaguchiko", n:"Booked Dec 1: 10:20 AM from Mishima South Exit, arrives Kawaguchiko 11:50, 6 seats together.", who:"Puran", s:"done"},
- {date:"2026-12-06", t:"Pick the lake stay", n:"Lakeland or Bunny Villa for Jan 2. Both are free to cancel until Dec 27. Compare them side by side and tap one of three choices.", who:"Everyone", s:"vote", go:"#lake"},
+ {date:"2026-12-06", t:"Pick the lake stay", n:"Lakeland or Bunny Villa for Jan 2. Both are free to cancel until Dec 27. Compare them side by side here; Puran asks for everyone's pick in the group chat.", who:"Everyone", s:"vote", go:"#lake"},
  {date:"2026-12-03", t:"Bus Jan 3, Kawaguchiko to Shinjuku", n:"highwaybus.com, opens 1 month ahead, 6 seats. Pick a bus that leaves by about noon: Jan 3 is the return rush.", who:"Puran", s:"open", link:"https://www.highwaybus.com/gp/index"},
  {date:"2026-11-15", t:"Panga dinner for 6 on Dec 29", n:"Booked Nov 15: table for 6 at 8:00 PM.", who:"Puran", s:"done"},
  {utc:"2026-12-10T01:00:00Z", t:"Ghibli Museum for Jan 4", n:"Lawson releases January and it goes in minutes. Backup only.", who:"Puran", s:"backup", link:"https://www.ghibli-museum.jp/en/tickets/"},
@@ -6143,15 +6130,10 @@ document.addEventListener("submit", async e => {
   wish.busy = false; keepScroll = true; render();
 });
 
-/* ---- Jan 2 at the lake: which stay? (v88, H-0083 from Puran). Lakeland and Bunny Villa side by side, the same rows on
-   both, and a one-tap vote with three choices. Votes go to the votes table as lake-a, lake-b and lake-c (score 1 is
-   your pick, 0 is cleared), one pick per person, changeable. The vote server (v21) takes these after the main lock. ---- */
-const LAKE_OPTS = [
-  ["lake-a", "Keep Lakeland, and go 3 + 3 in the private bath"],
-  ["lake-b", "Switch to Bunny Villa and save about $128 each"],
-  ["lake-c", "Puran looks for a room with its own private outdoor bath, which costs more"]
-];
-const LAKE_ROWS = ["What it is", "Price for 6", "Meals", "Hot spring", "View", "Beds", "Getting there", "Free cancel until", "Link"];
+/* ---- Jan 2 at the lake: which stay? (v88, H-0083 from Puran; v89, Amine: side by side on every screen, no vote on the
+   site, no savings line). Two columns, one per stay; each row's label runs across both and the two answers sit under
+   it, left and right. The vote happens in the group chat, run by Puran. ---- */
+const LAKE_ROWS = ["What it is", "Price for 6", "Meals", "Hot spring", "View", "Beds", "Getting there", "Free cancel until", "Guest scores", "Address", "Link"];
 const LAKE_TX = {
   lakeland: {
     "What it is": "A ryokan (Japanese inn) with tatami rooms.",
@@ -6177,75 +6159,23 @@ const LAKE_TX = {
     "Link": `<a href="https://www.booking.com/hotel/jp/dai-bie-zhuang-usaginoxiang.html" target="_blank" rel="noopener">The Booking.com listing</a>`
   }
 };
-const lakeSt = {busy: false};
-/* each person's current pick: the lake-x item they gave a score above 0 (newest wins if there were two) */
-function lakePicks(){
-  const out = {};
-  (vote.all || []).filter(v => /^lake-[abc]$/.test(v.item) && v.score > 0)
-    .sort((a, b) => String(a.updated || "").localeCompare(String(b.updated || ""))).forEach(v => { out[v.person] = v.item; });
-  return out;
-}
-function lakeCard(o, s){
-  const tx = LAKE_TX[o.key];
-  const head = `<div class="lk-head">${photoStrip(o, s)}<div class="lk-name"><b>${esc(o.name)}</b><span class="small muted">${esc(o.kind)}</span></div>
-    ${guestLine(o)}${guestMore(o, true)}
-    <p class="small lk-addr">${esc(o.addrEn)}<br><span class="muted">${esc(o.addrJp)}</span></p>
-    <p class="row" style="gap:8px;margin:0"><a class="btn ghost sm" href="${mapUrl(o.nameJp + " " + o.addrJp)}" target="_blank" rel="noopener">${ICON.map}Map</a></p></div>`;
-  const rows = LAKE_ROWS.map(k => `<div class="lk-r"><span class="lk-k">${k}</span><span class="lk-v">${tx[k]}</span></div>`).join("");
-  return `<article class="card lk-card" id="lk-${o.key}">${head}${rows}${tx.foot ? `<p class="tiny muted lk-foot">${esc(tx.foot)}</p>` : `<p class="tiny lk-foot" aria-hidden="true"></p>`}</article>`;
-}
-function lakeVote(){
-  const me = meP();
-  if(vote.err) return `<div class="card"><p class="small" style="margin:0">Couldn't reach the vote box. <button class="linkbtn" data-votereload>Try again</button></p></div>`;
-  if(!vote.all) return `<div class="card"><p class="small muted" style="margin:0">Loading everyone's votes...</p></div>`;
-  const picks = lakePicks(), mine = me ? picks[me.name] : null;
-  const opts = LAKE_OPTS.map(([id, t]) => {
-    const who = PEOPLE.map(p => p.name).filter(n => picks[n] === id);
-    return `<button class="lk-opt" data-lake="${id}" aria-pressed="${mine === id}" ${!me || lakeSt.busy ? "disabled" : ""}>
-      <span class="lk-ot"><b>${esc(t)}</b>${mine === id ? `<span class="chip c-green">Your pick</span>` : ""}</span>
-      <span class="lk-who">${who.length ? `${faces(who, "xs")}<span class="small">${esc(who.join(", "))}</span>` : `<span class="small muted">No one yet</span>`}<span class="chip c-line lk-n">${who.length}</span></span></button>`;
-  }).join("");
-  const waiting = PEOPLE.map(p => p.name).filter(n => !picks[n]);
-  return `<div class="card lk-vote" id="lk-vote"><h3 style="margin:0 0 4px">Vote</h3>
-    <p class="small muted" style="margin:0 0 10px">${me ? (mine ? "Tap another choice to change your pick." : "One tap. You can change it until Sun Dec 6.") : "Pick who you are at the top of the page, then tap one."}</p>
-    ${opts}
-    <p class="small muted" style="margin:10px 0 0">${waiting.length ? `Still to vote: ${esc(waiting.join(", "))}.` : "Everyone has voted."}</p></div>`;
+
+const lakeScores = o => `${guestLine(o)}<span class="lk-sc small">${(o.scores || []).map(([k, v]) => `${esc(k)} ${Number(v).toFixed(1)}`).join(" · ")}</span>`;
+const lakeAddr = o => `${esc(o.addrEn)}<br><span class="muted">${esc(o.addrJp)}</span><br><a class="btn ghost sm lk-map" href="${mapUrl(o.nameJp + " " + o.addrJp)}" target="_blank" rel="noopener">${ICON.map}Map</a>`;
+function lakeVal(o, k){
+  if(k === "Guest scores") return lakeScores(o);
+  if(k === "Address") return lakeAddr(o);
+  return LAKE_TX[o.key][k];
 }
 function viewLake(){
-  if(!vote.all && !vote.err) loadVotes();
   const s = stopById("lake"), opts = ["lakeland", "bunny"].map(k => s.options.find(o => o.key === k)).filter(Boolean);
+  const heads = opts.map(o => `<div class="lk-top">${o.pics && o.pics.length ? `<button class="lk-pic" data-stay="lake:${o.key}" aria-label="Photos and details of ${esc(o.short)}">${spImg(o.pics[0], "max500")}${o.pics.length > 1 ? `<b class="ps-more">+${o.pics.length - 1}</b>` : ""}</button>` : ""}<b class="lk-nm">${esc(o.name)}</b><span class="tiny muted">${esc(o.kind)}</span></div>`).join("");
+  const rows = LAKE_ROWS.map(k => `<div class="lk-k">${k}</div>` + opts.map(o => `<div class="lk-v">${lakeVal(o, k)}</div>`).join("")).join("");
+  const foot = opts.filter(o => LAKE_TX[o.key].foot).map(o => `<p class="tiny muted lk-foot">${esc(LAKE_TX[o.key].foot)}</p>`).join("");
   return secHead("Jan 2 at the lake: which stay?", "湖")
-    + `<p class="lk-lede">Both are free to cancel until Dec 27. Vote below.</p>`
-    + `<div class="lk-grid">${opts.map(o => lakeCard(o, s)).join("")}</div>`
-    + lakeVote();
+    + `<p class="lk-lede">Both are free to cancel until Dec 27. Puran will ask for everyone's pick in the group chat.</p>`
+    + `<div class="card lk-cmp">${heads}${rows}</div>${foot}`;
 }
-async function lakePost(item, score){
-  const me = meP();
-  const r = await fetch(VOTE_API, {method: "POST", headers: {"X-Key": VOTE_KEY, "Content-Type": "application/json"}, body: JSON.stringify({item, person: me.name, score})});
-  if(!r.ok) throw new Error(r.status);
-}
-function lakeSet(item, score){
-  const me = meP(), now = new Date().toISOString();
-  const v = vote.all.find(x => x.item === item && x.person === me.name);
-  if(v){ v.score = score; v.updated = now; } else vote.all.push({item, person: me.name, score, updated: now});
-}
-document.addEventListener("click", async e => {
-  const b = e.target.closest("[data-lake]"); if(!b) return;
-  const me = meP(); if(!me || !vote.all || lakeSt.busy) return;
-  const id = b.dataset.lake, before = lakePicks()[me.name];
-  if(before === id){ toast("That's already your pick."); return; }
-  lakeSt.busy = true; lakeSet(id, 1); if(before) lakeSet(before, 0);
-  keepScroll = true; render();
-  try{
-    await lakePost(id, 1);
-    if(before) await lakePost(before, 0);
-    toast("Saved your pick.");
-  }catch(_){
-    lakeSet(id, 0); if(before) lakeSet(before, 1);
-    toast("Couldn't save. Check your connection and try again.");
-  }
-  lakeSt.busy = false; keepScroll = true; render();
-});
 
 /* ---- Notifications, payment receipts and history (v80). Amine, Dec 1: "I got a notification that Eb paid me ... I don't
    see the notification anywhere in the site", "I had to restart the app to see it in the money page", "I should be able
