@@ -1584,6 +1584,7 @@ body.frx-on{overflow:hidden}
 .wish{display:flex;flex-direction:column;gap:4px;margin:10px 0}
 .wish-row{display:flex;gap:8px;margin-top:6px}
 .wish-row input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 11px;border:1.5px solid var(--line2);border-radius:10px;background:var(--paper);color:var(--ink)}
+.gd-card[hidden],.gd-h[hidden],.gd-none[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -1618,7 +1619,7 @@ body.frx-on{overflow:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 86;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 87;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -6046,7 +6047,7 @@ function gdCard(it){
   const facts = [it.cost, it.time].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("");
   const more = [it.n ? `<p class="small" style="margin:0 0 6px">${esc(it.n)}</p>` : "", it.book ? `<p class="small" style="margin:0 0 6px"><b>Booking:</b> ${esc(it.book)}</p>` : "",
     `<p class="row" style="gap:8px;margin:4px 0 0">${di >= 0 ? `<a class="btn ghost sm" href="#day/${DAYS[di].id}">See the day</a>` : ""}${it.link ? `<a class="btn ghost sm" href="${esc(it.link)}" target="_blank" rel="noopener">Website</a>` : ""}</p>`].join("");
-  const q = (it.name + " " + (it.why || "") + " " + (it.when || "") + " " + (di >= 0 ? DAYS[di].short + " " + DAYS[di].city : "")).toLowerCase();
+  const q = (it.name + " " + (it.why || "") + " " + (it.n || "") + " " + (it.book || "") + " " + (it.when || "") + " " + (di >= 0 ? DAYS[di].short + " " + DAYS[di].city : "")).toLowerCase();
   return `<article class="gd-card" id="g-${it.id}" data-gdq="${esc(q)}">${pic(it.id, "gd-img", "guide")}<div class="gd-body">
     <b class="gd-name">${esc(it.name)}</b><span class="tiny muted">${when}</span>
     ${it.why ? `<p class="gd-why">${esc(it.why)}</p>` : ""}${updLine(it.id)}
