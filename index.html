@@ -1630,6 +1630,21 @@ body.frx-on{overflow:hidden}
 a.lk-pic{display:block}
 .lk-words{margin:0 2px 12px;padding:9px 12px;border-radius:12px;background:var(--paper2);border:1px solid var(--line2);font-size:13.5px;line-height:1.45}
 @media (max-width:719px){.lk-cmp[style*="--lk-n:3"] .lk-v{font-size:12.5px;line-height:1.4}.lk-cmp[style*="--lk-n:3"] .lk-nm{font-size:14px}.lk-cmp[style*="--lk-n:3"] .lk-v .btn{padding:4px 8px;font-size:12px}}
+/* v98: the agents' picture viewer (hold a face) */
+[data-agpic]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.agp-hint{margin:6px 2px 0}
+.agp-ov{position:fixed;inset:0;z-index:1490;display:none;align-items:center;justify-content:center;background:rgba(10,10,12,.6);padding:16px}
+.agp-ov.open{display:flex}
+.agp-card{width:100%;max-width:400px;max-height:min(86vh,86dvh);overflow-y:auto;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:18px;padding:12px 14px 14px;box-shadow:var(--panel)}
+.agp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.agp-big{display:grid;place-items:center;height:min(300px,38vh);background:#fbf6ec;border-radius:14px;padding:10px}
+.agp-big img{max-width:100%;max-height:100%;object-fit:contain;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.agp-strip{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 6px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.agp-t{flex:none;width:62px;height:62px;padding:3px;border-radius:12px;border:2px solid transparent;background:#fbf6ec;cursor:pointer;scroll-snap-align:start}
+.agp-t[aria-pressed="true"]{border-color:var(--red)}
+.agp-t img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.agp-other{display:flex;gap:8px;margin-top:8px}
+.agp-other .btn{display:inline-flex;align-items:center;gap:6px}
 </style>
 </head>
 <body>
@@ -1664,7 +1679,7 @@ a.lk-pic{display:block}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 97;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 98;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -4407,18 +4422,69 @@ function focusCtx(kind, id, again){
 
 /* ---- notes to the agents ---- */
 /* v83 (H-0081): Puran's drawn look. A small round face where Puran is named, and at most one small pose on a screen. */
-const puranFace = (cls = "pu-face") => `<img class="${cls}" src="img/puran/face.webp" alt="" width="20" height="20" loading="lazy" decoding="async">`;
+const puranFace = (cls = "pu-face") => `<img class="${cls}" data-agpic="Puran" draggable="false" src="img/puran/face.webp" alt="" width="20" height="20" loading="lazy" decoding="async">`;
 const puranPose = n => `<img class="pu-pose" src="img/puran/${n}.webp" alt="" width="180" height="240" loading="lazy" decoding="async">`;
 /* v93 (H-0088): Chekku has a drawn look too. Each agent with a look: its folder and which pose fits each moment in the
    notes card. Chekku's poses have no background, so they sit on a light card (.ck-pose) in both themes. */
 const AGENT_LOOK = {
-  Puran: {dir: "puran", cls: "", pose: {sent: "done", loading: "searching", empty: "reading", err: "confused"}},
-  Chekku: {dir: "chekku", cls: " ck-pose", pose: {sent: "thumbs-up", loading: "thinking", empty: "sleepy", err: "confused"}}
+  Puran: {dir: "puran", cls: "", pose: {sent: "done", loading: "searching", empty: "reading", err: "confused"},
+    pics: "pose-wave pose-done pose-cheering pose-thumbsup pose-bow pose-bell pose-coffee pose-laptop pose-reading pose-searching pose-thinking pose-proclaiming pose-laughing pose-confused pose-shocked pose-facepalm pose-moping pose-warning pose-sleeping face-happy face-laughing face-love face-wink face-thumbs-up face-smug face-thinking face-confused face-sleepy face-sad face-angry"},
+  Chekku: {dir: "chekku", cls: " ck-pose", pose: {sent: "thumbs-up", loading: "thinking", empty: "sleepy", err: "confused"},
+    pics: "pose-waving pose-thumbs-up pose-cheering pose-wink pose-dancing pose-flexing pose-proclaiming pose-dramatic pose-love pose-smug pose-laughing pose-thinking pose-praying pose-confused pose-shocked pose-facepalm pose-moping pose-angry pose-sleepy face-happy face-laughing face-love face-wink face-thumbs-up face-smug face-thinking face-confused face-shocked face-sleepy face-sad face-angry"}
 };
-const agentFace = (id, cls = "pu-face") => AGENT_LOOK[id] ? `<img class="${cls}" src="img/${AGENT_LOOK[id].dir}/face.webp" alt="" width="20" height="20" loading="lazy" decoding="async">` : "";
+const agentFace = (id, cls = "pu-face") => AGENT_LOOK[id] ? `<img class="${cls}" data-agpic="${id}" draggable="false" src="img/${AGENT_LOOK[id].dir}/face.webp" alt="" width="20" height="20" loading="lazy" decoding="async">` : "";
 const agentPose = (id, moment) => { const L = AGENT_LOOK[id] || AGENT_LOOK.Puran; return `<img class="pu-pose${L.cls}" src="img/${L.dir}/${L.pose[moment]}.webp" alt="" width="180" height="240" loading="lazy" decoding="async">`; };
 /* a byline: the agent's face before the name when the author is Puran or Chekku */
 const puranBy = name => { const n = String(name || ""), id = /^puran/i.test(n) ? "Puran" : /^chekku/i.test(n) ? "Chekku" : null; return id ? `${agentFace(id)}${esc(n)}` : esc(n); };
+/* ---- v98: the agents' pictures (Amine, Dec 3: "let them have a way to see the agents pics, maybe if they hold down on
+   them in the report popup"). Hold any agent's face, anywhere on the site, and a small viewer opens with all of that
+   agent's pictures: one bigger picture and a strip to pick from. A plain tap also opens it when the face isn't part of
+   a button or a link. The pictures load only when the viewer opens. ---- */
+const agp = {id: null, i: 0};
+const agpList = id => AGENT_LOOK[id] ? AGENT_LOOK[id].pics.split(" ") : [];
+const agpSrc = (id, n) => `img/${AGENT_LOOK[id].dir}/g/${n}.webp`;
+function agpRender(){
+  const ov = document.getElementById("agpOv"); if(!ov || !agp.id) return;
+  const a = rpAgent(agp.id), list = agpList(agp.id), cur = list[agp.i] || list[0];
+  const others = Object.keys(AGENT_LOOK).filter(k => k !== agp.id);
+  ov.innerHTML = `<div class="agp-card" role="dialog" aria-modal="true" aria-label="Pictures of ${esc(a.name)}">
+    <div class="agp-head"><div><b>${esc(a.name)}</b><span class="small muted"> · ${esc(a.does)}</span></div><button class="rp-close" data-agpclose aria-label="Close">×</button></div>
+    <div class="agp-big"><img src="${agpSrc(agp.id, cur)}" alt="${esc(a.name)}, ${esc(cur.replace(/^(pose|face)-/, "").replace("-", " "))}" draggable="false"></div>
+    <div class="agp-strip" role="group" aria-label="Pick a picture">${list.map((n, i) => `<button class="agp-t" data-agpi="${i}" aria-pressed="${i === agp.i}" aria-label="${esc(n.replace(/^(pose|face)-/, "").replace("-", " "))}"><img src="${agpSrc(agp.id, n)}" alt="" loading="lazy" decoding="async" draggable="false"></button>`).join("")}</div>
+    ${others.length ? `<div class="agp-other">${others.map(k => `<button class="btn ghost sm" data-agpgo="${k}">${agentFace(k, "pu-face").replace(' data-agpic="' + k + '"', "")}See ${esc(rpAgent(k).name)}</button>`).join("")}</div>` : ""}</div>`;
+}
+function agpOpen(id){
+  if(!AGENT_LOOK[id]) return;
+  agp.id = id; agp.i = 0;
+  const ov = ensureOv("agpOv", "agp-ov"); agpRender(); ov.classList.add("open");
+}
+function agpClose(){ const ov = document.getElementById("agpOv"); if(ov){ ov.classList.remove("open"); ov.innerHTML = ""; } agp.id = null; }
+(function(){
+  let timer = null, sx = 0, sy = 0, heldAt = 0;
+  const stop = () => { if(timer){ clearTimeout(timer); timer = null; } };
+  document.addEventListener("pointerdown", e => {
+    const f = e.target.closest && e.target.closest("[data-agpic]"); if(!f) return;
+    sx = e.clientX; sy = e.clientY; stop();
+    timer = setTimeout(() => { timer = null; heldAt = Date.now(); agpOpen(f.dataset.agpic); }, 450);
+  }, true);
+  document.addEventListener("pointermove", e => { if(timer && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) stop(); }, true);
+  ["pointerup", "pointercancel", "scroll"].forEach(t => document.addEventListener(t, stop, true));
+  document.addEventListener("contextmenu", e => { if(e.target.closest && e.target.closest("[data-agpic], .agp-card img")) e.preventDefault(); });
+  /* the tap that ends a hold must not also press the button under the finger */
+  document.addEventListener("click", e => {
+    if(Date.now() - heldAt < 800){ heldAt = 0; if(!e.target.closest(".agp-card")){ e.preventDefault(); e.stopPropagation(); } return; }
+    const f = e.target.closest && e.target.closest("[data-agpic]");
+    if(f && !f.closest("button, a, summary, label")){ agpOpen(f.dataset.agpic); }
+  }, true);
+  document.addEventListener("click", e => {
+    const ov = document.getElementById("agpOv"); if(!ov || !ov.classList.contains("open")) return;
+    if(e.target === ov || e.target.closest("[data-agpclose]")){ agpClose(); return; }
+    const t = e.target.closest("[data-agpi]"); if(t){ agp.i = +t.dataset.agpi; const big = ov.querySelector(".agp-big img"), list = agpList(agp.id);
+      if(big){ big.src = agpSrc(agp.id, list[agp.i]); } ov.querySelectorAll(".agp-t").forEach((b, i) => b.setAttribute("aria-pressed", i === agp.i)); return; }
+    const g = e.target.closest("[data-agpgo]"); if(g){ agp.id = g.dataset.agpgo; agp.i = 0; agpRender(); }
+  });
+  document.addEventListener("keydown", e => { if(e.key === "Escape"){ const ov = document.getElementById("agpOv"); if(ov && ov.classList.contains("open")){ e.stopPropagation(); agpClose(); } } }, true);
+})();
 const RP_AGENTS = [
   {id:"Puran", k:"計", name:"Puran-sama", does:"The plan, food, tickets", eg:"Can we swap this for something else? The time here looks wrong. Add ramen near the hotel."},
   {id:"Chekku", k:"宿", name:"Chekku-chan", does:"Where we sleep", eg:"I'd rather have my own room here. Is there laundry? How far is the station?"},
@@ -4514,6 +4580,7 @@ function rpRender(){
   const ov = document.getElementById("rpOv"); if(!ov) return; const me = meP(); const a = rpAgent(rp.agent); const c = rp.ctx;
   const about = c ? `<div class="rp-about"><span class="muted">About:</span> <b>${esc(c.label)}</b>${c.item && rp.useItem ? ` › ${esc(c.item.label)} <button class="rp-x" data-rpnoitem aria-label="Not about this item">×</button>` : ""}</div>` : "";
   const form = me ? `${aiOn() ? `<button class="rp-ai" data-aiopen><span class="ai-av sm" aria-hidden="true">AI</span><span><b>Just a question?</b> Ask Amine AI and get an answer now.</span><span aria-hidden="true">›</span></button>` : ""}<div class="rp-to" role="group" aria-label="Send to">${RP_AGENTS.map(x=>`<button data-rpagent="${x.id}" aria-pressed="${x.id===rp.agent}">${AGENT_LOOK[x.id] ? `<span class="rp-agface" aria-hidden="true">${agentFace(x.id, "rp-face")}</span>` : `<span class="hanko sm ${x.id===rp.agent?'':'ind'}" aria-hidden="true">${x.k}</span>`}<span><b>${esc(x.name)}</b><small>${esc(x.does)}</small></span></button>`).join("")}</div>
+      <p class="tiny muted agp-hint">Hold Puran's or Chekku's picture to see more of them.</p>
       ${about}
       <textarea id="rpText" maxlength="600" rows="3" placeholder="${esc(a.eg)}" aria-label="Your note to ${esc(a.name)}">${esc(rp.draft)}</textarea>
       <div class="row" style="justify-content:space-between;margin-top:8px"><span class="tiny muted" style="flex:1;min-width:150px">Everyone on the trip can see notes. No passwords, card or passport details.</span><button class="btn red" id="rpSend" ${rp.sending?"disabled":""}>${rp.sending?"Sending…":`Send to ${esc(a.name)}`}</button></div>`
