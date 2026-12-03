@@ -1587,7 +1587,7 @@ body.frx-on{overflow:hidden}
 .gd-card[hidden],.gd-h[hidden],.gd-none[hidden]{display:none!important}
 /* v88/v89: Jan 2 at the lake (H-0083). Two columns on every screen; each label spans both. */
 .lk-lede{margin:-4px 2px 12px;font-size:15px;color:var(--ink2)}
-.lk-cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;padding:12px;margin:0 0 8px}
+.lk-cmp{display:grid;grid-template-columns:repeat(var(--lk-n,2),minmax(0,1fr));column-gap:10px;padding:12px 10px;margin:0 0 8px}
 .lk-top{display:flex;flex-direction:column;gap:4px;padding:0 0 10px;min-width:0}
 .lk-pic{position:relative;display:block;padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:var(--paper2);cursor:pointer}
 .lk-pic img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1624,6 +1624,12 @@ body.frx-on{overflow:hidden}
 .th-box textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14.5px;border:1.5px solid var(--line2);border-radius:10px;padding:8px 10px;background:var(--card);color:var(--ink);resize:vertical}
 .th-box-row{display:flex;gap:12px;align-items:center;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}
 .th-box-row .tiny{flex:1;min-width:140px}
+/* v96 (H-0092): three stays side by side, labeled A, B, C, plus the ryokan and onsen words */
+.lk-top{position:relative}
+.lk-abc{position:absolute;top:6px;left:6px;z-index:1;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:14px;line-height:26px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+a.lk-pic{display:block}
+.lk-words{margin:0 2px 12px;padding:9px 12px;border-radius:12px;background:var(--paper2);border:1px solid var(--line2);font-size:13.5px;line-height:1.45}
+@media (max-width:719px){.lk-cmp[style*="--lk-n:3"] .lk-v{font-size:12.5px;line-height:1.4}.lk-cmp[style*="--lk-n:3"] .lk-nm{font-size:14px}.lk-cmp[style*="--lk-n:3"] .lk-v .btn{padding:4px 8px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -1658,7 +1664,7 @@ body.frx-on{overflow:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 95;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 96;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -1695,7 +1701,7 @@ const P = {
  apa:[34.6650,135.5068,"APA Namba hotel (Osaka option)","stay"], kishi:[34.6357,135.4962,"Kishinosato house (Osaka option)","stay"],
  lakeland:[35.5115,138.7495,"Lakeland ryokan (lake option)","stay"], bunny:[35.4985,138.7605,"Bunny Villa (lake option)","stay"], fujinokura:[35.4972,138.7640,"Fujinokura house (lake option)","stay"],
  tamachi:[35.6444,139.7480,"Villa Fontaine Tamachi","stay"],
- shibuya:[35.6595,139.7005,"Shibuya crossing","sight"], gyoen:[35.6852,139.7100,"Shinjuku Gyoen garden","park"], harajuku:[35.6716,139.7031,"Harajuku, Takeshita St","shop"],
+ shibuya:[35.6595,139.7005,"Shibuya crossing","sight"], gyoen:[35.6852,139.7100,"Shinjuku Gyoen garden","park"], domecity:[35.7056,139.7536,"Tokyo Dome City Attractions (Suidobashi, Korakuen, Kasuga stations)","fun"], harajuku:[35.6716,139.7031,"Harajuku, Takeshita St","shop"],
  nakano:[35.7092,139.6656,"Nakano Broadway","shop"], shinjuku:[35.6938,139.7034,"Shinjuku at night","sight"], akiba:[35.6984,139.7731,"Akihabara","shop"], reze:[35.69775,139.75738,"Reze phone booth, Jinbocho","fun"],
  sky:[35.6584,139.7022,"Shibuya Sky","view"], jojo:[35.6618,139.6987,"JoJo World Shibuya (PARCO)","fun"], camii:[35.6680,139.6747,"Tokyo Camii mosque","mosque"],
  asakusa:[35.7148,139.7967,"Asakusa, Senso-ji","temple"], panga:[35.704854,139.781011,"Panga halal wagyu","food"],
@@ -1926,12 +1932,12 @@ const DAYS = [
    ],
    food:["Dinner after the karts: Shinjuku-tei Shibuya (halal ramen) or Gyumon in Shibuya.","Breakfast at the lake: konbini fish or kombu onigiri if the stay has no breakfast."],
  },
- { id:"jan-4", pic:"capybara", city:"Tokyo", cc:"tok", kan:"東京", short:"Wanko soba, capybaras", title:"Free morning, wanko soba, capybaras", stay:"tokyo2", people:6,
-   pray:"Pray at the hotel before heading out; the rest depends on the plan we pick.",
-   travel:"Harajuku is on the Yamanote line from Tamachi, the same loop as everything else today.",
-   pins:["harajuku"],
+ { id:"jan-4", pic:"capybara", city:"Tokyo", cc:"tok", kan:"東京", short:"Rides, wanko soba, capybaras", title:"Tokyo Dome City, wanko soba, capybaras", stay:"tokyo2", people:6,
+   pray:"Pray at the hotel before heading out.",
+   travel:"Suidobashi is on the JR Chuo-Sobu line, about 15 min to Shinjuku for the wanko soba. Harajuku is on the Yamanote line, the same loop as the hotel.",
+   pins:["domecity","harajuku"],
    items:[
-    {t:"Morning to 2 PM", k:"jan4", b:"Free time in Tokyo, the plan is being picked", n:"PokéPark didn't work out (we weren't picked in the draw). The morning is being picked from Ghibli Museum, teamLab Borderless, geocaching and Akihabara round two. Answers by Sun Dec 6, and the Vote tab has a card for each. Keep midday light: wanko soba is a late lunch.", go:"#vote/plan", goLabel:"Vote on the options"},
+    {t:"Morning to 2 PM", k:"jan4", b:"Tokyo Dome City Attractions (Suidobashi)", n:"Amusement park in central Tokyo: the Thunder Dolphin coaster plus about 15 other rides. Opens 10 or 11 AM (January hours aren't posted yet). Leave by about 2:15 PM: Suidobashi to Shinjuku is about 15 min on the JR Chuo-Sobu line, then a short walk to Kabukicho for wanko soba at 3. All-day pass ¥4,900 to ¥5,800 depending on the day, or 5 rides for ¥3,900. Nothing to book: buy at the counter by Gate 21 or LaQua, or at the machines. Everyone pays for themselves.", map:"Tokyo Dome City Attractions", key:true},
     {t:"3:00 PM", k:"wanko-soba", b:"Wanko soba challenge (Kuru Kuru Wanko, Shinjuku)", n:"All-you-can-eat bite-size soba for 40 minutes off a conveyor belt; stack your bowls to count your score. Standing counter, one soft drink or topping included. Booked for all six. Be there by 2:50 PM; Amine shows the booking on his phone. We can eat it: no alcohol in the broth, fish-based broth. J Gold Bldg 5F, 1-22-9 Kabukicho, 4 min from JR Shinjuku east exit.", map:"Kuru Kuru Wanko Kabukicho", key:true},
     {t:"About 5 PM", b:"Capybara cafe, all six", pic:"capybara", n:"Moved here from Dec 28 so all six can come. 30 minutes with capybaras, all-you-can-drink, ¥4,000 each, no refunds. Amine books when bookings open on Fri Dec 4 at 10 AM ET.", map:"Capybara Cafe moffu Harajuku", key:true},
     {t:"About 8 PM", b:"Last dinner together", n:"We pick the place on the Vote tab. Ginza Kagari is off: its bowls are chicken broth with pork and chicken chashu. The place has to take a booking and stay open late."},
@@ -2289,17 +2295,17 @@ const DEADLINES = [
  {date:"2026-11-10", t:"teamLab Planets for Jan 5, 8 AM", n:"Bought Nov 10: 6 tickets, entry 8:00 to 8:30 AM.", who:"Puran", s:"done"},
  {date:"2026-11-10", t:"Email Kobe Mosque about Jan 1", n:"Answered Nov 10: open for Jumu'ah on Jan 1. Adhan 12:30, khutbah about 12:45, prayer 1:10 PM.", who:"Puran", s:"done"},
  {date:"2026-12-21", t:"Call the Jan 1 restaurants", n:"New Year hours for the Kobe lunch places and IDATEN BETTEI at the lake.", who:"Puran", s:"open", label:"Week of Dec 21", approx:true},
- {date:"2026-11-10", t:"teamLab Borderless for Jan 4", n:"January should show up in early November. Backup only.", who:"Puran", s:"backup", link:"https://borderless-azabudai.ticket.teamlab.art/", label:"Early Nov", approx:true},
+ {date:"2026-11-10", t:"teamLab Borderless for Jan 4", n:"Dropped Dec 3: the Jan 4 morning is Tokyo Dome City now.", who:"Puran", s:"dropped", link:"https://borderless-azabudai.ticket.teamlab.art/", label:"Early Nov", approx:true},
  {date:"2026-11-07", t:"Smart EX account", n:"Done Nov 7: Amine's account booked both trains, so nobody else needs one.", who:"Amine", s:"done"},
  {date:"2026-11-07", t:"Bullet train Dec 30, Shinagawa to Shin-Osaka", n:"Booked Nov 7: Nozomi 335 at 8:49 AM, all 6 in one booking. Seats moved to the Fuji side on Nov 29: Car 2, 13 C to E and 14 C to E.", who:"Amine and Puran", s:"done"},
  {utc:"2026-12-13T15:00:00Z", t:"Shibuya Sky for Dec 28", n:"Web tickets go on sale 2 weeks ahead, at midnight Japan time. Sunset slots (¥3,400) go first. Puran rechecks the rule in November.", who:"Puran", s:"open", link:"https://www.shibuya-scramble-square.com/sky/ticket/"},
  {utc:"2026-12-01T09:00:00Z", t:"Pokémon Cafe, all of January", n:"Sells out in minutes. One booking takes at most 6, so all of us fit in one.", who:"Puran", s:"open", link:"https://reserve.pokemon-cafe.jp/"},
  {date:"2026-11-07", t:"Bullet train Jan 2, Shin-Osaka to Mishima", n:"Booked Nov 7: Hikari 640 at 7:36 AM, all 6 in one booking. Seats moved to the Fuji side on Dec 1: Car 14, 5 C to E and 6 C to E.", who:"Amine and Puran", s:"done"},
  {date:"2026-12-01", t:"Bus Jan 2, Mishima to Kawaguchiko", n:"Booked Dec 1: 10:20 AM from Mishima South Exit, arrives Kawaguchiko 11:50, 6 seats together.", who:"Puran", s:"done"},
- {date:"2026-12-05", t:"Pick the lake stay", n:"Lakeland or Bunny Villa for Jan 2. Compare them side by side, then answer Puran in the group chat by Sat Dec 5.", who:"Everyone", s:"vote", go:"#lake"},
+ {date:"2026-12-04", t:"Pick the lake stay", n:"Three choices for Jan 2: A Lakeland, B Bunny Villa, C the Fumoto villa with its own hot spring. Compare them side by side, then answer Puran in the group chat by Fri Dec 4.", who:"Everyone", s:"vote", go:"#lake"},
  {date:"2026-12-03", t:"Bus Jan 3, Kawaguchiko to Shinjuku", n:"Booked Dec 2 on highwaybus.com: Keio bus 11:50 AM from Kawaguchiko Station, arrives Busta Shinjuku 1:35 PM, 6 seats in the front two rows.", who:"Puran", s:"done"},
  {date:"2026-11-15", t:"Panga dinner for 6 on Dec 29", n:"Booked Nov 15: table for 6 at 8:00 PM.", who:"Puran", s:"done"},
- {utc:"2026-12-10T01:00:00Z", t:"Ghibli Museum for Jan 4", n:"Lawson releases January and it goes in minutes. Backup only.", who:"Puran", s:"backup", link:"https://www.ghibli-museum.jp/en/tickets/"},
+ {utc:"2026-12-10T01:00:00Z", t:"Ghibli Museum for Jan 4", n:"Dropped Dec 3: the Jan 4 morning is Tokyo Dome City now.", who:"Puran", s:"dropped", link:"https://www.ghibli-museum.jp/en/tickets/"},
  {date:"2026-11-03", t:"The stays are picked", n:"Rankings locked Sat Oct 31. Kita-Shinjuku, Kishinosato, Lakeland and Tamachi won, and nobody objected, so it's final since 10 AM ET Tue Nov 3.", who:"Everyone", s:"done", go:"#where", label:"Nov 3"},
  {date:"2026-12-20", t:"Street karts for Jan 3, all 6", n:"Booked and paid Oct 23: Shibuya #1, check in 5:30 PM, ¥19,000 each with full insurance.", who:"Puran", s:"done", link:"https://streetkart.com/en/", label:"By Dec 20"},
  {date:"2026-12-27", t:"Last day to drop a kart driver for free", n:"Anyone who can't drive on Jan 3 (no permit) has to be dropped by Dec 27, Japan time, or the ¥19,000 is lost.", who:"Amine", s:"open", label:"By Dec 27"},
@@ -2334,8 +2340,8 @@ const VOTE_KEY = "cc605414628e1894f282bd08988d8ab22cee27434ef74ae6";
 const VOTE_ITEMS = [
  /* still undecided */
  {id:"fujiq", name:"Fuji-Q Highland", when:"Jan 3 morning, before the bus to Tokyo", open:true, n:"Big coasters and the Naruto village area. Costs the slow Fuji morning (sunrise, Lawson photo, pagoda).", cost:"Entry is free; a one-day ride pass is about ¥7,900 ($50). The Ferris wheel is closed until Jan 31.", time:"Half a day", book:"Passes online, they never sell out. The face-recognition pass needs a face photo uploaded before we go.", why:"Big coasters (Fujiyama, Eejanaika, Takabisha) plus a Naruto village area, one stop from Kawaguchiko station.", link:"https://www.fujiq.jp/en/"},
- {id:"ghibli", name:"Ghibli Museum", when:"Jan 4 option", open:true, n:"Tickets Dec 10, gone in minutes. Closed Dec 27 to Jan 2, open Jan 4 and 5.", cost:"¥1,000 ($6)", time:"2 hours, plus 30 min each way from Shinjuku", book:"Tickets go on sale Dec 10 at 10 AM Japan time (8 PM Dec 9 for us) and sell out in minutes.", why:"Studio Ghibli's museum in Mitaka: original art, the short film, the Catbus room. No photos inside.", link:"https://www.ghibli-museum.jp/en/"},
- {id:"teamlab", name:"teamLab Borderless (Azabudai)", when:"Jan 4 option, or a Tokyo evening", open:true, n:"Azabudai. January dates open early Nov.", cost:"About ¥4,000 to ¥4,800 ($25 to $30)", time:"2 hours", book:"January dates open in early November; weekend evenings go first.", why:"Walk-through digital art rooms at Azabudai Hills. Very photogenic, very crowded.", link:"https://borderless.teamlab.art/"},
+ {id:"ghibli", name:"Ghibli Museum", when:"Not on the plan", dropped:true, n:"Tickets Dec 10, gone in minutes. Closed Dec 27 to Jan 2, open Jan 4 and 5.", cost:"¥1,000 ($6)", time:"2 hours, plus 30 min each way from Shinjuku", book:"Tickets go on sale Dec 10 at 10 AM Japan time (8 PM Dec 9 for us) and sell out in minutes.", why:"Studio Ghibli's museum in Mitaka: original art, the short film, the Catbus room. No photos inside.", link:"https://www.ghibli-museum.jp/en/"},
+ {id:"teamlab", name:"teamLab Borderless (Azabudai)", when:"Not on the plan", dropped:true, n:"Azabudai. January dates open early Nov.", cost:"About ¥4,000 to ¥4,800 ($25 to $30)", time:"2 hours", book:"January dates open in early November; weekend evenings go first.", why:"Walk-through digital art rooms at Azabudai Hills. Very photogenic, very crowded.", link:"https://borderless.teamlab.art/"},
  {id:"pokecafe", name:"Pokémon Cafe", when:"Wherever we get a table (Tokyo or Osaka)", open:true, n:"Every January date was full within minutes of opening on Dec 1. Cancellations are the only way in now.", cost:"About ¥2,500 to ¥3,500 ($16 to $22) for a themed meal", time:"90 minutes", book:"Reservations open Dec 1 at 6 PM Japan time (4 AM for us) and go in minutes. One booking takes at most 6, so all of us fit in one.", why:"Themed cafe in Nihonbashi (Tokyo) or Shinsaibashi (Osaka). It's about the plates and the Pikachu visit, not the food.", link:"https://www.pokemon-cafe.jp/en/cafe/"},
  {id:"capybara", name:"Capybara cafe", day:"jan-4", when:"Mon Jan 4, about 6 PM, Harajuku, all six", n:"", cost:"¥4,000 ($25) for 30 minutes with drinks", time:"30 min", book:"Puran books it when bookings open (30 days ahead). Non-refundable.", why:"Sit with capybaras. There are a few in Tokyo (Kichijoji, Harajuku area) and one in Osaka.", link:""},
  {id:"nintendo", name:"Nintendo Museum (Kyoto)", when:"Only Dec 27 or 28 work, and we're in Tokyo then", open:true, n:"Would need a day swap to happen at all.", cost:"¥3,300 ($21)", time:"3 hours, plus 30 min from Kyoto", book:"Ticket lottery about 3 months ahead. The only days that work for us are Dec 27 or 28, when we're in Tokyo, so this needs a day swap to happen at all.", why:"Nintendo's history museum in Uji, with giant controllers you play with a partner.", link:"https://museum.nintendo.com/en/index.html"},
@@ -2349,7 +2355,7 @@ const VOTE_ITEMS = [
  {id:"meiji", name:"Meiji Jingu hatsumode", when:"Only if we were in Tokyo Jan 1 to 3 (we're not)", open:true, n:"", cost:"Free", time:"1 to 2 hours", book:"No booking.", why:"The New Year's shrine visit in Tokyo, millions of people over three days. We're in Osaka and at Fuji those days, so this only works if the whole plan moved.", link:"https://www.japan-guide.com/e/e3002.html"},
  /* added after voting closed Oct 31: open to vote on (the vote server lists these ids in LATE_VOTES) */
  {id:"wanko-soba", late:true, name:"Wanko soba (all you can eat)", day:"jan-4", when:"Mon Jan 4, 3 PM, Shinjuku, booked for all six", n:"We can eat it: no alcohol in the broth, fish-based broth.", cost:"¥4,700 (about $30)", time:"40 minutes", book:"Booked by Amine for all six in two bookings (the site takes 4 at a time), both confirmed. Free to cancel until the day before.", why:"Kuru Kuru Wanko in Kabukicho: bite-size soba off a conveyor belt for 40 minutes; stack your bowls to count your score.", link:""},
- {id:"geocaching", late:true, name:"Geocaching in Tokyo", when:"Jan 4 option", open:true, n:"Hadey's pick.", cost:"Free", time:"2 to 3 hours", book:"Nothing to book. Uses the Geocaching app.", why:"A treasure hunt for hidden caches around Tokyo, found with GPS.", link:"https://www.geocaching.com/"},
+ {id:"geocaching", late:true, name:"Geocaching in Tokyo", when:"Not on the plan", dropped:true, n:"Hadey's pick.", cost:"Free", time:"2 to 3 hours", book:"Nothing to book. Uses the Geocaching app.", why:"A treasure hunt for hidden caches around Tokyo, found with GPS.", link:"https://www.geocaching.com/"},
  {id:"psfa-jojo", late:true, name:"P.S.FA JoJo suit stop (Shinjuku East)", day:"dec-28", when:"Mon Dec 28, 11 AM in Shinjuku", n:"Puran asked the shop if Shinjuku East sells the JoJo collab and its Dec 26 to 28 hours.", cost:"Free to look; the suits cost extra", time:"30 to 45 minutes", book:"Nothing to book. Open 11 AM to 9 PM.", why:"Eb's find: P.S.FA's JoJo's Bizarre Adventure suit collab (out Nov 26). The Shinjuku East shop has photo spots.", link:""},
  {id:"pokepark", name:"PokéPark KANTO", dropped:true, when:"Off for Jan 4", n:"Not picked in the draw (Nov 3). Leftover tickets are only sold on the Japanese site, which needs a Japanese phone number, so it is off for Jan 4.", cost:"Town Pass ¥5,500 (about $35)", time:"Most of the day. The pass runs 11:00 to 19:00", book:"Applied Oct 3 for 6 Town Passes, Mon Jan 4, entry 11:00. The result comes by email around the end of October. Pay by Oct 31 if picked. Hadey enters on his own by Oct 10. If the draw misses us, first-come tickets go on sale Nov 4 at 7 PM Japan time (5 AM for us), at most 2 per purchase and 6 per person.", why:"The new Pokémon park inside Yomiuriland, about 40 min from Shinjuku. Our Town Pass covers Sedge Town and entry to Yomiuriland. It does not include the Pokémon Forest, and a few rides and shows need their own tickets from the official app. Passports are scanned at the gate.", link:"https://www.pokepark-kanto.co.jp/ppark/top/index?languageKind=en_US"},
  /* on the schedule */
@@ -2390,7 +2396,7 @@ const VOTE_ITEMS = [
  {id:"shibuya-all", name:"Shibuya crossing with all 6", day:"jan-3", when:"Jan 3 night", cost:"Free, dinner extra", time:"1 hour", book:"Nothing to book.", why:"The crossing again, this time with all 6, then dinner in Shibuya.", link:""},
  {id:"planets", name:"teamLab Planets", day:"jan-5", when:"Jan 5, 8 AM", cost:"¥4,800 (about $31)", time:"1.5 to 2 hours", book:"Booked: entry 8:00 to 8:30 AM. Amine shares the QR tickets before the day. No refunds.", why:"The teamLab you wade through: knee-deep water rooms and a floating flower garden. It opens at 8 AM, which fits our last morning, and it's a different show from Borderless.", link:"https://www.teamlab.art/e/planets/"},
  {id:"nezu", name:"Nezu Shrine and Yanaka walk", day:"jan-5", when:"Jan 5 afternoon", cost:"Free", time:"1.5 hours", book:"Nothing to book.", why:"A small tunnel of torii gates and the old-town Yanaka walk, a calm last afternoon before the airport.", link:"https://www.google.com/maps/search/?api=1&query=Nezu+Shrine+Tokyo"},
- {id:"akiba2", name:"Akihabara round two", day:"jan-5", when:"Jan 5 afternoon instead of Nezu, or a Jan 4 option", cost:"Free", time:"1.5 hours", book:"Nothing to book.", why:"Last shopping run in Akihabara instead of the Nezu walk, for whoever still has yen.", link:"https://www.japan-guide.com/e/e3003.html"},
+ {id:"akiba2", name:"Akihabara round two", day:"jan-5", when:"Jan 5 afternoon instead of Nezu", cost:"Free", time:"1.5 hours", book:"Nothing to book.", why:"Last shopping run in Akihabara instead of the Nezu walk, for whoever still has yen.", link:"https://www.japan-guide.com/e/e3003.html"},
 ];
 
 /* Live actions: what we need from each person right now. Amine and Puran manage this list. level: now, soon, later. who: "Everyone" or a name. */
@@ -2641,7 +2647,7 @@ function dlTime(d){
   return d.label || (()=>{const p=dparts(d.date);return `${p.wd} ${p.mon} ${p.d}`;})();
 }
 const isMine = d => !ME || ME==="guest" ? false : (d.who==="Everyone" || d.who.split(/ and |, /).includes(ME));
-const SCHIP = {open:'<span class="chip c-gold">To do</span>', vote:'<span class="chip c-red">Group vote</span>', backup:'<span class="chip c-line">Backup</span>', done:'<span class="chip c-green">Done</span>'};
+const SCHIP = {open:'<span class="chip c-gold">To do</span>', vote:'<span class="chip c-red">Group vote</span>', backup:'<span class="chip c-line">Backup</span>', done:'<span class="chip c-green">Done</span>', dropped:'<span class="chip c-line">Dropped</span>'};
 function dlFold(d){
   const past = Date.parse(dlMoment(d)) < Date.now();
   const sum = `<div class="dl ${past?'past':''}" style="flex:1">${dlWhenBox(d)}<div class="what"><b>${esc(d.t)}</b><div class="row" style="margin-top:3px">${SCHIP[d.s]||""}${isMine(d)?'<span class="chip c-ind">You</span>':""}${past?'<span class="chip c-line">Passed</span>':""}</div></div></div>`;
@@ -6219,13 +6225,23 @@ document.addEventListener("submit", async e => {
 });
 
 /* ---- Jan 2 at the lake: which stay? (v88, H-0083 from Puran; v89, Amine: side by side on every screen, no vote on the
-   site, no savings line). Two columns, one per stay; each row's label runs across both and the two answers sit under
-   it, left and right. The vote happens in the group chat, run by Puran. ---- */
+   site, no savings line; v96, H-0092: a third choice, the Fumoto villa with its own hot spring, labeled A, B and C to
+   match Puran's group text). One column per stay; each row's label runs across all of them. The answers come in the
+   group chat. The Fumoto villa isn't one of the lake stop's options: adding it there would break the frozen stay
+   votes, which expect the options people ranked. So it lives here, with its own photos and facts. ---- */
+const LAKE_FUMOTO = {key: "fumoto", name: "Fuji Fumoto Forest Onsen (ふじ ふもとの森温泉)", short: "Fumoto villa", kind: "Whole rental villa with its own hot spring",
+  rating: "8.9", reviews: 164, scores: [["Comfort", 9.3], ["Clean", 9.2], ["Facilities", 9.2], ["Location", 8.9]],
+  pics: [["932826407", "f566b13a605a041c03a6d364a3d229e40ec93190d8d6e135f232c1780a45fb25", "The villa's own hot-spring tub in the garden"],
+         ["932826106", "cbe721017e211fca192be2ce64d2f2361a7cf7dc16c0a4ef756c11a99940a5f1", "Bedroom"],
+         ["932826441", "a4125d3689118fdeccefa0de4a253f5d26926522db40cca2ecfafcd4dfbbe5c1", "The tent sauna"]],
+  link: "https://www.booking.com/hotel/jp/huzihumotonosen.html?checkin=2027-01-02&checkout=2027-01-03&group_adults=6&no_rooms=1",
+  addrEn: "5534 Kodachi, Fujikawaguchiko, Yamanashi", addrJp: "山梨県南都留郡富士河口湖町小立5534", nameJp: "ふじ ふもとの森温泉", ll: "35.477084,138.749654"};
+const LAKE_ABC = {lakeland: "A", bunny: "B", fumoto: "C"};
 const LAKE_ROWS = ["What it is", "Price for 6", "Meals", "Hot spring", "View", "Beds", "Getting there", "Free cancel until", "Guest scores", "Address", "Link"];
 const LAKE_TX = {
   lakeland: {
     "What it is": "A ryokan (Japanese inn) with tatami rooms.",
-    "Price for 6": `¥184,695 for the night, about $195 each.<sup>*</sup>`,
+    "Price for 6": `¥184,695 for the night, about $196 each, meals included.<sup>*</sup> The private bath is extra: ¥2,750 per 40-minute slot.`,
     "Meals": "Dinner and breakfast are included, made with no meat and no alcohol.",
     "Hot spring": "Public baths: nude, split by gender, and shared with strangers.<br>Private bath: fits 3 at a time, 40 minutes for ¥2,750 a slot, booked at the desk when we arrive. We can book 2 slots back to back.<br>The hotel says no swimwear in either.",
     "View": "The lake, with Mt Fuji from some windows.",
@@ -6245,24 +6261,41 @@ const LAKE_TX = {
     "Getting there": "A 17 minute walk from Kawaguchiko station. The host can pick us up if we send our arrival time.",
     "Free cancel until": "Sun Dec 27",
     "Link": `<a href="https://www.booking.com/hotel/jp/dai-bie-zhuang-usaginoxiang.html" target="_blank" rel="noopener">The Booking.com listing</a>`
+  },
+  fumoto: {
+    "What it is": "A whole rental villa with its own hot spring, not a ryokan. No staff on site: check in on a tablet, 3 to 8 PM. Card only.",
+    "Price for 6": "About ¥179,300 with tax (¥163,023 plus 10%), about $190 each. Nothing is charged until Dec 28.",
+    "Meals": "None. We'd get our own dinner on Jan 2 and breakfast on Jan 3. There's a kitchen and a BBQ.",
+    "Hot spring": "Our own natural hot-spring tub in a fenced garden in the forest, open 24 hours, and you set the temperature. Only us, so wear what you want.<br>A large round tub: probably 3 or 4 at a time going by the photos, not all 6.<br>Plus a tent sauna.",
+    "View": "A fenced garden in the forest.",
+    "Beds": "5 real beds in 3 bedrooms: 1 full and 4 twins, so two people share the full bed. 2 bathrooms.",
+    "Getting there": "About 2.2 miles from Kawaguchiko station. A free shuttle if booked the day before (one reviewer says not to rely on it), otherwise a short taxi.",
+    "Free cancel until": "Tue Dec 29 (free before Dec 30)",
+    "Link": `<a href="${LAKE_FUMOTO.link}" target="_blank" rel="noopener">The Booking.com listing</a>`,
+    foot: "Not booked, and nothing is held. 3 of these villas were left on Dec 3."
   }
 };
 
 const lakeScores = o => `${guestLine(o)}<span class="lk-sc small">${(o.scores || []).map(([k, v]) => `${esc(k)} ${Number(v).toFixed(1)}`).join(" · ")}</span>`;
-const lakeAddr = o => `${esc(o.addrEn)}<br><span class="muted">${esc(o.addrJp)}</span><br><a class="btn ghost sm lk-map" href="${mapUrl(o.nameJp + " " + o.addrJp)}" target="_blank" rel="noopener">${ICON.map}Map</a>`;
+const lakeAddr = o => `${esc(o.addrEn)}<br><span class="muted">${esc(o.addrJp)}</span><br><a class="btn ghost sm lk-map" href="${o.ll ? `https://www.google.com/maps/search/?api=1&query=${o.ll}` : mapUrl(o.nameJp + " " + o.addrJp)}" target="_blank" rel="noopener">${ICON.map}Map</a>`;
 function lakeVal(o, k){
   if(k === "Guest scores") return lakeScores(o);
   if(k === "Address") return lakeAddr(o);
   return LAKE_TX[o.key][k];
 }
 function viewLake(){
-  const s = stopById("lake"), opts = ["lakeland", "bunny"].map(k => s.options.find(o => o.key === k)).filter(Boolean);
-  const heads = opts.map(o => `<div class="lk-top">${o.pics && o.pics.length ? `<button class="lk-pic" data-stay="lake:${o.key}" aria-label="Photos and details of ${esc(o.short)}">${spImg(o.pics[0], "max500")}${o.pics.length > 1 ? `<b class="ps-more">+${o.pics.length - 1}</b>` : ""}</button>` : ""}<b class="lk-nm">${esc(o.name)}</b><span class="tiny muted">${esc(o.kind)}</span></div>`).join("");
+  const s = stopById("lake"), opts = ["lakeland", "bunny"].map(k => s.options.find(o => o.key === k)).filter(Boolean).concat([LAKE_FUMOTO]);
+  const pic = o => { if(!o.pics || !o.pics.length) return "";
+    const inner = `${spImg(o.pics[0], "max500")}${o.pics.length > 1 ? `<b class="ps-more">+${o.pics.length - 1}</b>` : ""}`;
+    return o === LAKE_FUMOTO ? `<a class="lk-pic" href="${o.link}" target="_blank" rel="noopener" aria-label="Photos of ${esc(o.short)} on Booking.com">${inner}</a>`
+      : `<button class="lk-pic" data-stay="lake:${o.key}" aria-label="Photos and details of ${esc(o.short)}">${inner}</button>`; };
+  const heads = opts.map(o => `<div class="lk-top"><span class="lk-abc" aria-label="Choice ${LAKE_ABC[o.key]}">${LAKE_ABC[o.key]}</span>${pic(o)}<b class="lk-nm">${esc(o.name)}</b><span class="tiny muted">${esc(o.kind)}</span></div>`).join("");
   const rows = LAKE_ROWS.map(k => `<div class="lk-k">${k}</div>` + opts.map(o => `<div class="lk-v">${lakeVal(o, k)}</div>`).join("")).join("");
-  const foot = opts.filter(o => LAKE_TX[o.key].foot).map(o => `<p class="tiny muted lk-foot">${esc(LAKE_TX[o.key].foot)}</p>`).join("");
+  const foot = opts.filter(o => LAKE_TX[o.key].foot).map(o => `<p class="tiny muted lk-foot"><b>${LAKE_ABC[o.key]}:</b> ${esc(LAKE_TX[o.key].foot)}</p>`).join("");
   return secHead("Jan 2 at the lake: which stay?", "湖")
-    + `<p class="lk-lede">Both are free to cancel until Dec 27. Answer Puran in the group chat by Sat Dec 5.</p>`
-    + `<div class="card lk-cmp">${heads}${rows}</div>${foot}`;
+    + `<p class="lk-lede">Three choices, A, B and C. Answer Puran in the group chat by Fri Dec 4. A and B are free to cancel until Dec 27, C until Dec 29.</p>`
+    + `<div class="lk-words"><b>Ryokan</b> = a traditional Japanese inn (tatami, futons, meals served). <b>Onsen</b> = hot spring. Lakeland is both. Fumoto is a rental villa with its own hot spring. Bunny Villa has neither.</div>`
+    + `<div class="card lk-cmp" style="--lk-n:${opts.length}">${heads}${rows}</div>${foot}`;
 }
 
 /* ---- Opened in a browser, not the Home Screen app (v90, H-0085 from Puran). Amine, Dec 2: "the link opened to the
