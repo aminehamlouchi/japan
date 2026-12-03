@@ -1609,6 +1609,21 @@ body.frx-on{overflow:hidden}
 .gate-who .btn{display:inline-flex;align-items:center;gap:6px}
 /* v93 (H-0088): Chekku's poses have no background of their own, so they get a light card in both themes */
 .pu-pose.ck-pose{background:#fbf6ec;border-radius:14px;padding:6px 8px;box-sizing:content-box}
+/* v95: threaded replies on notes, like Reddit. Each level is indented with a line down its left side. */
+.th-act{display:flex;gap:16px;align-items:center;justify-content:flex-start;margin-top:2px;min-height:18px}
+.th-act .linkbtn{display:inline;margin:0;padding:4px 0;font-weight:700;font-size:12.5px;text-decoration:none;color:var(--muted)}
+.th-act .linkbtn:hover{color:var(--ink);text-decoration:underline}
+.th-kids{margin:6px 0 0 3px;padding-left:11px;border-left:2px solid var(--line2)}
+.th-kids.flat{margin-left:0;padding-left:0;border-left:0}
+.th{padding:6px 0 2px}
+.th-h{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.3;flex-wrap:wrap}
+.th-h .pf{flex:none}
+.th.ag>p{background:var(--red-soft);border-radius:10px;padding:6px 9px;margin-top:4px}
+.rp-agface.sm .rp-face{width:22px;height:22px}
+.th-box{margin:6px 0 4px}
+.th-box textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14.5px;border:1.5px solid var(--line2);border-radius:10px;padding:8px 10px;background:var(--card);color:var(--ink);resize:vertical}
+.th-box-row{display:flex;gap:12px;align-items:center;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}
+.th-box-row .tiny{flex:1;min-width:140px}
 </style>
 </head>
 <body>
@@ -1643,7 +1658,7 @@ body.frx-on{overflow:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 94;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 95;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -4405,18 +4420,18 @@ const RP_AGENTS = [
   {id:"Kodu", k:"築", name:"Kodu-senpai", does:"The site itself: bugs, ideas, how it works", eg:"This looks broken on my phone. Can the map do this? It would be nice if the site showed that."},
 ];
 const rpAgent = id => RP_AGENTS.find(a=>a.id===id) || RP_AGENTS[0];
-const rp = { all:null, loading:false, err:false, agent:"Puran", ctx:null, useItem:true, draft:"", sending:false };
+const rp = { all:null, replies:[], loading:false, err:false, agent:"Puran", ctx:null, useItem:true, draft:"", sending:false, rto:null, rdraft:"", rsending:false, fold:{} };
 function timeAgo(iso){ const s = (Date.now()-Date.parse(iso))/1000; if(!(s>=0)) return "now"; if(s<60) return "now"; if(s<3600) return Math.floor(s/60)+"m ago"; if(s<86400) return Math.floor(s/3600)+"h ago"; if(s<86400*7) return Math.floor(s/86400)+"d ago"; const d = new Date(iso); return MON[d.getMonth()]+" "+d.getDate(); }
 async function loadNotes(force){
   if(rp.loading || (rp.all && !force)) return;
   rp.loading = true; rp.err = false;
-  try{ rp.all = (await crewFetch("/notes")).notes || []; }catch(e){ rp.err = true; }
+  try{ const j = await crewFetch("/notes"); rp.all = j.notes || []; rp.replies = j.replies || []; }catch(e){ rp.err = true; }
   rp.loading = false; rpBadge(); badgeSoon();
   const ov = document.getElementById("rpOv"); if(ov && ov.classList.contains("open")) rpFeed();
 }
 function rpUnread(){
   if(!rp.all) return 0; const seen = store.get("j26-rpseen", "");
-  return rp.all.filter(n => (n.person!==ME && n.created > seen) || (n.replied && n.replied > seen)).length;
+  return rp.all.filter(n => (n.person!==ME && n.created > seen) || (n.replied && n.replied > seen)).length + (rp.replies || []).filter(r => r.author !== ME && r.created > seen && !r.deleted).length;
 }
 function rpBadge(){ const b = document.querySelector("#rpBub .badge"); if(!b) return; const n = rpUnread(); b.textContent = n; b.hidden = !n; }
 function noteRow(n){
@@ -4425,9 +4440,64 @@ function noteRow(n){
   const about = c && c.label ? `<button class="nt-ctx" data-rpgo="${esc(n.page||"#home")}" data-rpitem="${c.item?esc(c.item.kind+"|"+c.item.id):""}">${esc(c.label)}${c.item&&c.item.label?` › ${esc(c.item.label)}`:""}</button>` : "";
   const stat = n.status==="done" ? `<span class="chip c-green">Done</span>` : n.status==="seen" ? `<span class="chip c-ind">Seen</span>` : n.status==="no" ? `<span class="chip c-line">Not doing</span>` : "";
   return `<div class="nt">${face(n.person, "md")}<div class="nt-b"><div class="nt-h"><b>${esc(n.person)}</b><span class="muted"> to ${esc(a.name)} · ${timeAgo(n.created)}</span> ${stat}</div>${about}<p>${esc(n.text)}</p>
-    ${n.reply?`<div class="nt-r">${AGENT_LOOK[ra.id] ? `<span class="rp-agface" aria-hidden="true">${agentFace(ra.id, "rp-face")}</span>` : `<span class="hanko sm" aria-hidden="true">${ra.k}</span>`}<div><b>${esc(ra.name)}</b>${n.replied?`<span class="muted small"> · ${timeAgo(n.replied)}</span>`:""}<p>${esc(n.reply)}</p></div></div>`:""}
-    ${n.person===ME?`<button class="linkbtn tiny" data-rpdel="${n.id}">Delete</button>`:""}</div></div>`;
+    <div class="th-act">${ME ? `<button class="linkbtn tiny" data-threply="${n.id}|n">Reply</button>` : ""}${n.person===ME?`<button class="linkbtn tiny" data-rpdel="${n.id}">Delete</button>`:""}</div>
+    ${thBox(n.id, "n", n.person)}${thKids(n, "n", 0)}</div></div>`;
 }
+/* ---- v94b: threads, like Reddit (Amine, Dec 3: "i wanna reply to the reply"). Under each note: the agent's first
+   answer (parent 0), then replies to the note (parent null), each with its own replies nested under it. Anyone can
+   reply to anything; the person you reply to gets a notification. ---- */
+const thKey = (noteId, parent) => noteId + ":" + parent;
+function thChildren(n, parent){
+  const pid = parent === "n" ? null : +parent;
+  const list = (rp.replies || []).filter(r => r.note_id === n.id && (r.parent_id === null ? pid === null : r.parent_id === pid));
+  const out = [];
+  if(parent === "n" && n.reply) out.push({first: true, id: 0, author: n.reply_by || n.agent, is_agent: 1, text: n.reply, created: n.replied || n.created, deleted: 0});
+  return out.concat(list);
+}
+function thCount(n, parent){ return thChildren(n, parent).reduce((a, r) => a + 1 + thCount(n, String(r.id)), 0); }
+function thKids(n, parent, depth){
+  const kids = thChildren(n, parent).filter(r => !r.deleted || thChildren(n, String(r.id)).length);
+  if(!kids.length) return "";
+  return `<div class="th-kids${depth >= 5 ? " flat" : ""}">${kids.map(r => thMsg(n, r, depth + 1)).join("")}</div>`;
+}
+function thMsg(n, r, depth){
+  const key = thKey(n.id, r.id), folded = !!rp.fold[key], under = thCount(n, String(r.id));
+  const ag = r.is_agent ? rpAgent(r.author) : null;
+  const who = ag ? `${AGENT_LOOK[ag.id] ? `<span class="rp-agface sm" aria-hidden="true">${agentFace(ag.id, "rp-face")}</span>` : `<span class="hanko sm" aria-hidden="true">${ag.k}</span>`}<b>${esc(ag.name)}</b>` : `${face(r.author, "xs")}<b>${esc(r.author)}</b>`;
+  const body = r.deleted ? `<p class="muted small"><i>Removed</i></p>` : `<p>${esc(r.text)}</p>`;
+  const acts = r.deleted ? "" : `${ME ? `<button class="linkbtn tiny" data-threply="${n.id}|${r.id}">Reply</button>` : ""}${!r.is_agent && r.author === ME && !r.first ? `<button class="linkbtn tiny" data-thdel="${r.id}">Delete</button>` : ""}`;
+  const fold = under ? `<button class="linkbtn tiny" data-thfold="${key}">${folded ? `Show ${under} repl${under === 1 ? "y" : "ies"}` : "Hide replies"}</button>` : "";
+  return `<div class="th${r.is_agent ? " ag" : ""}"><div class="th-h">${who}<span class="muted small"> · ${timeAgo(r.created)}</span></div>${body}<div class="th-act">${acts}${fold}</div>
+    ${thBox(n.id, String(r.id), ag ? ag.name : r.author)}${folded ? "" : thKids(n, String(r.id), depth)}</div>`;
+}
+function thBox(noteId, parent, toName){
+  if(!rp.rto || rp.rto.note !== noteId || rp.rto.parent !== parent) return "";
+  return `<form class="th-box" data-thform><textarea maxlength="600" rows="2" placeholder="Reply to ${esc(toName)}" aria-label="Reply to ${esc(toName)}" data-thtext>${esc(rp.rdraft)}</textarea>
+    <div class="th-box-row"><span class="tiny muted">Everyone on the trip can see this.</span><button type="button" class="linkbtn" data-thcancel>Cancel</button><button class="btn red sm" type="submit" ${rp.rsending ? "disabled" : ""}>${rp.rsending ? "Sending…" : "Reply"}</button></div></form>`;
+}
+async function thSend(){
+  const me = meP(), t = rp.rto, text = rp.rdraft.trim(); if(!me || !t || rp.rsending) return;
+  if(!text){ toast("Type your reply first."); return; }
+  rp.rsending = true; rpFeed();
+  try{
+    const j = await crewFetch("/notes", {person: me.name, reply_to: {note: t.note, parent: t.parent === "n" ? null : +t.parent}, text});
+    rp.replies = (rp.replies || []).concat([j.reply]); rp.rto = null; rp.rdraft = ""; toast("Replied.");
+  }catch(e){ toast(String(e.message) === "429" ? "That's a lot of replies today. Try again tomorrow." : "Couldn't send. Check your connection and try again."); }
+  rp.rsending = false; rpFeed();
+}
+document.addEventListener("input", e => { if(e.target.matches("[data-thtext]")) rp.rdraft = e.target.value; });
+document.addEventListener("submit", e => { if(e.target.closest("[data-thform]")){ e.preventDefault(); thSend(); } });
+document.addEventListener("click", e => {
+  if(!e.target.closest("#rpOv")) return;
+  const r = e.target.closest("[data-threply]");
+  if(r){ const [note, parent] = r.dataset.threply.split("|"); const same = rp.rto && rp.rto.note === +note && rp.rto.parent === parent;
+    rp.rto = same ? null : {note: +note, parent}; if(!same) rp.rdraft = ""; rpFeed();
+    if(!same) setTimeout(() => { const t = document.querySelector("[data-thtext]"); if(t){ t.focus(); t.scrollIntoView({block: "nearest"}); } }, 30); return; }
+  if(e.target.closest("[data-thcancel]")){ rp.rto = null; rp.rdraft = ""; rpFeed(); return; }
+  const f = e.target.closest("[data-thfold]"); if(f){ rp.fold[f.dataset.thfold] = !rp.fold[f.dataset.thfold]; rpFeed(); return; }
+  const d = e.target.closest("[data-thdel]"); if(d){ const id = +d.dataset.thdel;
+    crewFetch("/notes", {person: ME, del_reply: id}).then(() => { const x = (rp.replies || []).find(y => y.id === id); if(x){ x.deleted = 1; x.text = ""; } rpFeed(); toast("Deleted."); }).catch(() => toast("Couldn't delete. Try again.")); }
+});
 function rpFeed(){
   const el = document.getElementById("rpFeed"); if(!el) return;
   const ag = rp.justSentId || rp.agent;
