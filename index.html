@@ -644,7 +644,7 @@ details.fold.mini>.fold-b{padding:2px 2px 8px}
 .who-grid button .pf{margin-right:0}
 .rk-first{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
-.crew{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin:14px 0 0;padding:10px 6px 8px;background:var(--card);border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:var(--panel)}
+.crew{display:grid;grid-template-columns:repeat(var(--crew-n,6),minmax(0,96px));justify-content:center;gap:2px;margin:14px 0 0;padding:10px 6px 8px;background:var(--card);border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:var(--panel)}
 .crew-p{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:2px 0;cursor:pointer;color:var(--ink);min-width:0;font:inherit}
 .crew-p .pf{--sz:min(44px,11.4vw);transition:transform .2s}
 .crew-p:active .pf{transform:scale(.92)}
@@ -1643,7 +1643,7 @@ body.frx-on{overflow:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 93;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 94;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -4240,7 +4240,7 @@ function crewStrip(){
     return `<button class="crew-p ${cls} ${mine?'me':''}" data-crew="${esc(p.name)}" aria-label="${esc(p.name)}, ${esc(lab)}. Tap to see ${mine?"your":"their"} badges">${face(p.name, "lg")}${mine && !hasPf(p.name)?'<i class="crew-add" aria-hidden="true">+</i>':""}${crewBadgeN(p)}<b>${esc(p.name)}</b><small>${esc(lab)}</small></button>`;
   };
   const me = meP();
-  return `<div class="crew" data-ctx="crew|row|The crew row" aria-label="${started&&!over?"Who is in Japan today, and when the rest land":"When each of us flies out"}">${PEOPLE.map(cell).join("")}</div><p class="tiny muted crew-cap">${over?"":started?"Green ring: in Japan today. Dates: when the rest land.":"The date under each face is the day they fly out."} Tap a face to see their badges.</p>${me && !hasPf(me.name) ? `<p class="tiny muted crew-hint">Tap your face to add a photo and see your badges.</p>` : ""}`;
+  return `<div class="crew" style="--crew-n:${PEOPLE.length}" data-ctx="crew|row|The crew row" aria-label="${started&&!over?"Who is in Japan today, and when the rest land":"When each of us flies out"}">${PEOPLE.map(cell).join("")}</div><p class="tiny muted crew-cap">${over?"":started?"Green ring: in Japan today. Dates: when the rest land.":"The date under each face is the day they fly out."} Tap a face to see their badges.</p>${me && !hasPf(me.name) ? `<p class="tiny muted crew-hint">Tap your face to add a photo and see your badges.</p>` : ""}`;
 }
 document.addEventListener("click", e=>{
   const c = e.target.closest("[data-crew]"); if(!c) return;
