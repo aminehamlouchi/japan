@@ -1664,7 +1664,7 @@ a.lk-pic{display:block}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 96;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 97;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -4976,6 +4976,8 @@ document.addEventListener("click", e=>{
 function goHash(h){ if(h === "#notes"){ if(location.hash !== "#home") location.hash = "#home"; setTimeout(openReport, 60); return; } if(h && h !== location.hash) location.hash = h; }
 if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e=>{ if(e.data && typeof e.data.go === "string") goHash(e.data.go); });
 if(location.hash === "#notes") setTimeout(()=>goHash("#notes"), 400);
+/* v97: newer iPhones open a tapped notification by going straight to its address, with no message from the service worker */
+window.addEventListener("hashchange", ()=>{ if(location.hash === "#notes") goHash("#notes"); });
 
 /* ---- Amine AI (v49). A bot that answers from the site's own data. 30 questions a day each.
    Since v59 (Oct 23, Amine's request) every chat is kept and Amine, only Amine, can read them; the chat says so. ---- */
@@ -6340,7 +6342,8 @@ async function gateGo(name){
     const j = await r.json().catch(() => ({}));
     if(r.status === 429) gateMsg(`<p class="small" style="margin:0">That's a lot of tries. Wait a few minutes, or ${fallback.charAt(0).toLowerCase() + fallback.slice(1)}</p>`);
     else if(!r.ok) throw new Error(r.status);
-    else if(j.sent > 0) gateMsg(`<p class="small" style="margin:0"><b>Sent to ${esc(name)}.</b> Check your notifications and tap <b>Open in the app</b>. Then you can close this tab.</p>`);
+    else if(j.sent > 0) gateMsg(`<p class="small" style="margin:0"><b>Sent to ${esc(name)}'s phone.</b> A notification called <b>Open in the app</b> should pop up within a few seconds. Tap it and the app opens on this page.</p><p class="small muted" style="margin:6px 0 0">Nothing after 10 seconds? ${fallback}</p>`);
+    else if(j.phones > 0) gateMsg(`<p class="small" style="margin:0">Your phone's notification link has expired, so this couldn't reach it. ${fallback} Then tap <b>Turn on notifications</b> on Today to fix it.</p>`);
     else gateMsg(`<p class="small" style="margin:0">Notifications aren't turned on in your app yet, so this can't reach it. ${fallback} To get these, tap <b>Turn on notifications</b> on Today in the app.</p>`);
   }catch(_){ gateMsg(`<p class="small" style="margin:0">Couldn't send. ${fallback}</p>`); }
   gs.busy = false;
