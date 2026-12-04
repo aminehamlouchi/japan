@@ -1698,7 +1698,7 @@ img.ai-av{object-fit:cover;background:var(--paper2);border:1px solid var(--line2
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 102;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 103;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 4, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -2346,7 +2346,7 @@ const DEADLINES = [
  {date:"2026-12-27", t:"Last day to drop a kart driver for free", n:"Anyone who can't drive on Jan 3 (no permit) has to be dropped by Dec 27, Japan time, or the ¥19,000 is lost.", who:"Amine", s:"open", label:"By Dec 27"},
  {date:"2026-11-25", t:"Bags: pick how yours travels", n:"Oversized-baggage seats for Dec 30 open Nov 30 Japan time (8 PM Nov 29 for us), so Puran needs the count before then.", who:"Everyone", s:"open", label:"By Nov 25", go:"#bags"},
  {date:"2026-11-27", t:"Capybara cafe booking opens", n:"Capybara Cafe moffu opens bookings 30 days ahead (Nov 28 Japan time). Puran books it for Dec 28.", who:"Puran", s:"open", label:"Nov 27 (US)"},
- {date:"2026-12-11", t:"Sign up for STEP (free)", n:"The State Department's Smart Traveler Enrollment Program. It tells the US Embassy in Tokyo you're in Japan, so it can send you safety alerts and reach you in an emergency. About 5 minutes, and each person signs up for himself. Add our stays: they are on the Stays tab.", who:"Everyone", s:"open", label:"By Dec 11", link:"https://step.state.gov"},
+ {date:"2026-12-20", t:"Sign up for STEP (free)", n:"The State Department's Smart Traveler Enrollment Program. It tells the US Embassy in Tokyo you're in Japan, so it can send you safety alerts and reach you in an emergency. About 5 minutes, and each person signs up for himself. Add our stays: they are on the Stays tab.", who:"Everyone", s:"open", label:"By Sun Dec 20", link:"https://step.state.gov"},
  {date:"2026-12-23", t:"Suica, eSIM, yen cash", n:"Suica in Apple Wallet with ¥3,000 loaded. A 10-day Japan eSIM installed before you fly. Pull yen before Dec 30: bank ATMs are down Dec 31 to Jan 3 (7-Eleven ATMs keep working).", who:"Everyone", s:"open", label:"Before we fly", approx:true},
 ];
 
@@ -2466,10 +2466,10 @@ const PLAN_NEWS = {id:"2026-10-23", on:"2026-10-23",
    what:"A bug kept a 6th or 7th place from saving, so some rankings came out tied or short. It's fixed. When you place a stay, you can now pick its exact spot (1st, 2nd, and so on), not only the next open one.",
    why:"We pick one place per stop on Nov 20, and the count only works if everyone has placed every place at all three stops.",
    you:"On the Vote tab, place every stay at Tokyo, Osaka and the lake by Oct 31. If you ever saw \"Couldn't save your order\", move any one place and your whole order saves again. Voting on the plan is also due Oct 31.", go:"#vote/stays", gt:"Rank the stays"},
-  {id:"2026-10-18", h:"Sign up for STEP by Dec 11", s:"Free, about 5 minutes, each person for himself.",
+  {id:"2026-10-18", h:"Sign up for STEP by Sun Dec 20", s:"Free, about 5 minutes, each person for himself.",
    what:"The State Department's Smart Traveler Enrollment Program tells the US Embassy in Tokyo you're in Japan, so it can send you safety alerts and reach you in an emergency.",
    why:"AAA's travel consultant suggested it, and it costs nothing.",
-   you:"Sign up at step.state.gov by Dec 11. Add our stays: they are on the Stays tab.", go:"#book", gt:"See deadlines"},
+   you:"Sign up at step.state.gov by Sun Dec 20. Add our stays: they are on the Stays tab.", go:"#book", gt:"See deadlines"},
   {id:"2026-10-10", h:"Jan 1: Nara in the morning, then Jumu'ah in Kobe", s:"We swapped the order and dropped Osaka Castle.",
    what:"Before: Osaka Castle park in the morning, Jumu'ah in Kobe, then Nara in the afternoon. Now: the train from Namba at about 8:20 AM, the deer park and Todai-ji's Great Buddha from about 9 to 10:45, a direct train to Kobe, Jumu'ah at Kobe Mosque by 12:30, lunch and the harbor in Kobe, then the train back to Namba.",
    why:"Friday prayer at Kobe Mosque is at 1:10 PM, with the khutbah at about 12:45. Going to Kobe first left about an hour in Nara before Todai-ji closes at 5 PM, on the most crowded day of the year. Osaka Castle's main tower is closed from Dec 28 to Jan 1, and we only had the outside.",
@@ -2503,7 +2503,7 @@ const PLAN_NEWS = {id:"2026-10-23", on:"2026-10-23",
 const SITE_NEWS = {on:"2026-10-23", t:"Tabs on the Money page: who paid for whom, with an itemized receipt for everyone, and Settle up shows the fewest payments that square everyone. Also new: 4 badges (Amine AI, the Home Screen app, notifications, paying back), and Amine can now read chats with Amine AI."};
 const ACTIONS = [
  /* H-0071 (Nov 26, approved by Amine): the pre-trip to-dos, with steps. steps use **bold** and [text](link). due = what the card says instead of the date. */
- {id:"vjw", t:"Visit Japan Web", n:"Japan's online arrival form. It gives you two QR codes to show at the airport instead of paper forms.", who:"Everyone", by:"2026-12-11", level:"now", steps:[
+ {id:"vjw", t:"Visit Japan Web", n:"Japan's online arrival form. It gives you two QR codes to show at the airport instead of paper forms.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
    "Go to [vjw-lp.digital.go.jp](https://vjw-lp.digital.go.jp/en/) and tap **New account**. Sign up with your email and enter the code they send you.",
    "Log in and tap **Register user details**, then **Yourself**. Scan your passport with your phone camera (or type it in). Answer \"No\" to having a Japanese passport and \"No\" to having a re-entry permit.",
    "Tap **Register planned entry/return**, then **New registration**. Enter your arrival date in Japan and your own airline and flight number (it's on the [Flights](#flights) page).",
@@ -2511,13 +2511,13 @@ const ACTIONS = [
    "Open **Disembarkation card for foreigner** (immigration): purpose **Tourism**, length of stay is your own number of days, answer the yes or no questions, and register it.",
    "Open **Customs declaration**: answer the questions (for most of us they're all \"No\"), and register it.",
    "Tap **Display QR code** for both and take a screenshot of each. You show these at the airport when you land."]},
- {id:"step", t:"STEP sign-up", n:"Free US government sign-up, so the embassy can reach you in an emergency (earthquake, typhoon) and you get alerts.", who:"Everyone", by:"2026-12-11", level:"now", steps:[
+ {id:"step", t:"STEP sign-up", n:"Free US government sign-up, so the embassy can reach you in an emergency (earthquake, typhoon) and you get alerts.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
    "Go to [step.state.gov](https://step.state.gov) and tap **Enroll**. Create the account (it may send you through Login.gov) and confirm your email.",
    "Tap **Add a trip**. Country: **Japan**. Your own dates in Japan.",
    "Address in Japan: **Kita-Shinjuku 4-14-8, Yamazaki Bldg 301, Shinjuku-ku, Tokyo 169-0074**.",
    "Add an emergency contact at home (a parent is fine).",
    "Make sure the **US Embassy Tokyo** and the **US Consulate Osaka-Kobe** are both on the trip, then **Submit**."]},
- {id:"suica", t:"Suica in Apple Wallet", n:"Suica is the train card. With it in your Wallet you tap your phone at every train gate and in most convenience stores. For everyone with an iPhone.", who:"Everyone", by:"2026-11-30", due:"now", level:"now", steps:[
+ {id:"suica", t:"Suica in Apple Wallet", n:"Suica is the train card. With it in your Wallet you tap your phone at every train gate and in most convenience stores. For everyone with an iPhone.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
    "**Do this outside noon to 2 PM Eastern.** Japan's Suica system is down then, and it just fails.",
    "Open the **Wallet** app and tap **+**.",
    "Tap **Transit Card**, pick **Suica**, and load **¥1,000** to start.",
@@ -2542,7 +2542,7 @@ const ACTIONS = [
    "If not, go to [squaremouth.com](https://www.squaremouth.com), pick Japan, enter your own dates and age, and filter for **medical** plans. They run about $30 to $60.",
    "Buy one and save the PDF on your phone.",
    "Tick the box either way, so we know you decided."]},
- {id:"cash", t:"Cash plan: read it, then tick", n:"How to get yen without fees.", who:"Everyone", by:"2026-12-23", due:"before you fly", level:"now", steps:[
+ {id:"cash", t:"Cash plan: read it, then tick", n:"How to get yen without fees.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
    "Bring a **debit card**. Don't exchange money in the US.",
    "After you land, use a **7-Eleven ATM**: pick English, take out about ¥30,000 to ¥40,000.",
    "If it asks to convert to dollars, say **No** (take yen).",
@@ -2557,7 +2557,7 @@ const ACTIONS = [
  {id:"read-plan", t:"Read what changed in the plan", n:"Open \"What changed in the plan\" on Today, read the changes, and press Got it. It ticks itself.", who:"Everyone", by:"2026-10-31", level:"now", auto:"seen", go:"#home"},
  {id:"homescreen", t:"Put the site on your Home Screen", n:"On your phone, follow the Home Screen popup or the card on Today, then open Japan once from your Home Screen. It works offline in Japan. It ticks itself the first time you open it from the Home Screen.", who:"Everyone", by:"2026-10-31", level:"now", auto:"seen", go:"#home"},
  {id:"bags", t:"Tell us about your bags", n:"How many bags you're bringing, how big they are, and how your big one gets from Tokyo to Osaka, Fuji and back. About 2 minutes.", who:"Everyone", by:"2026-11-25", level:"soon", nowFrom:"2026-11-15", auto:"bags", go:"#bags"},
- {id:"idp", t:"Get your International Driving Permit", n:"Walk into any AAA office below, $20, same day, no membership needed. Bring your US license and two 2x2 passport photos signed on the back; every office below also takes passport photos. It can't be issued in Japan, and no permit means no street karts.", who:"Everyone", by:"2026-10-31", link:"https://www.aaa.com/vacation/idpf.html", level:"now",
+ {id:"idp", t:"Get your International Driving Permit", n:"Walk into any AAA office below, $20, same day, no membership needed. Bring your US license and two 2x2 passport photos signed on the back; every office below also takes passport photos. It can't be issued in Japan, and no permit means no street karts. Sam: get yours Mon Dec 21 to Thu Dec 24, before AAA closes for Christmas.", who:"Everyone", by:"2026-12-24", link:"https://www.aaa.com/vacation/idpf.html", level:"now",
    /* AAA's office locator, checked Oct 10, 2026: each of these lists the International Driving Permit and passport photos. hours: [Sun..Sat], [open, close] in 24 h, null = closed */
    places:[
     {n:"Hurstbourne Office", a:"9421 Viking Center Dr, Louisville, KY 40222", h:[null,[9,17],[9,17],[9,17],[9,17],[9,17],[10,14]]},
