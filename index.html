@@ -1698,7 +1698,7 @@ img.ai-av{object-fit:cover;background:var(--paper2);border:1px solid var(--line2
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 100;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 101;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 4, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -5308,8 +5308,8 @@ document.addEventListener("keydown", e=>{ if(e.target.id === "bagAiText" && e.ke
 
 /* ===================== v53 to v56 (Oct 23): tabs, as a web, with settle up =====================
    Anyone can owe anyone. An item says "person owes creditor" (someone paid for him); a payback says "person paid payee".
-   Nothing counts until both sides mark it: a new charge waits for the person who owes to OK it, and a payback waits for
-   the other side to confirm. If one side says no, it's disputed and Kodu settles it on Amine's word.
+   A new charge waits for the person who owes to OK it. A payback counts as soon as the person who got the money marks it
+   (v101, Amine, Dec 4); one the sender marks waits for the receiver's OK. If one side says no, it's disputed and Kodu settles it on Amine's word.
    Everyone sees everything (Amine, Oct 23). Debts cancel out across the group: each person's net balance is what
    everyone paid for him minus what he paid for others, adjusted by paybacks, and "Settle up" lists the fewest payments
    that square everyone. Any payment between any two people counts toward it. Marking needs this phone linked (once). */
@@ -5462,7 +5462,7 @@ function tabCard(){
   const mineTxt = myPlan.length ? myPlan.map(t=>t.from===M ? `pay ${esc(t.to)} ${cents$(t.c)}` : `${esc(t.from)} pays you ${cents$(t.c)}`).join(", ") : "";
   const settle = `<div class="settle"><div class="rc-h" style="margin-bottom:4px"><b>Settle up</b><span>${plan.length ? (plan.length===1 ? "1 payment squares everyone" : `${plan.length} payments square everyone`) : "Everyone is square"}</span></div>
     ${plan.length ? plan.slice().sort((a,b)=>((b.from===M||b.to===M)-(a.from===M||a.to===M))).map(planRow).join("") : `<p class="small muted" style="margin:4px 0 0">Nothing to pay.</p>`}
-    <p class="tiny muted" style="margin:8px 0 0">Debts cancel out across the group, so this is the fewest payments that square everyone, even if you'd pay someone other than the person who covered you. Any payment between anyone counts once both of you mark it, and the list updates.</p></div>`;
+    <p class="tiny muted" style="margin:8px 0 0">Debts cancel out across the group, so this is the fewest payments that square everyone, even if you'd pay someone other than the person who covered you. A payment counts as soon as the person who got the money marks it, and the list updates.</p></div>`;
   const todoRows = d.items.filter(x=>x.status==="waiting" && x.person===M).map(x=>tabPendRow("item", x, M, live))
     .concat(d.pays.filter(x=>x.status==="waiting" && (x.payer_ok ? x.payee===M : x.person===M)).map(x=>tabPendRow("pay", x, M, live))).join("");
   const order = [M].concat(PEOPLE.map(p=>p.name).filter(n=>n!==M), Object.keys(net).filter(n=>n!==M && net[n] && !PEOPLE.some(p=>p.name===n)));
@@ -5510,7 +5510,7 @@ document.addEventListener("click", async e=>{
     const cents = Math.round(parseFloat(f.amt) * 100);
     if(!f.who){ toast("Pick who it was with."); return; }
     if(!(cents >= 1 && cents <= 500000)){ toast(TAB_ERR.amount); return; }
-    tabDo({act:"pay", other:f.who, dir, cents, note:f.note, proof:f.proof || undefined}, `Marked. ${f.who} confirms on his side.`, ()=>{ tabSt.pay = null; foldOpen.tabpay = false; });
+    tabDo({act:"pay", other:f.who, dir, cents, note:f.note, proof:f.proof || undefined}, dir === "got" ? `Marked. It's taken off what ${f.who} owes.` : `Marked. It counts once ${f.who} OKs it.`, ()=>{ tabSt.pay = null; foldOpen.tabpay = false; });
     return; }
   const an = e.target.closest("[data-tabans]"); if(an){ const [id, ok] = an.dataset.tabans.split(":"); tabDo({act:"answer", id:+id, ok: ok==="1"}, ok==="1" ? "Confirmed." : "Marked as disputed. Kodu will sort it out."); return; }
   const wd = e.target.closest("[data-tabwd]"); if(wd){ tabDo({act:"withdraw", id:+wd.dataset.tabwd}, "Taken back."); return; }
