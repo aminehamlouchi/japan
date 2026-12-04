@@ -1645,6 +1645,25 @@ a.lk-pic{display:block}
 .agp-t img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
 .agp-other{display:flex;gap:8px;margin-top:8px}
 .agp-other .btn{display:inline-flex;align-items:center;gap:6px}
+/* v99: Puran-sama's chat. Her face is the avatar; a small picture of her works while the answer comes and one fits the newest answer. */
+img.ai-av{object-fit:cover;background:var(--paper2);border:1px solid var(--line2);color:transparent}
+.ai-card b .chip{font-size:10.5px;vertical-align:1px;margin-left:2px}
+.ai-row{display:flex;align-items:flex-end;gap:6px;min-width:0}
+.ai-row .ai-b{min-width:0}
+.ai-m.bot.has-mood{max-width:96%}
+.ai-mood{flex:none;height:84px;width:auto;max-width:76px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18));transform-origin:50% 100%;animation:ptPop .38s cubic-bezier(.2,1.4,.4,1) both, ptBob 3.2s ease-in-out .4s infinite;cursor:pointer}
+.ai-intro-h{display:flex;align-items:flex-end;gap:10px;margin:0 0 6px}
+.ai-intro-h h3{margin:0 0 8px}
+.ai-intro-h .ai-mood{height:96px;max-width:90px}
+.pt{display:flex;align-items:flex-end;gap:8px;padding:2px 0 0 2px}
+.pt-stage{position:relative;flex:none;width:84px;height:104px;transform-origin:50% 100%;animation:ptBob 1.5s ease-in-out infinite}
+.pt-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;opacity:0;transform:scale(.9) rotate(-3deg);transition:opacity .32s ease, transform .38s cubic-bezier(.2,1.4,.4,1);filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.pt-img.on{opacity:1;transform:none}
+.pt-say{font-size:13px;font-weight:700;color:var(--muted);padding:8px 12px;border-radius:14px 14px 14px 4px;background:var(--paper2);border:1px solid var(--line);margin-bottom:10px;animation:ptSay 1.5s ease-in-out infinite}
+@keyframes ptBob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-3px) rotate(1.2deg)}}
+@keyframes ptPop{0%{opacity:0;transform:scale(.6) translateY(8px)}100%{opacity:1;transform:none}}
+@keyframes ptSay{0%,100%{opacity:.75}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ai-mood,.pt-stage,.pt-say{animation:none}.pt-img{transition:none;transform:none}}
 </style>
 </head>
 <body>
@@ -1679,7 +1698,7 @@ a.lk-pic{display:block}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 98;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 99;   // the version, from the cache name in sw.js; shown in the footer
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -3854,7 +3873,7 @@ function showGuide(force){
   const stays = n ? `<li><b>${pn?`${n} new place${n===1?"":"s"} to stay${sinceVisit()}.`:"What's new."}</b> ${esc(stayNewsLine(nw))} If you ranked before, your order is kept: put the new ones where you want${rb?` by ${rb.wd} ${rb.mon} ${rb.d}`:""}. <a class="btn red sm" href="#vote/stays" data-guidedone style="margin-top:6px">See them now</a></li>` : "";
   ov.innerHTML = `<div class="who-card guide" role="dialog" aria-modal="true" aria-labelledby="gT"><div class="who-k" aria-hidden="true">新</div><h2 id="gT">${me?`Hey ${esc(me.name)}. `:""}${head}</h2>
     ${pn?planHtml(force):""}
-    ${stays||site?`${pn?'<h3 class="guide-h">Also new</h3>':""}<ol class="guide-l">${stays}${site?`<li><b>${pn?"On the site:":"Also new:"}</b> ${esc(site)}${SITE_NEWS.ai && !(ai.st && ai.st.on===false) ? `<br><button class="btn red sm" data-aiopen data-guidedone style="margin-top:8px">Meet Amine AI</button>` : ""}</li>`:""}</ol>`:""}
+    ${stays||site?`${pn?'<h3 class="guide-h">Also new</h3>':""}<ol class="guide-l">${stays}${site?`<li><b>${pn?"On the site:":"Also new:"}</b> ${esc(site)}${SITE_NEWS.ai && !(ai.st && ai.st.on===false) ? `<br><button class="btn red sm" data-aiopen data-guidedone style="margin-top:8px">Meet Puran-sama's chat</button>` : ""}</li>`:""}</ol>`:""}
     <h3 class="guide-h">What we need from you now</h3>
     <ul class="guide-l tight">${now.map(a=>{const p=dparts(a.by);return `<li><b>${esc(actText(a).t)}</b> <span class="muted">by ${p.mon} ${p.d}</span></li>`;}).join("")}</ul>
     <button class="btn red" id="gDone" data-guidedone style="width:100%;margin-top:14px">Got it</button></div>`;
@@ -4579,7 +4598,7 @@ function rpFeed(){
 function rpRender(){
   const ov = document.getElementById("rpOv"); if(!ov) return; const me = meP(); const a = rpAgent(rp.agent); const c = rp.ctx;
   const about = c ? `<div class="rp-about"><span class="muted">About:</span> <b>${esc(c.label)}</b>${c.item && rp.useItem ? ` › ${esc(c.item.label)} <button class="rp-x" data-rpnoitem aria-label="Not about this item">×</button>` : ""}</div>` : "";
-  const form = me ? `${aiOn() ? `<button class="rp-ai" data-aiopen><span class="ai-av sm" aria-hidden="true">AI</span><span><b>Just a question?</b> Ask Amine AI and get an answer now.</span><span aria-hidden="true">›</span></button>` : ""}<div class="rp-to" role="group" aria-label="Send to">${RP_AGENTS.map(x=>`<button data-rpagent="${x.id}" aria-pressed="${x.id===rp.agent}">${AGENT_LOOK[x.id] ? `<span class="rp-agface" aria-hidden="true">${agentFace(x.id, "rp-face")}</span>` : `<span class="hanko sm ${x.id===rp.agent?'':'ind'}" aria-hidden="true">${x.k}</span>`}<span><b>${esc(x.name)}</b><small>${esc(x.does)}</small></span></button>`).join("")}</div>
+  const form = me ? `${aiOn() ? `<button class="rp-ai" data-aiopen>${aiFace(true)}<span><b>Just a question?</b> Ask Puran-sama in the chat and get an answer now.</span><span aria-hidden="true">›</span></button>` : ""}<div class="rp-to" role="group" aria-label="Send to">${RP_AGENTS.map(x=>`<button data-rpagent="${x.id}" aria-pressed="${x.id===rp.agent}">${AGENT_LOOK[x.id] ? `<span class="rp-agface" aria-hidden="true">${agentFace(x.id, "rp-face")}</span>` : `<span class="hanko sm ${x.id===rp.agent?'':'ind'}" aria-hidden="true">${x.k}</span>`}<span><b>${esc(x.name)}</b><small>${esc(x.does)}</small></span></button>`).join("")}</div>
       <p class="tiny muted agp-hint">Hold Puran's or Chekku's picture to see more of them.</p>
       ${about}
       <textarea id="rpText" maxlength="600" rows="3" placeholder="${esc(a.eg)}" aria-label="Your note to ${esc(a.name)}">${esc(rp.draft)}</textarea>
@@ -4739,7 +4758,7 @@ const BADGES = [
  {id:"caught",  i:"daruma", c:"ok",   name:"Honor Preserved",     jp:"名誉",         how:"Nothing left open under Needs you."},
  {id:"allset",  i:"fuji",   c:"ok",   name:"The High Ground",     jp:"高地",         how:"Every to-do done, the later ones too."},
  {id:"note",    i:"robot",  c:"gold", name:"Anime AI",            jp:"アニメAI",     how:"Send a note through the bubble in the corner."},
- {id:"sage",    i:"orb",    c:"gold", name:"Sage Mode",           jp:"仙人モード",   how:"Ask Amine AI something."},
+ {id:"sage",    i:"orb",    c:"gold", name:"Sage Mode",           jp:"仙人モード",   how:"Ask Puran-sama something in the chat."},
  {id:"hideout", i:"hut",    c:"ind",  name:"The Hideout",         jp:"アジト",       how:"Open the site from your Home Screen app."},
  {id:"bell",    i:"bell",   c:"ind",  name:"Moshi Moshi",         jp:"もしもし",     how:"Turn on notifications in the app."},
  {id:"square",  i:"scale",  c:"ok",   name:"Equivalent Exchange", jp:"等価交換",     how:"Pay back what you owe on the Money page until you're all square."},
@@ -4824,7 +4843,7 @@ function badgeSheet(){
     <button class="btn red" data-shclose style="width:100%;justify-content:center;margin-top:8px">Done</button></div>`;
 }
 /* Plain words for each badge, for the progress table and the person card. */
-const BDG_SHORT = {first:"First vote", decider:"Undecided votes", every:"All votes", ranker:"Stay rankings", face:"Photo", flight:"Flights", permit:"Driving permit", caught:"Needs you", allset:"All to-dos", note:"Sent a note", sage:"Asked Amine AI", hideout:"Home Screen app", bell:"Notifications", square:"Paid back"};
+const BDG_SHORT = {first:"First vote", decider:"Undecided votes", every:"All votes", ranker:"Stay rankings", face:"Photo", flight:"Flights", permit:"Driving permit", caught:"Needs you", allset:"All to-dos", note:"Sent a note", sage:"Asked Puran-sama", hideout:"Home Screen app", bell:"Notifications", square:"Paid back"};
 /* v59: who has used Amine AI and who has notifications on, for the badges (names and counts only) */
 const crewStats = {ai:{}, push:[], loaded:false, loading:false, at:0};
 function statsSoon(){ if(!crewStats.loading && Date.now() - crewStats.at > 60000) setTimeout(statsLoad, 0); }
@@ -5046,7 +5065,78 @@ if(location.hash === "#notes") setTimeout(()=>goHash("#notes"), 400);
 /* v97: newer iPhones open a tapped notification by going straight to its address, with no message from the service worker */
 window.addEventListener("hashchange", ()=>{ if(location.hash === "#notes") goHash("#notes"); });
 
-/* ---- Amine AI (v49). A bot that answers from the site's own data. 30 questions a day each.
+/* ---- v99 (Amine, Dec 3: "change amine ai to have purans name and have the pics of puran pop up as it thinks and be
+   related to whats going on and almost be animated"). The chat bot is now Puran-sama's chat. While it works on an
+   answer, a small picture of Puran changes every second and a half (looking it up, reading, on the laptop, thinking,
+   coffee if it runs long) with a line saying what she's doing. The newest answer carries one small picture that fits
+   it: the vote server sends a mood with each reply, and aiMoodGuess covers replies that came without one.
+   Pictures are the v98 set in img/puran/g. No video, no GIFs; "reduce motion" gets one still picture. ---- */
+const ptSrc = n => `img/puran/g/${n}.webp`;
+const aiFace = sm => `<img class="ai-av${sm ? " sm" : ""}" data-agpic="Puran" draggable="false" src="img/puran/face.webp" alt="" loading="lazy" decoding="async">`;
+const aiLab = () => `<span class="ai-lab">${aiFace(true)}Puran-sama · bot</span>`;
+const PT_SAY = {"pose-searching": "Looking it up…", "pose-reading": "Reading the plan…", "pose-laptop": "Checking the site…", "pose-thinking": "Thinking it over…", "pose-coffee": "Still on it. One sec…", "pose-wave": "Hi!"};
+const PT_LOOP = ["pose-searching", "pose-reading", "pose-laptop", "pose-thinking"];
+const ptS = {seq: [], i: 0, say: "", timer: null};
+const ptStill = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+/* the opening picture fits the question where that's obvious */
+function ptOpen(q){
+  q = String(q || "").toLowerCase();
+  if(/^(hi|hey|hello|yo|sup|salam|assalam|good (morning|evening|night))\b/.test(q)) return ["pose-wave", "Hi!"];
+  if(/\b(owe|pay|paid|cost|price|money|tab|dollars?|yen|how much|split|budget)\b|\$/.test(q)) return ["pose-reading", "Checking the numbers…"];
+  if(/\b(where|map|address|station|far|near|walk|get to|directions?)\b/.test(q)) return ["pose-searching", "Finding it on the map…"];
+  if(/\b(when|what time|schedule|plan|day|tomorrow|today|dec|jan)\b/.test(q)) return ["pose-reading", "Reading the plan…"];
+  if(/\b(bag|bags|suitcase|luggage|carry.?on|backpack)\b/.test(q)) return ["pose-laptop", "Noting that down…"];
+  return ["pose-searching", "Looking it up…"];
+}
+function ptHtml(){
+  const n = ptS.seq[ptS.i] || "pose-thinking";
+  return `<div class="pt" data-pt role="status" aria-label="Puran-sama is working on it"><span class="pt-stage"><img class="pt-img on" src="${ptSrc(n)}" alt="" draggable="false"><img class="pt-img" alt="" draggable="false"></span><span class="pt-say">${esc(ptS.say)}</span></div>`;
+}
+function ptTick(){
+  ptS.i++; if(ptS.i >= ptS.seq.length) ptS.seq.push(ptS.i === 6 ? "pose-coffee" : PT_LOOP[ptS.i % PT_LOOP.length]);
+  if(ptS.seq[ptS.i] === ptS.seq[ptS.i - 1]) ptS.seq[ptS.i] = PT_LOOP[(ptS.i + 1) % PT_LOOP.length];
+  const n = ptS.seq[ptS.i]; ptS.say = PT_SAY[n] || "Thinking it over…";
+  const el = document.querySelector("[data-pt]"); if(!el) return;
+  const a = el.querySelector(".pt-img.on"), b = el.querySelector(".pt-img:not(.on)"), say = el.querySelector(".pt-say");
+  if(a && b){ b.src = ptSrc(n); b.classList.add("on"); a.classList.remove("on"); }
+  if(say) say.textContent = ptS.say;
+}
+function ptStart(q){
+  ptStop(); const [n, say] = ptOpen(q);
+  ptS.seq = [n]; ptS.i = 0; ptS.say = say;
+  if(!ptStill()) ptS.timer = setInterval(ptTick, 1500);
+}
+function ptStop(){ if(ptS.timer){ clearInterval(ptS.timer); ptS.timer = null; } }
+let ptLoaded = false;
+function ptPreload(){ if(ptLoaded) return; ptLoaded = true; PT_LOOP.concat(["pose-coffee", "pose-wave", "pose-done"]).forEach(n => { const i = new Image(); i.src = ptSrc(n); }); }
+/* the picture next to an answer */
+const AI_MOOD = {done: "pose-done", happy: "face-happy", cheer: "pose-cheering", thumbsup: "pose-thumbsup", warning: "pose-warning", unsure: "pose-confused", bell: "pose-bell", bow: "pose-bow",
+  announce: "pose-proclaiming", laugh: "pose-laughing", smug: "face-smug", sad: "face-sad", love: "face-love", wave: "pose-wave", shocked: "pose-shocked", facepalm: "pose-facepalm", sleep: "pose-sleeping", moping: "pose-moping"};
+function aiMoodGuess(t){
+  t = String(t || "").toLowerCase();
+  if(/want me to (send|pass)|pass (it|that|this) (on|along)|send (it|that|this) as a note|shall i send/.test(t)) return "bell";
+  if(/i don't know|not sure|isn't on the site|don't have that|can't find|no info/.test(t)) return "unsure";
+  if(/overdue|deadline|due by|heads up|don't forget|sells out|non.?refundable/.test(t)) return "warning";
+  if(/\b(booked|confirmed|locked in|all set|paid in full)\b/.test(t)) return "cheer";
+  if(/\b(lol|lmao|haha)\b|😂|🤣/.test(t)) return "laugh";
+  if(/\bsorry\b|unfortunately|sold out|bad news/.test(t)) return "sad";
+  return "done";
+}
+function aiMoodPic(m){
+  if(m.local) return "wave";
+  if(m.err) return m.errKind === "limit" || m.errKind === "paused" ? "sleep" : m.errKind === "off" ? "moping" : "facepalm";
+  if(m.saved) return "thumbsup";
+  if(m.notes && m.notes.length) return "bow";
+  return AI_MOOD[m.mood] ? m.mood : aiMoodGuess(m.content);
+}
+/* one bot message; only the newest one shows its picture, so there is never more than one pose on screen */
+function aiBotMsg(m, newest, inner){
+  const pic = newest ? AI_MOOD[aiMoodPic(m)] : null;
+  return `<div class="ai-m bot${m.err ? " err" : ""}${pic ? " has-mood" : ""}">${aiLab()}<div class="ai-row">${pic ? `<img class="ai-mood" data-agpic="Puran" draggable="false" src="${ptSrc(pic)}" alt="">` : ""}<div class="ai-b">${inner}</div></div></div>`;
+}
+const aiThinking = () => `<div class="ai-m bot has-mood">${aiLab()}${ptHtml()}</div>`;
+
+/* ---- Puran-sama's chat (v49 as Amine AI, renamed in v99). A bot that answers from the site's own data. 30 questions a day each.
    Since v59 (Oct 23, Amine's request) every chat is kept and Amine, only Amine, can read them; the chat says so. ---- */
 const ai = {st:null, msgs:[], busy:false};
 const aiOn = () => !!(ai.st && ai.st.on);
@@ -5057,8 +5147,8 @@ async function aiLoad(){
 }
 function aiCard(){
   if(!aiOn() || !meP()) return "";
-  const s = ai.st, sub = s.paused ? "Resting until next month. It used this month's budget." : s.left > 0 ? `Ask about the plan, the stays, money or Japan. ${s.left} of ${s.daily} questions left today.` : "That's today's questions. More tomorrow.";
-  return `<button class="pn-open ai-card" data-aiopen><span class="ai-av" aria-hidden="true">AI</span><span><b>Ask Amine AI</b><span class="small muted">${sub}</span></span><span aria-hidden="true">›</span></button>`;
+  const s = ai.st, sub = s.paused ? "Resting until next month. The chat used this month's budget." : s.left > 0 ? `The chat that was Amine AI. Ask about the plan, the stays, money or Japan and get an answer now. ${s.left} of ${s.daily} questions left today.` : "That's today's questions. More tomorrow.";
+  return `<button class="pn-open ai-card" data-aiopen>${aiFace()}<span><b>Ask Puran-sama <span class="chip c-line">bot</span></b><span class="small muted">${sub}</span></span><span aria-hidden="true">›</span></button>`;
 }
 /* safe, tiny markdown: **bold**, [text](#page) links inside the site, "- " bullets, line breaks */
 function aiMd(s){
@@ -5074,49 +5164,50 @@ function aiMd(s){
 const AI_STARTERS = ["What do I owe for the stays so far?", "What's the plan for my first day?", "Which Tokyo stay is the best value?", "What do I need to do this week?"];
 /* the first time someone opens the chat on this phone, a short intro comes before anything else */
 function aiIntroHtml(){
-  return `<div class="ai-intro"><h3>Meet Amine AI</h3><ul>
-    <li><b>Ask it anything about the trip.</b> The plan for any day, the stays, what you pay, what's due, bags, prayer, or how things work in Japan. It answers in a few seconds, from what's on this site.</li>
-    <li><b>It's a bot, not Amine.</b> It can get things wrong, so check anything important on the site or with the agents.</li>
-    <li><b>It can pass things on.</b> If you bring up a good idea or a problem, it offers to send it to the right agent as a note. It only sends after you say yes, and the note shows in the notes feed like any other.</li>
+  return `<div class="ai-intro"><div class="ai-intro-h"><img class="ai-mood" data-agpic="Puran" draggable="false" src="${ptSrc("pose-wave")}" alt=""><h3>Meet Puran-sama's chat</h3></div><ul>
+    <li><b>Ask anything about the trip.</b> The plan for any day, the stays, what you pay, what's due, bags, prayer, or how things work in Japan. She answers in a few seconds, from what's on this site.</li>
+    <li><b>This chat is a bot.</b> It used to be called Amine AI. It can get things wrong, so check anything important on the site.</li>
+    <li><b>Chat or note?</b> The chat answers right away. A note, from the Report bubble, goes to the agents, who look into it and reply later. If you bring up a good idea or a problem here, she offers to send it as a note for you, and only sends after you say yes.</li>
     <li><b>${(ai.st && ai.st.daily) || 30} questions a day each.</b> Amine can read your chats with it (only Amine, nobody else in the group).</li></ul>
     <button class="btn red" data-aiintro style="width:100%;justify-content:center">Got it, let me ask</button></div>`;
 }
 function aiLogHtml(){
   if(!ai.msgs.length && !store.get("j26-aiintro", false)) return aiIntroHtml();
   if(!ai.msgs.length) return `<div class="ai-hi"><p class="small">Hi ${esc(ME)}. Ask me anything about the trip. I answer from what's on this site. Some ideas:</p><div class="ai-st">${AI_STARTERS.map(q=>`<button class="chip c-line" data-aiask="${esc(q)}">${esc(q)}</button>`).join("")}</div></div>`;
-  return ai.msgs.map(m => m.role === "user" ? `<div class="ai-m me${m.err?" err":""}"><div class="ai-b">${esc(m.content)}</div></div>`
-    : `<div class="ai-m bot${m.err?" err":""}"><span class="ai-lab"><span class="ai-av sm" aria-hidden="true">AI</span>Amine AI · bot</span><div class="ai-b">${m.err ? `<p>${esc(m.content)}</p>` : aiMd(m.content)}${(m.notes||[]).map(n=>`<button class="chip c-green ai-sent" data-ainotes>Sent to ${esc(n.agent)} ›</button>`).join("")}</div></div>`).join("")
-    + (ai.busy ? `<div class="ai-m bot"><span class="ai-lab"><span class="ai-av sm" aria-hidden="true">AI</span>Amine AI · bot</span><div class="ai-b ai-dots" aria-label="Thinking"><i></i><i></i><i></i></div></div>` : "");
+  const lastBot = ai.busy ? -1 : ai.msgs.map(m => m.role).lastIndexOf("assistant");
+  return ai.msgs.map((m, k) => m.role === "user" ? `<div class="ai-m me${m.err?" err":""}"><div class="ai-b">${esc(m.content)}</div></div>`
+    : aiBotMsg(m, k === lastBot, `${m.err ? `<p>${esc(m.content)}</p>` : aiMd(m.content)}${(m.notes||[]).map(n=>`<button class="chip c-green ai-sent" data-ainotes>Sent to ${esc(n.agent)} ›</button>`).join("")}`)).join("")
+    + (ai.busy ? aiThinking() : "");
 }
 function aiLeftTxt(){ const s = ai.st || {}; return s.paused ? "Resting until next month." : `${s.left ?? "?"} of ${s.daily || 30} questions left today.`; }
 function aiHtml(){
-  return `<div class="bd-card ai-sheet" role="dialog" aria-modal="true" aria-labelledby="aiT"><div class="bd-top"><h2 id="aiT"><span class="ai-av" aria-hidden="true">AI</span> Amine AI <span class="chip c-line">bot</span></h2><button class="theme-btn" data-shclose aria-label="Close">✕</button></div>
-    <p class="tiny muted" style="margin:0 0 8px">A bot, not Amine. It can get things wrong. Amine can read these chats. <span id="aiLeft">${aiLeftTxt()}</span>${ME===AILOG_WHO ? ` <button class="linkbtn" data-ailog>Everyone's chats</button>` : ""}</p>
+  return `<div class="bd-card ai-sheet" role="dialog" aria-modal="true" aria-labelledby="aiT"><div class="bd-top"><h2 id="aiT">${aiFace()} Puran-sama <span class="chip c-line">bot</span></h2><button class="theme-btn" data-shclose aria-label="Close">✕</button></div>
+    <p class="tiny muted" style="margin:0 0 8px">A bot with Puran's name. It can get things wrong. Amine can read these chats. <span id="aiLeft">${aiLeftTxt()}</span>${ME===AILOG_WHO ? ` <button class="linkbtn" data-ailog>Everyone's chats</button>` : ""}</p>
     <div class="ai-log" id="aiLog" aria-live="polite">${aiLogHtml()}</div>
-    <div class="ai-in"><textarea id="aiText" rows="2" maxlength="1500" placeholder="Ask about the plan, the stays, money, Japan…" aria-label="Your question for Amine AI"></textarea><button class="btn red" id="aiSend">Ask</button></div></div>`;
+    <div class="ai-in"><textarea id="aiText" rows="2" maxlength="1500" placeholder="Ask about the plan, the stays, money, Japan…" aria-label="Your question for Puran-sama"></textarea><button class="btn red" id="aiSend">Ask</button></div></div>`;
 }
 function aiDraw(){ const l = document.getElementById("aiLog"); if(!l) return; l.innerHTML = aiLogHtml(); l.scrollTop = l.scrollHeight; const n = document.getElementById("aiLeft"); if(n) n.textContent = aiLeftTxt(); const b = document.getElementById("aiSend"); if(b){ b.disabled = ai.busy; b.textContent = ai.busy ? "…" : "Ask"; } }
 function openAi(){
   if(!meP()){ openPicker(); return; }
-  if(ai.st && ai.st.on === false){ toast("Amine AI is off right now. Send a note with the Report to Puran-sama bubble instead."); return; }
-  closeReport(); openSheet("aiOv", aiHtml()); aiDraw(); const t = document.getElementById("aiText"); if(t && innerWidth >= 760) t.focus();
+  if(ai.st && ai.st.on === false){ toast("The chat is off right now. Send a note with the Report to Puran-sama bubble instead."); return; }
+  ptPreload(); closeReport(); openSheet("aiOv", aiHtml()); aiDraw(); const t = document.getElementById("aiText"); if(t && innerWidth >= 760) t.focus();
   aiLoad();
 }
 const AI_ERR = {limit:"That's your questions for today. More tomorrow. You can still send a note any time with the Report to Puran-sama bubble.",
-  paused:"Amine AI is resting until next month. It used this month's budget. The agents still answer notes.", off:"Amine AI is off right now. Send a note with the Report to Puran-sama bubble instead."};
+  paused:"The chat is resting until next month. It used this month's budget. The agents still answer notes.", off:"The chat is off right now. Send a note with the Report to Puran-sama bubble instead."};
 async function aiSend(text){
   text = String(text || "").trim(); if(!text || ai.busy || !meP()) return;
   const t = document.getElementById("aiText"); if(t) t.value = "";
-  const mine = {role:"user", content:text}; ai.msgs.push(mine); ai.busy = true; aiDraw();
+  const mine = {role:"user", content:text}; ai.msgs.push(mine); ai.busy = true; ptStart(text); aiDraw();
   const hist = ai.msgs.filter(m=>!m.err).map(m=>({role:m.role, content:m.content})).slice(-12);
   try{
     const r = await fetch(CREW_API + "/ai", {method:"POST", headers:{"X-Key":VOTE_KEY, "Content-Type":"application/json"}, body:JSON.stringify({person:ME, page:location.hash || "#home", messages:hist})});
     const j = await r.json().catch(()=>({}));
-    if(r.ok && j.reply){ ai.msgs.push({role:"assistant", content:j.reply, notes:j.notes || []}); if(ai.st) ai.st.left = j.left; if(j.notes && j.notes.length){ rp.all = null; loadNotes(true); } }
-    else { mine.err = true; ai.msgs.push({role:"assistant", err:true, content:AI_ERR[j.error] || "Something went wrong on my end. Try again in a minute."});
+    if(r.ok && j.reply){ ai.msgs.push({role:"assistant", content:j.reply, notes:j.notes || [], mood:j.mood || ""}); if(ai.st) ai.st.left = j.left; if(j.notes && j.notes.length){ rp.all = null; loadNotes(true); } }
+    else { mine.err = true; ai.msgs.push({role:"assistant", err:true, errKind:j.error || "", content:AI_ERR[j.error] || "Something went wrong on my end. Try again in a minute."});
       if(j.error === "limit" && ai.st) ai.st.left = 0; if(j.error === "paused" && ai.st) ai.st.paused = true; }
-  }catch(e){ mine.err = true; ai.msgs.push({role:"assistant", err:true, content:"Couldn't reach Amine AI. Check your signal and try again."}); }
-  ai.busy = false; aiDraw();
+  }catch(e){ mine.err = true; ai.msgs.push({role:"assistant", err:true, content:"Couldn't reach Puran-sama. Check your signal and try again."}); }
+  ai.busy = false; ptStop(); aiDraw();
 }
 document.addEventListener("click", e=>{
   if(e.target.closest("[data-aiopen]")){ openAi(); return; }
@@ -5136,35 +5227,36 @@ const bagAiOn = () => aiOn() && !(ai.st && ai.st.paused);
 const BAG_OPEN = n => `Hi ${n}! Quick bags check for Japan. What are you bringing? Tell me each bag (backpack or carry-on, checked suitcase, anything big) and roughly how big each one is.`;
 function bagAiCard(me, row){
   const saved = row ? `<p class="small" style="margin:8px 0 0"><b>Saved:</b> ${esc(bagWords(row.bags))}${row.c && BAG_CHOICES[row.c] ? ` · ${esc(row.c + ". " + BAG_CHOICES[row.c].t)}` : ""}</p>` : "";
-  return `<div class="card bag-ai"><div class="bag-ai-h"><span class="ai-av" aria-hidden="true">AI</span><span><b>${row ? "Change your bags with Amine AI" : "Tell Amine AI about your bags"}</b><span class="small muted">${row ? "Tell it what's different and it updates this page." : "Answer a few quick questions and it fills this page in for you. About a minute."}</span></span></div>${saved}
+  return `<div class="card bag-ai"><div class="bag-ai-h">${aiFace()}<span><b>${row ? "Change your bags with Puran-sama" : "Tell Puran-sama about your bags"}</b><span class="small muted">${row ? "Tell her what's different and she updates this page." : "Answer a few quick questions and she fills this page in for you. About a minute."}</span></span></div>${saved}
     <button class="btn red" data-bagai style="width:100%;justify-content:center;margin-top:10px">${row ? "Change my bags" : "Start"}</button></div>`;
 }
 function bagAiLogHtml(){
-  return bagAi.msgs.map(m => m.role === "user" ? `<div class="ai-m me${m.err?" err":""}"><div class="ai-b">${esc(m.content)}</div></div>`
-    : `<div class="ai-m bot${m.err?" err":""}"><span class="ai-lab"><span class="ai-av sm" aria-hidden="true">AI</span>Amine AI · bot</span><div class="ai-b">${m.err ? `<p>${esc(m.content)}</p>` : aiMd(m.content)}${m.saved ? `<div class="bag-ai-saved"><b>Saved to the Bags page</b><span>${esc(bagWords(m.saved.bags))}${m.saved.c && BAG_CHOICES[m.saved.c] ? ` · ${esc(m.saved.c + ". " + BAG_CHOICES[m.saved.c].t)}` : ""}</span></div>` : ""}</div></div>`).join("")
-    + (bagAi.busy ? `<div class="ai-m bot"><span class="ai-lab"><span class="ai-av sm" aria-hidden="true">AI</span>Amine AI · bot</span><div class="ai-b ai-dots" aria-label="Thinking"><i></i><i></i><i></i></div></div>` : "");
+  const lastBot = bagAi.busy ? -1 : bagAi.msgs.map(m => m.role).lastIndexOf("assistant");
+  return bagAi.msgs.map((m, k) => m.role === "user" ? `<div class="ai-m me${m.err?" err":""}"><div class="ai-b">${esc(m.content)}</div></div>`
+    : aiBotMsg(m, k === lastBot, `${m.err ? `<p>${esc(m.content)}</p>` : aiMd(m.content)}${m.saved ? `<div class="bag-ai-saved"><b>Saved to the Bags page</b><span>${esc(bagWords(m.saved.bags))}${m.saved.c && BAG_CHOICES[m.saved.c] ? ` · ${esc(m.saved.c + ". " + BAG_CHOICES[m.saved.c].t)}` : ""}</span></div>` : ""}`)).join("")
+    + (bagAi.busy ? aiThinking() : "");
 }
 function bagAiFoot(){
   if(bagAi.done) return `<div class="bag-ai-done"><p class="small" style="margin:0 0 8px">${bagAi.saved ? "That's all it needs. You can change it any time." : "This chat is only for bags."} Anything else on your mind? Send a note, like before.</p>
     <div class="row" style="gap:8px"><button class="btn ghost" data-bagainote>Send a note</button><button class="btn red" data-shclose style="margin-left:auto">Done</button></div></div>`;
-  return `<div class="ai-in"><textarea id="bagAiText" rows="2" maxlength="800" placeholder="For example: a backpack and one big suitcase, about 62 inches" aria-label="Your answer for Amine AI"></textarea><button class="btn red" id="bagAiSend" ${bagAi.busy?"disabled":""}>${bagAi.busy?"…":"Send"}</button></div>`;
+  return `<div class="ai-in"><textarea id="bagAiText" rows="2" maxlength="800" placeholder="For example: a backpack and one big suitcase, about 62 inches" aria-label="Your answer for Puran-sama"></textarea><button class="btn red" id="bagAiSend" ${bagAi.busy?"disabled":""}>${bagAi.busy?"…":"Send"}</button></div>`;
 }
 function bagAiHtml(){
-  return `<div class="bd-card ai-sheet" role="dialog" aria-modal="true" aria-labelledby="baT"><div class="bd-top"><h2 id="baT"><span class="ai-av" aria-hidden="true">AI</span> Your bags</h2><button class="theme-btn" data-shclose aria-label="Close">✕</button></div>
-    <p class="tiny muted" style="margin:0 0 8px">Amine AI is a bot, not Amine. This chat is only about your bags; for anything else use the Report to Puran-sama bubble. Amine can read this chat.</p>
+  return `<div class="bd-card ai-sheet" role="dialog" aria-modal="true" aria-labelledby="baT"><div class="bd-top"><h2 id="baT">${aiFace()} Your bags</h2><button class="theme-btn" data-shclose aria-label="Close">✕</button></div>
+    <p class="tiny muted" style="margin:0 0 8px">This is Puran-sama's chat, a bot. It's only about your bags here; for anything else use the Report to Puran-sama bubble. Amine can read this chat.</p>
     <div class="ai-log" id="bagAiLog" aria-live="polite">${bagAiLogHtml()}</div><div id="bagAiFoot">${bagAiFoot()}</div></div>`;
 }
 function bagAiDraw(){ const l = document.getElementById("bagAiLog"); if(!l) return; l.innerHTML = bagAiLogHtml(); l.scrollTop = l.scrollHeight; const f = document.getElementById("bagAiFoot"); if(f && (bagAi.done || !document.getElementById("bagAiText"))) f.innerHTML = bagAiFoot(); const b = document.getElementById("bagAiSend"); if(b){ b.disabled = bagAi.busy; b.textContent = bagAi.busy ? "…" : "Send"; } }
 function openBagAi(){
   const me = meP(); if(!me){ openPicker(); return; }
   bagAi.msgs = [{role:"assistant", content:BAG_OPEN(me.name), local:true}]; bagAi.busy = false; bagAi.done = false; bagAi.saved = false;
-  closeReport(); openSheet("bagAiOv", bagAiHtml()); bagAiDraw(); const t = document.getElementById("bagAiText"); if(t && innerWidth >= 760) t.focus();
+  ptPreload(); closeReport(); openSheet("bagAiOv", bagAiHtml()); bagAiDraw(); const t = document.getElementById("bagAiText"); if(t && innerWidth >= 760) t.focus();
 }
-const BAG_ERR = {limit:"That's enough bags chat for today. You can fill in the page yourself, or try again tomorrow.", paused:AI_ERR.paused, off:"Amine AI is off right now. You can fill in the page yourself."};
+const BAG_ERR = {limit:"That's enough bags chat for today. You can fill in the page yourself, or try again tomorrow.", paused:AI_ERR.paused, off:"The chat is off right now. You can fill in the page yourself."};
 async function bagAiSend(text){
   text = String(text || "").trim(); const me = meP(); if(!text || bagAi.busy || bagAi.done || !me) return;
   const t = document.getElementById("bagAiText"); if(t) t.value = "";
-  const mine = {role:"user", content:text}; bagAi.msgs.push(mine); bagAi.busy = true; bagAiDraw();
+  const mine = {role:"user", content:text}; bagAi.msgs.push(mine); bagAi.busy = true; ptStart(text); bagAiDraw();
   const hist = bagAi.msgs.filter(m=>!m.err && !m.local).map(m=>({role:m.role, content:m.content}));
   try{
     const r = await fetch(CREW_API + "/ai/bags", {method:"POST", headers:{"X-Key":VOTE_KEY, "Content-Type":"application/json"}, body:JSON.stringify({person:me.name, messages:hist})});
@@ -5174,9 +5266,9 @@ async function bagAiSend(text){
       if(j.saved){ bagAi.saved = true; bagsSt.all = (bagsSt.all||[]).filter(x=>x.person!==me.name).concat([{person:me.name, updated:j.updated, bags:j.saved.bags||[], c:j.saved.c||null, note:j.saved.note||""}]);
         bagsSt.dirty = false; bagsSt.synced = false; bagsSt.draftFor = null; keepScroll = true; render(); badgeSoon(); }
       if(j.done) bagAi.done = true;
-    } else { mine.err = true; bagAi.msgs.push({role:"assistant", err:true, content:BAG_ERR[j.error] || "Something went wrong on my end. Try again in a minute, or fill in the page yourself."}); if(j.error === "limit" || j.error === "off" || j.error === "paused") bagAi.done = true; }
-  }catch(e){ mine.err = true; bagAi.msgs.push({role:"assistant", err:true, content:"Couldn't reach Amine AI. Check your signal and try again."}); }
-  bagAi.busy = false; bagAiDraw();
+    } else { mine.err = true; bagAi.msgs.push({role:"assistant", err:true, errKind:j.error || "", content:BAG_ERR[j.error] || "Something went wrong on my end. Try again in a minute, or fill in the page yourself."}); if(j.error === "limit" || j.error === "off" || j.error === "paused") bagAi.done = true; }
+  }catch(e){ mine.err = true; bagAi.msgs.push({role:"assistant", err:true, content:"Couldn't reach Puran-sama. Check your signal and try again."}); }
+  bagAi.busy = false; ptStop(); bagAiDraw();
 }
 document.addEventListener("click", e=>{
   if(e.target.closest("[data-bagai]")){ openBagAi(); return; }
@@ -5412,7 +5504,7 @@ function aiLogHtml2(){
     list += `<div class="ailog-row">${face(r.person,"xs")}<div class="ailog-b"><div class="small muted">${esc(r.person)} · ${time(r.created)}${r.kind==="bags" ? ' · <span class="chip c-line">bags chat</span>' : ""}${r.page ? " · " + esc(r.page) : ""}${r.notes && r.notes !== "saved" ? ` · sent to ${esc(r.notes)}` : ""}</div><div class="ailog-q">${esc(r.q)}</div>${r.a ? fold(`<span class="small">Answer</span>`, `<div class="ai-b">${aiMd(r.a)}</div>`, false, "plain mini") : ""}</div></div>`; });
   const body = aiLogSt.err ? `<p class="small">${esc(aiLogSt.err)}</p>` : !aiLogSt.rows ? `<p class="small muted">Loading…</p>` : !rows.length ? `<p class="small muted">Nobody has asked anything since chats started being kept (Oct 23).</p>` : list;
   return `<div class="bd-card" role="dialog" aria-modal="true" aria-labelledby="alT"><div class="bd-top"><h2 id="alT">Everyone's chats</h2><button class="theme-btn" data-shclose aria-label="Close">✕</button></div>
-    <p class="tiny muted" style="margin:0 0 8px">Only you see this. Questions to Amine AI and its answers since Oct 23, newest first. The chat tells everyone you can read it.</p>
+    <p class="tiny muted" style="margin:0 0 8px">Only you see this. Questions to Puran-sama's chat (called Amine AI until Dec 3) and its answers since Oct 23, newest first. The chat tells everyone you can read it.</p>
     ${rows.length ? `<div class="filter" role="group" aria-label="Whose chats"><button data-ailogwho="all" aria-pressed="${aiLogSt.who==="all"}">Everyone (${rows.length})</button>${people.map(p=>`<button data-ailogwho="${esc(p)}" aria-pressed="${aiLogSt.who===p}">${esc(p)} (${rows.filter(r=>r.person===p).length})</button>`).join("")}</div>` : ""}
     <div class="ailog">${body}</div></div>`;
 }
