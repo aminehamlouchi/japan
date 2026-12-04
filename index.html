@@ -1698,14 +1698,15 @@ img.ai-av{object-fit:cover;background:var(--paper2);border:1px solid var(--line2
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 99;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 100;   // the version, from the cache name in sw.js; shown in the footer
+const BUILT_ON = 'Dec 4, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
    Never put confirmation numbers, PINs, door codes, passport details,
    card details or anyone's phone number in here.
    ===================================================================== */
-const UPDATED = "Oct 19, 2026";
+const UPDATED = typeof BUILT_ON !== "undefined" ? BUILT_ON : "Dec 4, 2026";   // v100: set by release.py at each build
 const DOC_URL = "https://docs.google.com/document/d/1h6eFK774bhoib3YmzsD0hPzmwRuA3nCN8wxYgEqxFBw/edit";
 const YEN_PER_USD = 158;
 const DEPART_UTC = "2026-12-24T13:00:00Z"; // SDF 8:00 AM ET, Thu Dec 24 (moved a day earlier on Oct 15)
@@ -2322,10 +2323,10 @@ const OTHER_COSTS = [
 
 /* Deadlines. utc = exact moment (shown in ET and Japan time). date = day only. */
 const DEADLINES = [
- {date:"2026-10-12", t:"PokéPark lottery closes", n:"Amine applied on Oct 3 for six of us: 6 Town Passes, Jan 4, entry 11:00. Hadey enters on his own, 1 adult Town Pass for the same day and time, by Oct 10. Nothing is charged unless we're picked, and an application can be cancelled until Oct 12.", who:"Hadey", s:"open", link:"https://ticket-en.pokepark-kanto.co.jp/"},
+ {date:"2026-10-12", t:"PokéPark lottery closes", n:"Amine applied on Oct 3 for six of us: 6 Town Passes, Jan 4, entry 11:00. Hadey enters on his own, 1 adult Town Pass for the same day and time, by Oct 10. Nothing is charged unless we're picked, and an application can be cancelled until Oct 12. Not picked (Nov 3), so PokéPark is off.", who:"Hadey", s:"dropped", link:"https://ticket-en.pokepark-kanto.co.jp/"},
  {date:"2026-10-31", t:"International Driving Permits, everyone", n:"$20 at any AAA branch, same day. Bring your US license and two 2x2 passport photos signed on the back. It can't be issued in Japan. No permit, no kart.", who:"Everyone", s:"open", link:"https://www.aaa.com/vacation/idpf.html", label:"During October", approx:true},
- {date:"2026-10-31", t:"Pay for PokéPark if we're picked", n:"The result comes by email around the end of October, and only picked applications hear back. 6 Town Passes, ¥33,000 (about $209). Amine pays, and the other five each pay him back about $35. An unpaid win is cancelled.", who:"Amine", s:"open"},
- {utc:"2026-11-04T10:00:00Z", t:"PokéPark first-come tickets, only if the lottery misses", n:"Jan 4 tickets at 7 PM Japan time. At most 2 per purchase and 6 per person, so a few of us buy at once.", who:"Amine", s:"backup", link:"https://www.pokepark-kanto.co.jp/ppark/top/index?languageKind=en_US"},
+ {date:"2026-10-31", t:"Pay for PokéPark if we're picked", n:"The result comes by email around the end of October, and only picked applications hear back. 6 Town Passes, ¥33,000 (about $209). Amine pays, and the other five each pay him back about $35. An unpaid win is cancelled. Not picked in the draw (Nov 3), so nothing was paid.", who:"Amine", s:"dropped"},
+ {utc:"2026-11-04T10:00:00Z", t:"PokéPark first-come tickets, only if the lottery misses", n:"Jan 4 tickets at 7 PM Japan time. At most 2 per purchase and 6 per person, so a few of us buy at once. Dropped: leftover tickets are only sold on the Japanese site, which needs a Japanese phone number.", who:"Amine", s:"dropped", link:"https://www.pokepark-kanto.co.jp/ppark/top/index?languageKind=en_US"},
  {date:"2026-11-10", t:"teamLab Planets for Jan 5, 8 AM", n:"Bought Nov 10: 6 tickets, entry 8:00 to 8:30 AM.", who:"Puran", s:"done"},
  {date:"2026-11-10", t:"Email Kobe Mosque about Jan 1", n:"Answered Nov 10: open for Jumu'ah on Jan 1. Adhan 12:30, khutbah about 12:45, prayer 1:10 PM.", who:"Puran", s:"done"},
  {date:"2026-12-21", t:"Call the Jan 1 restaurants", n:"New Year hours for the Kobe lunch places and IDATEN BETTEI at the lake.", who:"Puran", s:"open", label:"Week of Dec 21", approx:true},
@@ -2333,7 +2334,7 @@ const DEADLINES = [
  {date:"2026-11-07", t:"Smart EX account", n:"Done Nov 7: Amine's account booked both trains, so nobody else needs one.", who:"Amine", s:"done"},
  {date:"2026-11-07", t:"Bullet train Dec 30, Shinagawa to Shin-Osaka", n:"Booked Nov 7: Nozomi 335 at 8:49 AM, all 6 in one booking. Seats moved to the Fuji side on Nov 29: Car 2, 13 C to E and 14 C to E.", who:"Amine and Puran", s:"done"},
  {utc:"2026-12-13T15:00:00Z", t:"Shibuya Sky for Dec 28", n:"Web tickets go on sale 2 weeks ahead, at midnight Japan time. Sunset slots (¥3,400) go first. Puran rechecks the rule in November.", who:"Puran", s:"open", link:"https://www.shibuya-scramble-square.com/sky/ticket/"},
- {utc:"2026-12-01T09:00:00Z", t:"Pokémon Cafe, all of January", n:"Sells out in minutes. One booking takes at most 6, so all of us fit in one.", who:"Puran", s:"open", link:"https://reserve.pokemon-cafe.jp/"},
+ {utc:"2026-12-01T09:00:00Z", t:"Pokémon Cafe, all of January", n:"Sold out in about a minute on Dec 1, so it is not booked. Sells out in minutes. One booking takes at most 6, so all of us fit in one.", who:"Puran", s:"dropped", link:"https://reserve.pokemon-cafe.jp/"},
  {date:"2026-11-07", t:"Bullet train Jan 2, Shin-Osaka to Mishima", n:"Booked Nov 7: Hikari 640 at 7:36 AM, all 6 in one booking. Seats moved to the Fuji side on Dec 1: Car 14, 5 C to E and 6 C to E.", who:"Amine and Puran", s:"done"},
  {date:"2026-12-01", t:"Bus Jan 2, Mishima to Kawaguchiko", n:"Booked Dec 1: 10:20 AM from Mishima South Exit, arrives Kawaguchiko 11:50, 6 seats together.", who:"Puran", s:"done"},
  {date:"2026-12-04", t:"Pick the lake stay", n:"Three choices for Jan 2: A Lakeland, B Bunny Villa, C the Fumoto villa with its own hot spring. Compare them side by side, then answer Puran in the group chat by Fri Dec 4.", who:"Everyone", s:"vote", go:"#lake"},
@@ -2566,8 +2567,6 @@ const ACTIONS = [
    ],
    away:"Not near Louisville? AAA also takes applications online: $20 plus a $10 photo fee and shipping, about 5 business days plus shipping. By mail it takes 5 to 7 weeks."},
  {id:"hadey-flight", t:"Book your flights", n:"Booked on Oct 8: Narita 5:55 PM Sun Dec 27, home from Haneda on Jan 11. Thanks.", who:"Hadey", by:"2026-10-15", level:"now", auto:"flight"},
- {id:"hadey-pokepark", t:"Enter the PokéPark lottery yourself", n:"Enter the PokéPark lottery yourself by Oct 10. 1 adult Town Pass, Jan 4, 11:00. Amine's application covers the other six, and yours is a separate draw. Nothing is charged unless you're picked.", who:"Hadey", by:"2026-10-10", link:"https://ticket-en.pokepark-kanto.co.jp/", level:"now"},
- {id:"amine-pokepark-pay", t:"Pay for PokéPark if we're picked", n:"Pay for PokéPark by Oct 31 if we are picked. The result comes by email around the end of October. 6 Town Passes, ¥33,000 (about $209); the other five each pay you back about $35.", who:"Amine", by:"2026-10-31", link:"https://ticket-en.pokepark-kanto.co.jp/", level:"soon"},
 ];
 
 /* Photos (img/<id>.webp, from Wikimedia Commons). f file, a artist, l license, u page. */
@@ -2870,11 +2869,11 @@ function viewHome(){
       <div class="row" style="margin-top:14px"><a class="btn ghost" href="#flights">Flights</a><a class="btn ghost" href="#info">Good to know</a></div></section>`;
   } else if(now < Date.parse(DEPART_UTC) + 3*86400000){
     const dep = me && me.dep ? me.dep : DEPART_UTC;
-    const days = Math.max(0, Math.ceil((Date.parse(dep)-now)/86400000));
-    const depDay = new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",weekday:"short",month:"short",day:"numeric"}).format(new Date(dep));
+    const days = Math.max(0, Math.floor((Date.parse(dep)-now)/86400000));
+    const depDay = new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric"}).format(new Date(dep));
     const sub = me && me.pending ? "until the first of us fly out. Yours isn't booked yet." : me ? `until your flight out, ${depDay}` : `until the first of us fly out, ${fmtIso(DEPART_UTC.slice(0,10))}`;
     hero = `<section class="card hero fade">${heroDeco()}<div class="eyebrow">${me?`Hi ${esc(me.name)}`:`${fmtIso(DAYS_ISO[0])} to ${fmtIso(GROUP_END)} · some stay to ${fmtIso(LAST_HOME)}`}</div><h1>Japan with the boys</h1>${route}
-      <div class="count"><div class="n">${days}</div><div class="l">days<br><span class="muted small">${esc(sub)}</span></div></div>
+      <div class="count" data-cd="${esc(dep)}" role="timer" aria-label="Time ${esc(sub)}"><div class="n" data-cdd>${days}</div><div class="l">${days===1?"day":"days"}<br><b class="cd-hms" data-cdhms>${cdHms(Date.parse(dep)-now)}</b><br><span class="muted small">${esc(sub)}</span></div></div>
       ${badgeStrip()}<div class="row" style="margin-top:14px"><a class="btn red" href="#cal">Calendar</a><a class="btn ghost" href="#map">Map</a></div><span data-logspot="0" class="hero-log"></span></section>`;
   } else {
     hero = `<section class="card hero fade">${heroDeco()}<div class="eyebrow">Trip complete</div><h1>おかえり. Welcome home.</h1>${route}</section>`;
@@ -4253,6 +4252,36 @@ $("#sheet").addEventListener("click", e=>{ if(e.target.id==="sheet") $("#sheet")
 })();
 
 
+/* v100 (note N-13, Eb: "Can the countdown include hours, minutes and seconds"). The big number stays days; under it a line
+   ticks every second. A tap on the countdown adds milliseconds (Amine in the chat: "seconds and milliseconds"), and a
+   second tap takes them off. It only runs while the page is open and on screen, and reduced motion keeps it to seconds. */
+const cd = {ms: false, raf: 0, iv: 0};
+function cdHms(left, ms){
+  left = Math.max(0, left);
+  const h = Math.floor(left / 3600000) % 24, m = Math.floor(left / 60000) % 60, s = Math.floor(left / 1000) % 60, z = n => String(n).padStart(2, "0");
+  return `${h} h ${z(m)} m ${z(s)}${ms ? "." + String(Math.floor(left % 1000)).padStart(3, "0") : ""} s`;
+}
+function cdTick(){
+  const el = document.querySelector("[data-cd]"); if(!el){ cdStop(); return; }
+  const left = Date.parse(el.dataset.cd) - Date.now();
+  const t = el.querySelector("[data-cdhms]"); if(t) t.textContent = cdHms(left, cd.ms);
+  const d = el.querySelector("[data-cdd]"), dn = Math.max(0, Math.floor(left / 86400000)); if(d && d.textContent !== String(dn)) d.textContent = dn;
+  if(cd.ms) cd.raf = requestAnimationFrame(cdTick);
+}
+function cdStop(){ clearInterval(cd.iv); cancelAnimationFrame(cd.raf); cd.iv = 0; cd.raf = 0; }
+function cdStart(){
+  cdStop(); if(!document.querySelector("[data-cd]") || document.hidden) return;
+  if(cd.ms) cd.raf = requestAnimationFrame(cdTick); else cd.iv = setInterval(cdTick, 1000);
+  cdTick();
+}
+new MutationObserver(() => { if(document.querySelector("[data-cd]") ? !(cd.iv || cd.raf) : (cd.iv || cd.raf)) cdStart(); }).observe(document.getElementById("app") || document.body, {childList: true, subtree: true});
+document.addEventListener("visibilitychange", cdStart);
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-cd]"); if(!c) return;
+  const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  cd.ms = !cd.ms && !still; cdStart();
+});
+
 /* =====================================================================
    CREW: profile photos, and notes to the agents ("Report to Puran-sama")
    ===================================================================== */
@@ -5372,7 +5401,14 @@ function tabPendRow(kind, x, me, live){
     else chip = `<span class="chip c-gold">Waiting for ${esc(waitingOn)}</span>`;
   }
   if(!live) btns = "";
-  return `<div class="tab-pay"><div class="tab-pay-l">${what}<div class="row" style="margin-top:3px">${chip}</div></div>${btns ? `<div class="tab-pay-b">${btns}</div>` : ""}</div>`;
+  /* v100: a payment the other side must OK, and they can't yet because their phone isn't linked */
+  let why = "";
+  if(kind === "pay" && x.status === "waiting"){
+    const waitingOn = x.payer_ok ? x.payee : x.person, linked = (tabSt.data && tabSt.data.linked || []).includes(waitingOn);
+    if(waitingOn === me && !live) why = `<div class="tiny" style="margin-top:3px">To OK it, link this phone to your name below. It takes a few seconds.</div>`;
+    else if(waitingOn !== me && (x.person === me || x.payee === me)) why = `<div class="tiny muted" style="margin-top:3px">You've OK'd your side. It counts toward the totals once ${esc(waitingOn)} taps ${x.payer_ok ? "Got it" : "Yes, I paid"}${tabSt.data && tabSt.data.linked ? (linked ? "." : `, and ${esc(waitingOn)}'s phone isn't linked to the tab yet.`) : "."}</div>`;
+  }
+  return `<div class="tab-pay"><div class="tab-pay-l">${what}<div class="row" style="margin-top:3px">${chip}</div>${why}</div>${btns ? `<div class="tab-pay-b">${btns}</div>` : ""}</div>`;
 }
 /* record a payment, any amount, with anyone */
 function tabPayForm(me){
@@ -5438,6 +5474,8 @@ function tabCard(){
     ${todo ? `<p class="small" style="margin:6px 0 0"><b>${todo} to OK below.</b></p>` : ""}
     ${M === "Amine" ? "" : tabMyLines(d, M)}
     ${todoRows ? `<div class="tab-todo"><b class="small">Needs your OK</b>${todoRows}</div>` : ""}
+    ${(() => { const w = d.pays.filter(x=>x.status==="waiting" && (x.person===M || x.payee===M) && (x.payer_ok ? x.payee!==M : x.person!==M));
+      return w.length ? `<div class="tab-todo tab-wait"><b class="small">Waiting on the other person (${w.length})</b>${w.map(x=>tabPendRow("pay", x, M, live)).join("")}</div>` : ""; })()}
     <div class="tight" style="margin-top:10px">
     ${fold(`<span class="hanko sm ind" aria-hidden="true">算</span>Settle up (the whole group)`, settle, !!foldOpen.tabSettle, "plain", 'data-keep="tabSettle"')}
     ${M === "Amine" ? pbAmine(d) : ""}
