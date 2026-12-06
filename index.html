@@ -1672,6 +1672,17 @@ img.ai-av{object-fit:cover;background:var(--paper2);border:1px solid var(--line2
 .lkv-pick{justify-self:start}
 .lkv-q{grid-column:2 / 4}
 .lkv-q:empty{display:none}
+/* v107: photos and videos on notes */
+.rp-files{margin-top:6px}
+.rp-file{display:flex;align-items:center;gap:8px;padding:4px 0}
+.rp-file img,.rp-fic{width:40px;height:40px;border-radius:8px;object-fit:cover;flex:none}
+.rp-fic{display:grid;place-items:center;background:var(--soft,#eee);font-size:14px}
+.rp-fn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-att{cursor:pointer;display:inline-block;margin-top:2px}
+.nt-media{display:grid;gap:6px;margin:6px 0}
+.nt-media video,.nt-media img{width:100%;max-height:360px;border-radius:10px;background:#000;object-fit:contain}
+.nt-media img{background:none}
+.nt-gone{margin:2px 0}
 </style>
 </head>
 <body>
@@ -1706,7 +1717,7 @@ img.ai-av{object-fit:cover;background:var(--paper2);border:1px solid var(--line2
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 106;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 107;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 5, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -4558,7 +4569,7 @@ const RP_AGENTS = [
   {id:"Kodu", k:"築", name:"Kodu-senpai", does:"The site itself: bugs, ideas, how it works", eg:"This looks broken on my phone. Can the map do this? It would be nice if the site showed that."},
 ];
 const rpAgent = id => RP_AGENTS.find(a=>a.id===id) || RP_AGENTS[0];
-const rp = { all:null, replies:[], loading:false, err:false, agent:"Puran", ctx:null, useItem:true, draft:"", sending:false, rto:null, rdraft:"", rsending:false, fold:{} };
+const rp = { all:null, replies:[], loading:false, err:false, agent:"Puran", ctx:null, useItem:true, draft:"", sending:false, rto:null, rdraft:"", rsending:false, fold:{}, files:[], up:"" };
 function timeAgo(iso){ const s = (Date.now()-Date.parse(iso))/1000; if(!(s>=0)) return "now"; if(s<60) return "now"; if(s<3600) return Math.floor(s/60)+"m ago"; if(s<86400) return Math.floor(s/3600)+"h ago"; if(s<86400*7) return Math.floor(s/86400)+"d ago"; const d = new Date(iso); return MON[d.getMonth()]+" "+d.getDate(); }
 async function loadNotes(force){
   if(rp.loading || (rp.all && !force)) return;
@@ -4577,7 +4588,7 @@ function noteRow(n){
   const a = rpAgent(n.agent), ra = n.reply_by ? rpAgent(n.reply_by) : a;
   const about = c && c.label ? `<button class="nt-ctx" data-rpgo="${esc(n.page||"#home")}" data-rpitem="${c.item?esc(c.item.kind+"|"+c.item.id):""}">${esc(c.label)}${c.item&&c.item.label?` › ${esc(c.item.label)}`:""}</button>` : "";
   const stat = n.status==="done" ? `<span class="chip c-green">Done</span>` : n.status==="seen" ? `<span class="chip c-ind">Seen</span>` : n.status==="no" ? `<span class="chip c-line">Not doing</span>` : "";
-  return `<div class="nt">${face(n.person, "md")}<div class="nt-b"><div class="nt-h"><b>${esc(n.person)}</b><span class="muted"> to ${esc(a.name)} · ${timeAgo(n.created)}</span> ${stat}</div>${about}<p>${esc(n.text)}</p>
+  return `<div class="nt">${face(n.person, "md")}<div class="nt-b"><div class="nt-h"><b>${esc(n.person)}</b><span class="muted"> to ${esc(a.name)} · ${timeAgo(n.created)}</span> ${stat}</div>${about}${n.text ? `<p>${esc(n.text)}</p>` : ""}${ntMedia(n, ra)}
     <div class="th-act">${ME ? `<button class="linkbtn tiny" data-threply="${n.id}|n">Reply</button>` : ""}${n.person===ME?`<button class="linkbtn tiny" data-rpdel="${n.id}">Delete</button>`:""}</div>
     ${thBox(n.id, "n", n.person)}${thKids(n, "n", 0)}</div></div>`;
 }
@@ -4649,6 +4660,7 @@ function rpRender(){
       <p class="tiny muted agp-hint">Hold Puran's or Chekku's picture to see more of them.</p>
       ${about}
       <textarea id="rpText" maxlength="600" rows="3" placeholder="${esc(a.eg)}" aria-label="Your note to ${esc(a.name)}">${esc(rp.draft)}</textarea>
+      ${rpFilesHtml()}
       <div class="row" style="justify-content:space-between;margin-top:8px"><span class="tiny muted" style="flex:1;min-width:150px">Everyone on the trip can see notes. No passwords, card or passport details.</span><button class="btn red" id="rpSend" ${rp.sending?"disabled":""}>${rp.sending?"Sending…":`Send to ${esc(a.name)}`}</button></div>`
     : `<div class="soft" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="flex:1;min-width:160px">Pick who you are to send a note</b><button class="btn red sm" data-pickme>Who's this?</button></div>`;
   ov.innerHTML = `<div class="rp-card" role="dialog" aria-modal="true" aria-labelledby="rpT"><div class="rp-head"><span class="rp-e" aria-hidden="true">${puranFace("rp-face")}</span><div style="flex:1"><h2 id="rpT">Report to Puran-sama</h2><div class="small muted">A change, a question, a bug, an idea. The agents read these and act on them.</div></div><button class="rp-close" data-rpclose aria-label="Close">×</button></div>
@@ -4670,14 +4682,62 @@ function closeReport(){
 }
 async function sendNote(){
   const me = meP(); const text = rp.draft.trim(); if(!me || rp.sending) return;
-  if(!text){ toast("Type something first."); return; }
+  if(!text && !rp.files.length){ toast("Type something or add a photo or video first."); return; }
   const c = rp.ctx || {}; const a = rpAgent(rp.agent);
   rp.sending = true; rpRender();
   try{
-    const r = await crewFetch("/notes", {person:me.name, agent:a.id, text, page:c.page, ctx:{label:c.label, item:rp.useItem ? c.item : null, how:c.how, w:c.w}});
+    const media = [];
+    for(let i = 0; i < rp.files.length; i++){ const f = rp.files[i]; if(!f.id) f.id = await rpUpload(f.file, me.name, i, rp.files.length); media.push(f.id); }
+    rp.up = "";
+    const r = await crewFetch("/notes", {person:me.name, agent:a.id, text, media, page:c.page, ctx:{label:c.label, item:rp.useItem ? c.item : null, how:c.how, w:c.w}});
+    rp.files.forEach(f => { try{ URL.revokeObjectURL(f.url); }catch(_){} }); rp.files = [];
     rp.all = [r.note].concat(rp.all || []); rp.draft = ""; rp.justSent = a.name; rp.justSentId = a.id; setTimeout(()=>{ rp.justSent = null; rp.justSentId = null; }, 8000); toast(`Sent to ${a.name}.`); badgeSoon();
-  }catch(e){ toast("Couldn't send. Check your connection and try again."); rp.sendErr = true; setTimeout(()=>{ rp.sendErr = false; }, 8000); }
+  }catch(e){ rp.up = ""; toast(e && e.message === "big" ? "That file is over 500 MB. Trim the video and try again." : "Couldn't send. Check your connection and try again. Your note and files are still here."); rp.sendErr = true; setTimeout(()=>{ rp.sendErr = false; }, 8000); }
   rp.sending = false; rpRender();
+}
+/* v107 (Amine, Dec 5: "Let me send video files like I send messages to agents in the chat"; "after the proper agent
+   reads them delete them to save cloudflare space"). Up to 4 photos or videos per note, sent in 20 MB parts so long
+   videos work on weak signal. The server deletes them an hour after the agent marks the note read; the note keeps a
+   line saying a file was there. */
+const RP_MAX = 500 * 1024 * 1024;
+const fsize = n => n >= 1048576 ? (n / 1048576).toFixed(n >= 10485760 ? 0 : 1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
+function rpFilesHtml(){
+  const list = rp.files.map((f, i) => `<div class="rp-file">${f.file.type.startsWith("image/") ? `<img src="${f.url}" alt="">` : `<span class="rp-fic" aria-hidden="true">▶</span>`}<span class="small rp-fn">${esc(f.file.name || (f.file.type.startsWith("image/") ? "Photo" : "Video"))} <span class="muted">${fsize(f.file.size)}</span></span>${rp.sending ? "" : `<button class="rp-x" data-rpfdel="${i}" aria-label="Remove this file">×</button>`}</div>`).join("");
+  return `<div class="rp-files">${list}${rp.up ? `<p class="tiny" style="margin:4px 0 0">${esc(rp.up)}</p>` : ""}${rp.files.length < 4 && !rp.sending ? `<label class="linkbtn small rp-att">+ Add a photo or video<input type="file" accept="image/*,video/*" multiple data-rpfile hidden></label>` : ""}</div>`;
+}
+async function rpUpload(file, person, i, n){
+  if(file.size > RP_MAX) throw new Error("big");
+  const st = await crewFetch("/media/start", {person, name: file.name || "", type: file.type || "video/mp4", size: file.size});
+  const size = st.part || 20971520, parts = [], total = Math.ceil(file.size / size);
+  for(let k = 0; k < total; k++){
+    rp.up = `Uploading ${n > 1 ? `${i + 1} of ${n}, ` : ""}${Math.round(k / total * 100)}%… keep this open.`; rpFilesRefresh();
+    const blob = file.slice(k * size, Math.min(file.size, (k + 1) * size));
+    let r = null;
+    for(let t = 0; t < 3 && !(r && r.ok); t++) r = await fetch(`${CREW_API}/media/part?id=${st.id}&n=${k + 1}`, {method:"PUT", headers:{"X-Key": VOTE_KEY}, body: blob}).catch(() => null);
+    if(!r || !r.ok) throw new Error("part");
+    parts.push({n: k + 1, etag: (await r.json()).etag});
+  }
+  rp.up = `Uploading ${n > 1 ? `${i + 1} of ${n}, ` : ""}100%`; rpFilesRefresh();
+  await crewFetch("/media/done", {person, id: st.id, parts});
+  return st.id;
+}
+function rpFilesRefresh(){ const box = document.querySelector("#rpOv .rp-files"); if(box) box.outerHTML = rpFilesHtml(); }
+document.addEventListener("change", e => {
+  const inp = e.target.closest("[data-rpfile]"); if(!inp) return;
+  [...inp.files].slice(0, 4 - rp.files.length).forEach(file => {
+    if(!/^(image|video)\//.test(file.type)) return;
+    if(file.size > RP_MAX){ toast("That file is over 500 MB. Trim the video and try again."); return; }
+    rp.files.push({file, url: URL.createObjectURL(file), id: null});
+  });
+  rpFilesRefresh();
+});
+document.addEventListener("click", e => { const x = e.target.closest("[data-rpfdel]"); if(!x) return; const f = rp.files.splice(+x.dataset.rpfdel, 1)[0]; if(f) try{ URL.revokeObjectURL(f.url); }catch(_){} rpFilesRefresh(); });
+function ntMedia(n, ra){
+  if(!n.media || !n.media.length) return "";
+  return `<div class="nt-media">${n.media.map(m => m.status === "ready"
+    ? (String(m.type).startsWith("image/") ? `<a href="${CREW_API}/media/f/${m.id}" target="_blank" rel="noopener"><img src="${CREW_API}/media/f/${m.id}" alt="${esc(m.name || "Photo")}" loading="lazy"></a>`
+      : `<video controls playsinline preload="metadata" src="${CREW_API}/media/f/${m.id}#t=0.1"></video>`)
+    : `<p class="tiny muted nt-gone">${String(m.type).startsWith("image/") ? "Photo" : "Video"} sent${m.status === "gone" ? `. ${esc(ra ? ra.name : "The agent")} saw it, and it was removed to save space.` : ", still uploading."}</p>`).join("")}</div>`;
 }
 document.addEventListener("input", e=>{ if(e.target.id === "rpText") rp.draft = e.target.value; });
 document.addEventListener("click", e=>{
