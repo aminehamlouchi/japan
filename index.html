@@ -1706,7 +1706,7 @@ img.ai-av{object-fit:cover;background:var(--paper2);border:1px solid var(--line2
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 104;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 106;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 5, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -4242,7 +4242,7 @@ document.addEventListener("click", e=>{
   const lg = e.target.closest(".nlog"); if(lg){ poofLog(lg); return; }
   const pm = e.target.closest("[data-pickme]"); if(pm){ openPicker(); return; }
   const mb = e.target.closest("#meBtn"); if(mb){ openPicker(); return; }
-  const who = e.target.closest("[data-me]"); if(who){ ME = who.dataset.me; store.set("j26-me", ME); bookFilter=null; $("#whoOv").classList.remove("open"); keepScroll=true; render(); maybeGuide(); pushSync(); aiLoad(); return; }
+  const who = e.target.closest("[data-me]"); if(who){ ME = who.dataset.me; store.set("j26-me", ME); bookFilter=null; $("#whoOv").classList.remove("open"); keepScroll=true; render(); maybeGuide(); pushSync(); pushHasCheck(); aiLoad(); return; }
   const f = e.target.closest("[data-f]"); if(f){ bookFilter = f.dataset.f; keepScroll=true; render(); return; }
   const mf = e.target.closest("[data-mf]"); if(mf){ mapFilter = mf.dataset.mf; document.querySelectorAll("[data-mf]").forEach(b=>b.setAttribute("aria-pressed", b===mf)); drawMap("bigmap", null); return; }
   if(e.target.closest("[data-usetop]")){ Object.assign(money.pick, topPicks()); saveMoney(); keepScroll=true; render(); toast("Your total now uses your top votes."); return; }
@@ -5074,9 +5074,9 @@ async function pushTurnOn(){
   if(!meP()){ openPicker(); return; }
   let p = "default"; try{ p = await Notification.requestPermission(); }catch(_){}
   const ov = document.getElementById("pushOv"); if(ov) ov.classList.remove("open");
-  if(p === "granted"){ try{ await pushSubscribe(); toast("Notifications are on. We'll only send what matters."); }catch(e){ toast("Allowed, but the sign-up didn't go through. Tap the card on Today to try again."); store.set("j26-push", {}); } }
+  if(p === "granted"){ try{ await pushSubscribe(); pg.has = true; pg.for = ME; toast("Notifications are on. We'll only send what matters."); }catch(e){ toast("Allowed, but the sign-up didn't go through. Tap the card on Today to try again."); store.set("j26-push", {}); } }
   else if(p === "denied") toast("Notifications are off. You can turn them on in Settings, under Notifications, then Japan.");
-  keepScroll = true; render();
+  keepScroll = true; render(); pushGate();
 }
 function pushCard(){
   const p = pushPerm(); if(p === "na" || ME == null || ME === "guest") return "";
@@ -5087,7 +5087,46 @@ function pushCard(){
 function bellIcon(){ return `<svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`; }
 /* the ask: on opening the app, and again every 6 hours until notifications are on (Amine, Dec 1: "nag anyone who hasn't turned on notifications") */
 const pushMissing = () => { const p = pushPerm(); return p === "default" || p === "denied" || (p === "granted" && store.get("j26-push", {}).person !== ME); };
+/* v105 (Amine, Dec 5: "cover the site for them until they do it", about Eb and Mousa). Inside the Home Screen app, the
+   site stays covered until this person's notifications are on: no "Not now". Allowed but the server has no phone for
+   them (an expired sign-up) is fixed quietly in the background. A phone that can't do notifications at all (no Home
+   Screen app, an old iPhone) is never covered by this. */
+const pg = {has: null, for: null, busy: false};
+async function pushHasCheck(){
+  if(!pushOk() || !meP()) return;
+  try{ const j = await crewFetch("/push/sub", {has: ME}); if(j && typeof j.has === "boolean"){ pg.has = j.has; pg.for = ME; } }catch(_){}
+  pushGate();
+}
+function pushGateKind(){
+  if(!pushOk() || !meP() || ME === "guest") return "";
+  const p = pushPerm();
+  if(p === "default") return "ask";
+  if(p === "denied") return "settings";
+  if(p === "granted" && pg.for === ME && pg.has === false) return "fix";
+  return "";
+}
+async function pushGate(){
+  let kind = pushGateKind();
+  const ov = document.getElementById("pushGate") || (()=>{ const d = document.createElement("div"); d.id = "pushGate"; d.className = "gate-ov"; document.body.appendChild(d); return d; })();
+  if(kind === "fix"){ if(pg.busy) return; pg.busy = true; try{ await Promise.race([pushSubscribe(), new Promise((_, no) => setTimeout(() => no(new Error("slow")), 8000))]); pg.has = true; kind = ""; }catch(_){ } pg.busy = false; }
+  if(!kind){ ov.classList.remove("open"); if(!document.querySelector("#gateOv.open")) document.body.classList.remove("gated"); return; }
+  const po = document.getElementById("pushOv"); if(po) po.classList.remove("open");
+  ov.innerHTML = `<div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="pgT"><span class="push-ic big" aria-hidden="true">${bellIcon()}</span>
+    <h2 id="pgT">${esc(ME)}, turn on notifications to keep using the app</h2>
+    <p class="small" style="margin:8px 0 0">Amine asked that everyone has these on before the trip. Pay-back reminders, plan changes, replies to your notes and what's due on the day all come this way, and in Japan it's how we reach you.</p>
+    ${kind === "settings" ? `<h3 class="guide-h">How</h3><ol class="small" style="margin:6px 0 0;padding-left:20px"><li>Open your phone's <b>Settings</b>.</li><li>Tap <b>Notifications</b>, then <b>Japan</b>.</li><li>Turn on <b>Allow Notifications</b>.</li><li>Come back here and tap <b>Check again</b>.</li></ol>
+      <div class="inst-b"><button class="btn red" data-pgcheck>Check again</button></div>`
+    : `<p class="small" style="margin:8px 0 0">Tap the button, then tap <b>Allow</b>. Only things that matter, not every vote.</p><div class="inst-b"><button class="btn red" data-pushon>Turn on notifications</button></div>`}
+    <p class="tiny muted" style="margin:10px 0 0">Not ${esc(ME)}? <a href="#" data-pgwho>Pick your name</a></p></div>`;
+  ov.classList.add("open"); document.body.classList.add("gated");
+}
+document.addEventListener("click", e=>{
+  if(e.target.closest("[data-pgcheck]")){ pushGate(); return; }
+  if(e.target.closest("[data-pgwho]")){ e.preventDefault(); const ov = document.getElementById("pushGate"); if(ov) ov.classList.remove("open"); openPicker(); }
+});
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") pushGate(); });
 function maybePush(){
+  if(pushGateKind()){ pushGate(); return true; }
   if(!pushMissing() || !meP() || document.querySelector(".who-ov.open, .bd-ov.open, .rp-ov.open")) return false;
   const st = store.get("j26-pushask", 0); if(Date.now() - st < 6*3600000) return false;
   const ov = document.getElementById("pushOv") || (()=>{ const d = document.createElement("div"); d.id = "pushOv"; d.className = "who-ov"; document.body.appendChild(d); return d; })();
@@ -7015,7 +7054,7 @@ try{ localStorage.removeItem("staticrypt_passphrase"); localStorage.removeItem("
 pfStyle(); mountBubble();
 render();
 if(gateOn()) showGate();
-else { if(ME==null) openPicker(); else { maybeGuide(); if(!document.querySelector(".who-ov.open") && !maybeWhere()) maybePush(); } pushSync(); aiLoad(); }
+else { if(ME==null) openPicker(); else { maybeGuide(); if(!document.querySelector(".who-ov.open") && !maybeWhere()) maybePush(); } pushSync(); pushHasCheck(); aiLoad(); }
 loadPfps(); loadNotes();
 
 </script>
