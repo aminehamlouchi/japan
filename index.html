@@ -1664,6 +1664,14 @@ img.ai-av{object-fit:cover;background:var(--paper2);border:1px solid var(--line2
 @keyframes ptPop{0%{opacity:0;transform:scale(.6) translateY(8px)}100%{opacity:1;transform:none}}
 @keyframes ptSay{0%,100%{opacity:.75}50%{opacity:1}}
 @media (prefers-reduced-motion: reduce){.ai-mood,.pt-stage,.pt-say{animation:none}.pt-img{transition:none;transform:none}}
+/* v104: lake votes (H-0102) */
+.lkv{padding:10px 12px;margin:8px 0}
+.lkv-row{display:grid;grid-template-columns:auto auto 1fr;gap:4px 8px;align-items:center;padding:6px 0;border-top:1px solid var(--line,rgba(0,0,0,.08))}
+.lkv-row:first-of-type{border-top:0}
+.lkv-nm{font-size:14px}
+.lkv-pick{justify-self:start}
+.lkv-q{grid-column:2 / 4}
+.lkv-q:empty{display:none}
 </style>
 </head>
 <body>
@@ -1698,8 +1706,8 @@ img.ai-av{object-fit:cover;background:var(--paper2);border:1px solid var(--line2
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 103;   // the version, from the cache name in sw.js; shown in the footer
-const BUILT_ON = 'Dec 4, 2026';   // the build day in Eastern time; data.js uses it for Updated
+const SITE_V = 104;   // the version, from the cache name in sw.js; shown in the footer
+const BUILT_ON = 'Dec 5, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -1716,9 +1724,9 @@ const LAST_HOME = "2027-01-11"; // the last of us flies home
 
 /* from / to are day indexes into DAYS_ISO. Nights slept = from .. to-1 */
 const PEOPLE = [
-  {name:"Amine", from:0, to:11, out:"2026-12-24", home:"2027-01-05", dep:"2026-12-24T13:00:00Z", arrive:"6:25 PM at Haneda Terminal 3", leave:"8:25 PM from Haneda (be there by about 5 to 5:15 PM)", note:"Lands Haneda 6:25 PM Fri Dec 25. Flies home from Haneda 8:25 PM Tue Jan 5.", flight:0},
-  {name:"Eb", from:0, to:11, out:"2026-12-24", home:"2027-01-05", dep:"2026-12-24T13:00:00Z", arrive:"6:25 PM at Haneda Terminal 3", leave:"8:25 PM from Haneda (be there by about 5 to 5:15 PM)", note:"Same flights as Amine, on his own booking.", flight:0},
-  {name:"Mousa", from:0, to:11, out:"2026-12-24", home:"2027-01-05", dep:"2026-12-24T13:00:00Z", arrive:"6:25 PM at Haneda Terminal 3", leave:"8:25 PM from Haneda (be there by about 5 to 5:15 PM)", note:"Same flights as Amine, on his own booking.", flight:0},
+  {name:"Amine", from:0, to:11, out:"2026-12-24", home:"2027-01-05", dep:"2026-12-24T13:00:00Z", arrive:"6:25 PM at Haneda Terminal 3", leave:"8:25 PM from Haneda (leave Tamachi at 3:45 PM)", note:"Lands Haneda 6:25 PM Fri Dec 25. Flies home from Haneda 8:25 PM Tue Jan 5.", flight:0},
+  {name:"Eb", from:0, to:11, out:"2026-12-24", home:"2027-01-05", dep:"2026-12-24T13:00:00Z", arrive:"6:25 PM at Haneda Terminal 3", leave:"8:25 PM from Haneda (leave Tamachi at 3:45 PM)", note:"Same flights as Amine, on his own booking.", flight:0},
+  {name:"Mousa", from:0, to:11, out:"2026-12-24", home:"2027-01-05", dep:"2026-12-24T13:00:00Z", arrive:"6:25 PM at Haneda Terminal 3", leave:"8:25 PM from Haneda (leave Tamachi at 3:45 PM)", note:"Same flights as Amine, on his own booking.", flight:0},
   {name:"Sam", from:3, to:11, out:"2026-12-27", home:"2027-01-05", dep:"2026-12-27T12:00:00Z", arrive:"3:15 PM at Narita", leave:"6:00 PM from Narita (leave Tamachi by about 1:10 PM)", note:"Lands Narita 3:15 PM Mon Dec 28. Flies home from Narita 6:00 PM Tue Jan 5.", flight:1},
   {name:"Hadey", from:2, to:11, more:true, out:"2026-12-26", home:"2027-01-11", dep:"2026-12-26T13:30:00Z", arrive:"5:55 PM at Narita", leave:"6:20 PM from Haneda", note:"Lands Narita 5:55 PM Sun Dec 27. Stays in Japan until Jan 11.", flight:3},
   {name:"Fawwaz", from:4, to:11, more:true, out:"2026-12-28", home:"2027-01-11", dep:"2026-12-28T16:30:00Z", arrive:"3:00 PM at Narita", leave:"6:20 PM from Haneda", note:"Lands Narita 3:00 PM Tue Dec 29. Stays in Japan until Jan 11.", flight:2},
@@ -1843,7 +1851,7 @@ const DAYS = [
    travel:"Harajuku to Shibuya is one stop on the Yamanote line, or a 15 min walk. Sam takes the Keisei line in from Narita.",
    pins:["harajuku","sky","jojo","shibuya","nrt"],
    items:[
-    {t:"11 AM", b:"P.S.FA JoJo suit stop (Shinjuku East)", n:"Eb's find. P.S.FA's JoJo collab came out Nov 26. Shinjuku East has the photo spots; whether it sells the collab suits there is not confirmed yet (we asked the shop). Opens 11 AM. About 30 to 45 minutes, free to look. Then Yamanote line 2 stops to Harajuku.", pic:"psfa-jojo", key:true},
+    {t:"11 AM", b:"P.S.FA JoJo suit stop (Shinjuku East)", n:"Eb's find. P.S.FA's JoJo collab came out Nov 26. P.S.FA Shinjuku East sells the JoJo collab suits (confirmed by the shop on Instagram, Dec 4) and has the photo spots. Open 11 AM to 9 PM, Dec 26 to 28. About 30 to 45 minutes, free to look. Then Yamanote line 2 stops to Harajuku.", pic:"psfa-jojo", key:true},
     {t:"Late morning", b:"Free morning in Harajuku", n:"The capybara cafe moved to Mon Jan 4 so all six can come.", k:"capybara"},
     {t:"Early afternoon", b:"Jujutsu Kaisen walk: the Shibuya Incident spots", n:"About 1.5 hours on foot from Harajuku down to Shibuya, matching scenes from the anime: Meiji-jingumae Station Exit 2, south on Meiji-dori, the Miyashita Park footbridge, the JR New South Exit and Shibuya Stream (Nanami), Hikarie and the B5F Fukutoshin line Platform 5 where Gojo gets sealed, the B4F and B3F concourses, the B2F Hachiko gate, Hachiko and the Scramble, then Mark City (the Taro Okamoto mural), Dogenzaka and 109. The platform is inside the fare gates, so tap in with Suica. Dhuhr fits at the PARCO 5F prayer room. The breakup KFC (Gojo and Geto) is on Dec 26, not today.", map:"Shibuya Station", go:"#frames/dec-28", goLabel:"Today's frames"},
     {t:"3:15 PM", b:"Sam lands at Narita", n:"He reaches central Tokyo around 6 PM and meets us in Shibuya."},
@@ -1866,6 +1874,7 @@ const DAYS = [
     {t:"Morning", b:"Ship big bags (if you picked it)", n:"Choice C on the Bags card: send it to the Osaka stay before we leave for Tokyo Camii, so it's there tomorrow. Choice B can also go now, or tomorrow morning."},
     {t:"Morning", b:"Tokyo Camii", pic:"camii", n:"The big Ottoman-style mosque, with a halal market attached. Pray Dhuhr there (11:48 AM on Dec 29). The market sells Turkish sweets and packaged food, not meals.", link:"https://tokyocamii.org/", key:true},
     {t:"Afternoon", b:"Asakusa", pic:"asakusa", n:"Senso-ji lanterns and Nakamise street for photos. Skytree is next door if anyone wants it.", link:"https://www.japan-guide.com/e/e3001.html"},
+    {t:"5 to 7 PM (optional)", b:"Language exchange cafe, Kanda", n:"Kopan Japan's free Japanese and English meetup at English Only Cafe (Kanda Ogawamachi, about 15 min from Asakusa). Small tables that rotate, so we meet locals and other travelers. One drink required, from about $3, and soft drinks count. You have to join their Meetup group and tap Attend first, and it may skip New Year week. Back in Asakusa for Fawwaz at 7:30."},
     {t:"3:00 PM", b:"Fawwaz lands at Narita", n:"He goes straight to the Kita-Shinjuku apartment to drop his bags. Amine sends him the door code on the day."},
     {t:"About 7:30 PM", b:"Fawwaz meets us in Asakusa", n:"Now we're all 6. Until then the afternoon in Asakusa is free.", key:true},
     {t:"8:00 PM", b:"Halal Wagyu Yakiniku Panga", pic:"panga", n:"Booked: table for 6 at 8:00 PM. Kaminarimon 2-1-13, 4th floor, about a minute from Asakusa Station Exit 4. Halal certified; we order and pay at the table. Omar A's pick.", map:"Halal Wagyu Yakiniku Panga Asakusa", key:true},
@@ -1873,6 +1882,7 @@ const DAYS = [
    food:[
     ["Asakusa Sushi Ken","https://www.google.com/maps/search/?api=1&query=Asakusa+Sushi+Ken+halal","halal","Halal sushi in Asakusa, certified. Book ahead."],
     ["Gyumon Asakusa","https://www.google.com/maps/search/?api=1&query=Gyumon+Asakusa","halal","Halal wagyu ramen, for lunch."],
+    ["Sankyu halal ramen, Asakusa","https://gurunavi.com/en/gjgu200/rst","halal","Halal ramen and Japanese food, 3 min from Tsukuba Express Asakusa. Lunch 11 AM to 3 PM, dinner 5 to 8:30 PM."],
    ],
  },
  { id:"dec-30", pic:"dotonbori", city:"Osaka", cc:"osa", kan:"大阪", short:"Bullet train to Osaka", title:"Bullet train to Osaka", stay:"osaka", people:6,
@@ -1891,6 +1901,7 @@ const DAYS = [
     ["Daiki-suisan conveyor sushi","https://www.google.com/maps?q=Daiki-suisan+kaitenzushi+Dotombori","fish","Dotonbori. Omar A's pick. Open every day of the year. Counter seats, so 6 of us may sit in two rows. Ask about mirin in the sauces."],
     ["585 Shokudo","https://r.gnavi.co.jp/187d4m390000/","halal","The new name of Asian Spice 585. OCAT 5F by JR Namba: halal ramen, tendon and a shabu-shabu buffet (book 2 days ahead), with a prayer room. Closed Dec 31 and Jan 1."],
     ["Honolu","https://www.google.com/maps/search/?api=1&query=Halal+Ramen+Honolu+Namba","halal","Halal ramen. Closed Sundays and holidays, so not on Jan 1."],
+    ["Marhaba halal ramen","https://www.groovyjapan.com/en/marhaba/","halal","Halal ramen 2 min from the Glico sign (1-5-19 Sennichimae). No alcohol served. 11 AM to 10:30 PM."],
    ],
    notes:["Independent restaurants start closing for New Year around today. Konbini never close."],
  },
@@ -1974,7 +1985,7 @@ const DAYS = [
    items:[
     {t:"Morning to 2 PM", k:"jan4", b:"Tokyo Dome City Attractions (Suidobashi)", n:"Amusement park in central Tokyo: the Thunder Dolphin coaster plus about 15 other rides. Opens 10 or 11 AM (January hours aren't posted yet). Leave by about 2:15 PM: Suidobashi to Shinjuku is about 15 min on the JR Chuo-Sobu line, then a short walk to Kabukicho for wanko soba at 3. All-day pass ¥4,900 to ¥5,800 depending on the day, or 5 rides for ¥3,900. Nothing to book: buy at the counter by Gate 21 or LaQua, or at the machines. Everyone pays for themselves.", map:"Tokyo Dome City Attractions", key:true},
     {t:"3:00 PM", k:"wanko-soba", b:"Wanko soba challenge (Kuru Kuru Wanko, Shinjuku)", n:"All-you-can-eat bite-size soba for 40 minutes off a conveyor belt; stack your bowls to count your score. Standing counter, one soft drink or topping included. Booked for all six. Be there by 2:50 PM; Amine shows the booking on his phone. We can eat it: no alcohol in the broth, fish-based broth. J Gold Bldg 5F, 1-22-9 Kabukicho, 4 min from JR Shinjuku east exit.", map:"Kuru Kuru Wanko Kabukicho", key:true},
-    {t:"About 5 PM", b:"Capybara cafe, all six", pic:"capybara", n:"Moved here from Dec 28 so all six can come. 30 minutes with capybaras, all-you-can-drink, ¥4,000 each, no refunds. Amine books when bookings open on Fri Dec 4 at 10 AM ET.", map:"Capybara Cafe moffu Harajuku", key:true},
+    {t:"5:00 PM", b:"Capybara cafe, all six", pic:"capybara", n:"Booked: Capybara Cafe moffu, Harajuku (1-6-9 Jingumae, 1F). 30 minutes with the capybaras plus all-you-can-drink, ¥4,000 each, no refunds. Be at the door by 4:55: entry opens 5 minutes before the slot and there is no waiting area. From wanko soba in Shinjuku it is about 10 min on the Yamanote line.", map:"Capybara Cafe moffu Harajuku", key:true},
     {t:"About 8 PM", b:"Last dinner together", n:"We pick the place on the Vote tab. Ginza Kagari is off: its bowls are chicken broth with pork and chicken chashu. The place has to take a booking and stay open late."},
    ],
  },
@@ -1988,7 +1999,7 @@ const DAYS = [
     {t:"10:30 AM", b:"Early lunch at Vegan Ramen UZU", n:"At teamLab Planets, opens 10:30."},
     {t:"~1:10 PM", b:"Sam heads to Narita", n:"He picks up his bag at Tamachi. Mita to Narita Terminal 1 is about 1.5 hours, and his flight is at 6:00 PM."},
     {t:"Afternoon", b:"Nezu Shrine and Yanaka, or Akihabara round two", pic:"nezu", n:"A mini torii tunnel and an old-town walk, or last shopping in Akihabara.", map:"Nezu Shrine Tokyo"},
-    {t:"~4:30 PM", b:"Amine, Eb and Mousa leave for Haneda", n:"Bags from the Tamachi desk, then Mita straight to Terminal 3, about 35 min. At the airport by about 5 to 5:15 PM for the 8:25 PM flight, with time for the new tax refund counter.", key:true},
+    {t:"3:45 PM", b:"Amine, Eb and Mousa leave Tamachi for Haneda", n:"Bags from the Tamachi desk, then Mita straight to Terminal 3, about 35 min, to be at the counter by about 4:25 PM for the 8:25 PM flight. The Dallas connection is tight, so we go early.", key:true},
     {t:"", b:"Fawwaz and Hadey stay in Japan", n:"Until Jan 11. Those days are their own; nothing here is planned for them."},
    ],
    food:[
@@ -2003,12 +2014,12 @@ const FLIGHTS = [
  { who:"Amine, Eb, Mousa", note:"Three separate bookings on the same flights. 1 free checked bag each way.",
    out:[["SDF","8:00 AM Thu Dec 24","AA 3700","DFW",""],["DFW","","AA 175","HND","6:25 PM Fri Dec 25"]],
    back:[["HND","8:25 PM Tue Jan 5","AA 176","DFW","5:25 PM Jan 5"],["DFW","7:57 PM","AA 3666","SDF","11:05 PM Jan 5"]],
-   ground:["Arrive: Haneda Terminal 3, then the train to the Kita-Shinjuku apartment, about 5 minutes on foot from Shin-Okubo or Takadanobaba.","Leave: be at Haneda by about 5 to 5:15 PM on Jan 5, with time for the new tax-free refund counter. Mita station, by the Tamachi hotel, has a direct train, about 35 min."]},
+   ground:["Arrive: Haneda Terminal 3, then the train to the Kita-Shinjuku apartment, about 5 minutes on foot from Shin-Okubo or Takadanobaba.","Leave: Amine, Eb and Mousa leave Tamachi at 3:45 PM on Jan 5, to be at the Haneda counter by about 4:25 PM (the Dallas connection is tight). Mita station, by the Tamachi hotel, has a direct train, about 35 min."]},
  { who:"Sam", note:"Flies Narita both ways.",
    out:[["SDF","7:00 AM Sun Dec 27","UA 3422","ORD","7:49 AM"],["ORD","10:40 AM","UA 867","NRT","3:15 PM Mon Dec 28"]],
    back:[["NRT","6:00 PM Tue Jan 5","UA 868","ORD","2:50 PM Jan 5"],["ORD","5:50 PM","UA 3598","SDF","8:29 PM Jan 5"]],
    ground:["Arrive: Narita, then the train to the Kita-Shinjuku apartment, about 5 minutes on foot from Shin-Okubo or Takadanobaba.","Leave: head out of Tamachi by about 1:10 PM on Jan 5. About 1.5 hours by train from Mita to Narita Terminal 1."]},
- { who:"Fawwaz", note:"His flight numbers aren't double-checked from a confirmation yet. From Chicago he takes a later American flight home to Louisville on a separate ticket; details to come.",
+ { who:"Fawwaz", note:"From Chicago he flies home to Louisville on his own American ticket.",
    out:[["ORD","10:30 AM Mon Dec 28","UA 7938 (ANA)","NRT","3:00 PM Tue Dec 29"]],
    back:[["HND","6:20 PM Mon Jan 11","UA 882","ORD","3:10 PM Jan 11"]],
    ground:["Arrive: from Narita he goes to the Kita-Shinjuku apartment to drop his bags, then meets the group in Asakusa by about 7:30 PM for dinner at 8.","He stays in Japan until Jan 11, with no group plans after Jan 5."]},
@@ -2337,7 +2348,7 @@ const DEADLINES = [
  {utc:"2026-12-01T09:00:00Z", t:"Pokémon Cafe, all of January", n:"Sold out in about a minute on Dec 1, so it is not booked. Sells out in minutes. One booking takes at most 6, so all of us fit in one.", who:"Puran", s:"dropped", link:"https://reserve.pokemon-cafe.jp/"},
  {date:"2026-11-07", t:"Bullet train Jan 2, Shin-Osaka to Mishima", n:"Booked Nov 7: Hikari 640 at 7:36 AM, all 6 in one booking. Seats moved to the Fuji side on Dec 1: Car 14, 5 C to E and 6 C to E.", who:"Amine and Puran", s:"done"},
  {date:"2026-12-01", t:"Bus Jan 2, Mishima to Kawaguchiko", n:"Booked Dec 1: 10:20 AM from Mishima South Exit, arrives Kawaguchiko 11:50, 6 seats together.", who:"Puran", s:"done"},
- {date:"2026-12-04", t:"Pick the lake stay", n:"Three choices for Jan 2: A Lakeland, B Bunny Villa, C the Fumoto villa with its own hot spring. Compare them side by side, then answer Puran in the group chat by Fri Dec 4.", who:"Everyone", s:"vote", go:"#lake"},
+ {date:"2026-12-06", t:"Pick the lake stay", n:"Three choices for Jan 2: A Lakeland, B Bunny Villa, C the Fumoto villa with its own hot spring. Compare them side by side, then answer Puran in the group chat by Sun Dec 6, 9 PM ET.", who:"Everyone", s:"vote", go:"#lake"},
  {date:"2026-12-03", t:"Bus Jan 3, Kawaguchiko to Shinjuku", n:"Booked Dec 2 on highwaybus.com: Keio bus 11:50 AM from Kawaguchiko Station, arrives Busta Shinjuku 1:35 PM, 6 seats in the front two rows.", who:"Puran", s:"done"},
  {date:"2026-11-15", t:"Panga dinner for 6 on Dec 29", n:"Booked Nov 15: table for 6 at 8:00 PM.", who:"Puran", s:"done"},
  {utc:"2026-12-10T01:00:00Z", t:"Ghibli Museum for Jan 4", n:"Dropped Dec 3: the Jan 4 morning is Tokyo Dome City now.", who:"Puran", s:"dropped", link:"https://www.ghibli-museum.jp/en/tickets/"},
@@ -2345,7 +2356,7 @@ const DEADLINES = [
  {date:"2026-12-20", t:"Street karts for Jan 3, all 6", n:"Booked and paid Oct 23: Shibuya #1, check in 5:30 PM, ¥19,000 each with full insurance.", who:"Puran", s:"done", link:"https://streetkart.com/en/", label:"By Dec 20"},
  {date:"2026-12-27", t:"Last day to drop a kart driver for free", n:"Anyone who can't drive on Jan 3 (no permit) has to be dropped by Dec 27, Japan time, or the ¥19,000 is lost.", who:"Amine", s:"open", label:"By Dec 27"},
  {date:"2026-11-25", t:"Bags: pick how yours travels", n:"Oversized-baggage seats for Dec 30 open Nov 30 Japan time (8 PM Nov 29 for us), so Puran needs the count before then.", who:"Everyone", s:"open", label:"By Nov 25", go:"#bags"},
- {date:"2026-11-27", t:"Capybara cafe booking opens", n:"Capybara Cafe moffu opens bookings 30 days ahead (Nov 28 Japan time). Puran books it for Dec 28.", who:"Puran", s:"open", label:"Nov 27 (US)"},
+ {date:"2026-11-27", t:"Capybara cafe booking opens", n:"Booked the minute Jan 4 opened, 10 AM our time Dec 4: all 6 together at 5 PM, Mon Jan 4.", who:"Puran", s:"done", label:"Dec 4 (US)"},
  {date:"2026-12-20", t:"Sign up for STEP (free)", n:"The State Department's Smart Traveler Enrollment Program. It tells the US Embassy in Tokyo you're in Japan, so it can send you safety alerts and reach you in an emergency. About 5 minutes, and each person signs up for himself. Add our stays: they are on the Stays tab.", who:"Everyone", s:"open", label:"By Sun Dec 20", link:"https://step.state.gov"},
  {date:"2026-12-23", t:"Suica, eSIM, yen cash", n:"Suica in Apple Wallet with ¥3,000 loaded. A 10-day Japan eSIM installed before you fly. Pull yen before Dec 30: bank ATMs are down Dec 31 to Jan 3 (7-Eleven ATMs keep working).", who:"Everyone", s:"open", label:"Before we fly", approx:true},
 ];
@@ -2378,7 +2389,7 @@ const VOTE_ITEMS = [
  {id:"ghibli", name:"Ghibli Museum", when:"Not on the plan", dropped:true, n:"Tickets Dec 10, gone in minutes. Closed Dec 27 to Jan 2, open Jan 4 and 5.", cost:"¥1,000 ($6)", time:"2 hours, plus 30 min each way from Shinjuku", book:"Tickets go on sale Dec 10 at 10 AM Japan time (8 PM Dec 9 for us) and sell out in minutes.", why:"Studio Ghibli's museum in Mitaka: original art, the short film, the Catbus room. No photos inside.", link:"https://www.ghibli-museum.jp/en/"},
  {id:"teamlab", name:"teamLab Borderless (Azabudai)", when:"Not on the plan", dropped:true, n:"Azabudai. January dates open early Nov.", cost:"About ¥4,000 to ¥4,800 ($25 to $30)", time:"2 hours", book:"January dates open in early November; weekend evenings go first.", why:"Walk-through digital art rooms at Azabudai Hills. Very photogenic, very crowded.", link:"https://borderless.teamlab.art/"},
  {id:"pokecafe", name:"Pokémon Cafe", when:"Wherever we get a table (Tokyo or Osaka)", open:true, n:"Every January date was full within minutes of opening on Dec 1. Cancellations are the only way in now.", cost:"About ¥2,500 to ¥3,500 ($16 to $22) for a themed meal", time:"90 minutes", book:"Reservations open Dec 1 at 6 PM Japan time (4 AM for us) and go in minutes. One booking takes at most 6, so all of us fit in one.", why:"Themed cafe in Nihonbashi (Tokyo) or Shinsaibashi (Osaka). It's about the plates and the Pikachu visit, not the food.", link:"https://www.pokemon-cafe.jp/en/cafe/"},
- {id:"capybara", name:"Capybara cafe", day:"jan-4", when:"Mon Jan 4, about 6 PM, Harajuku, all six", n:"", cost:"¥4,000 ($25) for 30 minutes with drinks", time:"30 min", book:"Puran books it when bookings open (30 days ahead). Non-refundable.", why:"Sit with capybaras. There are a few in Tokyo (Kichijoji, Harajuku area) and one in Osaka.", link:""},
+ {id:"capybara", name:"Capybara cafe", day:"jan-4", when:"Mon Jan 4, 5:00 PM, Harajuku, all six", n:"Booked the minute Jan 4 opened, 10 AM our time Dec 4, all 6 together at 5 PM.", cost:"¥4,000 ($25) for 30 minutes with drinks", time:"30 min", book:"Booked Dec 4 (Capybara Cafe moffu, Harajuku). Non-refundable.", why:"Sit with capybaras. There are a few in Tokyo (Kichijoji, Harajuku area) and one in Osaka.", link:""},
  {id:"nintendo", name:"Nintendo Museum (Kyoto)", when:"Only Dec 27 or 28 work, and we're in Tokyo then", open:true, n:"Would need a day swap to happen at all.", cost:"¥3,300 ($21)", time:"3 hours, plus 30 min from Kyoto", book:"Ticket lottery about 3 months ahead. The only days that work for us are Dec 27 or 28, when we're in Tokyo, so this needs a day swap to happen at all.", why:"Nintendo's history museum in Uji, with giant controllers you play with a partner.", link:"https://museum.nintendo.com/en/index.html"},
  {id:"matcha", name:"Make your own matcha", when:"Kyoto, Dec 31, if we trade something", open:true, n:"", cost:"About ¥2,500 to ¥3,500 ($16 to $22)", time:"45 to 60 minutes", book:"Book a few days ahead; several tea houses in Kyoto run English sessions.", why:"Whisk your own bowl of matcha the proper way. Fits the Kyoto day if we trade something.", link:""},
  {id:"chopsticks", name:"Make your own chopsticks", when:"Any free hour", open:true, n:"", cost:"About ¥3,000 to ¥4,000 ($19 to $25)", time:"1 to 1.5 hours", book:"Book ahead; workshops in Kyoto and Tokyo.", why:"Carve and finish a pair of chopsticks to take home.", link:""},
@@ -2391,7 +2402,7 @@ const VOTE_ITEMS = [
  /* added after voting closed Oct 31: open to vote on (the vote server lists these ids in LATE_VOTES) */
  {id:"wanko-soba", late:true, name:"Wanko soba (all you can eat)", day:"jan-4", when:"Mon Jan 4, 3 PM, Shinjuku, booked for all six", n:"We can eat it: no alcohol in the broth, fish-based broth.", cost:"¥4,700 (about $30)", time:"40 minutes", book:"Booked by Amine for all six in two bookings (the site takes 4 at a time), both confirmed. Free to cancel until the day before.", why:"Kuru Kuru Wanko in Kabukicho: bite-size soba off a conveyor belt for 40 minutes; stack your bowls to count your score.", link:""},
  {id:"geocaching", late:true, name:"Geocaching in Tokyo", when:"Not on the plan", dropped:true, n:"Hadey's pick.", cost:"Free", time:"2 to 3 hours", book:"Nothing to book. Uses the Geocaching app.", why:"A treasure hunt for hidden caches around Tokyo, found with GPS.", link:"https://www.geocaching.com/"},
- {id:"psfa-jojo", late:true, name:"P.S.FA JoJo suit stop (Shinjuku East)", day:"dec-28", when:"Mon Dec 28, 11 AM in Shinjuku", n:"Puran asked the shop if Shinjuku East sells the JoJo collab and its Dec 26 to 28 hours.", cost:"Free to look; the suits cost extra", time:"30 to 45 minutes", book:"Nothing to book. Open 11 AM to 9 PM.", why:"Eb's find: P.S.FA's JoJo's Bizarre Adventure suit collab (out Nov 26). The Shinjuku East shop has photo spots.", link:""},
+ {id:"psfa-jojo", late:true, name:"P.S.FA JoJo suit stop (Shinjuku East)", day:"dec-28", when:"Mon Dec 28, 11 AM in Shinjuku", n:"P.S.FA Shinjuku East sells the JoJo collab suits (confirmed by the shop on Instagram, Dec 4). Open 11 AM to 9 PM, Dec 26 to 28.", cost:"Free to look; the suits cost extra", time:"30 to 45 minutes", book:"Nothing to book. Open 11 AM to 9 PM.", why:"Eb's find: P.S.FA's JoJo's Bizarre Adventure suit collab (out Nov 26). The Shinjuku East shop has photo spots.", link:""},
  {id:"pokepark", name:"PokéPark KANTO", dropped:true, when:"Off for Jan 4", n:"Not picked in the draw (Nov 3). Leftover tickets are only sold on the Japanese site, which needs a Japanese phone number, so it is off for Jan 4.", cost:"Town Pass ¥5,500 (about $35)", time:"Most of the day. The pass runs 11:00 to 19:00", book:"Applied Oct 3 for 6 Town Passes, Mon Jan 4, entry 11:00. The result comes by email around the end of October. Pay by Oct 31 if picked. Hadey enters on his own by Oct 10. If the draw misses us, first-come tickets go on sale Nov 4 at 7 PM Japan time (5 AM for us), at most 2 per purchase and 6 per person.", why:"The new Pokémon park inside Yomiuriland, about 40 min from Shinjuku. Our Town Pass covers Sedge Town and entry to Yomiuriland. It does not include the Pokémon Forest, and a few rides and shows need their own tickets from the official app. Passports are scanned at the gate.", link:"https://www.pokepark-kanto.co.jp/ppark/top/index?languageKind=en_US"},
  /* on the schedule */
  {id:"shibuya-night", name:"Shibuya crossing at night", day:"dec-28", when:"Mon Dec 28 evening, and Jan 3 night with all 6", cost:"Free", time:"30 minutes", book:"No booking.", why:"The world's busiest crossing, lit up at night", link:""},
@@ -2503,7 +2514,7 @@ const PLAN_NEWS = {id:"2026-10-23", on:"2026-10-23",
 const SITE_NEWS = {on:"2026-10-23", t:"Tabs on the Money page: who paid for whom, with an itemized receipt for everyone, and Settle up shows the fewest payments that square everyone. Also new: 4 badges (Amine AI, the Home Screen app, notifications, paying back), and Amine can now read chats with Amine AI."};
 const ACTIONS = [
  /* H-0071 (Nov 26, approved by Amine): the pre-trip to-dos, with steps. steps use **bold** and [text](link). due = what the card says instead of the date. */
- {id:"vjw", t:"Visit Japan Web", n:"Japan's online arrival form. It gives you two QR codes to show at the airport instead of paper forms.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
+ {id:"vjw", t:"Visit Japan Web", n:"Japan's online arrival form. It gives you two QR codes to show at the airport instead of paper forms. Done means the QR codes are generated and saved on your phone; an account alone isn't done. Tick it yourself; nobody needs a screenshot.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
    "Go to [vjw-lp.digital.go.jp](https://vjw-lp.digital.go.jp/en/) and tap **New account**. Sign up with your email and enter the code they send you.",
    "Log in and tap **Register user details**, then **Yourself**. Scan your passport with your phone camera (or type it in). Answer \"No\" to having a Japanese passport and \"No\" to having a re-entry permit.",
    "Tap **Register planned entry/return**, then **New registration**. Enter your arrival date in Japan and your own airline and flight number (it's on the [Flights](#flights) page).",
@@ -2511,38 +2522,45 @@ const ACTIONS = [
    "Open **Disembarkation card for foreigner** (immigration): purpose **Tourism**, length of stay is your own number of days, answer the yes or no questions, and register it.",
    "Open **Customs declaration**: answer the questions (for most of us they're all \"No\"), and register it.",
    "Tap **Display QR code** for both and take a screenshot of each. You show these at the airport when you land."]},
- {id:"step", t:"STEP sign-up", n:"Free US government sign-up, so the embassy can reach you in an emergency (earthquake, typhoon) and you get alerts.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
+ {id:"step", t:"STEP sign-up (optional, recommended)", n:"Free US government sign-up, so the embassy can reach you in an emergency (earthquake, typhoon) and you get alerts.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
    "Go to [step.state.gov](https://step.state.gov) and tap **Enroll**. Create the account (it may send you through Login.gov) and confirm your email.",
    "Tap **Add a trip**. Country: **Japan**. Your own dates in Japan.",
    "Address in Japan: **Kita-Shinjuku 4-14-8, Yamazaki Bldg 301, Shinjuku-ku, Tokyo 169-0074**.",
    "Add an emergency contact at home (a parent is fine).",
    "Make sure the **US Embassy Tokyo** and the **US Consulate Osaka-Kobe** are both on the trip, then **Submit**."]},
- {id:"suica", t:"Suica in Apple Wallet", n:"Suica is the train card. With it in your Wallet you tap your phone at every train gate and in most convenience stores. For everyone with an iPhone.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
+ {id:"suica", t:"Suica in Apple Wallet", n:"Suica is the train card. With it in your Wallet you tap your phone at every train gate and in most convenience stores. For everyone with an iPhone. Add money with an Amex if you have one; many US Visa cards are declined.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
    "**Do this outside noon to 2 PM Eastern.** Japan's Suica system is down then, and it just fails.",
    "Open the **Wallet** app and tap **+**.",
    "Tap **Transit Card**, pick **Suica**, and load **¥1,000** to start.",
    "Pay with a card in your Wallet. If it gets declined, try a different card (Amex and Mastercard usually work; many US Visa cards get declined).",
    "Go to **Settings > Wallet & Apple Pay > Express Transit Card** and pick **Suica**, so you can tap without unlocking your phone.",
    "You can add money any time from the Wallet app."]},
- {id:"phone-data", t:"Phone data in Japan", n:"Make sure your phone works the moment you land.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
+ {id:"phone-data", t:"Phone data in Japan", n:"Make sure your phone works the moment you land: buy and install it before you leave the US, then test it with the phone in airplane mode and Wi-Fi on.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
    "Check whether your plan already covers Japan: open your carrier's app (Verizon, AT&T or T-Mobile) and look for **international** or **travel**.",
    "If it's included, you're done. If it costs about $10 to $12 a day, buy an eSIM instead.",
    "eSIM: download the **Airalo** app, pick **Japan**, and buy an unlimited plan for your days (about $24 for 12 days). Install it at home but leave it **off**.",
    "Check that your phone is unlocked: **Settings > General > About > Carrier Lock** should say **No SIM restrictions**.",
    "When you land: turn on the eSIM and turn on **Data Roaming** for the eSIM only."]},
- {id:"kart-upload", t:"Upload your kart permit", n:"No upload means you can't drive on Jan 3. After Dec 27 we can't drop you for a refund. Mousa, Hadey and Sam still need to do this.", who:"Everyone", by:"2026-12-27", level:"now", steps:[
+ {id:"kart-upload", t:"Upload your kart permit", n:"No upload means you can't drive on Jan 3. Mousa: by Sun Dec 20. Sam: right after you get your permit, by Thu Dec 24.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
    "No permit yet: go to any **AAA** with your US driver's license, 2 passport photos and about $20. It takes about 10 minutes and you get the little gray booklet (the offices are on the permit to-do below).",
    "Open your link. **Mousa and Hadey:** [your upload link](https://streetkart.tick.et/license/#/?accesskey=smwhz4yfxU4Hnv6VQ4Wu8VU1P5VapgsO). **Sam:** [your upload link](https://streetkart.tick.et/license/#/?accesskey=752OjBZYrjXm6Qq7akCvGPG2TkwsZfIu) (your slot says \"Amine Hamlouchi (2)\").",
    "Mousa and Hadey: pick an **empty slot** (not Amine's, not Eb's). Sam: use your slot and change the name.",
    "Type your name **exactly like your passport**, your email, and Country: **United States**.",
    "Upload 2 photos: the permit's **cover page** and the **page with your face**. Hit save.",
    "On Jan 3 bring the **original** permit, your US license and your passport."]},
- {id:"insurance", t:"Travel medical insurance: decide", n:"Optional. Japan doesn't require it, but most US health plans pay little or nothing there, and hospitals usually want payment before you leave.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
+ {id:"insurance", t:"Travel medical insurance: decide", n:"Optional. Japan doesn't require it, but most US health plans pay little or nothing there, and hospitals usually want payment before you leave. If you buy one, check that it covers go-karting.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
    "Call the number on the back of your health insurance card and ask: \"Am I covered for emergencies in Japan?\"",
    "If not, go to [squaremouth.com](https://www.squaremouth.com), pick Japan, enter your own dates and age, and filter for **medical** plans. They run about $30 to $60.",
    "Buy one and save the PDF on your phone.",
    "Tick the box either way, so we know you decided."]},
- {id:"cash", t:"Cash plan: read it, then tick", n:"How to get yen without fees.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
+ {id:"medicine", t:"Read the medicine rule", n:"A rule for everyone. Nobody tells an agent or the group what he takes; apply it to yourself. Start now: an import certificate can take weeks.", who:"Everyone", by:"2026-12-08", level:"now", steps:[
+   "Up to one month's supply of your own prescription medicine needs no paperwork, unless it is a prohibited or especially controlled drug in Japan. Stimulant medicines are the common trap: Japan bans some US ADHD medicines outright, even with a prescription.",
+   "More than one month's supply needs an import certificate (Yakkan Shoumei, called Import Confirmation on the ministry's site), applied for online before you fly. It comes by email as a PDF to show customs. Never edit it.",
+   "Insulin and other self-injection supplies need no certificate under a month's supply. Syringes on their own need one, even a single piece.",
+   "Several common US over-the-counter medicines are illegal in Japan, decongestants most often. The US Embassy keeps no list, so check your exact product.",
+   "Carry your prescription and a short doctor's letter saying what the medicine is for.",
+   "For a specific medicine, the answer comes from the pharmaceutical inspector for Narita and Haneda (Kanto-Shinetsu): yakkan@mhlw.go.jp."], link:"https://www.mhlw.go.jp/english/policy/health-medical/pharmaceuticals/01.html"},
+ {id:"cash", t:"Cash plan: read it, then tick", n:"How to get yen without fees, including enough for Jan 1 to 3, when some places take cash only.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
    "Bring a **debit card**. Don't exchange money in the US.",
    "After you land, use a **7-Eleven ATM**: pick English, take out about ¥30,000 to ¥40,000.",
    "If it asks to convert to dollars, say **No** (take yen).",
@@ -6439,13 +6457,26 @@ const LAKE_FUMOTO = {key: "fumoto", name: "Fuji Fumoto Forest Onsen (ふじ ふ�
   link: "https://www.booking.com/hotel/jp/huzihumotonosen.html?checkin=2027-01-02&checkout=2027-01-03&group_adults=6&no_rooms=1",
   addrEn: "5534 Kodachi, Fujikawaguchiko, Yamanashi", addrJp: "山梨県南都留郡富士河口湖町小立5534", nameJp: "ふじ ふもとの森温泉", ll: "35.477084,138.749654"};
 const LAKE_ABC = {lakeland: "A", bunny: "B", fumoto: "C"};
+/* v104 (H-0102, Amine, Dec 4: "have kodu show these on the site quoting them"). Puran sends updates; times are Eastern. */
+const LAKE_VOTES_AT = "Sat Dec 5, 9 PM ET";
+const LAKE_VOTES = [
+  {p:"Amine", pick:"A", q:[["yes, but if we do A i wanna find a hot spring elsewhere", "Dec 4, 12:05 PM"]]},
+  {p:"Eb", pick:"A", q:[["down for Lakeland bc the hot tub is extra", "Dec 3, 12:38 PM"], ["The point of lakeland is that its a traditional stay with breakfast", "Dec 4, 10:34 AM"]]},
+  {p:"Sam", pick:"Unsure", q:[["Why would we book a stay if we're gonna be vegans and can't even use the hot spring", "Dec 4, 10:33 AM"]], note:"Voted A on Dec 3."},
+  {p:"Mousa", pick:"", q:[]}, {p:"Hadey", pick:"", q:[]}, {p:"Fawwaz", pick:"", q:[]}
+];
+function lakeVotes(){
+  const rows = LAKE_VOTES.map(v => `<div class="lkv-row">${face(v.p, "xs")}<b class="lkv-nm">${esc(v.p)}</b><span class="chip ${v.pick === "A" || v.pick === "B" || v.pick === "C" ? "c-ind" : "c-gold"} lkv-pick">${v.pick ? esc(v.pick) : "Not yet"}</span>
+    <div class="lkv-q">${v.q.map(([t, at]) => `<div class="small">“${esc(t)}” <span class="tiny muted">${esc(at)}</span></div>`).join("")}${v.note ? `<div class="tiny muted">${esc(v.note)}</div>` : ""}</div></div>`).join("");
+  return `<div class="card lkv"><b class="small">Where the votes stand</b> <span class="tiny muted">as of ${esc(LAKE_VOTES_AT)}</span>${rows}<p class="tiny muted" style="margin:6px 0 0">Vote closes Sun Dec 6, 9 PM ET. Reply A, B or C in the group chat.</p></div>`;
+}
 const LAKE_ROWS = ["What it is", "Price for 6", "Meals", "Hot spring", "View", "Beds", "Getting there", "Free cancel until", "Guest scores", "Address", "Link"];
 const LAKE_TX = {
   lakeland: {
     "What it is": "A ryokan (Japanese inn) with tatami rooms.",
     "Price for 6": `¥184,695 for the night, about $196 each, meals included.<sup>*</sup> The private bath is extra: ¥2,750 per 40-minute slot.`,
-    "Meals": "Dinner and breakfast are included, made with no meat and no alcohol.",
-    "Hot spring": "Public baths: nude, split by gender, and shared with strangers.<br>Private bath: fits 3 at a time, 40 minutes for ¥2,750 a slot, booked at the desk when we arrive. We can book 2 slots back to back.<br>The hotel says no swimwear in either.",
+    "Meals": "Dinner and breakfast are included, made with no meat and no alcohol (confirmed by the hotel Sept 25). We asked on Dec 4 whether fish is on the menu; no answer yet.",
+    "Hot spring": "Public baths: nude, split by gender, and shared with strangers.<br>Private bath: fits 3 at a time, 40 minutes for ¥2,750 a slot, booked at the desk when we arrive. We can book 2 slots back to back.<br><b>Baths are naked-only, even the private one (no swimsuits, towels or bath wraps).</b>",
     "View": "The lake, with Mt Fuji from some windows.",
     "Beds": "2 real beds. The rest of us sleep on futons.",
     "Getting there": "A free shuttle from Kawaguchiko station, 2:45 to 8 PM. A shuttle takes us back in the morning.",
@@ -6467,8 +6498,8 @@ const LAKE_TX = {
   fumoto: {
     "What it is": "A whole rental villa with its own hot spring, not a ryokan. No staff on site: check in on a tablet, 3 to 8 PM. Card only.",
     "Price for 6": "About ¥179,300 with tax (¥163,023 plus 10%), about $190 each. Nothing is charged until Dec 28.",
-    "Meals": "None. We'd get our own dinner on Jan 2 and breakfast on Jan 3. There's a kitchen and a BBQ.",
-    "Hot spring": "Our own natural hot-spring tub in a fenced garden in the forest, open 24 hours, and you set the temperature. Only us, so wear what you want.<br>A large round tub: probably 3 or 4 at a time going by the photos, not all 6.<br>Plus a tent sauna.",
+    "Meals": "None (free BBQ setup). We'd get our own dinner on Jan 2 and breakfast on Jan 3. There's a kitchen.<br>Free BBQ setup included: charcoal, grill net, tongs, plates, cups and chopsticks. Bring your own food (halal meat from Tokyo, or seafood); only salt and pepper are provided. BBQ until 9 PM. No bonfires or fireworks.",
+    "Hot spring": "<b>Swimsuits are fine in the villa's own hot spring</b> (the host, Dec 4). It's a round ceramic tub in a fenced forest garden, about 2 to 3 people at a time, with a tent sauna. Not a rocky pool.<br>Natural hot-spring water, open 24 hours, and you set the temperature. Only us.",
     "View": "A fenced garden in the forest.",
     "Beds": "5 real beds in 3 bedrooms: 1 full and 4 twins, so two people share the full bed. 2 bathrooms.",
     "Getting there": "About 2.2 miles from Kawaguchiko station. A free shuttle if booked the day before (one reviewer says not to rely on it), otherwise a short taxi.",
@@ -6495,7 +6526,8 @@ function viewLake(){
   const rows = LAKE_ROWS.map(k => `<div class="lk-k">${k}</div>` + opts.map(o => `<div class="lk-v">${lakeVal(o, k)}</div>`).join("")).join("");
   const foot = opts.filter(o => LAKE_TX[o.key].foot).map(o => `<p class="tiny muted lk-foot"><b>${LAKE_ABC[o.key]}:</b> ${esc(LAKE_TX[o.key].foot)}</p>`).join("");
   return secHead("Jan 2 at the lake: which stay?", "湖")
-    + `<p class="lk-lede">Three choices, A, B and C. Answer Puran in the group chat by Fri Dec 4. A and B are free to cancel until Dec 27, C until Dec 29.</p>`
+    + `<p class="lk-lede">Three choices, A, B and C. Answer Puran in the group chat by <b>Sun Dec 6, 9 PM ET</b>. A and B are free to cancel until Dec 27, C until Dec 29.</p>`
+    + lakeVotes()
     + `<div class="lk-words"><b>Ryokan</b> = a traditional Japanese inn (tatami, futons, meals served). <b>Onsen</b> = hot spring. Lakeland is both. Fumoto is a rental villa with its own hot spring. Bunny Villa has neither.</div>`
     + `<div class="card lk-cmp" style="--lk-n:${opts.length}">${heads}${rows}</div>${foot}`;
 }
