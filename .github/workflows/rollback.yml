@@ -1,11 +1,12 @@
 # Puts the trip page back to an earlier version that worked, from a phone.
-# Actions > Roll back > Run workflow. "last-good" is moved forward at each ship to the version that was live before it.
+# Actions > Roll back > Run workflow. "last-good" is the newest version in checked.txt (versions that passed their
+# live check); each ship adds the version before it, so the version live now is never the one it goes back to.
 name: Roll back
 on:
   workflow_dispatch:
     inputs:
       to:
-        description: "Version to go back to (leave as last-good)"
+        description: "Version to go back to (leave as last-good, or a version from checked.txt like v107)"
         default: last-good
         required: true
       rehearse:
@@ -30,8 +31,10 @@ jobs:
           TO: ${{ inputs.to }}
         run: |
           set -euo pipefail
-          git fetch --tags --force
-          git cat-file -e "$TO^{commit}" || { echo "No version called $TO"; exit 1; }
+          LIST=$(grep -E '^v[0-9]+ [0-9a-f]{40} ' checked.txt || true)
+          if [ "$TO" = last-good ]; then LINE=$(echo "$LIST" | tail -1); else LINE=$(echo "$LIST" | awk -v v="$TO" '$1==v' | tail -1); fi
+          [ -n "$LINE" ] && TO=$(echo "$LINE" | awk '{print $2}')
+          git cat-file -e "$TO^{commit}" || { echo "No version called ${{ inputs.to }}"; exit 1; }
           OLD=$(git show "$TO:sw.js" | grep -o 'j26-v[0-9]*' | head -1 | cut -c6-)
           NOW=$(grep -o 'j26-v[0-9]*' sw.js | head -1 | cut -c6-)
           NEW=$((NOW+1))
