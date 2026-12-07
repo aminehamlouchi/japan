@@ -27,6 +27,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
+   (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
+   that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
+(function(){var V=108,done=0;
+function fail(){ if(done||window.J26_OK)return; done=1;
+  var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
+  try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
+  sw.addEventListener("message",function(e){ if(e.data&&e.data.rolledBack)location.reload(); });
+  sw.controller.postMessage({bad:V}); }
+window.addEventListener("load",function(){ setTimeout(fail,300); });
+})();</script>
 <style>
 :root{
   --paper:#f5efe4; --paper2:#efe7d8; --card:#fffaf1; --ink:#1c1a17; --ink2:#3a362f; --muted:#6e675c;
@@ -1717,8 +1728,8 @@ img.ai-av{object-fit:cover;background:var(--paper2);border:1px solid var(--line2
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 107;   // the version, from the cache name in sw.js; shown in the footer
-const BUILT_ON = 'Dec 5, 2026';   // the build day in Eastern time; data.js uses it for Updated
+const SITE_V = 108;   // the version, from the cache name in sw.js; shown in the footer
+const BUILT_ON = 'Dec 7, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -7116,7 +7127,11 @@ render();
 if(gateOn()) showGate();
 else { if(ME==null) openPicker(); else { maybeGuide(); if(!document.querySelector(".who-ov.open") && !maybeWhere()) maybePush(); } pushSync(); pushHasCheck(); aiLoad(); }
 loadPfps(); loadNotes();
+/* v108 safety net: the last step. The guard in the head sees this; the service worker keeps this copy as the last one that started. */
+if(document.querySelector("#app") && document.querySelector("#app").children.length){ window.J26_OK = SITE_V;
+  try{ const sc = navigator.serviceWorker && navigator.serviceWorker.controller; if(sc) sc.postMessage({good: SITE_V}); }catch(_){} }
 
 </script>
 </body>
+<!--j26-end:v108-->
 </html>

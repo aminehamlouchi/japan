@@ -1,18 +1,34 @@
 // Keeps a copy of the trip page on the phone so it opens without signal.
 // C holds the page and changes with every deploy. S holds photos, icons, fonts, the map library and
 // map tiles, and is kept across deploys so nothing has to be downloaded again.
-const C = "j26-v107";
+const C = "j26-v108";
 const S = "j26-static";
 const SHELL = ["./icon.png", "./icon-192.png", "./icon-512.png", "./manifest.webmanifest"];
 const WAIT = 4000; // on weak signal, show the saved copy after this long and update it in the background
+// v108 safety net. K survives deploys: "./good.html" is the last page that started on this phone, "./bad" lists
+// versions that failed to start here (forgotten after 12 hours). A page counts only if it ends with its version mark,
+// so a cut-off download, an error page or a version that failed here never replaces the saved copy.
+const K = "j26-keep";
+const SELF = +C.slice(5);
+const ver = t => { const m = /<!--j26-end:v(\d+)-->\s*<\/html>\s*$/.exec(t.slice(-300)); return m ? +m[1] : 0; };
+const pg = (t, v) => new Response(t, {headers: {"content-type": "text/html; charset=utf-8", "x-j26-v": String(v)}});
+async function badList() {
+  const r = await (await caches.open(K)).match("./bad"); if (!r) return {};
+  try { const o = await r.json(), now = Date.now(); for (const v in o) if (now - o[v] > 12 * 3600e3) delete o[v]; return o; } catch (_) { return {}; }
+}
+const isBad = async v => !!(await badList())[v];
 
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
     // All or nothing: if the new page can't be downloaded whole, the install fails and the old copy stays.
     const res = await fetch("./index.html", {cache: "reload"});
     if (!res.ok) throw new Error("page " + res.status);
+    // v108: the page must be whole and the same version as this worker (a half-finished deploy waits for the next try).
+    const t = await res.text(), v = ver(t);
+    if (v !== SELF) throw new Error("page is v" + v + ", worker is v" + SELF);
+    if (await isBad(v)) throw new Error("v" + v + " failed to start on this phone");
     const c = await caches.open(C);
-    await c.put("./index.html", res);
+    await c.put("./index.html", pg(t, v));
     const s = await caches.open(S);
     await Promise.all(SHELL.map(u => fetch(u, {cache: "reload"}).then(r => r.ok ? s.put(u, r) : null).catch(() => null)));
     await self.skipWaiting();
@@ -43,14 +59,20 @@ self.addEventListener("fetch", e => {
 
 async function page(e, r) {
   const c = await caches.open(C);
-  // Only a good answer replaces the saved page; an error page is never saved over it.
-  const net = fetch(r).then(async res => { if (res.ok) await c.put("./index.html", res.clone()); return res; });
+  // Only a whole page that has not failed on this phone replaces the saved one (v108); an error page never does.
+  const net = fetch(r).then(async res => {
+    if (!res.ok) return {res, use: false};
+    const t = await res.text(), v = ver(t);
+    if (!v || await isBad(v)) return {res: pg(t, v), use: false};
+    await c.put("./index.html", pg(t, v));
+    return {res: pg(t, v), use: true};
+  });
   const first = await Promise.race([net.catch(() => null), new Promise(ok => setTimeout(ok, WAIT, null))]);
-  if (first && first.ok) return first;
+  if (first && first.use) return first.res;
   const kept = await c.match("./index.html");
   if (kept) { e.waitUntil(net.catch(() => null)); return kept; }
-  if (first) return first;
-  try { return await net; } catch (_) { return Response.error(); }
+  if (first) return first.res;
+  try { return (await net).res; } catch (_) { return Response.error(); }
 }
 
 async function saved(r) {
@@ -63,10 +85,29 @@ async function saved(r) {
 }
 
 // The page sends the list of every photo once it is open, so all of them are on the phone before the trip.
+// v108: the page also says when it started ({good}) or failed to ({bad}).
 self.addEventListener("message", e => {
-  const list = e.data && e.data.warm;
-  if (Array.isArray(list)) e.waitUntil(warm(list));
+  const d = e.data || {};
+  if (Array.isArray(d.warm)) e.waitUntil(warm(d.warm));
+  if (d.good) e.waitUntil(markGood(+d.good));
+  if (d.bad) e.waitUntil(markBad(+d.bad, e.source));
 });
+async function markGood(v) {
+  const k = await caches.open(K), g = await k.match("./good.html");
+  if (g && +g.headers.get("x-j26-v") === v) return;
+  const kept = await (await caches.open(C)).match("./index.html");
+  if (!kept) return;
+  const t = await kept.text();
+  if (ver(t) === v) await k.put("./good.html", pg(t, v));
+}
+async function markBad(v, who) {
+  const k = await caches.open(K), o = await badList(); o[v] = Date.now();
+  await k.put("./bad", new Response(JSON.stringify(o), {headers: {"content-type": "application/json"}}));
+  const g = await k.match("./good.html");
+  if (!g || +g.headers.get("x-j26-v") === v) return;   // nothing older that started: leave it alone
+  await (await caches.open(C)).put("./index.html", g);
+  if (who) who.postMessage({rolledBack: v});
+}
 async function warm(list) {
   const s = await caches.open(S);
   for (const u of list) {
