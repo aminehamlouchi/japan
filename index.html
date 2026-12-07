@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=108,done=0;
+(function(){var V=109,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -1694,6 +1694,67 @@ img.ai-av{object-fit:cover;background:var(--paper2);border:1px solid var(--line2
 .nt-media video,.nt-media img{width:100%;max-height:360px;border-radius:10px;background:#000;object-fit:contain}
 .nt-media img{background:none}
 .nt-gone{margin:2px 0}
+/* ---- v109 Japan mode: bucket lists, journal, right-now card ---- */
+.inp{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--line2);border-radius:10px;background:var(--paper);color:var(--ink);margin:8px 0 0}
+.lnk{background:none;border:0;padding:0;color:var(--indigo);font:inherit;text-decoration:underline;cursor:pointer}
+button.chip{cursor:pointer;background:var(--paper2);color:var(--ink2);border-color:var(--line)}
+button.chip.on,.chip.on{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.bk-add .btn{margin-top:10px}
+.bk-cities{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bk-here{display:flex;gap:6px;align-items:center;margin-top:8px}
+.bk-home{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);margin-top:14px}
+.bk-home small{display:block;color:var(--muted);margin-top:2px}
+.bk-card{margin-bottom:10px}.bk-card.empty{display:flex;gap:8px;align-items:center}
+.bk-hd{display:flex;gap:8px;align-items:center}.bk-hd .tiny{margin-left:auto}
+.bk-sub{margin:10px 0 2px}
+.bk-list{list-style:none;margin:6px 0 0;padding:0}
+.bk-it{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.bk-it:first-child{border-top:0}
+.bk-it.done .bk-tx>span:first-child{text-decoration:line-through;color:var(--muted)}
+.bk-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.bk-ck{width:26px;height:26px;flex:none;border:2px solid var(--line2);border-radius:8px;background:var(--card);color:#fff;font-weight:800;cursor:pointer;padding:0}
+.bk-ck[aria-pressed="true"]{background:var(--green);border-color:var(--green)}
+.bk-ck.off{border-style:dashed;opacity:.45;cursor:default}
+.bk-x{border:0;background:none;color:var(--muted);font-size:15px;cursor:pointer;padding:2px 6px;margin-left:auto}
+.jn-files{display:flex;flex-wrap:wrap;gap:8px}
+.jn-th{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden;background:var(--paper2)}
+.jn-th img,.jn-th video{width:100%;height:100%;object-fit:cover}
+.jn-th .bk-x{position:absolute;top:0;right:0;background:rgba(0,0,0,.55);color:#fff;border-radius:0 0 0 8px}
+.jn-add{width:72px;height:72px;border:2px dashed var(--line2);border-radius:10px;display:grid;place-items:center;font-size:26px;color:var(--muted);cursor:pointer}
+.jn-post .btn{margin-top:10px}
+.jn-day{margin:18px 2px 6px;font-weight:800;font-size:13px;letter-spacing:.04em;color:var(--ink2)}
+.jn-it{display:flex;gap:10px;margin-bottom:10px}.jn-b{flex:1;min-width:0}.jn-b .small{display:flex;gap:6px;align-items:center}
+.jn-media{display:grid;gap:4px;margin-top:8px;border-radius:10px;overflow:hidden}
+.jn-media.n2{grid-template-columns:1fr 1fr}.jn-media.n3{grid-template-columns:1fr 1fr 1fr}
+.jn-media img,.jn-media video{width:100%;display:block;aspect-ratio:1;object-fit:cover;background:var(--paper2)}
+.jn-media.n1 img,.jn-media.n1 video{aspect-ratio:auto;max-height:420px;object-fit:contain}
+.jn-vid{position:relative;display:block}.jn-vid i{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;padding:2px 6px;border-radius:6px;font-style:normal}
+.nw{border:2px solid var(--ink);margin-top:14px}
+.nw-next{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);margin-top:8px;padding:12px;border-radius:12px;background:var(--paper2)}
+.nw-next.booked{background:var(--red-soft);box-shadow:inset 4px 0 0 var(--red)}
+.nw-next.none{display:block}
+.nw-when{display:flex;flex-direction:column;align-items:center;min-width:70px;font-family:var(--display)}
+.nw-when b{font-size:20px;line-height:1.1;text-align:center}.nw-when small{font-size:12px;color:var(--muted);font-family:inherit}
+.nw-what{display:flex;flex-direction:column;gap:3px;min-width:0}.nw-what b{font-size:17px}.nw-what .chip{align-self:flex-start}.nw-what small{color:var(--ink2);font-size:13px}
+.nw-then{margin:6px 2px 0}
+.nw-lab{margin:14px 2px 4px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.nw-sug{margin:0;padding:0;list-style:none;counter-reset:s}
+.nw-sug li{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.nw-sug li:first-child{border-top:0}
+.nw-sug li::before{counter-increment:s;content:counter(s);width:24px;height:24px;flex:none;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:800;font-size:13px}
+.nw-sug a{flex:1;min-width:0;text-decoration:none;color:var(--ink);display:flex;flex-direction:column}.nw-sug a small{color:var(--muted);font-size:12px}
+.nw-go{margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--gold-soft)}
+.nw-pray{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.nw-pray .chip{margin-left:4px}
+.nw-f{margin-top:8px}.nw-f summary{font-size:13px}
+.nw-near,.nw-more{margin:4px 0 8px;padding-left:18px}.nw-near li,.nw-more li{margin:3px 0}
+.nw-nlab{font-weight:700;color:var(--ink2);margin-top:8px}
+.nw-pv .row{display:flex;gap:8px}.nw-pv .inp{margin:0}
+.nw-btns{display:flex;gap:6px;margin:8px 0 0}
+.nw-sug li .chip{flex:none}
+.nw-log{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.jn-ci{display:flex;gap:8px;align-items:center;padding:6px 10px;margin:0 0 8px;border-left:3px solid var(--indigo);background:var(--paper2);border-radius:0 10px 10px 0}
+.jn-ci .small{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -1728,7 +1789,7 @@ img.ai-av{object-fit:cover;background:var(--paper2);border:1px solid var(--line2
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 108;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 109;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 7, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -2639,7 +2700,7 @@ const TABS = [
  {id:"frames", label:"Frames", k:"画"},
  {id:"more", label:"More", k:"他", mobile:true, only:"mobile"},
 ];
-const MORE_IDS = ["flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake"];
+const MORE_IDS = ["bucket","journal","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pic = (id, cls="thumb", set="one") => (id && typeof PICS!=="undefined" && PICS[id]) ? `<img class="${cls}" src="img/${id}.webp" alt="" loading="lazy" decoding="async" data-lb="${id}" data-lbset="${set}" role="button" tabindex="0">` : "";
@@ -2932,7 +2993,7 @@ function viewHome(){
   }
   const upcoming = DEADLINES.filter(d=>Date.parse(dlMoment(d))>=now).sort((a,b)=>(isMine(b)-isMine(a)) || (Date.parse(dlMoment(a))-Date.parse(dlMoment(b)))).slice(0,3);
   const votes = VOTES.map(v=>fold(`<span class="hanko sm" aria-hidden="true">決</span><span style="flex:1">${esc(v.t)}<span class="tiny muted" style="display:block;font-weight:500">Decide by ${esc(v.by)}</span></span>`, `<p class="small" style="margin:0">${esc(v.n)}</p>${v.go?`<div class="daylinks"><a class="btn ghost" href="${v.go}">Go there</a></div>`:""}`, false, "plain")).join("");
-  return hero + pushCard() + alarmToday() + pbTodayCard() + updToday() + wishBox("home") + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + forYou
+  return hero + homeNowCard() + pushCard() + alarmToday() + pbTodayCard() + updToday() + wishBox("home") + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + bucketHomeCard() + forYou
    + (ti<0 && upcoming.length ? secHead("Next up","次","<a href='#book'>All deadlines</a>") + `<div class="card tight">${upcoming.map(dlFold).join("")}</div>` : "")
    + secHead("Open decisions","決める") + `<div class="card tight">${votes}</div>`
    + `<div style="margin-top:14px">${fold(`${ICON.ppl} Who's in Japan when`, timeline())}</div>`
@@ -3953,7 +4014,7 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 function viewMore(){
-  const items = [["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
+  const items = [["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
   return secHead("More","他") + `<div class="morelist">${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>`;
 }
 
@@ -4246,7 +4307,7 @@ function openPicker(){
 let keepScroll = false;
 function render(){
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:viewCal, day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:viewCal, day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   setNav(v); document.body.dataset.view = v;
@@ -6812,6 +6873,396 @@ function payHistory(d, me, live){
   return fold(`<span class="hanko sm ind" aria-hidden="true">歴</span>Payment history <span class="chip c-line" style="margin-left:6px">${pays.length}</span>`, body, !!foldOpen.payHist, "plain", 'data-keep="payHist"');
 }
 
+/* ---- Japan mode (v109, Amine, Dec 7). Three things for the trip, behind vote server v35:
+   1. Bucket lists (#bucket): everyone builds one now and checks items off in Japan. Others tap "Me too" to join an item,
+      and "done" is per person. Items with a city, or a spot ("use where I am"), feed the right-now card.
+   2. The trip journal (#journal): photos and videos with a comment. Each photo goes up twice: the original and a small
+      copy made here on the phone (1280 px JPEG; a still frame for a video). When Amine is at his Mac, Kodu backs the
+      originals up there and they leave the server; the small copies stay, so the journal keeps every picture.
+   3. The right-now card (Today during the trip; #now previews any moment before it). The next fixed thing (a clock time
+      in the day's plan) is big, with "Booked" when it's a booking. Under it, two ranked suggestions that fit before it:
+      today's unbooked plan items for this time of day, then bucket-list items in today's city or near you. A small
+      prayer line (travelers: Dhuhr and Asr together before sunset, Maghrib and Isha at night; reminders come from the
+      server). "Nearby" stays folded: the day's checked food list, halal-tagged places and konbini from OpenStreetMap.
+      Unchecked restaurants are never listed as food: map data can't say what's halal. ---- */
+const J = {bucket: null, bErr: false, journal: null, jErr: false, pray: {}, geo: null, near: null, nearBusy: false,
+  draft: {text: "", city: "any", place: "", here: false}, post: {files: [], text: "", up: ""}, delArm: null, preview: null};
+const DAY_SPOT = {"dec-30": "osa", "dec-31": "kyo", "jan-1": "kobe", "jan-2": "fuji"};
+const SPOTS = {tok: [35.69, 139.70, "Tokyo"], osa: [34.67, 135.50, "Osaka"], kyo: [35.00, 135.77, "Kyoto"], kobe: [34.69, 135.19, "Kobe"], fuji: [35.50, 138.76, "Kawaguchiko"], nara: [34.685, 135.84, "Nara"]};
+const BUCKET_CITY = [["any", "Anywhere"], ["tok", "Tokyo"], ["osa", "Osaka"], ["kyo", "Kyoto"], ["nara", "Nara"], ["kobe", "Kobe"], ["fuji", "Fuji"]];
+const DAY_CITIES = {"jan-1": ["nara", "kobe"], "dec-31": ["kyo"], "dec-30": ["osa"], "jan-2": ["fuji"], "jan-3": ["fuji", "tok"]};
+const jArr = v => Array.isArray(v) ? v : [];
+
+/* ---- time in Japan ---- */
+const JST = 9 * 3600e3;
+const jstIso = t => new Date(t + JST).toISOString().slice(0, 10);
+const jstClk = t => { const d = new Date(t + JST), h = d.getUTCHours(), m = d.getUTCMinutes(); return (h % 12 || 12) + (m ? ":" + String(m).padStart(2, "0") : "") + (h < 12 ? " AM" : " PM"); };
+const jstAt = (iso, h) => Date.parse(iso + "T00:00:00+09:00") + h * 3600e3;
+function inHm(ms){ const m = Math.round(ms / 60e3); return m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : ""); }
+/* Dhuhr (solar noon + 2 min) and Maghrib (sunset + 2 min), the same math as the server's reminders */
+function sunTimes(day, lat, lng){
+  const rad = Math.PI / 180, n = Math.round(Date.parse(day + "T12:00:00Z") / 864e5 + 2440587.5 - 2451545);
+  const Jx = n - lng / 360, M = (357.5291 + 0.98560028 * Jx) % 360;
+  const C = 1.9148 * Math.sin(M * rad) + 0.02 * Math.sin(2 * M * rad) + 0.0003 * Math.sin(3 * M * rad);
+  const L = (M + C + 180 + 102.9372) % 360;
+  const Jt = 2451545 + Jx + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * L * rad);
+  const d = Math.asin(Math.sin(L * rad) * Math.sin(23.4397 * rad));
+  const w = Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(d)) / (Math.cos(lat * rad) * Math.cos(d))) / rad;
+  const ms = j => (j - 2440587.5) * 864e5;
+  return {dhuhr: ms(Jt) + 120e3, maghrib: ms(Jt + w / 360) + 120e3};
+}
+function spotOf(iso){ const d = DAYS[DAYS_ISO.indexOf(iso)]; return SPOTS[(d && DAY_SPOT[d.id]) || "tok"]; }
+const distKm = (a, b) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return Math.sqrt(x * x + y * y) * 6371; };
+const distTxt = km => km < 1 ? Math.round(km * 1000 / 50) * 50 + " m" : km.toFixed(km < 10 ? 1 : 0) + " km";
+
+/* ---- server ---- */
+async function bucketLoad(){
+  J.bAt = Date.now();
+  try{ J.bucket = jArr((await crewFetch("/bucket")).items); J.bErr = false; }catch(e){ J.bErr = true; }
+  jRerender(["bucket", "home", "now"]);
+}
+async function journalLoad(){
+  J.jAt = Date.now();
+  try{ J.journal = jArr((await crewFetch("/journal")).posts); J.jErr = false; }catch(e){ J.jErr = true; }
+  jRerender(["journal"]);
+}
+async function prayLoad(day){
+  if(!ME) return;
+  J.pray[day] = J.pray[day] || {log: [], off: false};   // set first, so a failed load can't ask again on every render
+  try{ const j = await crewFetch("/pray?person=" + encodeURIComponent(ME) + "&day=" + day); J.pray[day] = {log: jArr(j.log), off: !!j.off}; }catch(e){ return; }
+  jRerender(["home", "now"]);
+}
+function jRerender(views){ const v = (location.hash.replace("#", "") || "home").split("/")[0]; if(views.includes(v) && !document.querySelector(".jp-busy")){ keepScroll = true; render(); } }
+
+/* ---- 1. Bucket lists ---- */
+const bMine = (it, who) => jArr(it.me).find(m => m.person === who);
+function bItem(it){
+  const mine = it.person === ME, mm = ME ? bMine(it, ME) : null, others = jArr(it.me).filter(m => m.person !== it.person);
+  const city = BUCKET_CITY.find(c => c[0] === it.city);
+  const doneBy = jArr(it.me).filter(m => m.done_at).map(m => m.person);
+  return `<li class="bk-it ${mm && mm.done_at ? "done" : ""}">
+    ${mm ? `<button class="bk-ck" data-bkdone="${it.id}" aria-pressed="${!!mm.done_at}" aria-label="${mm.done_at ? "Done. Tap to undo" : "Mark done"}">${mm.done_at ? "✓" : ""}</button>` : `<span class="bk-ck off" aria-hidden="true"></span>`}
+    <div class="bk-tx"><span>${esc(it.text)}</span>
+      <span class="tiny muted">${city && city[0] !== "any" ? esc(city[1]) : ""}${it.place ? (city && city[0] !== "any" ? " · " : "") + esc(it.place) : ""}${it.lat != null ? " · pinned" : ""}${doneBy.length ? ` · done: ${esc(doneBy.join(", "))}` : ""}</span></div>
+    ${others.length ? faces(others.map(m => m.person), "xs") : ""}
+    ${!mine && ME ? `<button class="chip bk-me ${mm ? "on" : ""}" data-bkme="${it.id}" aria-pressed="${!!mm}">${mm ? "You're in" : "Me too"}</button>` : ""}
+    ${mine ? `<button class="bk-x" data-bkdel="${it.id}" aria-label="Delete">${J.delArm === "b" + it.id ? "Delete?" : "×"}</button>` : ""}
+  </li>`;
+}
+const stale = at => !at || Date.now() - at > 30e3;
+function viewBucket(){
+  if((J.bucket === null && !J.bErr) || (J.bErr && stale(J.bAt))) bucketLoad();
+  const all = jArr(J.bucket);
+  const head = secHead("Bucket lists", "願") + `<p class="small muted" style="margin:-4px 0 12px">Everyone's list for Japan. Add yours now, tap <b>Me too</b> on anything you want in on, and check things off as we go. Items with a city or a spot also show up as suggestions on Today while we're there.</p>`;
+  if(J.bErr && J.bucket === null) return head + `<div class="card small">The lists didn't load. Check your signal and open this page again.</div>`;
+  if(J.bucket === null) return head + `<div class="card small muted">Loading the lists…</div>`;
+  const add = ME ? `<div class="card bk-add"><b class="small">Add to your list</b>
+    <input id="bkText" class="inp" maxlength="140" placeholder="Eat at a conveyor-belt sushi place" value="${esc(J.draft.text)}" aria-label="What do you want to do?">
+    <div class="bk-cities" role="radiogroup" aria-label="Where">${BUCKET_CITY.map(c => `<button class="chip ${J.draft.city === c[0] ? "on" : ""}" role="radio" aria-checked="${J.draft.city === c[0]}" data-bkcity="${c[0]}">${c[1]}</button>`).join("")}</div>
+    <input id="bkPlace" class="inp" maxlength="80" placeholder="The place, if you know it (optional)" value="${esc(J.draft.place)}" aria-label="Place">
+    ${tripOn() ? `<label class="tiny bk-here"><input type="checkbox" id="bkHere" ${J.draft.here ? "checked" : ""}> Pin it where I am now</label>` : ""}
+    <button class="btn red sm" data-bkadd>Add</button></div>` : `<div class="card small"><button class="btn sm" data-pickme>Tell the site who you are</button> to start your list.</div>`;
+  const wanted = all.filter(it => jArr(it.me).length >= 2).sort((a, b) => b.me.length - a.me.length).slice(0, 6);
+  const wantedHtml = wanted.length ? secHead("Most wanted", "皆") + `<div class="card tight"><ul class="bk-list">${wanted.map(bItem).join("")}</ul></div>` : "";
+  const order = [ME, ...PEOPLE.map(p => p.name).filter(n => n !== ME)].filter(Boolean);
+  const lists = order.map(name => {
+    const its = all.filter(it => it.person === name), done = its.filter(it => (bMine(it, name) || {}).done_at).length;
+    const joined = name === ME ? all.filter(it => it.person !== ME && bMine(it, ME)) : [];
+    if(!its.length && !joined.length && name !== ME) return `<div class="card tight bk-card empty">${face(name, "xs")} <b>${esc(name)}</b> <span class="tiny muted">hasn't added anything yet</span></div>`;
+    return `<div class="card tight bk-card"><div class="bk-hd">${face(name, "sm")}<b>${name === ME ? "Your list" : esc(name) + "'s list"}</b><span class="tiny muted">${its.length ? `${done} of ${its.length} done` : "empty so far"}</span></div>
+      ${its.length ? `<ul class="bk-list">${its.map(bItem).join("")}</ul>` : `<p class="tiny muted" style="margin:6px 0 0">Nothing yet. Add the first thing above.</p>`}
+      ${joined.length ? `<div class="tiny muted bk-sub">You're in on</div><ul class="bk-list">${joined.map(bItem).join("")}</ul>` : ""}</div>`;
+  }).join("");
+  return head + add + wantedHtml + secHead("Everyone's lists", "表") + lists;
+}
+function bucketHomeCard(){
+  if(J.bucket === null && !J.bErr) bucketLoad();
+  const all = jArr(J.bucket), mine = ME ? all.filter(it => it.person === ME).length : 0;
+  const hot = all.filter(it => jArr(it.me).length >= 2).sort((a, b) => b.me.length - a.me.length).slice(0, 2);
+  return `<a class="card bk-home" href="#bucket"><span class="hanko ind" aria-hidden="true">願</span><div><b>Japan bucket lists</b>
+    <small>${ME ? (mine ? `You have ${mine} on yours. ` : "Yours is empty. ") : ""}${all.length ? `${all.length} things on everyone's lists so far.` : "Start yours: what do you want to do, eat or see?"}${hot.length ? ` Most wanted: ${hot.map(h => esc(h.text)).join("; ")}.` : ""}</small></div></a>`;
+}
+
+/* ---- 2. The trip journal ---- */
+async function jUpload(blob, name, type, label){
+  const st = await crewFetch("/media/start", {person: ME, name, type, size: blob.size});
+  const size = st.part || 20971520, parts = [], total = Math.ceil(blob.size / size);
+  for(let k = 0; k < total; k++){
+    J.post.up = `${label} ${Math.round(k / total * 100)}%… keep this open.`; jPostRefresh();
+    let r = null;
+    for(let t = 0; t < 3 && !(r && r.ok); t++) r = await fetch(`${CREW_API}/media/part?id=${st.id}&n=${k + 1}`, {method: "PUT", headers: {"X-Key": VOTE_KEY}, body: blob.slice(k * size, Math.min(blob.size, (k + 1) * size))}).catch(() => null);
+    if(!r || !r.ok) throw new Error("part");
+    parts.push({n: k + 1, etag: (await r.json()).etag});
+  }
+  await crewFetch("/media/done", {person: ME, id: st.id, parts});
+  return st.id;
+}
+/* the small copy: a photo scaled to 1280 px, or a still frame of a video */
+function toJpeg(src, w, h){ const s = Math.min(1, 1280 / Math.max(w, h)), c = document.createElement("canvas"); c.width = Math.round(w * s); c.height = Math.round(h * s); c.getContext("2d").drawImage(src, 0, 0, c.width, c.height); return new Promise(ok => c.toBlob(ok, "image/jpeg", 0.78)); }
+async function smallCopy(file){
+  try{
+    if(file.type.startsWith("image/")){ const bm = await createImageBitmap(file); return await toJpeg(bm, bm.width, bm.height); }
+    return await new Promise(ok => {
+      const v = document.createElement("video"), u = URL.createObjectURL(file); let done = false;
+      const fin = b => { if(done) return; done = true; URL.revokeObjectURL(u); ok(b); };
+      v.muted = true; v.playsInline = true; v.preload = "auto"; v.src = u;
+      v.addEventListener("loadeddata", () => { v.currentTime = Math.min(0.5, (v.duration || 1) / 2); });
+      v.addEventListener("seeked", () => toJpeg(v, v.videoWidth, v.videoHeight).then(fin));
+      setTimeout(() => fin(null), 8000);
+    });
+  }catch(e){ return null; }
+}
+function jPostRefresh(){ const b = document.querySelector(".jn-post"); if(b) b.outerHTML = jPostBox(); }
+function jPostBox(){
+  if(!ME) return `<div class="card small jn-post"><button class="btn sm" data-pickme>Tell the site who you are</button> to post.</div>`;
+  const p = J.post, busy = !!p.up;
+  return `<div class="card jn-post ${busy ? "jp-busy" : ""}">
+    <div class="jn-files">${p.files.map((f, i) => `<span class="jn-th">${f.file.type.startsWith("image/") ? `<img src="${f.url}" alt="">` : `<video src="${f.url}#t=0.1" muted playsinline></video>`}${busy ? "" : `<button class="bk-x" data-jnrm="${i}" aria-label="Remove">×</button>`}</span>`).join("")}
+      ${p.files.length < 10 && !busy ? `<label class="jn-add" aria-label="Add photos or videos">＋<input type="file" accept="image/*,video/*" multiple data-jnfile hidden></label>` : ""}</div>
+    <textarea id="jnText" class="inp" rows="2" maxlength="1000" placeholder="I like this food. Selfie at the crossing…" ${busy ? "disabled" : ""}>${esc(p.text)}</textarea>
+    ${p.up ? `<p class="tiny muted" style="margin:6px 0 0">${esc(p.up)}</p>` : ""}
+    <button class="btn red sm" data-jnsend ${busy ? "disabled" : ""}>Post</button></div>`;
+}
+async function jSend(){
+  const p = J.post; p.text = (document.getElementById("jnText") || {}).value || p.text;
+  if(!p.text.trim() && !p.files.length){ toast("Add a photo or a comment first."); return; }
+  const media = [];
+  try{
+    for(let i = 0; i < p.files.length; i++){
+      const f = p.files[i], lab = p.files.length > 1 ? `Uploading ${i + 1} of ${p.files.length}:` : "Uploading:";
+      if(f.done){ media.push(f.done); continue; }
+      const sm = await smallCopy(f.file);
+      const small = sm ? await jUpload(sm, "small.jpg", "image/jpeg", lab + " small copy") : null;
+      const full = await jUpload(f.file, f.file.name || "photo", f.file.type || "image/jpeg", lab);
+      f.done = {full, small}; media.push(f.done);
+    }
+    p.up = "Posting…"; jPostRefresh();
+    const iso = jstIso(Date.now()), d = DAYS[DAYS_ISO.indexOf(iso)];
+    await crewFetch("/journal", {person: ME, op: "add", text: p.text.trim(), media, day: iso, place: d ? d.city : "", lat: J.geo ? J.geo[0] : null, lng: J.geo ? J.geo[1] : null});
+    p.files.forEach(f => URL.revokeObjectURL(f.url));
+    J.post = {files: [], text: "", up: ""}; toast("Posted to the journal."); journalLoad();
+  }catch(e){ p.up = ""; jPostRefresh(); toast("That didn't go through. Your photos are still here; tap Post again."); }
+}
+function jMedia(m, all){
+  const small = all.find(x => x.id === m.pair), live = m.status === "ready", img = String(m.type).startsWith("image/");
+  const smallSrc = small && small.status === "ready" ? `${CREW_API}/media/f/${small.id}` : "";
+  if(img) return live ? `<a href="${CREW_API}/media/f/${m.id}" target="_blank" rel="noopener"><img src="${smallSrc || CREW_API + "/media/f/" + m.id}" alt="" loading="lazy"></a>` : smallSrc ? `<img src="${smallSrc}" alt="" loading="lazy">` : "";
+  if(live) return `<video controls playsinline preload="none" ${smallSrc ? `poster="${smallSrc}"` : ""} src="${CREW_API}/media/f/${m.id}"></video>`;
+  return smallSrc ? `<span class="jn-vid"><img src="${smallSrc}" alt="" loading="lazy"><i class="tiny">Video saved to Amine's Mac</i></span>` : "";
+}
+function viewJournal(){
+  if(J.journal === null || stale(J.jAt)) journalLoad();
+  const head = secHead("Trip journal", "記") + `<p class="small muted" style="margin:-4px 0 12px">Photos and videos with a word about them, from all of us. Each one also keeps a small copy here; the full-size originals get saved to Amine's Mac every night or so.</p>`;
+  const posts = jArr(J.journal);
+  let feed;
+  if(J.jErr && J.journal === null) feed = `<div class="card small">The journal didn't load. Check your signal and open this page again.</div>`;
+  else if(J.journal === null) feed = `<div class="card small muted">Loading the journal…</div>`;
+  else if(!posts.length) feed = `<div class="card small muted">Nothing posted yet. The first photo goes here.</div>`;
+  else {
+    let last = "";
+    feed = posts.map(p => {
+      const day = p.day || jstIso(Date.parse(p.created)), hd = day !== last ? `<div class="jn-day">${esc(fmtIso(day))}${p.place ? " · " + esc(p.place) : ""}</div>` : ""; last = day;
+      if(p.kind === "checkin") return hd + `<div class="jn-ci">${face(p.person, "xs")}<span class="small"><b>${esc(p.person)}</b> did <b>${esc(p.text || "")}</b></span><span class="tiny muted">${jstClk(Date.parse(p.created))}</span>${p.person === ME && p.id ? `<button class="bk-x" data-jndel="${p.id}" aria-label="Remove check-in">${J.delArm === "j" + p.id ? "Remove?" : "×"}</button>` : ""}</div>`;
+      const full = jArr(p.media).filter(m => m.role === "full");
+      return hd + `<article class="card tight jn-it">${face(p.person, "sm")}<div class="jn-b"><div class="small"><b>${esc(p.person)}</b> <span class="tiny muted">${jstClk(Date.parse(p.created))} Japan time</span>
+        ${p.person === ME ? `<button class="bk-x" data-jndel="${p.id}" aria-label="Delete post">${J.delArm === "j" + p.id ? "Delete?" : "×"}</button>` : ""}</div>
+        ${p.text ? `<p class="small" style="margin:4px 0 0;white-space:pre-wrap">${esc(p.text)}</p>` : ""}
+        ${full.length ? `<div class="jn-media n${Math.min(full.length, 3)}">${full.map(m => jMedia(m, p.media)).join("")}</div>` : ""}</div></article>`;
+    }).join("");
+  }
+  return head + jPostBox() + feed;
+}
+
+/* ---- 3. Right now ---- */
+const SLOTS = [[/^early afternoon/i, 12.5, 15], [/^early morning|^early$/i, 6, 9], [/^late morning/i, 10, 12], [/^morning/i, 8.5, 12], [/^midday|^lunch/i, 11.5, 14], [/^afternoon/i, 13, 17],
+  [/^sunset/i, 15.5, 17.5], [/^dusk/i, 16, 18], [/^evening/i, 17, 20.5], [/^night/i, 19, 23.5]];
+const BOOKED = /\bbook|\bpaid\b|ticket|reserv|check.?in\b/i;
+function planOf(iso){
+  const d = DAYS[DAYS_ISO.indexOf(iso)]; if(!d) return [];
+  let prev = [jstAt(iso, 9), jstAt(iso, 21)];
+  return d.items.map((it, i) => {
+    const t = String(it.t || "").trim(), clock = /^(?:~|about |by |before )?(\d{1,2})(?::(\d{2}))?\s*(?:to \d{1,2}(?::\d{2})?\s*)?(AM|PM)/i.exec(t);
+    let s, e, fixed = false;
+    if(clock && !/optional/i.test(t)){ let h = +clock[1] % 12 + (/pm/i.test(clock[3]) ? 12 : 0); s = jstAt(iso, h + (+clock[2] || 0) / 60); e = s + 60 * 60e3; fixed = true; if(/^by |^before /i.test(t)) { e = s; s = s - 60 * 60e3; } }
+    else if(clock){ let h = +clock[1] % 12 + (/pm/i.test(clock[3]) ? 12 : 0); s = jstAt(iso, h); e = s + 2 * 3600e3; }
+    else { const sl = SLOTS.find(x => x[0].test(t)); if(sl){ s = jstAt(iso, sl[1]); e = jstAt(iso, sl[2]); } else if(/^after|^on the way/i.test(t)){ s = prev[1]; e = prev[1] + 2 * 3600e3; } else { s = jstAt(iso, 9); e = jstAt(iso, 21); }
+      const to = /to (\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i.exec(t); if(to) e = jstAt(iso, +to[1] % 12 + (/pm/i.test(to[3]) ? 12 : 0) + (+to[2] || 0) / 60); }
+    prev = [s, e];
+    return {i, it, s, e, fixed, booked: fixed && (BOOKED.test(it.b + " " + (it.n || "")) || !!it.k), key: !!it.key};
+  });
+}
+const doneKey = "j26-nowdone";
+const nowDone = () => store.get(doneKey, {});
+function nowModel(t){
+  const iso = jstIso(t), d = DAYS[DAYS_ISO.indexOf(iso)], plan = planOf(iso), dn = nowDone()[iso] || [];
+  const live = plan.filter(p => p.fixed && p.e > t && p.s > t - 50 * 60e3).sort((a, b) => a.s - b.s);
+  /* "Sam lands at Narita" is Sam's fixed time, not everyone's: someone else's arrival or departure is only a small line */
+  const own = p => { const who = PEOPLE.map(x => x.name).filter(n => new RegExp("\\b" + n + "\\b").test(p.it.b)); return !who.length || !/\b(lands?|heads?|leaves?|stays?)\b/i.test(p.it.b) || (ME && who.includes(ME)); };
+  const fixed = live.filter(own), other = live.filter(p => !own(p));
+  const next = fixed[0] || null, then = fixed[1] || null, also = other[0] || null;
+  const until = next ? next.s : jstAt(iso, 23);
+  const cands = [];
+  for(const p of plan){
+    if(p.fixed || !own(p) || dn.includes(p.i) || ciDone(`${d.id}:${p.i}`, iso) || p.e <= t || p.s > t + 3 * 3600e3) continue;
+    const wholeDay = p.e - p.s >= 10 * 3600e3;   // an item with no time of day ranks below one planned for now
+    let sc = (wholeDay ? 3.5 : t >= p.s ? 6 : 3) + (p.key ? 1 : 0);
+    cands.push({sc, kind: "plan", p, title: p.it.b, why: `In today's plan${p.it.t ? " · " + p.it.t : ""}`, href: `#day/${d.id}`, done: "p" + p.i});
+  }
+  const cities = d ? (DAY_CITIES[d.id] || [DAY_SPOT[d.id] || "tok"]) : ["tok"];
+  for(const it of jArr(J.bucket)){
+    const m = jArr(it.me), mine = ME && m.find(x => x.person === ME);
+    if(mine && mine.done_at) continue;
+    if(m.length && m.every(x => x.done_at)) continue;
+    const near = J.geo && it.lat != null ? distKm(J.geo, [it.lat, it.lng]) : null;
+    const here = cities.includes(it.city) || (near != null && near < 3);
+    if(!here) continue;
+    let sc = 2 + m.length * 0.5 + (mine ? 1.5 : 0) + (near != null ? (near < 1 ? 2 : 1) : 0);
+    const names = m.map(x => x.person);
+    cands.push({sc, kind: "bucket", it, title: it.text, why: `On ${names.length > 2 ? names.length + " bucket lists" : names.map(n => n === ME ? "your" : n + "'s").join(" and ") + " bucket list" + (names.length > 1 ? "s" : "")}${it.place ? " · " + it.place : ""}${near != null ? " · " + distTxt(near) : ""}`, href: "#bucket", done: "b" + it.id});
+  }
+  cands.sort((a, b) => b.sc - a.sc);
+  return {iso, d, next, then, also, until, tight: next && next.s - t < 45 * 60e3, sugg: cands};
+}
+function prayLine(t, iso){
+  const sp = spotOf(iso), st = sunTimes(iso, sp[0], sp[1]), pr = J.pray[iso] || {log: [], off: false};
+  if(ME && !J.pray[iso]) prayLoad(iso);
+  const btn = w => ME ? (pr.log.includes(w) ? `<span class="chip on">Prayed ✓</span>` : `<button class="chip" data-pray="${w}" data-prayday="${iso}">Prayed</button>`) : "";
+  let txt;
+  if(t < st.dhuhr) txt = `Dhuhr comes in at ${jstClk(st.dhuhr)}. Pray it with Asr before sunset at ${jstClk(st.maghrib)}.`;
+  else if(t < st.maghrib) txt = `<b>Dhuhr and Asr</b> before sunset at ${jstClk(st.maghrib)}${st.maghrib - t < 60 * 60e3 ? ` (${inHm(st.maghrib - t)} left)` : ""}. ${btn("da")}`;
+  else txt = `<b>Maghrib and Isha</b> before you sleep. ${btn("mi")}`;
+  return `<div class="nw-pray"><span class="hanko sm ind" aria-hidden="true">祈</span><div class="small">${txt}<div class="tiny muted">${sp[2]} times.${ME ? ` Reminders ${pr.off ? "off" : "on"}: <button class="lnk" data-prayoff="${pr.off ? 0 : 1}">${pr.off ? "turn on" : "turn off"}</button>` : ""}</div></div></div>`;
+}
+function nowCard(t, preview){
+  const m = nowModel(t);
+  if(m.d === undefined && !(ME && meP() && jstIso(t) <= (meP().home || GROUP_END))) return "";
+  const nx = m.next ? `<a class="nw-next ${m.next.booked ? "booked" : ""}" href="#day/${m.d.id}">
+      <span class="nw-when"><b>${esc(m.next.it.t)}</b><small>${m.next.s <= t ? "now" : "in " + inHm(m.next.s - t)}</small></span>
+      <span class="nw-what"><b>${esc(m.next.it.b)}</b>${m.next.booked ? `<span class="chip c-red">Booked</span>` : m.next.key ? `<span class="chip c-gold">Planned</span>` : ""}<small>${esc((m.next.it.n || "").split(/(?<=\.)\s/)[0])}</small></span></a>`
+    : `<div class="nw-next none small muted">Nothing fixed for the rest of today.</div>`;
+  const nref = m.next ? `${m.d.id}:${m.next.i}` : "";
+  const nbtn = m.next && !preview ? `<div class="nw-btns">${ciBtns(nref, m.next.it.b, m.iso, false)}<button class="chip" data-tellpuran="${esc(nref)}" data-cititle="${esc(m.next.it.b)}">Tell Puran</button></div>` : "";
+  const then = nbtn + (m.then ? `<div class="tiny muted nw-then">Then ${esc(m.then.it.t)}: ${esc(m.then.it.b)}${m.then.booked ? " (booked)" : ""}</div>` : "")
+    + (m.also ? `<div class="tiny muted nw-then">Also ${esc(m.also.it.t)}: ${esc(m.also.it.b)}</div>` : "");
+  let sug = "";
+  if(m.tight) sug = `<div class="nw-go small"><b>Head there now.</b> It starts in ${inHm(Math.max(0, m.next.s - t))}.</div>`;
+  else if(m.sugg.length){
+    const top = m.sugg.slice(0, 2), more = m.sugg.slice(2, 6);
+    sug = `<div class="nw-lab tiny">Right now, you could</div><ol class="nw-sug">${top.map(c => `<li><a href="${c.href}"><b>${esc(c.title)}</b><small>${esc(c.why)}</small></a>${ciBtns(c.kind === "plan" ? `${m.d.id}:${c.p.i}` : "b" + c.it.id, c.title, m.iso, preview)}</li>`).join("")}</ol>
+      ${more.length ? fold(`<span class="tiny">${more.length} more</span>`, `<ul class="nw-more">${more.map(c => `<li><a href="${c.href}">${esc(c.title)}</a> <span class="tiny muted">${esc(c.why)}</span></li>`).join("")}</ul>`, false, "nw-f") : ""}`;
+  } else sug = `<div class="tiny muted nw-lab">Free time. Add ideas to the <a href="#bucket">bucket lists</a> and they'll show up here.</div>`;
+  const near = fold(`<span class="small">Nearby: food, konbini, mosques</span>`, nearHtml(m), false, "nw-f", `data-near`);
+  const log = `<div class="nw-log"><button class="btn ghost sm" data-tellpuran="" data-cititle="">Tell Puran what we're up to</button><a class="btn ghost sm" href="#journal">Post photos</a></div>`;
+  return `<section class="card nw">${preview ? "" : `<div class="eyebrow">Right now · ${jstClk(t)} in Japan</div>`}${nx}${then}${sug}${log}${prayLine(t, m.iso)}${near}</section>`;
+}
+function nearHtml(m){
+  const food = (m.d && m.d.food || []).map(f => Array.isArray(f) ? `<li><a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])}</a> <span class="chip ${f[2] === "halal" ? "c-ind" : "c-gold"}">${esc(f[2])}</span> <span class="tiny muted">${esc(f[3] || "")}</span></li>` : `<li class="tiny">${esc(f)}</li>`).join("");
+  const nb = J.near;
+  const live = !J.geo ? `<button class="btn ghost sm" data-nearme>Use my location</button><p class="tiny muted" style="margin:4px 0 0">Shows konbini, halal-tagged places and mosques around you.</p>`
+    : J.nearBusy ? `<p class="tiny muted">Looking around you…</p>`
+    : !nb ? `<button class="btn ghost sm" data-nearme>Look around me</button>`
+    : nb.err ? `<p class="tiny muted">Couldn't reach the map service. Try again in a minute. <button class="lnk" data-nearme>Retry</button></p>`
+    : ["konbini", "halal", "mosque"].map(k => nb[k].length ? `<div class="tiny nw-nlab">${{konbini: "Konbini (7-Eleven, FamilyMart, Lawson)", halal: "Tagged halal on the map (check before you order)", mosque: "Mosques and prayer rooms"}[k]}</div><ul class="nw-near">${nb[k].slice(0, k === "konbini" ? 4 : 5).map(x => `<li><a href="${mapUrl(x.name + " " + x.lat + "," + x.lng)}" target="_blank" rel="noopener">${esc(x.name)}</a> <span class="tiny muted">${distTxt(x.km)}</span></li>`).join("")}</ul>` : "").join("") || `<p class="tiny muted">Nothing tagged close by.</p>`;
+  return (food ? `<div class="tiny nw-nlab">Today's food list (checked)</div><ul class="nw-near">${food}</ul>` : "") + live;
+}
+async function nearLoad(){
+  if(J.nearBusy) return;
+  J.nearBusy = true; jRerender(["home", "now"]);
+  try{
+    if(!J.geo) J.geo = await new Promise((ok, no) => navigator.geolocation.getCurrentPosition(p => ok([p.coords.latitude, p.coords.longitude]), no, {enableHighAccuracy: false, timeout: 12000, maximumAge: 300000}));
+    const [la, lo] = J.geo;
+    const q = `[out:json][timeout:20];(node(around:700,${la},${lo})["shop"="convenience"]["brand"~"7-Eleven|FamilyMart|Lawson|セブン|ファミリーマート|ローソン"];nwr(around:2000,${la},${lo})["diet:halal"~"yes|only"];nwr(around:3000,${la},${lo})["amenity"="place_of_worship"]["religion"="muslim"];);out center 60;`;
+    const r = await fetch("https://overpass-api.de/api/interpreter", {method: "POST", body: "data=" + encodeURIComponent(q), headers: {"Content-Type": "application/x-www-form-urlencoded"}});
+    if(!r.ok) throw new Error(r.status);
+    const els = jArr((await r.json()).elements);
+    const pick = f => els.filter(f).map(e => { const lat = e.lat ?? (e.center || {}).lat, lng = e.lon ?? (e.center || {}).lon, tg = e.tags || {};
+      return {name: tg["name:en"] || tg.name || tg.brand || "Unnamed", lat, lng, km: distKm(J.geo, [lat, lng])}; }).filter(x => x.lat != null).sort((a, b) => a.km - b.km);
+    J.near = {konbini: pick(e => (e.tags || {}).shop === "convenience"), halal: pick(e => /yes|only/.test((e.tags || {})["diet:halal"] || "")), mosque: pick(e => (e.tags || {}).religion === "muslim")};
+  }catch(e){ J.near = {err: true}; if(!J.geo) { J.near = null; toast("Location is off for the site. Turn it on in Settings, then try again."); } }
+  J.nearBusy = false; jRerender(["home", "now"]);
+}
+function tripOn(t = Date.now()){ const iso = jstIso(t); return iso >= DAYS_ISO[0] && iso <= LAST_HOME; }
+function homeNowCard(){ if(!tripOn()) return ""; if(J.bucket === null && !J.bErr) bucketLoad(); if(J.journal === null && !J.jErr) journalLoad(); return nowCard(Date.now(), false); }
+function viewNow(sub){
+  const live = tripOn();
+  const pv = J.preview || (J.preview = {day: DAYS_ISO[3], h: 13});
+  const t = live ? Date.now() : jstAt(pv.day, pv.h);
+  if(J.bucket === null && !J.bErr) bucketLoad();
+  const ctl = live ? "" : `<div class="card tight nw-pv"><b class="small">Preview a moment of the trip</b><p class="tiny muted" style="margin:2px 0 8px">This card sits on Today while we're in Japan. Pick a day and a time to see what it would say.</p>
+    <div class="row"><select id="nwDay" class="inp" aria-label="Day">${DAYS_ISO.map((iso, i) => `<option value="${iso}" ${iso === pv.day ? "selected" : ""}>${esc(fmtIso(iso))} · ${esc(DAYS[i].short)}</option>`).join("")}</select>
+    <select id="nwHour" class="inp" aria-label="Time">${[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22].map(h => `<option value="${h}" ${h === pv.h ? "selected" : ""}>${jstClk(jstAt("2026-12-28", h))}</option>`).join("")}</select></div></div>`;
+  return secHead("Right now", "今") + ctl + (nowCard(t, !live) || `<div class="card small muted">No plan for that moment.</div>`);
+}
+
+/* ---- check-ins (v109, Amine: "let us click what we're doing and talk to Puran so he can log what exactly we did") ----
+   "Doing it" logs a check-in in the journal (time, place, and what it was), so the trip has a record of what we actually
+   did; Puran reads the journal and the notes on his rounds and writes the day's log. "Tell Puran" opens the message
+   sheet to Puran-sama with that stop attached, photos included. */
+const ciDone = (ref, iso) => jArr(J.journal).some(p => p.kind === "checkin" && p.ref === ref && p.person === ME && (p.day || jstIso(Date.parse(p.created))) === iso);
+async function checkIn(ref, title, iso){
+  if(!ME){ openPicker(); return; }
+  const d = DAYS[DAYS_ISO.indexOf(iso)];
+  (J.journal = J.journal || []).unshift({id: 0, person: ME, kind: "checkin", ref, text: title, day: iso, place: d ? d.city : "", created: new Date().toISOString(), media: []});
+  keepScroll = true; render();
+  try{
+    await crewFetch("/journal", {person: ME, op: "add", kind: "checkin", ref, text: title, day: iso, place: d ? d.city : "", lat: J.geo ? J.geo[0] : null, lng: J.geo ? J.geo[1] : null});
+    if(ref[0] === "b") await crewFetch("/bucket", {person: ME, op: "done", id: +ref.slice(1), done: true}).catch(() => null);
+    toast("Logged. Tell Puran about it or post a photo whenever."); journalLoad(); if(ref[0] === "b") bucketLoad();
+  }catch(_){ toast("That didn't save. Try again when you have signal."); journalLoad(); }
+}
+function tellPuran(ref, title){
+  rp.agent = "Puran"; openReport();
+  if(ref && rp.ctx){ rp.ctx.item = {kind: ref[0] === "b" ? "bucket" : "sched", id: ref[0] === "b" ? ref : ref.replace(/^p/, ""), label: title}; rp.useItem = true; rpRender(); }
+}
+const ciBtns = (ref, title, iso, preview) => preview ? "" : ciDone(ref, iso) ? `<span class="chip on">Doing it ✓</span>` : `<button class="chip" data-checkin="${esc(ref)}" data-cititle="${esc(title)}" data-ciday="${iso}">Doing it</button>`;
+
+/* ---- events ---- */
+document.addEventListener("input", e => {
+  if(e.target.id === "bkText") J.draft.text = e.target.value;
+  if(e.target.id === "bkPlace") J.draft.place = e.target.value;
+  if(e.target.id === "jnText") J.post.text = e.target.value;
+});
+document.addEventListener("change", e => {
+  if(e.target.id === "bkHere") J.draft.here = e.target.checked;
+  if(e.target.id === "nwDay" || e.target.id === "nwHour"){ J.preview = {day: document.getElementById("nwDay").value, h: +document.getElementById("nwHour").value}; keepScroll = true; render(); }
+  const f = e.target.closest && e.target.closest("[data-jnfile]");
+  if(f){ [...f.files].slice(0, 10 - J.post.files.length).forEach(file => { if(!/^(image|video)\//.test(file.type)) return; if(file.size > 500 * 1024 * 1024){ toast("That file is over 500 MB."); return; } J.post.files.push({file, url: URL.createObjectURL(file)}); }); jPostRefresh(); }
+});
+document.addEventListener("click", async e => {
+  const c = e.target.closest("[data-bkcity],[data-bkadd],[data-bkme],[data-bkdone],[data-bkdel],[data-jnrm],[data-jnsend],[data-jndel],[data-pray],[data-prayoff],[data-nowdone],[data-nearme],[data-checkin],[data-tellpuran]");
+  if(!c) return;
+  const ds = c.dataset;
+  if(ds.bkcity){ J.draft.city = ds.bkcity; keepScroll = true; render(); return; }
+  if("bkadd" in ds){
+    const text = J.draft.text.trim(); if(!text){ toast("Write what you want to do first."); return; }
+    let lat = null, lng = null;
+    if(J.draft.here){ try{ const g = await new Promise((ok, no) => navigator.geolocation.getCurrentPosition(p => ok([p.coords.latitude, p.coords.longitude]), no, {timeout: 12000})); J.geo = g; [lat, lng] = g; }catch(_){ toast("Couldn't get your location; added without a pin."); } }
+    try{ await crewFetch("/bucket", {person: ME, op: "add", text, city: J.draft.city, place: J.draft.place.trim(), lat, lng}); J.draft = {text: "", city: J.draft.city, place: "", here: false}; toast("Added to your list."); }catch(_){ toast("That didn't save. Try again."); }
+    bucketLoad(); return;
+  }
+  if(ds.bkme){ const it = jArr(J.bucket).find(x => x.id === +ds.bkme); const on = !(it && bMine(it, ME));
+    try{ await crewFetch("/bucket", {person: ME, op: "me", id: +ds.bkme, on}); toast(on ? "You're in." : "Taken off your list."); }catch(_){ toast("That didn't save."); } bucketLoad(); return; }
+  if(ds.bkdone){ const it = jArr(J.bucket).find(x => x.id === +ds.bkdone); const m = it && bMine(it, ME);
+    try{ await crewFetch("/bucket", {person: ME, op: "done", id: +ds.bkdone, done: !(m && m.done_at)}); if(!(m && m.done_at)) toast("Checked off. Nice."); }catch(_){ toast("That didn't save."); } bucketLoad(); return; }
+  if(ds.bkdel){ if(J.delArm !== "b" + ds.bkdel){ J.delArm = "b" + ds.bkdel; keepScroll = true; render(); return; }
+    J.delArm = null; try{ await crewFetch("/bucket", {person: ME, op: "del", id: +ds.bkdel}); }catch(_){ toast("That didn't delete."); } bucketLoad(); return; }
+  if(ds.jnrm != null){ const f = J.post.files.splice(+ds.jnrm, 1)[0]; if(f) URL.revokeObjectURL(f.url); jPostRefresh(); return; }
+  if("jnsend" in ds){ jSend(); return; }
+  if(ds.jndel){ if(J.delArm !== "j" + ds.jndel){ J.delArm = "j" + ds.jndel; keepScroll = true; render(); return; }
+    J.delArm = null; try{ await crewFetch("/journal", {person: ME, op: "del", id: +ds.jndel}); toast("Deleted."); }catch(_){ toast("That didn't delete."); } journalLoad(); return; }
+  if(ds.pray){ const day = ds.prayday; (J.pray[day] = J.pray[day] || {log: [], off: false}).log.push(ds.pray); keepScroll = true; render();
+    crewFetch("/pray", {person: ME, op: "log", day, which: ds.pray}).catch(() => toast("That didn't save; the reminder may still come.")); return; }
+  if(ds.prayoff != null){ const off = ds.prayoff === "1"; Object.values(J.pray).forEach(p => p.off = off); keepScroll = true; render();
+    crewFetch("/pray", {person: ME, op: "off", off}).then(() => toast(off ? "Prayer reminders off for you." : "Prayer reminders on.")).catch(() => toast("That didn't save.")); return; }
+  if(ds.nowdone){ const all = nowDone(), day = ds.nowday, k = ds.nowdone;
+    if(k[0] === "p"){ all[day] = [...new Set([...(all[day] || []), +k.slice(1)])]; store.set(doneKey, all); keepScroll = true; render(); }
+    else { try{ await crewFetch("/bucket", {person: ME, op: "done", id: +k.slice(1), done: true}); toast("Checked off your bucket list."); }catch(_){} bucketLoad(); }
+    return; }
+  if("nearme" in ds){ nearLoad(); return; }
+  if(ds.checkin){ checkIn(ds.checkin, ds.cititle, ds.ciday); return; }
+  if("tellpuran" in ds){ tellPuran(ds.tellpuran, ds.cititle); return; }
+});
+
 /* ---- log hunt reward: the sakura garden ---- */
 let skBusy = false;
 function sakuraReward(){
@@ -7133,5 +7584,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v108-->
+<!--j26-end:v109-->
 </html>
