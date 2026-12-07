@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=110,done=0;
+(function(){var V=111,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -1757,6 +1757,7 @@ button.chip.on,.chip.on{background:var(--indigo);color:#fff;border-color:var(--i
 .jn-ci .small{flex:1;min-width:0}
 .vfilt{display:flex;gap:6px;align-items:center;margin:0 0 10px}
 .lk-won{display:flex;gap:12px;align-items:center;border:2px solid var(--green);margin-bottom:12px}
+.food-pics{display:flex;gap:6px;margin-top:6px}.food-pics .food-th{width:72px;height:96px;object-fit:cover;border-radius:8px;cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -1791,7 +1792,7 @@ button.chip.on,.chip.on{background:var(--indigo);color:#fff;border-color:var(--i
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 110;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 111;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 7, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -1969,7 +1970,7 @@ const DAYS = [
     ["Asakusa Sushi Ken","https://www.google.com/maps/search/?api=1&query=Asakusa+Sushi+Ken+halal","halal","Halal sushi in Asakusa, certified. Book ahead."],
     ["Gyumon Asakusa","https://www.google.com/maps/search/?api=1&query=Gyumon+Asakusa","halal","Halal wagyu ramen, for lunch."],
     ["Sankyu halal ramen, Asakusa","https://gurunavi.com/en/gjgu200/rst","halal","Lunch option 1. Halal ramen and Japanese food, 3 min from Tsukuba Express Asakusa. Lunch 11 AM to 3 PM, dinner 5 to 8:30 PM."],
-    ["Halal ramen, 2-15-6 Hanakawado","https://www.google.com/maps/search/?api=1&query=2-15-6+Hanakawado+Taito+Tokyo","halal","Lunch option 2, in Asakusa. Chicken or spicy wagyu ramen, about $7 a bowl. The shop's name isn't confirmed yet, so the map goes to the address. Pick between the two on the day."],
+    ["DATTEBAYO!, Asakusa","https://www.google.com/maps/search/?api=1&query=Dattebayo+ramen+Hanakawado","halal","Lunch option 2, in Asakusa: DATTEBAYO!, halal and vegan ramen, 2-15-6 Hanakawado. Rich chicken ramen ¥1,100 (about $7) or spicy wagyu ramen ¥2,400 (about $15). Pick between the two options on the day.",["dattebayo","dattebayo-2"]],
    ],
  },
  { id:"dec-30", pic:"dotonbori", city:"Osaka", cc:"osa", kan:"大阪", short:"Bullet train to Osaka", title:"Bullet train to Osaka", stay:"osaka", people:6,
@@ -2697,7 +2698,9 @@ const PHRASES = [
  ["We are a group of 6.","6人です。","Roku-nin desu."],
  ["Thank you!","ありがとうございます！","Arigatō gozaimasu!"],
 ];
-
+/* v111 (H-0123): photos for the Dec 29 lunch option 2, frames from the TikTok Amine sent (note 21) */
+Object.assign(PICS, {"dattebayo": {"f": "DATTEBAYO! rich chicken ramen, ¥1,100", "a": "a frame from the TikTok Amine shared", "l": "shown for our trip planning", "u": "https://www.google.com/maps/search/?api=1&query=Dattebayo+ramen+Hanakawado"},
+  "dattebayo-2": {"f": "DATTEBAYO! spicy wagyu ramen, ¥2,400", "a": "a frame from the TikTok Amine shared", "l": "shown for our trip planning", "u": "https://www.google.com/maps/search/?api=1&query=Dattebayo+ramen+Hanakawado"}});
 
 /* =====================================================================
    HELPERS
@@ -3062,7 +3065,7 @@ function itemsHtml(d){
     return `<li class="${it.key?'key':''} ${th?'haspic':''}" data-ctx="sched|${d.id}:${d.items.indexOf(it)}|${esc(it.b)}"><div class="t">${esc(it.t)}</div><div class="x">${hasMore?`<details class="it"${uk?` data-keep="it-${uk}"${foldOpen["it-"+uk]?" open":""}`:""}><summary>${head}</summary>${it.n?`<div class="n">${esc(it.n)}</div>`:""}${link?`<div class="daylinks">${link}</div>`:""}${uk?updFold(uk, it.b):""}</details>`:head}</div>${th}</li>`;
   }).join("");
 }
-function foodHtml(d){ return d.food ? fold(`<span class="hanko sm ind" aria-hidden="true">食</span>Food (${d.food.length})`, `<ul class="plainlist">${d.food.map(f=>Array.isArray(f)?`<li>${f[1]?`<a href="${f[1]}" target="_blank" rel="noopener"><b>${esc(f[0])}</b></a>`:`<b>${esc(f[0])}</b>`} ${FOODTAG[f[2]]||""}<div class="small">${esc(f[3])}</div></li>`:`<li>${esc(f)}</li>`).join("")}</ul><p class="tiny muted" style="margin:6px 0 0">Our rule: fish, vegetarian or halal.</p>`, false, "", `data-ctx="food|${d.id}|Food on ${esc(d.short)}"`) : ""; }
+function foodHtml(d){ return d.food ? fold(`<span class="hanko sm ind" aria-hidden="true">食</span>Food (${d.food.length})`, `<ul class="plainlist">${d.food.map(f=>Array.isArray(f)?`<li>${f[1]?`<a href="${f[1]}" target="_blank" rel="noopener"><b>${esc(f[0])}</b></a>`:`<b>${esc(f[0])}</b>`} ${FOODTAG[f[2]]||""}<div class="small">${esc(f[3])}</div>${Array.isArray(f[4])?`<div class="food-pics">${f[4].map(id=>pic(id,"thumb food-th")).join("")}</div>`:""}</li>`:`<li>${esc(f)}</li>`).join("")}</ul><p class="tiny muted" style="margin:6px 0 0">Our rule: fish, vegetarian or halal.</p>`, false, "", `data-ctx="food|${d.id}|Food on ${esc(d.short)}"`) : ""; }
 function notesHtml(d){ return d.notes ? fold(`<span class="hanko sm gold" aria-hidden="true">注</span>Heads up`, `<ul class="plainlist">${d.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`, false, "", `data-ctx="headsup|${d.id}|Heads up for ${esc(d.short)}"`) : ""; }
 
 function prayHtml(d){ return d.pray ? fold(`<span class="hanko sm ind" aria-hidden="true">祈</span>Prayer`, `<p class="small" style="margin:0">${esc(d.pray)}</p><p class="tiny muted" style="margin:6px 0 0">Prayer times: Muslim Pro or Halal Navi.</p>`, false, "", `data-ctx="pray|${d.id}|Prayer on ${esc(d.short)}"`) : ""; }
@@ -3234,7 +3237,7 @@ function viewInfo(){
   const phrases = PHRASES.map(p=>`<div class="phrase"><div><div class="jp" lang="ja">${esc(p[1])}</div><div class="small muted">${esc(p[0])} · <i>${esc(p[2])}</i></div></div><button class="btn ghost sm" data-show="${esc(p[1])}" data-title="Excuse me" data-sub="${esc(p[0])}">Show</button></div>`).join("");
   return secHead("Good to know","知")
    + `<div class="card" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><b style="flex:1;min-width:160px">Emergency</b><span data-logspot="8"></span><a class="btn red sm" href="tel:110">Police 110</a><a class="btn red sm" href="tel:119">Ambulance 119</a><a class="btn ghost sm" href="tel:+815038162787">Visitor hotline</a></div>`
-   + (typeof PICS!=="undefined" && Object.keys(PICS).length ? `<div style="margin-top:10px">${fold(`<span class="hanko sm ind" aria-hidden="true">写</span>Photo credits`, `<p class="small muted" style="margin:0 0 6px">Photos of the places we might stay are each place's own, shown from its Booking.com listing. Every other photo is from Wikimedia Commons under their own licenses. Tap a name for the original.</p><ul class="small" style="margin:0;padding-left:18px">${Object.entries(PICS).map(([k,v])=>`<li><a href="${v.u}" target="_blank" rel="noopener">${esc(v.f)}</a> by ${esc(v.a||"unknown")}, ${esc(v.l)}</li>`).join("")}</ul>`)}</div>` : "")
+   + (typeof PICS!=="undefined" && Object.keys(PICS).length ? `<div style="margin-top:10px">${fold(`<span class="hanko sm ind" aria-hidden="true">写</span>Photo credits`, `<p class="small muted" style="margin:0 0 6px">Photos of the places we might stay are each place's own, shown from its Booking.com listing. The two DATTEBAYO! ramen photos are frames from a TikTok Amine shared. Every other photo is from Wikimedia Commons under its own license. Tap a name for the original.</p><ul class="small" style="margin:0;padding-left:18px">${Object.entries(PICS).map(([k,v])=>`<li><a href="${v.u}" target="_blank" rel="noopener">${esc(v.f)}</a> by ${esc(v.a||"unknown")}, ${esc(v.l)}</li>`).join("")}</ul>`)}</div>` : "")
    + `<div class="card tight" style="margin-top:12px">${ess}</div>`
    + `<div style="margin-top:12px">${fold(`<span class="hanko sm" aria-hidden="true">言</span>Food phrases to show staff`, phrases)}</div>`
    + `<p class="tiny muted">The visitor hotline is the Japan National Tourism Organization's, 24 hours, in English: +81 50-3816-2787.</p>`
@@ -3735,6 +3738,7 @@ function lbInfo(id){
   id = lbBase(id);
   const it = VOTE_ITEMS.find(x=>x.id===id);
   if(it) return {name:it.name, when:it.when, why:it.why, cost:it.cost, time:it.time, book:it.book, link:it.link};
+  if(id==="dattebayo") return {name:"DATTEBAYO!, Asakusa", when:"Dec 29, lunch option 2", why:"Halal and vegan ramen at 2-15-6 Hanakawado. Swipe for the spicy wagyu bowl.", cost:"Rich chicken ramen ¥1,100 (about $7), spicy wagyu ramen ¥2,400 (about $15)", time:"", book:"No booking", link:"https://www.google.com/maps/search/?api=1&query=Dattebayo+ramen+Hanakawado"};
   if(id==="day-haneda") return {name:"Haneda Airport", when:"Dec 25, 6:25 PM landing", why:"Tokyo's close-in airport. Terminal 3 is international; the Keikyu line runs straight to Daimon.", cost:"", time:"", book:"", link:""};
   const p = PICS[id]; return {name:(p&&p.f||id).replace(/\.[a-z]+$/i,""), when:"", why:"", cost:"", time:"", book:"", link:""};
 }
@@ -6972,7 +6976,7 @@ function bItem(it){
   return `<li class="bk-it ${mm && mm.done_at ? "done" : ""}">
     ${mm ? `<button class="bk-ck" data-bkdone="${it.id}" aria-pressed="${!!mm.done_at}" aria-label="${mm.done_at ? "Done. Tap to undo" : "Mark done"}">${mm.done_at ? "✓" : ""}</button>` : `<span class="bk-ck off" aria-hidden="true"></span>`}
     <div class="bk-tx"><span>${esc(it.text)}</span>
-      <span class="tiny muted">${city && city[0] !== "any" ? esc(city[1]) : ""}${it.place ? (city && city[0] !== "any" ? " · " : "") + esc(it.place) : ""}${it.lat != null ? " · pinned" : ""}${doneBy.length ? ` · done: ${esc(doneBy.join(", "))}` : ""}</span></div>
+      <span class="tiny muted">${city && city[0] !== "any" ? esc(city[1]) : ""}${it.place ? (city && city[0] !== "any" ? " · " : "") + esc(it.place) : ""}${it.lat != null ? " · pinned" : ""}${it.added_by ? " · added by " + esc(it.added_by) + (it.added_by === "Puran" ? "-sama" : "") : ""}${doneBy.length ? ` · done: ${esc(doneBy.join(", "))}` : ""}</span></div>
     ${others.length ? faces(others.map(m => m.person), "xs") : ""}
     ${!mine && ME ? `<button class="chip bk-me ${mm ? "on" : ""}" data-bkme="${it.id}" aria-pressed="${!!mm}">${mm ? "You're in" : "Me too"}</button>` : ""}
     ${mine ? `<button class="bk-x" data-bkdel="${it.id}" aria-label="Delete">${J.delArm === "b" + it.id ? "Delete?" : "×"}</button>` : ""}
@@ -7614,5 +7618,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v110-->
+<!--j26-end:v111-->
 </html>
