@@ -1,0 +1,78 @@
+# Puts the trip page back to an earlier version that worked, from a phone.
+# Actions > Roll back > Run workflow. "last-good" is moved forward at each ship to the version that was live before it.
+name: Roll back
+on:
+  workflow_dispatch:
+    inputs:
+      to:
+        description: "Version to go back to (leave as last-good)"
+        default: last-good
+        required: true
+      rehearse:
+        description: "Only rehearse (builds it, publishes nothing)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: rollback
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Rebuild the old page under a new version number
+        id: build
+        env:
+          TO: ${{ inputs.to }}
+        run: |
+          set -euo pipefail
+          git fetch --tags --force
+          git cat-file -e "$TO^{commit}" || { echo "No version called $TO"; exit 1; }
+          OLD=$(git show "$TO:sw.js" | grep -o 'j26-v[0-9]*' | head -1 | cut -c6-)
+          NOW=$(grep -o 'j26-v[0-9]*' sw.js | head -1 | cut -c6-)
+          NEW=$((NOW+1))
+          git show "$TO:index.html" > index.html
+          git show "$TO:sw.js" > sw.js
+          python3 - "$OLD" "$NEW" <<'PY'
+          import re, sys
+          old, new = sys.argv[1], sys.argv[2]
+          p = open("index.html", encoding="utf-8").read()
+          p = p.replace("const SITE_V = %s;" % old, "const SITE_V = %s;" % new).replace("var V=%s," % old, "var V=%s," % new)
+          p = re.sub(r"<!--j26-end:v\d+-->\s*", "", p)
+          p = re.sub(r"</html>\s*$", "<!--j26-end:v%s-->\n</html>\n" % new, p)
+          if "const SITE_V = %s;" % new not in p: sys.exit("could not renumber the page")
+          open("index.html", "w", encoding="utf-8").write(p)
+          s = open("sw.js", encoding="utf-8").read().replace('"j26-v%s"' % old, '"j26-v%s"' % new)
+          if '"j26-v%s"' % new not in s: sys.exit("could not renumber sw.js")
+          open("sw.js", "w", encoding="utf-8").write(s)
+          PY
+          echo "old=$OLD" >> "$GITHUB_OUTPUT"; echo "new=$NEW" >> "$GITHUB_OUTPUT"
+          echo "Going back to v$OLD ($TO), published as v$NEW (live now: v$NOW)."
+          git diff --stat
+      - name: Publish
+        if: ${{ !inputs.rehearse }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "Amine Hamlouchi"
+          git config user.email "aminehamlouchi@Amines-MacBook-Pro-3.local"
+          git commit -am "Update trip page"
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
+      - name: Wait until it is live
+        if: ${{ !inputs.rehearse }}
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS "https://aminehamlouchi.com/japan/index.html?x=$RANDOM" | tail -c 200 | grep -q "j26-end:v${{ steps.build.outputs.new }}"; then
+              echo "LIVE: v${{ steps.build.outputs.new }} (the page from v${{ steps.build.outputs.old }})"; exit 0; fi
+            sleep 10
+          done
+          echo "Not live after 10 minutes"; exit 1
+      - name: Rehearsal result
+        if: ${{ inputs.rehearse }}
+        run: echo "REHEARSAL OK. A real run would publish v${{ steps.build.outputs.old }} as v${{ steps.build.outputs.new }}. Nothing was changed."
