@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=114,done=0;
+(function(){var V=115,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -1759,6 +1759,31 @@ button.chip.on,.chip.on{background:var(--indigo);color:#fff;border-color:var(--i
 .lk-won{display:flex;gap:12px;align-items:center;border:2px solid var(--green);margin-bottom:12px}
 .food-pics{display:flex;gap:6px;margin-top:6px}.food-pics .food-th{width:72px;height:96px;object-fit:cover;border-radius:8px;cursor:zoom-in}
 .bk-note{color:var(--ink2);margin-top:2px}.bk-plan{color:var(--indigo);margin-top:2px;align-self:flex-start}
+/* ---- v113 links with previews, the Seen online screen ---- */
+.nt-link{color:var(--indigo);text-decoration:underline;word-break:break-word}
+.pv-list{display:flex;flex-direction:column;gap:6px;margin:6px 0 2px}
+.pv{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden;min-height:64px}
+.pv img,.pv .pv-ph{width:56px;height:72px;flex:none;object-fit:cover;background:var(--paper2)}
+.pv .pv-ph{display:grid;place-items:center;font-family:var(--display);font-size:22px;color:var(--muted)}
+.pv-t{display:flex;flex-direction:column;gap:2px;min-width:0;padding:6px 10px 6px 0}
+.pv-t b{font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pv-t small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv.big{flex-direction:column;align-items:stretch;gap:0}
+.pv.big img,.pv.big .pv-ph{width:100%;height:auto;aspect-ratio:3/4}
+.pv.big .pv-ph{font-size:44px}
+.pv.big .pv-t{padding:8px 10px}
+.pv.big .pv-t b{-webkit-line-clamp:3}
+.fd-add .inp:first-of-type{margin-top:10px}
+.fd-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin-top:14px;align-items:start}
+@media(min-width:720px){.fd-grid{grid-template-columns:repeat(4,1fr)}}
+.fd-it{min-width:0;display:flex;flex-direction:column;gap:4px}
+.fd-meta{display:flex;gap:6px;align-items:center;margin-top:2px}
+.fd-say{margin:0;color:var(--ink2);white-space:pre-wrap;overflow-wrap:anywhere}
+.fd-it .linkbtn{align-self:flex-start;text-align:left}
+.nt-finds{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--paper2);padding:10px 12px;margin:0 0 12px;cursor:pointer;color:var(--ink);font:inherit}
+.nt-finds span:nth-child(2){flex:1;display:flex;flex-direction:column}.nt-finds small{color:var(--muted);font-size:12px}
+.nt-one{margin:0 0 10px}
+.nt-one{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.nt-one .linkbtn{width:auto}
 </style>
 </head>
 <body>
@@ -1793,8 +1818,8 @@ button.chip.on,.chip.on{background:var(--indigo);color:#fff;border-color:var(--i
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 114;   // the version, from the cache name in sw.js; shown in the footer
-const BUILT_ON = 'Dec 7, 2026';   // the build day in Eastern time; data.js uses it for Updated
+const SITE_V = 115;   // the version, from the cache name in sw.js; shown in the footer
+const BUILT_ON = 'Dec 14, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -2544,6 +2569,11 @@ const VOTE_ITEMS = [
  {id:"nezu", name:"Nezu Shrine and Yanaka walk", day:"jan-5", when:"Jan 5 afternoon", cost:"Free", time:"1.5 hours", book:"Nothing to book.", why:"A small tunnel of torii gates and the old-town Yanaka walk, a calm last afternoon before the airport.", link:"https://www.google.com/maps/search/?api=1&query=Nezu+Shrine+Tokyo"},
  {id:"akiba2", name:"Akihabara round two", day:"jan-5", when:"Jan 5 afternoon instead of Nezu", cost:"Free", time:"1.5 hours", book:"Nothing to book.", why:"Last shopping run in Akihabara instead of the Nezu walk, for whoever still has yen.", link:"https://www.japan-guide.com/e/e3003.html"},
 ];
+/* v113 (Amine, note 40: "The site says I haven't voted on geocaching but I don't see it in the voting page").
+   VOTABLE is exactly what the Vote page lists: the still-undecided cards and the cards on a trip day. A dropped card
+   with no day (geocaching) is not on the page, so no count, badge or "left to vote" list may include it. */
+const VOTABLE = VOTE_ITEMS.filter(it => it.open || DAYS.some(d => d.id === it.day));
+
 
 /* Live actions: what we need from each person right now. Amine and Puran manage this list. level: now, soon, later. who: "Everyone" or a name. */
 const GUIDE_V = 4;   // v50, Oct 19: introduce Amine AI to everyone
@@ -2719,7 +2749,7 @@ const TABS = [
  {id:"frames", label:"Frames", k:"画"},
  {id:"more", label:"More", k:"他", mobile:true, only:"mobile"},
 ];
-const MORE_IDS = ["bucket","journal","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake"];
+const MORE_IDS = ["bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pic = (id, cls="thumb", set="one") => (id && typeof PICS!=="undefined" && PICS[id]) ? `<img class="${cls}" src="img/${id}.webp" alt="" loading="lazy" decoding="async" data-lb="${id}" data-lbset="${set}" role="button" tabindex="0">` : "";
@@ -4024,7 +4054,7 @@ function viewVote(sub){
   /* v109 (Amine, note 26): "There should be filters on the votes page to only see what I haven't voted for yet" */
   const votedV = id => !!(me && vote.all && vote.all.some(v=>v.item===id && v.person===me.name));
   const keepV = it => !votedV(it.id);
-  const unvoted = VOTE_ITEMS.filter(keepV);
+  const unvoted = VOTABLE.filter(keepV);
   const segs = `<div class="vseg" role="tablist" aria-label="What to vote on">
     <a role="tab" href="#vote/stays" aria-selected="${seg==="stays"}"><span class="hanko sm ${seg==="stays"?"":"ind"}" aria-hidden="true">宿</span><span><b>Where we stay</b><small id="vsegStays">${staysSet() ? "Picked" : me?`${nRanked} of ${stops.length} ranked`:`${stops.length} stops`}</small></span></a>
     <a role="tab" href="#vote/plan" aria-selected="${seg==="plan"}"><span class="hanko sm ${seg==="plan"?"":"ind"}" aria-hidden="true">票</span><span><b>What we do</b><small>${me?`${nOpenVoted} of ${open.length} voted`:`${VOTE_ITEMS.length} things`}</small></span></a></div>`;
@@ -4046,7 +4076,7 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 function viewMore(){
-  const items = [["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
+  const items = [["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
   return secHead("More","他") + `<div class="morelist">${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>`;
 }
 
@@ -4339,7 +4369,7 @@ function openPicker(){
 let keepScroll = false;
 function render(){
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:viewCal, day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:viewCal, day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   setNav(v); document.body.dataset.view = v;
@@ -4539,7 +4569,7 @@ function faceTrack(vs){
 }
 /* The awards on the Vote page, from how each person votes. */
 function crewAwards(){
-  const sl = (vote.all||[]).filter(v=>VOTE_ITEMS.some(it=>it.id===v.item));
+  const sl = (vote.all||[]).filter(v=>VOTABLE.some(it=>it.id===v.item));
   const st = VOTERS.map(p=>{ const vs = sl.filter(v=>v.person===p.name); const n = vs.length; return {name:p.name, n, avg:n?vs.reduce((a,v)=>a+v.score,0)/n:0, zero:vs.filter(v=>v.score===0).length, edge:vs.filter(v=>Math.abs(v.score)===5).length}; }).filter(s=>s.n>=5);
   if(st.length < 3) return `<p class="small muted" style="margin:0">The awards unlock once three of us have voted on five things each.</p>`;
   const top = (f, min=-Infinity) => { const s = st.slice().sort((a,b)=>f(b)-f(a))[0]; return f(s) > min ? s : null; };
@@ -4549,7 +4579,7 @@ function crewAwards(){
     ["渋", "Hard to please", top(s=>-s.avg), s=>`average ${sign(s.avg)}`],
     ["極", "All or nothing", top(s=>s.edge, 0), s=>`${s.edge} votes at plus or minus 5`],
     ["無", "Whatever, bro", top(s=>s.zero, 1), s=>`${s.zero} votes of exactly zero`],
-    ["票", "Most votes in", top(s=>s.n), s=>`${s.n} of ${VOTE_ITEMS.length} voted`],
+    ["票", "Most votes in", top(s=>s.n), s=>`${s.n} of ${VOTABLE.length} voted`],
   ].filter(a=>a[2]);
   return `<div class="awards">${aw.map(a=>`<div class="aw"><span class="aw-f">${face(a[2].name, "lg")}<span class="hanko sm" aria-hidden="true">${a[0]}</span></span><b>${a[1]}</b><span class="small">${esc(a[2].name)}</span><span class="tiny muted">${a[3](a[2])}</span></div>`).join("")}</div>`;
 }
@@ -4678,8 +4708,10 @@ function timeAgo(iso){ const s = (Date.now()-Date.parse(iso))/1000; if(!(s>=0)) 
 async function loadNotes(force){
   if(rp.loading || (rp.all && !force)) return;
   rp.loading = true; rp.err = false;
-  try{ const j = await crewFetch("/notes"); rp.all = j.notes || []; rp.replies = j.replies || []; }catch(e){ rp.err = true; }
-  rp.loading = false; rpBadge(); badgeSoon();
+  try{ const j = await crewFetch("/notes"); rp.all = j.notes || []; rp.replies = j.replies || [];
+    rp.pv = {}; (j.previews || []).forEach(p => { rp.pv[p.url] = p; });   // v113: link previews, by link
+  }catch(e){ rp.err = true; }
+  rp.loading = false; rpBadge(); badgeSoon(); findsRefresh();
   const ov = document.getElementById("rpOv"); if(ov && ov.classList.contains("open")) rpFeed();
 }
 function rpUnread(){
@@ -4692,7 +4724,7 @@ function noteRow(n){
   const a = rpAgent(n.agent), ra = n.reply_by ? rpAgent(n.reply_by) : a;
   const about = c && c.label ? `<button class="nt-ctx" data-rpgo="${esc(n.page||"#home")}" data-rpitem="${c.item?esc(c.item.kind+"|"+c.item.id):""}">${esc(c.label)}${c.item&&c.item.label?` › ${esc(c.item.label)}`:""}</button>` : "";
   const stat = n.status==="done" ? `<span class="chip c-green">Done</span>` : n.status==="seen" ? `<span class="chip c-ind">Seen</span>` : n.status==="no" ? `<span class="chip c-line">Not doing</span>` : "";
-  return `<div class="nt">${face(n.person, "md")}<div class="nt-b"><div class="nt-h"><b>${esc(n.person)}</b><span class="muted"> to ${esc(a.name)} · ${timeAgo(n.created)}</span> ${stat}</div>${about}${n.text ? `<p>${esc(n.text)}</p>` : ""}${ntMedia(n, ra)}
+  return `<div class="nt" id="nt-${n.id}">${face(n.person, "md")}<div class="nt-b"><div class="nt-h"><b>${esc(n.person)}</b><span class="muted"> to ${esc(a.name)} · ${timeAgo(n.created)}</span> ${stat} ${addedMore(n)}</div>${about}${ntBody(n.text)}${ntMedia(n, ra)}
     <div class="th-act">${ME ? `<button class="linkbtn tiny" data-threply="${n.id}|n">Reply</button>` : ""}${n.person===ME?`<button class="linkbtn tiny" data-rpdel="${n.id}">Delete</button>`:""}</div>
     ${thBox(n.id, "n", n.person)}${thKids(n, "n", 0)}</div></div>`;
 }
@@ -4717,7 +4749,7 @@ function thMsg(n, r, depth){
   const key = thKey(n.id, r.id), folded = !!rp.fold[key], under = thCount(n, String(r.id));
   const ag = r.is_agent ? rpAgent(r.author) : null;
   const who = ag ? `${AGENT_LOOK[ag.id] ? `<span class="rp-agface sm" aria-hidden="true">${agentFace(ag.id, "rp-face")}</span>` : `<span class="hanko sm" aria-hidden="true">${ag.k}</span>`}<b>${esc(ag.name)}</b>` : `${face(r.author, "xs")}<b>${esc(r.author)}</b>`;
-  const body = r.deleted ? `<p class="muted small"><i>Removed</i></p>` : `<p>${esc(r.text)}</p>`;
+  const body = r.deleted ? `<p class="muted small"><i>Removed</i></p>` : ntBody(r.text);
   const acts = r.deleted ? "" : `${ME ? `<button class="linkbtn tiny" data-threply="${n.id}|${r.id}">Reply</button>` : ""}${!r.is_agent && r.author === ME && !r.first ? `<button class="linkbtn tiny" data-thdel="${r.id}">Delete</button>` : ""}`;
   const fold = under ? `<button class="linkbtn tiny" data-thfold="${key}">${folded ? `Show ${under} repl${under === 1 ? "y" : "ies"}` : "Hide replies"}</button>` : "";
   return `<div class="th${r.is_agent ? " ag" : ""}"><div class="th-h">${who}<span class="muted small"> · ${timeAgo(r.created)}</span></div>${body}<div class="th-act">${acts}${fold}</div>
@@ -4751,11 +4783,19 @@ document.addEventListener("click", e => {
   const d = e.target.closest("[data-thdel]"); if(d){ const id = +d.dataset.thdel;
     crewFetch("/notes", {person: ME, del_reply: id}).then(() => { const x = (rp.replies || []).find(y => y.id === id); if(x){ x.deleted = 1; x.text = ""; } rpFeed(); toast("Deleted."); }).catch(() => toast("Couldn't delete. Try again.")); }
 });
+/* v113 (note 35): links and videos have their own screen, so the reports list leaves them out and points there.
+   rp.only = one note's id: the panel shows just that thread (opened from the Seen online screen). */
+function rpList(){
+  if(rp.only){ const n = rp.all.find(x => x.id === rp.only); return `<div class="nt-one"><span class="small muted">Showing one thread.</span> <button class="linkbtn" data-rpall>Show all notes</button></div>` + (n ? noteRow(n) : `<p class="small muted">That note is gone.</p>`); }
+  const finds = rp.all.filter(isFind), rest = rp.all.filter(n => !isFind(n));
+  const links = finds.reduce((a, n) => a + urlsIn(n.text).length + (rp.replies || []).filter(r => r.note_id === n.id && !r.deleted && !r.is_agent).reduce((b, r) => b + urlsIn(r.text).length, 0), 0);
+  return (finds.length ? `<button class="nt-finds" data-rpgo="#finds"><span class="hanko sm ind" aria-hidden="true">見</span><span><b>${links} link${links === 1 ? "" : "s"} and videos we've sent</b><small>They have their own screen now: Seen online</small></span><span aria-hidden="true">›</span></button>` : "") + rest.map(noteRow).join("");
+}
 function rpFeed(){
   const el = document.getElementById("rpFeed"); if(!el) return;
   const ag = rp.justSentId || rp.agent;
   const sent = rp.justSent ? `<div class="pu-moment">${agentPose(ag, "sent")}<p class="small"><b>Sent to ${esc(rp.justSent)}. Thanks!</b><br>The agents read these and answer here.</p></div>` : "" + (rp.sendErr ? `<div class="pu-moment">${agentPose(ag, "err")}<p class="small"><b>That didn't send.</b><br>Check your connection and tap Send again. Your note is still in the box.</p></div>` : "");
-  el.innerHTML = rp.err ? `<div class="pu-moment">${agentPose(ag, "err")}<p class="small">Couldn't load the notes. <button class="linkbtn" data-rpreload>Try again</button></p></div>` : !rp.all ? `<div class="pu-moment">${agentPose(ag, "loading")}<p class="small muted">Loading the notes...</p></div>` : rp.all.length ? sent + rp.all.map(noteRow).join("") : `<div class="pu-moment">${agentPose(ag, "empty")}<p class="small muted">No notes yet. Be the first.</p></div>`;
+  el.innerHTML = rp.err ? `<div class="pu-moment">${agentPose(ag, "err")}<p class="small">Couldn't load the notes. <button class="linkbtn" data-rpreload>Try again</button></p></div>` : !rp.all ? `<div class="pu-moment">${agentPose(ag, "loading")}<p class="small muted">Loading the notes...</p></div>` : rp.all.length ? sent + rpList() : `<div class="pu-moment">${agentPose(ag, "empty")}<p class="small muted">No notes yet. Be the first.</p></div>`;
 }
 function rpRender(){
   const ov = document.getElementById("rpOv"); if(!ov) return; const me = meP(); const a = rpAgent(rp.agent); const c = rp.ctx;
@@ -4772,11 +4812,13 @@ function rpRender(){
     <div class="rp-fh"><h3>Notes from the crew</h3><button class="linkbtn" data-rpreload>Refresh</button></div><div id="rpFeed"></div></div>`;
   rpFeed();
 }
-function openReport(){
+function openReport(only){
+  rp.only = typeof only === "number" ? only : null;
   rp.ctx = ctxNow(); rp.useItem = true;
   const ov = ensureOv("rpOv", "rp-ov"); rpRender(); ov.classList.add("open"); document.body.classList.add("noscroll");
   loadNotes(true); store.set("j26-rpseen", new Date().toISOString()); rpBadge();
-  const t = document.getElementById("rpText"); if(t && innerWidth >= 760) t.focus();
+  const t = document.getElementById("rpText"); if(t && innerWidth >= 760 && !rp.only) t.focus();
+  if(rp.only) setTimeout(() => { const f = document.querySelector("#rpOv .rp-fh"); if(f) f.scrollIntoView({block: "start"}); }, 60);
 }
 function closeReport(){
   const ov = document.getElementById("rpOv"); if(ov) ov.classList.remove("open");
@@ -4904,8 +4946,8 @@ function whoVoted(id){
 function boardHtml(){
   const by = {}; (vote.all||[]).forEach(v=>{ (by[v.item] = by[v.item] || {})[v.person] = v.score; });
   const groups = [{t:"Still undecided", items:VOTE_ITEMS.filter(it=>it.open)}].concat(DAYS.map((d,i)=>({t:`${dayLabel(i)} · ${d.short}`, items:VOTE_ITEMS.filter(it=>it.day===d.id)}))).filter(g=>g.items.length);
-  const done = p => VOTE_ITEMS.filter(it=>by[it.id] && p.name in by[it.id]).length;
-  const head = `<tr><th class="vb-i"><span class="tiny muted">Votes in, of ${VOTE_ITEMS.length}</span></th>${VOTERS.map(p=>`<th class="${p.name===ME?"me":""}">${face(p.name,"xs")}<small>${done(p)}</small></th>`).join("")}<th class="vb-a"><span class="tiny muted">All</span></th></tr>`;
+  const done = p => VOTABLE.filter(it=>by[it.id] && p.name in by[it.id]).length;
+  const head = `<tr><th class="vb-i"><span class="tiny muted">Votes in, of ${VOTABLE.length}</span></th>${VOTERS.map(p=>`<th class="${p.name===ME?"me":""}">${face(p.name,"xs")}<small>${done(p)}</small></th>`).join("")}<th class="vb-a"><span class="tiny muted">All</span></th></tr>`;
   const row = it => { const r = by[it.id] || {}; const g = vAgg(it.id); const avg = g.n ? g.avg : null;
     return `<tr><th class="vb-i"><button data-boardgo="${it.id}">${esc(it.name)}</button></th>${VOTERS.map(p=>p.name in r ? `<td class="${p.name===ME?"me":""}"><span class="vb-c" style="background:${tint(r[p.name])}" data-vface="${esc(p.name)} on ${esc(it.name)}: ${sgn(r[p.name])}, ${esc(VLAB[r[p.name]])}" role="button" tabindex="0">${sgn(r[p.name])}</span></td>` : `<td class="${p.name===ME?"me":""}"><span class="vb-c e" aria-label="${esc(p.name)}: no vote yet">·</span></td>`).join("")}<td class="vb-a">${avg==null?`<span class="vb-c e">·</span>`:`<span class="vb-c avg" style="background:${tint(Math.round(avg))}">${avg>0?"+":""}${avg.toFixed(1)}</span>`}</td></tr>`; };
   const body = groups.map(g=>`<tr class="vb-g"><th colspan="${VOTERS.length+2}">${esc(g.t)}</th></tr>${g.items.map(row).join("")}`).join("");
@@ -5007,7 +5049,7 @@ function badgeProg(b, p){
   switch(b.id){
     case "first": return {n:VOTE_ITEMS.some(it=>has(it.id))?1:0, of:1};
     case "decider": return cnt(VOTE_ITEMS.filter(it=>it.open).map(it=>has(it.id)));
-    case "every": return cnt(VOTE_ITEMS.map(it=>has(it.id)));
+    case "every": return cnt(VOTABLE.map(it=>has(it.id)));
     case "ranker": return cnt(STOPS.filter(s=>s.decide).map(s=>!!ballotsFor(s)[name]));
     case "face": return {n:hasPf(name)?1:0, of:1};
     case "flight": return {n:p.pending?0:1, of:1};
@@ -5069,7 +5111,7 @@ async function statsLoad(){
 function badgeLeft(b, p){
   const name = p.name, has = id => itemVotes(id).some(v=>v.person===name);
   switch(b.id){
-    case "every": return VOTE_ITEMS.filter(it=>!has(it.id)).map(it=>it.name);
+    case "every": return VOTABLE.filter(it=>!has(it.id)).map(it=>it.name);
     case "decider": return VOTE_ITEMS.filter(it=>it.open && !has(it.id)).map(it=>it.name);
     case "ranker": return STOPS.filter(s=>s.decide && !ballotsFor(s)[name]).map(s=>s.title);
     case "caught": return actFor(p).filter(a=>a.level==="now" && !actDone(a.id, name)).map(a=>a.t);
@@ -7302,6 +7344,111 @@ document.addEventListener("click", async e => {
   if("tellpuran" in ds){ tellPuran(ds.tellpuran, ds.cititle); return; }
 });
 
+/* ---- Links with previews, and the "Seen online" screen (v113, vote server v40).
+   H-0114 (Amine, Dec 5): "if other people post links on the site like i did, they shouldn't post as just text, but maybe
+   like a preview". Amine on note 41 (Dec 10): "Kodu make links clickable with previews". Note 35 (Dec 8): "All the
+   tiktoks I'm sending is cluttering the reports page, let's make a new screen for 'see something cool online?' ... And
+   please have previews and keep a thumbnail for retired videos."
+   1. Every link in a note or a thread reply is clickable and shows a card: thumbnail, title or caption, the site and
+      the author. The server fetches each preview once and keeps the thumbnail for good, so the picture stays even if
+      the video is taken down later. Until a preview arrives (about a minute), the card shows the site's name.
+   2. A note that is mostly a link is a "find". Finds live on their own screen (#finds), newest first, with a box to
+      paste a new one (it goes to Puran-sama as a note, like before). The reports panel leaves finds out and links
+      here, and "Thread" on a find opens the panel on just that note, so answers and replies work as before.
+   3. H-0129: when a traveler adds to a thread after the agent's last answer, the note says "<name> added more". ---- */
+const urlsIn = t => [...new Set((String(t || "").match(/https?:\/\/[^\s<>"'`)\]]+/gi) || []).map(u => u.replace(/[.,;:!?]+$/, "")))].slice(0, 8);   // the same rule as the server's pvUrls
+const linkHost = u => { try{ return new URL(u).hostname.replace(/^www\./, "").toLowerCase(); }catch(e){ return ""; } };
+const linkOurs = u => /(^|\.)aminehamlouchi\.com$/.test(linkHost(u));
+function linkSite(host){
+  const known = [[/(^|\.)tiktok\.com$/, "TikTok"], [/(^|\.)youtube\.com$|^youtu\.be$/, "YouTube"], [/(^|\.)instagram\.com$/, "Instagram"], [/^(x|twitter)\.com$/, "X"], [/(^|\.)google\.[a-z.]+$|^maps\.app\.goo\.gl$|^goo\.gl$/, "Google Maps"], [/(^|\.)reddit\.com$/, "Reddit"], [/(^|\.)tabelog\.com$/, "Tabelog"]];
+  const k = known.find(x => x[0].test(host)); return k ? k[1] : host;
+}
+const pvOf = u => (rp.pv || {})[u] || null;
+function pvCard(u, big){
+  const p = pvOf(u), site = (p && p.site) || linkSite(linkHost(u));
+  const title = p && p.title ? p.title : p && p.status === "pending" ? "Getting the preview…" : "Open on " + site;
+  const pic = p && p.thumb ? `<img src="${CREW_API}/prev/${p.thumb}" alt="" loading="lazy">` : `<span class="pv-ph" aria-hidden="true">${esc((site[0] || "?").toUpperCase())}</span>`;
+  return `<a class="pv${big ? " big" : ""}" href="${esc(u)}" target="_blank" rel="noopener">${pic}<span class="pv-t"><b>${esc(title)}</b><small>${esc(site)}${p && p.author ? " · " + esc(p.author) : ""}</small></span></a>`;
+}
+const linkRest = (text, urls) => { let r = String(text || ""); urls.forEach(u => { r = r.split(u).join(" "); }); return r.replace(/[ \t]+/g, " ").replace(/ ?\n ?/g, "\n").replace(/\n{2,}/g, "\n").trim(); };
+/* the text of a note or reply. An outside link becomes a card under the words (the card is the link, so the raw
+   address is not shown); a link to our own site stays in the sentence as a short tappable name. */
+function ntBody(text){
+  if(!text) return "";
+  const urls = urlsIn(text); if(!urls.length) return `<p>${esc(text)}</p>`;
+  const cards = urls.filter(u => !linkOurs(u)), ours = urls.filter(linkOurs);
+  let html = esc(linkRest(text, cards));
+  ours.forEach(u => { let h = ""; try{ h = new URL(u).hash.slice(1); }catch(e){} html = html.split(esc(u)).join(`<a class="nt-link" href="${esc(u)}">our site${h ? " (" + esc(h) + ")" : ""}</a>`); });
+  return (html ? `<p>${html}</p>` : "") + (cards.length ? `<div class="pv-list">${cards.map(u => pvCard(u)).join("")}</div>` : "");
+}
+/* H-0129: the owner (or anyone on the trip) wrote in the thread after the agent's last answer */
+function addedMore(n){
+  const rs = (rp.replies || []).filter(r => r.note_id === n.id && !r.deleted);
+  const lastT = rs.filter(r => !r.is_agent).sort((a, b) => a.created < b.created ? 1 : -1)[0]; if(!lastT) return "";
+  const lastA = [n.replied || ""].concat(rs.filter(r => r.is_agent).map(r => r.created)).sort().pop();
+  return lastT.created > lastA ? `<span class="chip c-gold">${esc(lastT.author)} added more · ${timeAgo(lastT.created)}</span>` : "";
+}
+function isFind(n){
+  if(n.page === "#finds") return true;
+  if(n.agent === "Kodu" || (n.media && n.media.length)) return false;   // a note to Kodu with a link is about the site itself
+  const urls = urlsIn(n.text).filter(u => !linkOurs(u)); if(!urls.length) return false;
+  return linkRest(n.text, urls).length <= 140;
+}
+function findList(){
+  const out = [];
+  for(const n of (rp.all || []).filter(isFind)){
+    const rs = (rp.replies || []).filter(r => r.note_id === n.id && !r.deleted);
+    const answered = !!n.reply || rs.some(r => r.is_agent);
+    const add = (text, who, at) => { const urls = urlsIn(text).filter(u => !linkOurs(u)); const say = linkRest(text, urls); urls.forEach(u => out.push({u, say, who, at, n, answered, thread: rs.length + (n.reply ? 1 : 0)})); };
+    add(n.text, n.person, n.created);
+    rs.filter(r => !r.is_agent).forEach(r => add(r.text, r.author, r.created));
+  }
+  return out.sort((a, b) => a.at < b.at ? 1 : -1);
+}
+const fd = {url: "", say: "", sending: false};
+function viewFinds(){
+  if(!rp.all && !rp.err) loadNotes();
+  const head = secHead("Seen online", "見") + `<p class="small muted" style="margin:-4px 0 12px">TikToks, reels and links we've sent each other for the trip. Each one keeps its picture here, even if the video is taken down later.</p>`;
+  const add = ME ? `<div class="card fd-add"><b>See something cool online?</b>
+      <input id="fdUrl" class="inp" inputmode="url" autocapitalize="off" autocorrect="off" placeholder="Paste the link here" value="${esc(fd.url)}" aria-label="The link">
+      <input id="fdSay" class="inp" maxlength="200" placeholder="Why it's cool (optional)" value="${esc(fd.say)}" aria-label="A comment">
+      <div class="row" style="justify-content:space-between;margin-top:10px"><span class="tiny muted" style="flex:1;min-width:140px">It goes to Puran-sama as a note, and everyone sees it here.</span><button class="btn red sm" data-fdsend ${fd.sending ? "disabled" : ""}>${fd.sending ? "Sending…" : "Send"}</button></div></div>`
+    : `<div class="card small"><button class="btn sm" data-pickme>Tell the site who you are</button> to send a link.</div>`;
+  let list;
+  if(rp.err && !rp.all) list = `<div class="card small">The links didn't load. Check your signal and open this page again.</div>`;
+  else if(!rp.all) list = `<div class="card small muted">Loading the links…</div>`;
+  else {
+    const items = findList();
+    list = items.length ? `<div class="fd-grid">${items.map(x => `<div class="fd-it">${pvCard(x.u, true)}
+        <div class="fd-meta">${face(x.who, "xs")}<span class="tiny"><b>${esc(x.who)}</b> · ${timeAgo(x.at)}</span></div>
+        ${x.say ? `<p class="tiny fd-say">${esc(x.say)}</p>` : ""}
+        <button class="linkbtn tiny" data-fdthread="${x.n.id}">${x.answered ? `${esc(rpAgent(x.n.agent).name)} answered` : `Sent to ${esc(rpAgent(x.n.agent).name)}`}${x.thread ? ` · thread (${x.thread})` : " · reply"}</button></div>`).join("")}</div>`
+      : `<div class="card small muted">Nothing here yet. Paste the first link above.</div>`;
+  }
+  return head + add + list;
+}
+function findsRefresh(){ if((location.hash.replace("#", "") || "home").split("/")[0] === "finds" && !["fdUrl", "fdSay"].includes((document.activeElement || {}).id)){ keepScroll = true; render(); } }
+async function findSend(){
+  const me = meP(); if(!me || fd.sending) return;
+  let url = fd.url.trim(); if(url && !/^https?:\/\//i.test(url) && /^[\w-]+(\.[\w-]+)+\//.test(url)) url = "https://" + url;
+  if(!urlsIn(url).length){ toast("Paste the link first. It should start with https://"); return; }
+  fd.sending = true; findsRefresh();
+  try{
+    const r = await crewFetch("/notes", {person: me.name, agent: "Puran", text: url + (fd.say.trim() ? "\n" + fd.say.trim() : ""), media: [], page: "#finds", ctx: {label: "Seen online", item: null, how: "finds"}});
+    if(r && r.note) rp.all = [r.note].concat(rp.all || []);
+    fd.url = ""; fd.say = ""; toast("Sent. The preview shows up in about a minute.");
+    setTimeout(() => loadNotes(true), 75000); setTimeout(() => loadNotes(true), 150000);
+  }catch(e){ toast(String(e.message) === "429" ? "That's a lot of notes today. Try again tomorrow." : "That didn't send. Check your signal and try again."); }
+  fd.sending = false; const a = document.activeElement; if(a && a.blur) a.blur(); findsRefresh();
+}
+document.addEventListener("input", e => { if(e.target.id === "fdUrl") fd.url = e.target.value; if(e.target.id === "fdSay") fd.say = e.target.value; });
+document.addEventListener("keydown", e => { if(e.key === "Enter" && (e.target.id === "fdUrl" || e.target.id === "fdSay")){ e.preventDefault(); findSend(); } });
+document.addEventListener("click", e => {
+  if(e.target.closest("[data-fdsend]")){ findSend(); return; }
+  const t = e.target.closest("[data-fdthread]"); if(t){ openReport(+t.dataset.fdthread); return; }
+  if(e.target.closest("[data-rpall]")){ rp.only = null; rpFeed(); return; }
+});
+
 /* ---- log hunt reward: the sakura garden ---- */
 let skBusy = false;
 function sakuraReward(){
@@ -7623,5 +7770,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v114-->
+<!--j26-end:v115-->
 </html>
