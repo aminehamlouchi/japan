@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=127,done=0;
+(function(){var V=128,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2061,7 +2061,7 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 127;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 128;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 16, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -2252,7 +2252,7 @@ const DAYS = [
     {t:"Early morning", b:"Check out of the Tokyo stay", n:"Out of the Kita-Shinjuku apartment early for the 8:49 train from Shinagawa (check-out is 10 AM, so no rush otherwise). Choice B bags go to Tamachi from a konbini on the way, if they didn't go yesterday. Fawwaz ships his suitcase from the 7-Eleven by Higashi-Nakano, leaving the apartment at 7:05 AM with one of us."},
     {t:"8:49 AM", k:"train-dec30", b:"Nozomi 335, Shinagawa to Shin-Osaka", pic:"shinkansen", n:"Booked for all 6, arriving 11:09 AM. Seats: Car 2, row 13 C, D, E and row 14 C, D, E. D and E face Mt Fuji (E is the window), so swap halfway if you like. Leave Kita-Shinjuku in time to be on the platform at Shinagawa before 8:49.", key:true},
     {t:"Midday", b:"Drop bags at the Osaka stay", n:"The Kishinosato house takes bags around noon, and the host will try to let us in early."},
-    {t:"Afternoon", b:"JoJo World Osaka", pic:"jojo-osaka", n:"LUCUA South 10F at Umeda, villain themed and bigger than Shibuya. Plan 2 hours. Umeda is one stop from Shin-Osaka. The Mugiwara Store (One Piece) and Nintendo OSAKA are in the same building, on 13F.", link:"https://bandainamco-am.co.jp/official_shop/jojo/osaka/", key:true},
+    {t:"Afternoon", b:"JoJo World Osaka", pic:"jojo-osaka", n:"LUCUA South 10F at Umeda, villain themed and bigger than Shibuya. Plan 2 hours. Umeda is one stop from Shin-Osaka. The Mugiwara Store (One Piece) and Nintendo OSAKA are in the same building, on 13F. Dec 30 is a normal day (10 AM to 8 PM). The floor closes early on Dec 31 and is shut Jan 1 and 2.", link:"https://bandainamco-am.co.jp/official_shop/jojo/osaka/", key:true},
     {t:"Afternoon", b:"Dotonbori and Den Den Town", pic:"dotonbori", n:"Neon canal and the Glico sign, then Osaka's Akihabara 10 min away.", link:"https://www.japan-guide.com/e/e4001.html"},
     {t:"Sunset", b:"Shinsekai and Tsutenkaku tower", pic:"shinsekai", n:"Old-school Osaka, for photos.", link:"https://www.japan-guide.com/e/e4012.html"},
    ],
@@ -2283,7 +2283,7 @@ const DAYS = [
    food:[
     ["Honolu Premier Kyoto Gion", "https://www.google.com/maps/search/?api=1&query=Honolu+Premier+Kyoto+Gion", "halal", "Lunch option next to Gyumon: halal-certified ramen, 126 Saitocho, Shimogyo-ku, 3 min on foot from Kyoto-Kawaramachi Station. 11:30 AM to 9 PM daily; New Year hours not confirmed yet."],
     ["Gyumon Kyoto Nishiki","https://www.google.com/maps/search/?api=1&query=Gyumon+Kyoto+Nishiki","halal","Lunch, first pick: halal wagyu by Nishiki Market, with a prayer room for diners. New Year hours not posted yet."],
-    ["Gyumon Kyoto Station","https://www.google.com/maps/search/?api=1&query=Gyumon+Kyoto+Station","halal","Lunch fallback: halal, books on TableCheck."],
+    ["Gyumon Kyoto Gion","https://www.google.com/maps/search/?api=1&query=Gyumon+Halal+Wagyu+Kyoto+Gion","halal","Lunch fallback: halal wagyu at 279-4 Gionmachi Kitagawa, from 12 PM, walk-in (no reservations)."],
     ["Yoshiya, Arashiyama","https://www.google.com/maps/search/?api=1&query=Yoshiya+Arashiyama+halal","halal","Halal-certified, from 11 AM, if we're hungry before Nishiki."],
     "Toshikoshi soba (year-crossing noodles) from a konbini tonight, as most households do. Check the label for mirin (みりん).",
     "Dinner in Namba before karaoke: Daiki-suisan Dotonbori (conveyor sushi, open all year, 11 AM to 11 PM) first, Gyumon Dotonbori as the fallback.",
@@ -2297,7 +2297,7 @@ const DAYS = [
     {t:"Before 8:20 AM", b:"Ship big bags to Tamachi (if you picked it)", n:"Choice C on the Bags card: front desk or a konbini near Namba, delivery date Jan 3. One night on a backpack."},
     {t:"8:20 AM", b:"Kintetsu train to Nara", n:"From Osaka-Namba, about 40 min. Konbini breakfast on the way. Almost every shop in Japan is shut today."},
     {t:"9 AM", b:"Nara deer park and Todai-ji", pic:"nara", n:"The bowing deer and the Great Buddha hall (8 AM to 5 PM, ¥800). Deer crackers ¥200. Leave Todai-ji by 10:15: Kintetsu-Nara is about 20 min on foot.", link:"https://www.japan-guide.com/e/e4100.html", key:true},
-    {t:"~10:30 to 10:40 AM", b:"Through train to Kobe-Sannomiya", n:"Kintetsu-Nara straight to Kobe-Sannomiya (快速急行, rapid express), no change, about 80 to 90 min. In by about 12:00. Holiday timetables run Dec 30 to Jan 3; Puran picks the exact train by Dec 18."},
+    {t:"10:36 AM", b:"Through train to Kobe-Sannomiya", n:"Kintetsu-Nara, platform 1, the rapid express (快速急行) straight to Kobe-Sannomiya, no change: 1 hr 22 min, ¥1,100, arriving 11:58 AM. Then 10 to 15 min on foot to Kobe Mosque, inside by about 12:15. If we're ahead, the 10:16 AM arrives 11:38. The last one that still works is the 10:56 AM, arriving 12:18 (the adhan is 12:30). Trains run every 20 minutes on the holiday timetable."},
     {t:"By 12:15 PM", b:"Jumu'ah at Kobe Mosque", pic:"kobe", n:"Leave Todai-ji by 10:15 for the through train to Kobe-Sannomiya (about 80 to 90 min), then about 10 to 15 min on foot, so we're inside by about 12:15. Dhuhr is 12:02. The mosque's posted Friday times are adhan 12:30, khutbah 12:50, prayer 1:10 PM; we confirm before the trip. The oldest mosque in Japan (1935). Wudu area on the ground floor; staff show where to leave small bags.", map:"Kobe Muslim Mosque", key:true},
     {t:"Afternoon", b:"Kobe: lunch, then the harbor", n:"Halal lunch on the mosque's street, then Meriken Park on the harbor or the old Kitano houses.", map:"Meriken Park Kobe"},
     {t:"Evening", b:"Hanshin line back to Namba", n:"41 min. Dinner in Dotonbori."},
@@ -2796,7 +2796,7 @@ const VOTE_ITEMS = [
  {id:"asakusa", name:"Asakusa and Senso-ji", day:"dec-29", when:"Dec 29 afternoon", cost:"Free", time:"2 hours", book:"Nothing to book. Fawwaz meets us at Kaminarimon gate at 7:30 PM, before Panga at 8.", why:"Senso-ji temple, the big lantern, Nakamise street for photos and snacks.", link:"https://www.japan-guide.com/e/e3001.html"},
  {id:"skytree", name:"Skytree", day:"dec-29", when:"Dec 29 afternoon, optional", cost:"¥2,100 to ¥3,100 ($13 to $20)", time:"1 hour", book:"Walk up or buy online. Next door to Asakusa.", why:"Tallest tower in Japan. Shibuya Sky is the better view for the money, so this is only if people want both.", link:"https://www.tokyo-skytree.jp/en/"},
  {id:"panga", name:"Panga halal wagyu dinner", day:"dec-29", when:"Dec 29, 8:00 PM, first night all 6", cost:"About ¥6,000 to ¥8,000 ($38 to $50) per person", time:"1.5 hours", book:"Booked: table for 6 at 8:00 PM, the night everyone is finally together. We order and pay at the table.", why:"Halal wagyu yakiniku in Asakusa (Omar A's pick). Grill it yourself at the table.", link:"https://www.google.com/maps/search/?api=1&query=Halal+Wagyu+Yakiniku+Panga+Asakusa"},
- {id:"jojo-osaka", name:"JoJo World Osaka", day:"dec-30", when:"Dec 30 midday", cost:"Free entry, attractions paid", time:"2 hours", book:"LUCUA South 10F at Umeda, one stop from Shin-Osaka.", why:"The bigger, villain-themed JoJo World. We go straight there with bags dropped.", link:"https://bandainamco-am.co.jp/official_shop/jojo/osaka/"},
+ {id:"jojo-osaka", name:"JoJo World Osaka", day:"dec-30", when:"Dec 30 midday", cost:"Free entry, attractions paid", time:"2 hours", book:"LUCUA South 10F at Umeda, one stop from Shin-Osaka. Dec 30 is a normal day (10 AM to 8 PM). The floor closes early on Dec 31 and is shut Jan 1 and 2.", why:"The bigger, villain-themed JoJo World. We go straight there with bags dropped.", link:"https://bandainamco-am.co.jp/official_shop/jojo/osaka/"},
  {id:"dotonbori", name:"Dotonbori", day:"dec-30", when:"Dec 30 afternoon", cost:"Free, food extra", time:"2 hours", book:"Nothing to book. A few minutes' walk from Namba station.", why:"The neon canal, the Glico running man, street food everywhere. Osaka's main event.", link:"https://www.japan-guide.com/e/e4001.html"},
  {id:"denden", name:"Den Den Town", day:"dec-30", when:"Dec 30 afternoon", cost:"Free", time:"1 to 1.5 hours", book:"Nothing to book. Just south of Namba station.", why:"Osaka's Akihabara: anime, figures, retro games, maid cafes.", link:"https://www.google.com/maps/search/?api=1&query=Den+Den+Town+Nipponbashi+Osaka"},
  {id:"shinsekai", name:"Shinsekai and Tsutenkaku", day:"dec-30", when:"Dec 30 sunset", cost:"Free; Tsutenkaku tower ¥1,800 ($11) from Dec 30 to Jan 3 if you go up", time:"1 hour", book:"Nothing to book.", why:"Old-school Osaka at sunset, kushikatsu alleys and the retro tower.", link:"https://www.japan-guide.com/e/e4012.html"},
@@ -8897,5 +8897,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v127-->
+<!--j26-end:v128-->
 </html>
