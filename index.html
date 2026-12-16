@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=117,done=0;
+(function(){var V=118,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -1826,7 +1826,7 @@ a.card.arr-home.on{border:2px solid var(--red,#c63f28)}
 .prn-t b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis}
 .prn-t small{color:var(--muted,#6b655c);font-size:12px}
 .pd-card{position:relative;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.12);touch-action:pan-y;user-select:none;max-width:420px;margin:0 auto}
-.pd-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;pointer-events:none}
+.pd-card img{display:block;width:100%;height:min(44vh,360px);object-fit:cover;object-position:center top;pointer-events:none;-webkit-user-drag:none}
 .pd-card.yes{box-shadow:0 0 0 4px #47663f}
 .pd-card.no{box-shadow:0 0 0 4px #c63f28}
 .pd-meta{padding:12px 14px;display:flex;flex-direction:column;gap:3px}
@@ -1845,6 +1845,12 @@ a.card.arr-home.on{border:2px solid var(--red,#c63f28)}
 .pd-mini button{border:1px solid var(--line2);background:var(--card);border-radius:8px;width:34px;height:30px;cursor:pointer}
 .pd-mini button.on{background:var(--indigo);color:#fff}
 .arr-warn{background:var(--red-soft);border-color:var(--line2)}.arr-warn p{color:var(--red)}
+.xo-res{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--indigo-soft)}
+.xo-res .fold{margin-top:6px}
+
+body[data-view="pd"] #app{overflow-x:hidden}
+.pd-meta{padding:10px 14px}
+.pd-btns{margin:10px 0 4px}
 </style>
 </head>
 <body>
@@ -1879,7 +1885,7 @@ a.card.arr-home.on{border:2px solid var(--red,#c63f28)}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 117;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 118;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 15, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -7657,31 +7663,56 @@ function notifyHint(){
   return `<a class="card arr-home" href="#notify"><span class="hanko ind" aria-hidden="true">鈴</span><div><b>Choose which notifications you get</b><small>Untick the ones you don't want. The essential ones stay on.</small></div></a>`;
 }
 
-/* ---- "One extra: pick one" (H-0134). Item extra-one in the votes table: 1 sumo, 2 katana, 3 karate, 0 none.
+/* ---- "One extra" (H-0134), ranked since v118 (Amine, Dec 15: "make the one extra vote ranked choice").
+   Item extra-one in the votes table: score is the first choice (1 sumo, 2 katana, 3 karate, 0 none) and note holds the
+   whole ranking, best first ("2,1,0"). A vote with no note is a ranking of one. Counted by instant runoff.
    Closes Thu Dec 17, 9 PM ET. Puran prices the winner; nothing is booked by the vote. ---- */
 const EXTRA = {item:"extra-one", closes:Date.parse("2026-12-18T02:00:00Z"), closeTxt:"Thu Dec 17, 9 PM ET",
-  intro:"The plan has room for ONE of these without moving anything. Which should Puran chase?",
-  opts:[{s:1, n:"Sumo show, Asakusa Sumo Club", when:"Tue Dec 29, 3:00 PM Tokyo time", cost:"About $100 each", d:"2 hours with ex-wrestlers; 8 guests are drawn to step in the ring.", c:"Fawwaz lands at 3 PM that day and misses it. The hot pot that comes with it is not halal. No real tournament runs while we're there.", link:"https://www.headout.com/ja/sumo-wrestling-tokyo-tickets/sumo-show-with-chanko-nabe-dinner-souvenir-photo-ring-challenge-asakusa-e-37250/"},
-        {s:2, n:"Real sword cutting, Samurai Theater Tokyo", when:"Shinjuku, date to be found", cost:"¥13,000, about $82 each", d:"Cut with a real katana.", c:"Dates over New Year aren't confirmed yet.", link:"https://experiences.travel.rakuten.com/experiences/42052"},
-        {s:3, n:"Private karate lesson", when:"1.5 hours, date to be found", cost:"About $155 each", d:"A private lesson for the group.", c:"The only slots shown are 5:45 PM on Jan 1 to 5, and each clashes with the plan.", link:"https://www.airbnb.com/experiences/5377663"},
-        {s:0, n:"None, save the money", when:"", cost:"$0", d:"", c:""}]};
+  intro:"The plan has room for ONE of these without moving anything. Tap them in order, best first, and leave out any you'd never do.",
+  opts:[{s:1, k:"Sumo", n:"Sumo show, Asakusa Sumo Club", when:"Tue Dec 29, 3:00 PM Tokyo time", cost:"About $100 each", d:"2 hours with ex-wrestlers; 8 guests are drawn to step in the ring.", c:"Fawwaz lands at 3 PM that day and misses it. The hot pot that comes with it is not halal. No real tournament runs while we're there."},
+        {s:2, k:"Katana", n:"Real sword cutting, Samurai Theater Tokyo", when:"Shinjuku, date to be found", cost:"¥13,000, about $82 each", d:"Cut with a real katana.", c:"Dates over New Year aren't confirmed yet."},
+        {s:3, k:"Karate", n:"Private karate lesson", when:"1.5 hours, date to be found", cost:"About $155 each", d:"A private lesson for the group.", c:"The only slots shown are 5:45 PM on Jan 1 to 5, and each clashes with the plan."},
+        {s:0, k:"None", n:"None, save the money", when:"", cost:"$0", d:"", c:""}]};
 const extraOpen = () => Date.now() < EXTRA.closes;
+const ORD = ["1st", "2nd", "3rd", "4th"];
+const xoName = s => (EXTRA.opts.find(o => o.s === s) || {}).k || "?";
+const xoRank = v => { if(v.note && /^\d(,\d)*$/.test(v.note)) return v.note.split(",").map(Number); return [v.score]; };
+/* instant runoff: count each ballot's top pick still in the race; over half of the live ballots wins; otherwise the
+   option with the fewest drops (a tie drops the one ranked lower overall) and those ballots move to their next pick */
+function xoCount(rows){
+  const ballots = rows.map(xoRank), all = EXTRA.opts.map(o => o.s), points = {};
+  all.forEach(s => points[s] = 0); ballots.forEach(b => b.forEach((s, i) => points[s] += all.length - i));
+  let alive = all.slice(); const rounds = [];
+  while(alive.length){
+    const t = {}; alive.forEach(s => t[s] = 0); let live = 0;
+    ballots.forEach(b => { const top = b.find(s => alive.includes(s)); if(top != null){ t[top]++; live++; } });
+    const order = alive.slice().sort((a, b) => t[b] - t[a] || points[b] - points[a]);
+    if(!live) return {winner: null, rounds};
+    if(t[order[0]] * 2 > live || alive.length === 1){ rounds.push({t, out: null}); return {winner: order[0], t, live, rounds}; }
+    const out = order[order.length - 1]; rounds.push({t, out}); alive = alive.filter(s => s !== out);
+  }
+  return {winner: null, rounds};
+}
 function extraCard(compact){
   if(compact && !extraOpen()) return "";
-  const me = meP(), rows = (vote.all || []).filter(v => v.item === EXTRA.item), mine = me ? rows.find(v => v.person === me.name) : null;
-  const who = s => rows.filter(v => v.score === s).map(v => v.person);
-  const notYet = VOTERS.map(p => p.name).filter(n => !rows.some(v => v.person === n));
+  const me = meP(), rows = (vote.all || []).filter(v => v.item === EXTRA.item), myRow = me ? rows.find(v => v.person === me.name) : null, mine = myRow ? xoRank(myRow) : [];
   const open = extraOpen();
-  const opt = o => { const w = who(o.s), on = mine && mine.score === o.s;
-    return `<button class="xo-opt${on ? " on" : ""}" ${open ? `data-xo="${o.s}"` : "disabled"} aria-pressed="${!!on}"><span class="xo-top"><b>${esc(o.n)}</b>${w.length ? `<span class="chip c-ind">${w.length}</span>` : ""}</span>`
+  if(compact) return `<a class="card arr-home" href="#vote/plan"><span class="hanko" aria-hidden="true">一</span><div><b>Vote: one extra, rank them</b><small>Sumo, katana, karate or none. ${mine.length ? "You've ranked. Tap to change." : "Tap them in order."} Closes ${EXTRA.closeTxt}.</small></div></a>`;
+  const opt = o => { const r = mine.indexOf(o.s), who = rows.map(v => ({p: v.person, i: xoRank(v).indexOf(o.s)})).filter(x => x.i >= 0).sort((a, b) => a.i - b.i);
+    return `<button class="xo-opt${r >= 0 ? " on" : ""}" ${open ? `data-xo="${o.s}"` : "disabled"} aria-pressed="${r >= 0}"><span class="xo-top"><b>${esc(o.n)}</b>${r >= 0 ? `<span class="chip c-red">Your ${ORD[r]}</span>` : ""}</span>`
       + (o.when || o.cost ? `<small>${esc([o.when, o.cost].filter(Boolean).join(" · "))}</small>` : "")
       + (o.d ? `<small>${esc(o.d)}</small>` : "") + (o.c ? `<small class="xo-c">Catch: ${esc(o.c)}</small>` : "")
-      + (w.length ? `<span class="xo-who">${w.map(n => face(n, "xs")).join("")}<span class="tiny muted">${w.map(esc).join(", ")}</span></span>` : "") + `</button>`; };
-  const head = `<div class="xo-h"><span class="hanko sm" aria-hidden="true">一</span><b>One extra: pick one</b><span class="tiny muted">${open ? `Closes ${EXTRA.closeTxt}` : "Closed"}</span></div>`;
-  if(compact) return `<a class="card arr-home" href="#vote/plan"><span class="hanko" aria-hidden="true">一</span><div><b>New vote: one extra, pick one</b><small>Sumo, katana, karate or none. ${mine ? "You picked. Tap to change." : "One tap."} Closes ${EXTRA.closeTxt}.</small></div></a>`;
-  return `<div class="card xo" data-ctx="vote|extra-one|One extra: pick one">${head}<p class="small" style="margin:6px 0 10px">${esc(EXTRA.intro)} Nothing gets booked by the vote.</p>`
+      + (who.length ? `<span class="xo-who"><span class="tiny muted">${who.map(x => `${esc(x.p)} ${ORD[x.i]}`).join(" · ")}</span></span>` : "") + `</button>`; };
+  const c = rows.length ? xoCount(rows) : null;
+  const tally = t => Object.keys(t).map(Number).sort((a, b) => t[b] - t[a]).map(s => `${xoName(s)} ${t[s]}`).join(", ");
+  const standing = c && c.winner != null ? `<div class="xo-res"><b>${open ? "Winning so far" : "Winner"}: ${esc(xoName(c.winner))}</b>`
+      + fold("How the count went", `<ol class="small" style="margin:0;padding-left:18px">${c.rounds.map(r => `<li>First choices: ${esc(tally(r.t))}.${r.out != null ? ` Nothing over half, so ${esc(xoName(r.out))} drops and its votes move to each person's next pick.` : ` ${esc(xoName(c.winner))} has more than half.`}</li>`).join("")}</ol>`) + `</div>` : "";
+  const notYet = VOTERS.map(p => p.name).filter(n => !rows.some(v => v.person === n));
+  const head = `<div class="xo-h"><span class="hanko sm" aria-hidden="true">一</span><b>One extra: rank them</b><span class="tiny muted">${open ? `Closes ${EXTRA.closeTxt}` : "Closed"}</span></div>`;
+  return `<div class="card xo" data-ctx="vote|extra-one|One extra: rank them">${head}<p class="small" style="margin:6px 0 4px">${esc(EXTRA.intro)} Nothing gets booked by the vote.</p>`
+    + `<p class="tiny muted" style="margin:0 0 10px">Counted by instant runoff: if nothing has more than half the first choices, the last one drops and its votes move to each person's next pick. Tap a ranked one again to take it out.</p>`
     + (me || !open ? "" : `<p class="small"><button class="btn red sm" data-pickme>Pick who you are to vote</button></p>`)
-    + `<div class="xo-grid">${EXTRA.opts.map(opt).join("")}</div>`
+    + `<div class="xo-grid">${EXTRA.opts.map(opt).join("")}</div>` + standing
     + (notYet.length && vote.all ? `<p class="tiny muted" style="margin:8px 0 0">Not yet: ${notYet.map(esc).join(", ")}</p>` : "")
     + (open ? "" : `<p class="tiny muted" style="margin:6px 0 0">Closed ${EXTRA.closeTxt}. Puran prices the winner with an exact slot and brings it to Amine.</p>`) + `</div>`;
 }
@@ -7689,12 +7720,16 @@ async function extraVote(s){
   const me = meP(); if(!me){ openPicker(); return; }
   if(!extraOpen()){ toast("This vote has closed."); return; }
   vote.all = vote.all || [];
-  const prev = vote.all.find(v => v.item === EXTRA.item && v.person === me.name), old = prev ? prev.score : null;
-  if(prev) prev.score = s; else vote.all.push({item: EXTRA.item, person: me.name, score: s, updated: new Date().toISOString()});
+  const prev = vote.all.find(v => v.item === EXTRA.item && v.person === me.name), old = prev ? {score: prev.score, note: prev.note} : null;
+  let rank = prev ? xoRank(prev) : [];
+  if(rank.includes(s)){ if(rank.length === 1){ toast("Rank another one first, then take this out."); return; } rank = rank.filter(x => x !== s); }
+  else rank.push(s);
+  const body = {item: EXTRA.item, person: me.name, score: rank[0], note: rank.join(",")};
+  if(prev) Object.assign(prev, {score: body.score, note: body.note}); else vote.all.push({...body, updated: new Date().toISOString()});
   keepScroll = true; render();
-  try{ const r = await fetch(VOTE_API, {method:"POST", headers:{"X-Key":VOTE_KEY, "Content-Type":"application/json"}, body:JSON.stringify({item: EXTRA.item, person: me.name, score: s})});
-    if(!r.ok) throw new Error(r.status); toast("Saved: " + EXTRA.opts.find(o => o.s === s).n.split(",")[0]); }
-  catch(_){ if(prev) prev.score = old; else vote.all = vote.all.filter(v => !(v.item === EXTRA.item && v.person === me.name)); keepScroll = true; render(); toast("Couldn't save. Check your connection and try again."); }
+  try{ const r = await fetch(VOTE_API, {method:"POST", headers:{"X-Key":VOTE_KEY, "Content-Type":"application/json"}, body:JSON.stringify(body)});
+    if(!r.ok) throw new Error(r.status); toast("Saved: " + rank.map((x, i) => `${i + 1}. ${xoName(x)}`).join(", ")); }
+  catch(_){ if(prev) Object.assign(prev, old); else vote.all = vote.all.filter(v => !(v.item === EXTRA.item && v.person === me.name)); keepScroll = true; render(); toast("Couldn't save. Check your connection and try again."); }
 }
 
 /* ---- My print set (H-0136): every frame with a picture, minus the ones you thumbed down, in trip order
@@ -7859,23 +7894,21 @@ async function pdSwipe(card, v, fromStack){
   try{ pdS.data = await pdCall({act:"swipe", card, v}); }catch(_){ toast("That didn't save. Check your connection."); pdLoad(); }
   keepScroll = true; render();
 }
-/* drag a card left or right */
+/* drag a card left or right. v118 (Amine: "i keep trying to scroll and it takes that as a swipe"): nothing moves until
+   the finger has gone 14 px, and only a mostly sideways move becomes a swipe; anything else is left to the page as a
+   scroll. A swipe needs 110 px, and a cancelled touch (the phone took it as a scroll) never counts. */
 (() => { let st = null;
-  document.addEventListener("pointerdown", e => { const c = e.target.closest("[data-pdcard]"); if(!c || e.target.closest("a,button")) return; st = {c, x: e.clientX, y: e.clientY, id: +c.dataset.pdcard}; c.setPointerCapture && c.setPointerCapture(e.pointerId); });
-  document.addEventListener("pointermove", e => { if(!st) return; const dx = e.clientX - st.x; st.c.style.transform = `translateX(${dx}px) rotate(${dx / 25}deg)`; st.c.classList.toggle("yes", dx > 60); st.c.classList.toggle("no", dx < -60); });
-  const end = e => { if(!st) return; const dx = e.clientX - st.x, s = st; st = null;
-    if(Math.abs(dx) > 90){ s.c.style.transition = "transform .18s"; s.c.style.transform = `translateX(${dx > 0 ? 600 : -600}px) rotate(${dx > 0 ? 20 : -20}deg)`; setTimeout(() => pdSwipe(s.id, dx > 0 ? 1 : -1, true), 170); }
-    else { s.c.style.transform = ""; s.c.classList.remove("yes", "no"); } };
-  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+  const reset = c => { c.style.transition = "transform .15s"; c.style.transform = ""; c.classList.remove("yes", "no"); setTimeout(() => c.style.transition = "", 160); };
+  document.addEventListener("pointerdown", e => { const c = e.target.closest("[data-pdcard]"); if(!c || e.target.closest("a,button")) return; st = {c, x: e.clientX, y: e.clientY, id: +c.dataset.pdcard, dir: null}; });
+  document.addEventListener("pointermove", e => { if(!st) return; const dx = e.clientX - st.x, dy = e.clientY - st.y;
+    if(!st.dir){ if(Math.abs(dx) < 14 && Math.abs(dy) < 14) return; st.dir = Math.abs(dx) > Math.abs(dy) * 1.6 ? "x" : "y"; if(st.dir === "y"){ st = null; return; } }
+    st.c.style.transform = `translateX(${dx}px) rotate(${dx / 30}deg)`; st.c.classList.toggle("yes", dx > 70); st.c.classList.toggle("no", dx < -70); });
+  document.addEventListener("pointerup", e => { if(!st) return; const s = st, dx = e.clientX - s.x; st = null;
+    if(s.dir === "x" && Math.abs(dx) > 110){ s.c.style.transition = "transform .18s"; s.c.style.transform = `translateX(${dx > 0 ? 600 : -600}px) rotate(${dx > 0 ? 20 : -20}deg)`; setTimeout(() => pdSwipe(s.id, dx > 0 ? 1 : -1, true), 170); }
+    else reset(s.c); });
+  document.addEventListener("pointercancel", () => { if(st){ reset(st.c); st = null; } });
 })();
 
-document.addEventListener("submit", async e => {
-  const f = e.target.closest("[data-pdkey]"); if(!f) return; e.preventDefault();
-  const k = (f.querySelector("input").value || "").trim(); if(!k) return;
-  store.set("j26-pdk-" + pdS.deck, k); pdS.err = ""; pdS.data = null; await pdLoad();
-  if(!pdS.data){ store.set("j26-pdk-" + pdS.deck, ""); pdS.bad = true; } else pdS.bad = false;
-  keepScroll = true; render();
-});
 /* ---- clicks for everything above ---- */
 document.addEventListener("click", async e => {
   const t = e.target;
@@ -8218,5 +8251,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v117-->
+<!--j26-end:v118-->
 </html>
