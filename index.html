@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=124,done=0;
+(function(){var V=125,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -1975,6 +1975,10 @@ body[data-view="pd"] #app{overflow-x:hidden}
 .ai-th img{display:block;height:56px;max-width:96px;border-radius:8px;object-fit:cover;border:1px solid var(--line2)}
 .ai-th button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);font-size:12px;line-height:1;cursor:pointer}
 .ai-ph{display:block;max-width:160px;max-height:160px;border-radius:12px;margin:0 0 4px;border:1px solid var(--line2)}
+
+/* v125: Fawwaz arrival card (H-0144) */
+.arr-wh{text-transform:uppercase;font-size:11px!important;letter-spacing:.06em;opacity:.8;margin-bottom:2px!important}
+.arr-x .arr-show{margin-left:6px}
 </style>
 </head>
 <body>
@@ -2009,7 +2013,7 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 124;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 125;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 16, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -2174,15 +2178,15 @@ const DAYS = [
  },
  { id:"dec-29", pic:"asakusa", city:"Tokyo", cc:"tok", kan:"東京", short:"Camii, Asakusa, all 6", title:"Tokyo Camii, Asakusa, full group", stay:"tokyo1", people:6,
    pray:"Dhuhr at Tokyo Camii (11:48 AM). Darul Arqam Mosque in Higashi-Asakusa for Asr and Maghrib.",
-   travel:"Tokyo Camii is at Yoyogi-Uehara. Fawwaz goes from Narita to the Kita-Shinjuku apartment to drop his bags, then comes to Asakusa.",
+   travel:"Tokyo Camii is at Yoyogi-Uehara. Fawwaz goes from Narita to the apartment by train and taxi, then takes an Uber to Kaminarimon.",
    pins:["camii","asakusa","panga","nrt"],
    items:[
     {t:"Morning", b:"Ship big bags (if you picked it)", n:"Choice C on the Bags card: send it to the Osaka stay before we leave for Tokyo Camii, so it's there tomorrow. Choice B can also go now, or tomorrow morning."},
     {t:"Morning", b:"Tokyo Camii", pic:"camii", n:"The big Ottoman-style mosque, with a halal market attached. Pray Dhuhr there (11:48 AM on Dec 29). The market sells Turkish sweets and packaged food, not meals.", link:"https://tokyocamii.org/", key:true},
     {t:"Afternoon", b:"Asakusa", pic:"asakusa", n:"Senso-ji lanterns and Nakamise street for photos. Skytree is next door if anyone wants it.", link:"https://www.japan-guide.com/e/e3001.html"},
     {t:"5 to 7 PM (optional)", b:"Language exchange cafe, Kanda", n:"Kopan Japan's free Japanese and English meetup at English Only Cafe (Kanda Ogawamachi, about 15 min from Asakusa). Small tables that rotate, so we meet locals and other travelers. One drink required, from about $3, and soft drinks count. You have to join their Meetup group and tap Attend first, and it may skip New Year week. Back in Asakusa for Fawwaz at 7:30."},
-    {t:"3:00 PM", b:"Fawwaz lands at Narita", n:"He goes straight to the Kita-Shinjuku apartment to drop his bags. Amine sends him the door code on the day."},
-    {t:"About 7:30 PM", b:"Fawwaz meets us in Asakusa", n:"Now we're all 6. Until then the afternoon in Asakusa is free.", key:true},
+    {t:"3:00 PM", b:"Fawwaz lands at Narita", n:"He takes the Narita Express to Shinjuku and a taxi to the Kita-Shinjuku apartment to drop his bags. Amine texts him the door code that morning."},
+    {t:"About 7:30 PM", b:"Fawwaz meets us at Kaminarimon gate", n:"Now we're all 6. Until then the afternoon in Asakusa is free.", key:true},
     {t:"8:00 PM", b:"Halal Wagyu Yakiniku Panga", pic:"panga", n:"Booked: table for 6 at 8:00 PM. Kaminarimon 2-1-13, 4th floor, about a minute from Asakusa Station Exit 4. Halal certified; we order and pay at the table. Omar A's pick.", map:"Halal Wagyu Yakiniku Panga Asakusa", key:true},
    ],
    food:[
@@ -2197,7 +2201,7 @@ const DAYS = [
    travel:"Nozomi 335 from Shinagawa at 8:49 AM, into Shin-Osaka at 11:09 AM. Then the subway to the Osaka stay.",
    pins:["shinagawa","shinosaka","jojoosaka","dotonbori","denden","shinsekai"],
    items:[
-    {t:"Early morning", b:"Check out of the Tokyo stay", n:"Out of the Kita-Shinjuku apartment early for the 8:49 train from Shinagawa (check-out is 10 AM, so no rush otherwise). Choice B bags go to Tamachi from a konbini on the way, if they didn't go yesterday."},
+    {t:"Early morning", b:"Check out of the Tokyo stay", n:"Out of the Kita-Shinjuku apartment early for the 8:49 train from Shinagawa (check-out is 10 AM, so no rush otherwise). Choice B bags go to Tamachi from a konbini on the way, if they didn't go yesterday. Fawwaz ships his suitcase from the 7-Eleven by Higashi-Nakano, leaving the apartment at 7:05 AM with one of us."},
     {t:"8:49 AM", k:"train-dec30", b:"Nozomi 335, Shinagawa to Shin-Osaka", pic:"shinkansen", n:"Booked for all 6, arriving 11:09 AM. Seats: Car 2, row 13 C, D, E and row 14 C, D, E. D and E face Mt Fuji (E is the window), so swap halfway if you like. Leave Kita-Shinjuku in time to be on the platform at Shinagawa before 8:49.", key:true},
     {t:"Midday", b:"Drop bags at the Osaka stay", n:"The Kishinosato house takes bags around noon, and the host will try to let us in early."},
     {t:"Afternoon", b:"JoJo World Osaka", pic:"jojo-osaka", n:"LUCUA South 10F at Umeda, villain themed and bigger than Shibuya. Plan 2 hours. Umeda is one stop from Shin-Osaka. The Mugiwara Store (One Piece) and Nintendo OSAKA are in the same building, on 13F.", link:"https://bandainamco-am.co.jp/official_shop/jojo/osaka/", key:true},
@@ -2347,7 +2351,7 @@ const FLIGHTS = [
  { who:"Fawwaz", note:"From Chicago he flies home to Louisville on his own American ticket.",
    out:[["ORD","10:30 AM Mon Dec 28","UA 7938 (ANA)","NRT","3:00 PM Tue Dec 29"]],
    back:[["HND","6:20 PM Mon Jan 11","UA 882","ORD","3:10 PM Jan 11"]],
-   ground:["Arrive: from Narita he goes to the Kita-Shinjuku apartment to drop his bags, then meets the group in Asakusa by about 7:30 PM for dinner at 8.","He stays in Japan until Jan 11, with no group plans after Jan 5."]},
+   ground:["Arrive: Narita Terminal 1, then the Narita Express to Shinjuku and a taxi to the apartment to drop his bags. He meets us at Kaminarimon in Asakusa at 7:30 PM for dinner at 8.","He stays in Japan until Jan 11, with no group plans after Jan 5."]},
  { who:"Hadey", note:"Flies from Casablanca through Doha to Narita. Flies home from Haneda on Jan 11 on UA 882, the same flight as Fawwaz.",
    out:[["CMN","2:30 PM Sat Dec 26","QR 1398","DOH","12:15 AM Sun Dec 27"],["DOH","2:15 AM Sun Dec 27","QR 806","NRT","5:55 PM Sun Dec 27"]],
    back:[["HND","6:20 PM Mon Jan 11","UA 882","ORD","3:10 PM Jan 11"],["ORD","5:50 PM","UA 3598","SDF","8:29 PM Jan 11"]],
@@ -2741,7 +2745,7 @@ const VOTE_ITEMS = [
  {id:"jojo-shibuya", name:"JoJo World Shibuya", day:"dec-28", when:"Dec 28 evening", cost:"Free entry, attractions ¥660 to ¥990 ($4 to $6) each", time:"2 hours", book:"Open until 9 PM. May switch to numbered tickets over the holidays; we check the night before.", why:"JoJo's Bizarre Adventure attraction and shop on PARCO 6F. Osaka's is bigger and villain themed, so this is the warm-up.", link:"https://bandainamco-am.co.jp/official_shop/jojo/tokyo/"},
  {id:"pokecenter", name:"Pokémon Center Shibuya", day:"dec-28", when:"Dec 28 evening, same floor as JoJo World", cost:"Free", time:"30 to 45 minutes", book:"Nothing to book. Same floor as JoJo World.", why:"The flagship Pokémon store, with the Shibuya-only Mewtwo statue.", link:"https://www.pokemon.co.jp/shop/en/"},
  {id:"camii", name:"Tokyo Camii mosque", day:"dec-29", when:"Dec 29 morning", cost:"Free", time:"1 hour", book:"Nothing to book. Yoyogi-Uehara station.", why:"The big Ottoman-style mosque in Tokyo, with a halal market attached. We pray there.", link:"https://tokyocamii.org/"},
- {id:"asakusa", name:"Asakusa and Senso-ji", day:"dec-29", when:"Dec 29 afternoon", cost:"Free", time:"2 hours", book:"Nothing to book. Fawwaz meets us in Asakusa about 7:30 PM, before Panga at 8.", why:"Senso-ji temple, the big lantern, Nakamise street for photos and snacks.", link:"https://www.japan-guide.com/e/e3001.html"},
+ {id:"asakusa", name:"Asakusa and Senso-ji", day:"dec-29", when:"Dec 29 afternoon", cost:"Free", time:"2 hours", book:"Nothing to book. Fawwaz meets us at Kaminarimon gate at 7:30 PM, before Panga at 8.", why:"Senso-ji temple, the big lantern, Nakamise street for photos and snacks.", link:"https://www.japan-guide.com/e/e3001.html"},
  {id:"skytree", name:"Skytree", day:"dec-29", when:"Dec 29 afternoon, optional", cost:"¥2,100 to ¥3,100 ($13 to $20)", time:"1 hour", book:"Walk up or buy online. Next door to Asakusa.", why:"Tallest tower in Japan. Shibuya Sky is the better view for the money, so this is only if people want both.", link:"https://www.tokyo-skytree.jp/en/"},
  {id:"panga", name:"Panga halal wagyu dinner", day:"dec-29", when:"Dec 29, 8:00 PM, first night all 6", cost:"About ¥6,000 to ¥8,000 ($38 to $50) per person", time:"1.5 hours", book:"Booked: table for 6 at 8:00 PM, the night everyone is finally together. We order and pay at the table.", why:"Halal wagyu yakiniku in Asakusa (Omar A's pick). Grill it yourself at the table.", link:"https://www.google.com/maps/search/?api=1&query=Halal+Wagyu+Yakiniku+Panga+Asakusa"},
  {id:"jojo-osaka", name:"JoJo World Osaka", day:"dec-30", when:"Dec 30 midday", cost:"Free entry, attractions paid", time:"2 hours", book:"LUCUA South 10F at Umeda, one stop from Shin-Osaka.", why:"The bigger, villain-themed JoJo World. We go straight there with bags dropped.", link:"https://bandainamco-am.co.jp/official_shop/jojo/osaka/"},
@@ -7755,24 +7759,38 @@ const ARRIVALS = [
          "Yen: the 7-Eleven ATM in the arrivals hall has an English menu and takes a debit card."],
   forUs:"Whoever meets him buys a platform ticket at JR Shibuya (入場券, ¥160) or taps in with Suica, and waits on platform 3 at his car number from 5:30 PM (the 4:19 train) or 6:00 PM (the 4:44 train). Leave through the Central Gate (中央改札), which opens onto Shibuya Scramble Square.",
   maps:[["Narita T1 to Shibuya", gDir("Narita Airport Terminal 1", "Shibuya Station", "transit")], ["Walk from Higashi-Nakano", gDir("Higashi-Nakano Station", APT_LL, "walking")]]},
- {id:"fawwaz", who:["Fawwaz"], flight:2, title:"Narita to the apartment, then Asakusa", when:"Tue Dec 29 · lands 3:00 PM · Narita Terminal 1 (UA 7938, flown by ANA)",
-  sum:"Apartment first, about 6:15 PM. Then Asakusa by 7:30 PM for dinner at Panga at 8.",
+ {id:"fawwaz", who:["Fawwaz"], flight:2, title:"Narita to the apartment by taxi, then Asakusa", when:"Tue Dec 29 · lands 3:00 PM · Narita Terminal 1 (UA 7938, flown by ANA)",
+  sum:"One train to Shinjuku, a taxi to the apartment to drop your bags, then an Uber to Asakusa. We meet you at Kaminarimon at 7:30 PM. Dinner is at 8:00 PM.",
+  rules:["One train, then taxis. Nothing to change and nothing to find on foot.", "Text the group when you sit down on the train, and again when you leave the apartment.", "If anything goes wrong, stay where you are and text."],
+  warnHead:"Before you fly",
+  warn:["Phone data must work when you land. You need it for the door code and for Uber.",
+        "Have the Uber app set up with your card.",
+        "Take about ¥10,000 (about $63) from the 7-Eleven ATM in the arrivals hall, in case a taxi's card reader fails."],
   steps:[
-   {t:"Expect to reach the trains about 4:00 to 4:15 PM. The station is under Terminal 1: Narita Airport Station.", jp:"成田空港駅", en:"Narita Airport Station"},
-   {t:"Take the JR Narita Express (N'EX) to Shinjuku, about 1 hr 25 min, about ¥3,250 (about $20). You fly home from Haneda, so a one-way ticket is right. Ask for a ticket through to Higashi-Nakano.", jp:"成田エクスプレス 新宿 → 東中野", en:"Narita Express to Shinjuku, then to Higashi-Nakano"},
-   {t:"At Shinjuku, the yellow JR Chuo-Sobu Line local toward Nakano and Mitaka (platform 16, check the sign), 2 stops to Higashi-Nakano. Ride in the last car.", jp:"中央・総武線 各駅停車 中野・三鷹方面 東中野", en:"JR Chuo-Sobu local toward Nakano and Mitaka, to Higashi-Nakano"},
-  ], walkFrom:0,
-  after:[
-   {t:"Amine sends you the door code on the day. Drop the bags and leave the apartment by 6:40 PM."},
-   {t:"Walk 11 min to Okubo Station. Take the yellow JR Chuo-Sobu local toward Chiba to Asakusabashi (about 22 min), then the Toei Asakusa Line toward Oshiage, 2 stops to Asakusa. About 45 min door to door, about ¥400.", jp:"大久保 → 浅草橋（千葉方面）→ 都営浅草線 浅草", en:"Okubo to Asakusabashi, then the Toei Asakusa Line to Asakusa"},
-   {t:"Panga is at Kaminarimon 2-1-13, 4th floor, about a minute from Asakusa Station Exit 4. We meet about 7:30; dinner is at 8:00 PM.", jp:"台東区雷門2-1-13 4階", en:"Kaminarimon 2-1-13, 4th floor (Panga)"},
-  ],
-  extra:["If your flight is more than about 45 min late, skip the apartment: put your bag in a locker at Asakusa Station and come straight to Panga.",
-         "Yen: the 7-Eleven ATM in the arrivals hall has an English menu and takes a debit card."],
-  maps:[["Narita T1 to the apartment", gDir("Narita Airport Terminal 1", APT_LL, "transit")], ["Walk from Higashi-Nakano", gDir("Higashi-Nakano Station", APT_LL, "walking")], ["Apartment to Panga", gDir(APT_LL, "Halal Wagyu Yakiniku Panga Asakusa", "transit")]]},
+   {t:"After customs follow the signs for Railways (鉄道) down to floor B1. Expect to be there about 4:00 to 4:15 PM. Use **JR** (JR東日本), not Keisei.", jp:"JR線 成田エクスプレス", en:"JR, Narita Express"},
+   {t:"Buy a one-way Narita Express ticket to **Shinjuku** on the next train, at a JR ticket machine (English button) or the JR ticket office: ¥3,330 (about $21). You fly home from Haneda, so one-way is right.", jp:"成田エクスプレス 新宿まで 次の列車 大人1枚", en:"Narita Express to Shinjuku, next train, one adult"},
+   {t:"Trains: **4:19 PM** (reaches Shinjuku 5:43 PM) or **4:44 PM** (6:13 PM). Sit in the car and seat printed on your ticket and stay there: the train splits in two at Tokyo Station, and your ticket puts you in the half that goes to Shinjuku."},
+   {t:"Text the group: which train you are on."},
+   {t:"Ride to the **last stop, Shinjuku** (新宿). Everyone gets off.", jp:"新宿 終点", en:"Shinjuku, last stop"},
+   {t:"Go up from the platform to the **New South Gate** (新南改札) and through it. Follow the signs for Busta Shinjuku and Taxi. The taxi stand is on floor 3 of Busta Shinjuku, the same building, all under cover.", jp:"新南改札 バスタ新宿 3階 タクシーのりば", en:"New South Gate, Busta Shinjuku 3F, taxi stand"},
+   {t:"Show the driver the address: tap Show here, or the Taxi card button at the bottom. About 15 minutes, about ¥1,500 (about $10).", jp:"東京都新宿区北新宿4-14-8 山崎ビル", en:"Kita-Shinjuku 4-14-8, Yamazaki Building", title:"Please take me here"},
+   {t:"The apartment is room 301, on the 3rd floor, stairs only. Amine texts you the door code before you land. Drop your bags. You should be there between 6:00 and 6:35 PM."},
+   {t:"**Leave by 6:45 PM.** Open Uber, set the destination to **Kaminarimon Gate** (雷門), and text the group \"leaving\". About 40 minutes in evening traffic, about ¥5,000 to ¥5,600 (about $32 to $36).", jp:"雷門（浅草）", en:"Kaminarimon Gate, Asakusa", title:"Please take me here"},
+   {t:"We meet you **at Kaminarimon, the big red lantern gate, at 7:30 PM.** One of us is standing at the gate from 7:20 PM. If you don't see us, stay at the gate and text."},
+   {t:"Dinner at Panga is two minutes' walk, at 8:00 PM. After dinner we all ride home together."},
+  ], noWalk:true,
+  bags:["Dec 29: your suitcase stays in the apartment while you are at dinner.",
+        "That night: pack a backpack for Dec 30 to Jan 2 (Osaka and Mt Fuji).",
+        "Dec 30, 7:05 AM: one of us walks with you to a 7-Eleven 4 minutes from our station (the Higashi-Nakano 1-chome store, open 24 hours) and you ship the suitcase to our last Tokyo hotel, about $20. It is waiting at the hotel when we check in on Jan 3. Anyone else with a big suitcase ships theirs the same way.",
+        "Then we take the train to Shinagawa for the 8:49 AM bullet train."],
+  extra:[{t:"You are on the 5:16 PM train (Shinjuku 6:46 PM): do the same steps, leave the apartment by 7:15 PM, and have Uber take you straight to Panga. We will be at the table.", jp:"台東区雷門2-1-13 4階", en:"Kaminarimon 2-1-13, 4th floor (Panga)", title:"Please take me here"},
+         "You can't make the 5:16 PM train, or your phone has no data: skip the apartment. Go to Keisei instead of JR, tap your phone at the gate, follow the orange signs to platform 1 and take the 6:04 PM Access Express (the sign says 西馬込). It goes straight to Asakusa with no change and arrives at 7:10 PM. Stop outside the ticket gate; we meet you there and your bag goes in a locker next to that gate.",
+         "Wrong stop, or lost: stay where you are and text us the name on the nearest sign."],
+  forUs:"Amine texts the door code on the morning of Dec 29, before Fawwaz lands, so it is on his phone even with only airport Wi-Fi. One of us is at Kaminarimon gate from 7:20 PM. If he texts that he has skipped the apartment, one of us is outside the Kaminarimon-side gate (雷門方面改札) of the Toei Asakusa Line station at 7:05 PM; that station has 36 large lockers outside the gates, 27 of them on that side.",
+  maps:[["Narita T1 to Shinjuku", gDir("Narita Airport Terminal 1", "Shinjuku Station", "transit")], ["Busta Shinjuku to the apartment", gDir("Busta Shinjuku", APT_LL, "driving")], ["Apartment to Kaminarimon", gDir(APT_LL, "Kaminarimon Gate Asakusa", "driving")]]},
 ];
 const arrFor = name => ARRIVALS.find(a => a.who.includes(name));
-const arrShow = s => s.jp ? ` <button class="btn ghost sm arr-show" data-show="${esc(s.jp)}" data-title="Please help me get here" data-sub="${esc(s.en || "")}">Show</button>` : "";
+const arrShow = s => s.jp ? ` <button class="btn ghost sm arr-show" data-show="${esc(s.jp)}" data-title="${esc(s.title || "Please help me get here")}" data-sub="${esc(s.en || "")}">Show</button>` : "";
 const arrTxt = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 const ARR_RULES = ["One train. No changes.", "When you get off, stop. We come to you.", "Text the group when you sit down (which train, which car). If anything goes wrong, stay where you are and text."];
 function arrSteps(list, start){ return list.map((s, i) => `<li class="arr-st"><span class="arr-n">${start + i}</span><div><p>${arrTxt(s.t)}${arrShow(s)}</p></div></li>`).join(""); }
@@ -7780,14 +7798,15 @@ function arrCard(a, open){
   let n = 1;
   const head = `<ol class="arr-ol">${arrSteps(a.steps, n)}</ol>`; n += a.steps.length;
   const walk = ARR_WALK.slice(a.walkFrom);
-  const walkHtml = `<h4 class="arr-h">The last 10 minutes, on foot</h4><ol class="arr-ol">${arrSteps(walk, n)}</ol>`; n += walk.length;
+  const walkHtml = a.noWalk ? "" : `<h4 class="arr-h">The last 10 minutes, on foot</h4><ol class="arr-ol">${arrSteps(walk, n)}</ol>`; n += walk.length;
   const after = a.after ? `<h4 class="arr-h">Then to dinner</h4><ol class="arr-ol">${arrSteps(a.after, n)}</ol>` : "";
-  const warn = a.warn ? `<div class="arr-warn">${a.warn.map(w => `<p>${arrTxt(w)}</p>`).join("")}</div>` : "";
-  const rules = a.rules ? `<ol class="arr-rules">${ARR_RULES.map(r => `<li>${esc(r)}</li>`).join("")}</ol>` : "";
+  const warn = a.warn ? `<div class="arr-warn">${a.warnHead ? `<p class="arr-wh">${esc(a.warnHead)}</p>` : ""}${a.warn.map(w => `<p>${arrTxt(w)}</p>`).join("")}</div>` : "";
+  const rules = a.rules ? `<ol class="arr-rules">${(a.rules === true ? ARR_RULES : a.rules).map(r => `<li>${esc(r)}</li>`).join("")}</ol>` : "";
+  const bags = a.bags ? `<h4 class="arr-h">Your bags</h4><ul class="arr-x">${a.bags.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
   const forUs = a.forUs ? fold(`For whoever meets ${esc(a.who[0])}`, `<p class="small" style="margin:0">${arrTxt(a.forUs)}</p>`) : "";
   const maps = `<div class="arr-maps">${a.maps.map(m => `<a class="btn ghost sm" href="${esc(m[1])}" target="_blank" rel="noopener">${ICON.map}${esc(m[0])}</a>`).join("")}<button class="btn ghost sm" data-show="${esc(APT_JP)}" data-title="Please take us here" data-sub="Kita-Shinjuku 4-14-8, Yamazaki Building, room 301">${ICON.taxi}Taxi card</button></div>`;
   const body = `<p class="arr-sum">${esc(a.sum)}</p>${rules}${warn}${head}${a.walkFold ? fold("The walk home from Higashi-Nakano (with the group)", `<ol class="arr-ol">${arrSteps(walk, n - walk.length)}</ol>`) : walkHtml}${after}`
-    + (a.extra ? (a.rules ? `<h4 class="arr-h">If something goes wrong</h4>` : "") + `<ul class="arr-x">${a.extra.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "") + forUs + maps;
+    + bags + (a.extra ? (a.rules ? `<h4 class="arr-h">If something goes wrong</h4>` : "") + `<ul class="arr-x">${a.extra.map(x => `<li>${typeof x === "string" ? esc(x) : esc(x.t) + arrShow(x)}</li>`).join("")}</ul>` : "") + forUs + maps;
   const mine = ME && a.who.includes(ME);
   const sum = `<span class="hanko sm ${mine ? "" : "ind"}" aria-hidden="true">着</span><span style="flex:1">${esc(a.who.join(", "))}: ${esc(a.title)}${mine ? ' <span class="chip c-red">You</span>' : ""}<span class="tiny muted" style="display:block;font-weight:500">${esc(a.when)}</span></span>`;
   return `<div id="arr-${a.id}">${fold(sum, body, open, "big")}</div>`;
@@ -7795,9 +7814,9 @@ function arrCard(a, open){
 function viewArrive(sub){
   const me = ME && arrFor(ME);
   const order = ARRIVALS.slice().sort((x, y) => (me === y) - (me === x));
-  return secHead("Arrival guides", "着") + `<p class="lead">Airport to the apartment, one step at a time. Tap <b>Show</b> to hold a step up to station staff. The apartment is about 10 minutes on foot from Higashi-Nakano or Okubo station (15 from Shin-Okubo), up 3 floors of stairs.</p>`
+  return secHead("Arrival guides", "着") + `<p class="lead">Airport to the group, one step at a time. Tap <b>Show</b> to hold a step up to station staff. The apartment is about 10 minutes on foot from Higashi-Nakano or Okubo station (15 from Shin-Okubo), up 3 floors of stairs.</p>`
     + order.map(a => arrCard(a, sub ? sub === a.id : a === me)).join("")
-    + `<p class="tiny muted" style="margin-top:12px">All times are Japan time. Hadey's and Sam's trains, fares and platforms were checked on Dec 16 against the December timetable for their dates. For the other two cards, the lines and walking times were checked on Google Maps on Dec 14 but the exact departure times weren't, so on the day the Maps button wins there.</p>`;
+    + `<p class="tiny muted" style="margin-top:12px">All times are Japan time. Hadey's, Sam's and Fawwaz's trains and fares were checked on Dec 16 against the December timetable for their dates, and the taxi fares are worked out from Tokyo's meter rate. For the first card, the lines and walking times were checked on Google Maps on Dec 14 but the exact departure times weren't, so on the day the Maps button wins there.</p>`;
 }
 function arriveLink(flightIdx){ const a = ARRIVALS.find(x => x.flight === flightIdx); return a ? `<a class="btn ghost sm" style="margin-top:8px" href="#arrive/${a.id}">Step-by-step arrival guide</a>` : ""; }
 function arriveHomeCard(){
@@ -8799,5 +8818,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v124-->
+<!--j26-end:v125-->
 </html>
