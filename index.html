@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=126,done=0;
+(function(){var V=127,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2016,6 +2016,17 @@ body[data-view="pd"] #app{overflow-x:hidden}
 .pd-th-p details{background:#fff;border-radius:18px;border:0;box-shadow:0 6px 18px rgba(255,95,143,.13);color:var(--pki)}
 .pd-th-p details summary{color:var(--pki)}
 .pd-th-p .linkbtn{color:var(--pk)}
+
+/* v127: pictures on plan cards (H-0140) */
+.ip-strip{display:flex;gap:6px;overflow-x:auto;padding:6px 0 2px;scrollbar-width:none}
+.ip-strip::-webkit-scrollbar{display:none}
+.ip-t{flex:0 0 auto;padding:0;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--paper2);cursor:pointer;line-height:0}
+.ip-t[hidden]{display:none}
+.ip-t img{height:72px;width:auto;max-width:150px;object-fit:cover;display:block}
+.ip-big{position:relative;border-radius:12px;overflow:hidden;background:#111;line-height:0}
+.ip-big img{width:100%;max-height:68vh;object-fit:contain;display:block}
+.ip-big .lb-arr{position:absolute;top:50%;transform:translateY(-50%)}
+.ip-big .lb-arr.l{left:6px}.ip-big .lb-arr.r{right:6px}
 </style>
 </head>
 <body>
@@ -2050,7 +2061,7 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 126;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 127;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 16, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -3335,7 +3346,7 @@ function itemsHtml(d){
     const hasMore = it.n || link || uk;
     const head = `<b>${menace(esc(it.b))}</b>${tags?`<span class="row" style="margin-top:3px">${tags}</span>`:""}${uk?updLine(uk):""}`;
     const th = pic(it.pic, "thumb sm", "day:"+d.id);
-    return `<li class="${it.key?'key':''} ${th?'haspic':''}" data-ctx="sched|${d.id}:${d.items.indexOf(it)}|${esc(it.b)}"><div class="t">${esc(it.t)}</div><div class="x">${hasMore?`<details class="it"${uk?` data-keep="it-${uk}"${foldOpen["it-"+uk]?" open":""}`:""}><summary>${head}</summary>${it.n?`<div class="n">${esc(it.n)}</div>`:""}${link?`<div class="daylinks">${link}</div>`:""}${uk?updFold(uk, it.b):""}</details>`:head}</div>${th}</li>`;
+    return `<li class="${it.key?'key':''} ${th?'haspic':''}" data-ctx="sched|${d.id}:${d.items.indexOf(it)}|${esc(it.b)}"><div class="t">${esc(it.t)}</div><div class="x">${hasMore?`<details class="it"${uk?` data-keep="it-${uk}"${foldOpen["it-"+uk]?" open":""}`:""}><summary>${head}</summary>${it.n?`<div class="n">${esc(it.n)}</div>`:""}${link?`<div class="daylinks">${link}</div>`:""}${uk?updFold(uk, it.b):""}</details>`:head}${itemPics(uk)}</div>${th}</li>`;
   }).join("");
 }
 function foodHtml(d){ return d.food ? fold(`<span class="hanko sm ind" aria-hidden="true">食</span>Food (${d.food.length})`, `<ul class="plainlist">${d.food.map(f=>Array.isArray(f)?`<li>${f[1]?`<a href="${f[1]}" target="_blank" rel="noopener"><b>${esc(f[0])}</b></a>`:`<b>${esc(f[0])}</b>`} ${FOODTAG[f[2]]||""}<div class="small">${esc(f[3])}</div>${Array.isArray(f[4])?`<div class="food-pics">${f[4].map(id=>pic(id,"thumb food-th")).join("")}</div>`:""}</li>`:`<li>${esc(f)}</li>`).join("")}</ul><p class="tiny muted" style="margin:6px 0 0">Our rule: fish, vegetarian or halal.</p>`, false, "", `data-ctx="food|${d.id}|Food on ${esc(d.short)}"`) : ""; }
@@ -3566,7 +3577,7 @@ function voteRow(it){
   const me = meP(); const mine = me ? itemVotes(it.id).find(v=>v.person===me.name) : null;
   const val = mine ? mine.score : 0;
   return `<div class="vi" data-vi="${it.id}" data-ctx="vote|${it.id}|${esc(it.name)}">
-    <div class="vi-head">${pic(it.id,"thumb",it.open?"vote:open":"vote:"+it.day)}<div class="vi-top"><b>${esc(it.name)}</b>${it.late?`<span class="chip c-gold" style="align-self:flex-start">New, voting open</span>`:""}<span class="small muted">${esc(it.when||"")}</span><span class="vi-meta">${esc(it.cost||"")}${it.time?` · ${esc(it.time)}`:""}</span></div></div>${updLine(it.id)}
+    <div class="vi-head">${pic(it.id,"thumb",it.open?"vote:open":"vote:"+it.day)}<div class="vi-top"><b>${esc(it.name)}</b>${it.late?`<span class="chip c-gold" style="align-self:flex-start">New, voting open</span>`:""}<span class="small muted">${esc(it.when||"")}</span><span class="vi-meta">${esc(it.cost||"")}${it.time?` · ${esc(it.time)}`:""}</span></div></div>${itemPics(it.id)}${updLine(it.id)}
     ${fold(`<span class="small">What it is, cost, time, booking</span>`, `<p class="small" style="margin:0 0 6px">${esc(it.why||"")}</p><dl class="facts2"><dt>Cost</dt><dd>${esc(it.cost||"")}</dd><dt>Time</dt><dd>${esc(it.time||"")}</dd><dt>Booking</dt><dd>${esc(it.book||"")}</dd>${it.n?`<dt>Note</dt><dd>${esc(it.n)}</dd>`:""}</dl>${it.link?`<div class="daylinks"><a class="btn ghost sm" href="${it.link}" target="_blank" rel="noopener">${ICON.link}Open the site</a></div>`:""}`, false, "plain mini")}
     ${updFold(it.id, it.name)}
     <div class="vi-stats">${voteStats(it.id)}</div>
@@ -6639,9 +6650,26 @@ const UPD_CLS = {Booked: "c-green", Waiting: "c-gold", Deciding: "c-ind", Droppe
 async function updLoad(force){
   if(upd.loading || ((upd.all || upd.err) && !force)) return;
   upd.loading = true;
-  try{ const r = await crewFetch("/updates"); upd.all = r.updates || []; upd.q = r.questions || []; upd.err = false; }catch(_){ upd.err = true; }
+  try{ const r = await crewFetch("/updates"); upd.all = r.updates || []; upd.q = r.questions || []; upd.pics = r.pics || []; upd.err = false; }catch(_){ upd.err = true; }
   upd.loading = false; keepScroll = true; render();
 }
+/* v127 (H-0140, Amine: "I want pics here in the app, previews"): pictures on plan cards. An agent adds them on the server
+   (/pics/admin); they arrive with the updates. A small strip under the card; tap one to see it big, with where it is from. */
+const picsFor = k => (upd.pics || []).filter(p => p.item_key === k);
+const ipSrc = p => `${CREW_API}/prev/${esc(p.img)}`;
+function itemPics(k){
+  const ps = k ? picsFor(k) : []; if(!ps.length) return "";
+  return `<div class="ip-strip" role="group" aria-label="Pictures">${ps.map((p, i) => `<button class="ip-t" data-ip="${esc(k)}|${i}" aria-label="${esc(p.cap || "Picture " + (i + 1))}"><img src="${ipSrc(p)}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>`;
+}
+function ipSheet(k, i){
+  const ps = picsFor(k), p = ps[i]; if(!p) return "";
+  let host = ""; try{ host = new URL(p.src).hostname.replace(/^www\./, ""); }catch(e){}
+  return `<div class="bd-card ip-sheet" role="dialog" aria-modal="true" aria-label="Picture"><div class="bd-top"><h2 class="small" style="margin:0">${ps.length > 1 ? `Picture ${i + 1} of ${ps.length}` : "Picture"}</h2><button class="theme-btn" data-shclose aria-label="Close">✕</button></div>
+    <div class="ip-big"><img src="${ipSrc(p)}" alt="${esc(p.cap || "")}">${ps.length > 1 ? `<button class="lb-arr l" data-ip="${esc(k)}|${(i + ps.length - 1) % ps.length}" aria-label="Previous">‹</button><button class="lb-arr r" data-ip="${esc(k)}|${(i + 1) % ps.length}" aria-label="Next">›</button>` : ""}</div>
+    ${p.cap ? `<p class="small" style="margin:8px 0 0">${esc(p.cap)}</p>` : ""}${host ? `<p class="tiny muted" style="margin:6px 0 0">From <a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(host)}</a></p>` : ""}</div>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-ip]"); if(!b) return; e.preventDefault(); e.stopPropagation(); const [k, i] = b.dataset.ip.split("|"); openSheet("tlOv", ipSheet(k, +i)); });
+document.addEventListener("error", e => { const t = e.target; if(t && t.matches && t.matches(".ip-t img")) t.closest(".ip-t").hidden = true; }, true);
 const updFor = k => (upd.all || []).filter(u => u.item_key === k);            /* newest first, as the server sends them */
 const updQs = k => (upd.q || []).filter(q => q.item_key === k).slice().reverse();
 const updLast = k => updFor(k)[0];
@@ -6717,7 +6745,7 @@ function viewUpdates(sub){
   if(!upd.all) return head + (upd.err ? `<div class="card"><p class="small" style="margin:0">Couldn't load the updates. <button class="linkbtn" data-updreload>Try again</button></p></div>` : `<p class="small muted">Loading...</p>`);
   if(sub){
     const k = decodeURIComponent(sub), t = updTitle(k), w = updWhere(k);
-    return head + `<p class="small"><a href="#updates">‹ All updates</a></p><div class="card"><h3 style="margin:0 0 8px">${esc(t)}</h3>${updBody(k, t)}${w ? `<p style="margin:10px 0 0"><a class="btn ghost sm" href="${w.href}">${esc(w.label)}</a></p>` : ""}</div>`;
+    return head + `<p class="small"><a href="#updates">‹ All updates</a></p><div class="card"><h3 style="margin:0 0 8px">${esc(t)}</h3>${itemPics(k)}${updBody(k, t)}${w ? `<p style="margin:10px 0 0"><a class="btn ghost sm" href="${w.href}">${esc(w.label)}</a></p>` : ""}</div>`;
   }
   const since = Date.now() - 14 * 864e5, recent = upd.all.filter(u => Date.parse(u.created_at) >= since);
   const list = recent.length ? `<ul class="upd-feed">${recent.map(u => `<li><a href="#updates/${esc(u.item_key)}"><span class="upd-fd">${updDate(u.created_at)}</span><span><b>${esc(updTitle(u.item_key))}</b> ${updChip(u.status)}<span class="small">${esc(u.text)}</span></span><span aria-hidden="true">›</span></a></li>`).join("")}</ul>` : `<p class="small muted" style="margin:0">Nothing changed in the last two weeks.</p>`;
@@ -8869,5 +8897,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v126-->
+<!--j26-end:v127-->
 </html>
