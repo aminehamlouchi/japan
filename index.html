@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=115,done=0;
+(function(){var V=116,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -1784,6 +1784,67 @@ button.chip.on,.chip.on{background:var(--indigo);color:#fff;border-color:var(--i
 .nt-finds span:nth-child(2){flex:1;display:flex;flex-direction:column}.nt-finds small{color:var(--muted);font-size:12px}
 .nt-one{margin:0 0 10px}
 .nt-one{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.nt-one .linkbtn{width:auto}
+
+/* ---- v116: arrival guides, notification choices, one-extra vote, print set, decks ---- */
+.arr-sum{font-weight:600;margin:0 0 10px}
+.arr-warn{background:#fbe9e5;border:1px solid #e9b8ad;border-radius:10px;padding:8px 12px;margin:0 0 10px}
+.arr-warn p{margin:4px 0;font-size:14px;color:#8a2a17;font-weight:600}
+.arr-h{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted,#6b655c);margin:14px 0 6px}
+.arr-ol{list-style:none;margin:0;padding:0}
+.arr-st{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.arr-st:first-child{border-top:0}
+.arr-n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--red,#c63f28);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.arr-st p{margin:3px 0 0;font-size:15px;line-height:1.45}
+.arr-show{margin-left:4px;vertical-align:baseline}
+.arr-x{margin:10px 0 0;padding-left:18px;font-size:14px}
+.arr-x li{margin:4px 0}
+.arr-maps{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+a.card.arr-home{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;margin:10px 0}
+a.card.arr-home small{display:block;color:var(--muted,#6b655c);font-size:13px;margin-top:2px}
+a.card.arr-home.on{border:2px solid var(--red,#c63f28)}
+.np-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.np-row input{width:22px;height:22px;margin-top:2px;flex:0 0 22px;accent-color:var(--red,#c63f28)}
+.np-row small{display:block;color:var(--muted,#6b655c);font-size:13px;margin-top:2px}
+.np-row.lock{opacity:.62;cursor:default}
+.np-row.lock b svg{vertical-align:-2px}
+.xo-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.xo-h b{flex:1}
+.xo-grid{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:640px){.xo-grid{grid-template-columns:1fr 1fr}}
+.xo-opt{text-align:left;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);padding:10px 12px;font:inherit;color:inherit;display:flex;flex-direction:column;gap:3px;cursor:pointer}
+.xo-opt.on{border-color:var(--red,#c63f28);background:var(--red-soft)}
+.xo-opt[disabled]{cursor:default}
+.xo-top{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.xo-opt small{font-size:13px;color:var(--muted,#6b655c)}
+.xo-opt .xo-c{color:#8a5a12}
+.xo-who{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.prn-go{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.prn-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.prn-row{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.prn-row img{width:84px;height:56px;object-fit:cover;border-radius:6px;flex:0 0 84px;background:#eee}
+.prn-t{flex:1;min-width:0}
+.prn-t b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis}
+.prn-t small{color:var(--muted,#6b655c);font-size:12px}
+.pd-card{position:relative;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.12);touch-action:pan-y;user-select:none;max-width:420px;margin:0 auto}
+.pd-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;pointer-events:none}
+.pd-card.yes{box-shadow:0 0 0 4px #47663f}
+.pd-card.no{box-shadow:0 0 0 4px #c63f28}
+.pd-meta{padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.pd-meta small{color:var(--muted,#6b655c);font-size:13px}
+.pd-meta .btn{align-self:flex-start;margin-top:6px}
+.pd-btns{display:flex;justify-content:center;align-items:center;gap:22px;margin:12px 0 4px}
+.pd-btns button{width:58px;height:58px;border-radius:50%;border:0;font-size:26px;color:#fff;cursor:pointer}
+.pd-no{background:#c63f28}.pd-yes{background:#47663f}
+.pd-q{margin:6px 0 10px}
+.pd-opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pd-opts button{border:1.5px solid var(--line2);background:var(--card);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;text-align:left;cursor:pointer;color:inherit}
+.pd-opts button.on{border-color:var(--red,#c63f28);background:var(--red-soft)}
+.pd-opts small{display:block;font-size:12px;color:var(--muted,#6b655c)}
+.pd-all li{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pd-mini{margin-left:auto;display:flex;gap:4px}
+.pd-mini button{border:1px solid var(--line2);background:var(--card);border-radius:8px;width:34px;height:30px;cursor:pointer}
+.pd-mini button.on{background:var(--indigo);color:#fff}
+.arr-warn{background:var(--red-soft);border-color:var(--line2)}.arr-warn p{color:var(--red)}
 </style>
 </head>
 <body>
@@ -1818,8 +1879,8 @@ button.chip.on,.chip.on{background:var(--indigo);color:#fff;border-color:var(--i
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 115;   // the version, from the cache name in sw.js; shown in the footer
-const BUILT_ON = 'Dec 14, 2026';   // the build day in Eastern time; data.js uses it for Updated
+const SITE_V = 116;   // the version, from the cache name in sw.js; shown in the footer
+const BUILT_ON = 'Dec 15, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -1852,7 +1913,7 @@ const VOTE_FROZEN = {"voters":7,"items":{"fujiq":[6,-2,-3,2],"ghibli":[6,7,-1,5]
 /* Places for the map. Pins are approximate. */
 const P = {
  hnd:[35.5494,139.7798,"Haneda Airport T3","air"], nrt:[35.7720,140.3929,"Narita Airport","air"],
- daimon:[35.6563,139.7548,"Daimon hotel (Tokyo option)","stay"], kitashin:[35.7015,139.6935,"Kita-Shinjuku apartment (Tokyo option)","stay"],
+ daimon:[35.6563,139.7548,"Daimon hotel (Tokyo option)","stay"], kitashin:[35.706566,139.692307,"Kita-Shinjuku apartment","stay"], higanaka:[35.7062478,139.6837613,"Higashi-Nakano Station (East Exit)","station"], daito:[35.706811,139.688290,"Daito Bridge over the Kanda River","sight"],
  apa:[34.6650,135.5068,"APA Namba hotel (Osaka option)","stay"], kishi:[34.6357,135.4962,"Kishinosato house (Osaka option)","stay"],
  lakeland:[35.5115,138.7495,"Lakeland ryokan (lake option)","stay"], bunny:[35.4985,138.7605,"Bunny Villa (lake option)","stay"], fujinokura:[35.4972,138.7640,"Fujinokura house (lake option)","stay"],
  tamachi:[35.6444,139.7480,"Villa Fontaine Tamachi","stay"],
@@ -1890,6 +1951,7 @@ const W = { // waypoints
 const pt = k => P[k] ? [P[k][0],P[k][1]] : W[k];
 const TOKAIDO = ["shinagawa","shinyoko","odawara","atami","mishima","shinfuji","shizuoka","kakegawa","hamamatsu","toyohashi","anjo","nagoya","gifuhashima","maibara","omihachiman","kusatsu","yamashina","kyoto","takatsuki","shinosaka"];
 const PATHS = {
+ kitashin_walk:{mode:"walk", c:"tok", label:"Walk, Higashi-Nakano East Exit to the apartment, about 10 min, over Daito Bridge", via:["higanaka","daito","kitashin"]},
  hnd_daimon:{mode:"train", c:"tok", label:"Keikyu and Asakusa line, Haneda to Daimon", via:["hnd","kamata","shinagawa","sengakuji","mita","daimon"]},
  nrt_asakusa:{mode:"train", c:"tok", label:"Keisei Access Express, Narita to Asakusa", via:["nrt","imba","shinkamagaya","aoto","oshiage","asakusa"]},
  daimon_shinagawa:{mode:"train", c:"tok", label:"Asakusa line to Shinagawa", via:["daimon","mita","sengakuji","shinagawa"]},
@@ -1907,7 +1969,7 @@ const PATHS = {
  pokepark_line:{mode:"train", c:"tok", label:"Train to Yomiuriland, about 1 hour, Jan 4", trip:true, via:["shinjukust","meidaimae","chofu","keiotamagawa","yomiuriland"]},
  hnd_home:{mode:"train", c:"tok", label:"Asakusa and Keikyu line to Haneda, Jan 5", via:["tamachi","mita","sengakuji","shinagawa","kamata","hnd"]},
 };
-const DAY_PATHS = {"dec-28":["yamanote"],"dec-29":["nrt_asakusa"],"dec-30":["daimon_shinagawa","tokaido_osaka","midosuji"],"dec-31":["kyoto_line","keihan_back"],"jan-1":["nara_line","kobe_line","hanshin_back"],"jan-2":["midosuji","tokaido_fuji","fuji_bus"],"jan-3":["tokyo_bus","yamanote"],"jan-4":["yamanote"],"jan-5":["hnd_home"]};
+const DAY_PATHS = {"dec-25":["kitashin_walk"],"dec-28":["yamanote"],"dec-29":["nrt_asakusa"],"dec-30":["daimon_shinagawa","tokaido_osaka","midosuji"],"dec-31":["kyoto_line","keihan_back"],"jan-1":["nara_line","kobe_line","hanshin_back"],"jan-2":["midosuji","tokaido_fuji","fuji_bus"],"jan-3":["tokyo_bus","yamanote"],"jan-4":["yamanote"],"jan-5":["hnd_home"]};
 const JOURNEY = ["hnd_daimon","daimon_shinagawa","tokaido_osaka","midosuji","kyoto_line","keihan_back","nara_line","kobe_line","hanshin_back","tokaido_fuji","fuji_bus","tokyo_bus","yamanote","hnd_home","nrt_asakusa"];
 
 /* tags: book = needs booking, lottery, optional, group = all 6 */
@@ -1915,12 +1977,12 @@ const DAYS = [
  { id:"dec-25", pic:"shibuya-night", city:"Tokyo", cc:"tok", kan:"東京", short:"Land in Tokyo", title:"Land in Tokyo", stay:"tokyo1", people:3,
    sleepNote:"the Kita-Shinjuku apartment",
    pray:"Haneda Terminal 3 has prayer rooms on 3F, before security, open 24 hours.",
-   travel:"Haneda to the Kita-Shinjuku apartment by train. It is about 5 minutes on foot from Shin-Okubo or Takadanobaba.",
+   travel:"Haneda to the Kita-Shinjuku apartment by train: Keikyu and the Toei Oedo line to Higashi-Nakano, one change. The apartment is about 10 minutes on foot from Higashi-Nakano or Okubo station (15 from Shin-Okubo). Step by step: More > Arrival guides.",
    pins:["hnd"],
    items:[
     {t:"6:25 PM", b:"Land at Haneda, Terminal 3", pic:"day-haneda", n:"Amine, Eb and Mousa. Immigration takes about an hour.", key:true},
     {t:"", b:"Set up Suica in Apple Wallet", n:"If you didn't do it at home. It's the tap card for every train, bus and konbini.", link:"https://www.jreast.co.jp/multi/en/welcomesuica/welcomesuica.html"},
-    {t:"~8 PM", b:"Train to the stay", n:"To the Kita-Shinjuku apartment, about 5 minutes on foot from Shin-Okubo or Takadanobaba. Self check-in with a door code; the host knows we arrive about 9 to 10:30 PM."},
+    {t:"~8 PM", b:"Train to the stay", n:"To the Kita-Shinjuku apartment, about 10 minutes on foot from Higashi-Nakano or Okubo station (15 from Shin-Okubo). Room 301 is on the 3rd floor, stairs only. Self check-in with a door code; the host knows we arrive about 9 to 10:30 PM. Step by step: More > Arrival guides."},
     {t:"Night", b:"Early night", n:"It's Christmas night and we've been flying for a day. Sleep, so Saturday counts."},
    ],
    food:["Konbini dinner tonight (7-Eleven, Lawson, FamilyMart)."],
@@ -1956,7 +2018,7 @@ const DAYS = [
    food:[
     ["Hangry Joe's","https://www.google.com/maps/search/?api=1&query=Hangry+Joe%27s+Akihabara","halal","Akihabara lunch. Halal-certified fried chicken, 11 AM to 11 PM."],
    ],
-   notes:["Hadey lands at Narita at 5:55 PM and reaches the stay in the evening, roughly 8 to 9:30 PM."],
+   notes:["Hadey lands at Narita at 5:55 PM and reaches the stay about 9 to 9:45 PM. His step-by-step guide is in More > Arrival guides."],
  },
  { id:"dec-28", pic:"shibuya-sky", city:"Tokyo", cc:"tok", kan:"東京", short:"JJK walk, Shibuya Sky, JoJo", title:"Jujutsu Kaisen walk, Shibuya Sky, JoJo World", stay:"tokyo1", people:5,
    pray:"Shibuya PARCO has a prayer room with a wudu area on 5F, one floor below JoJo World and the Pokémon Center.",
@@ -1975,6 +2037,7 @@ const DAYS = [
     {t:"Night", b:"Shibuya crossing on the way out (we cross it again on Jan 3 with everyone)", pic:"shibuya-night", map:"Shibuya Scramble Crossing"},
    ],
    food:[
+    ["Good Morning Cafe Nowadays (breakfast option)", "https://www.google.com/maps/search/?api=1&query=GOOD+MORNING+CAFE+NOWADAYS+Sendagaya", "", "Before the free Harajuku morning: Sendagaya is 4 stops from Higashi-Nakano on the Chuo-Sobu local and 2 from Harajuku. Get the Toast Plate: thick toast, an egg, yogurt and a drink, ¥830 (about $5), no meat. Ordered between 7 and 8 AM on a weekday it's ¥680 (about $4). Skip the big Morning Plate, it comes with bacon or sausage. Year-end closing days aren't posted yet."],
     ["Gyumon","https://www.google.com/maps/search/?api=1&query=Gyumon+Shibuya","halal","Halal wagyu ramen in Shibuya."],
     ["Shinjuku-tei Shibuya","https://www.google.com/maps/search/?api=1&query=Shinjuku-tei+Shibuya+halal+ramen","halal","Halal ramen in Shibuya, books online. A change from Gyumon."],
    ],
@@ -2012,6 +2075,9 @@ const DAYS = [
     {t:"Sunset", b:"Shinsekai and Tsutenkaku tower", pic:"shinsekai", n:"Old-school Osaka, for photos.", link:"https://www.japan-guide.com/e/e4012.html"},
    ],
    food:[
+    ["Tendon Matsuyama", "https://www.google.com/maps/search/?api=1&query=Tendon+Matsuyama+Namba+Sennichimae", "halal", "Halal wagyu sukiyaki tendon, ¥3,780 (about $24) a bowl. 1-1-7 Sennichimae, Namba. An option, nothing booked."],
+    ["Wabicha (侘茶), matcha", "https://www.google.com/maps/search/?api=1&query=侘茶+難波中2-8-98", "", "Matcha, about 2 min from Namba Station (Namba-naka 2-8-98). 9 AM to 6:30 PM, 6 seats. Cash or PayPay only, no cards. New Year hours not confirmed yet."],
+    ["Dekasan, the giant egg sandwich", "https://www.google.com/maps/search/?api=1&query=Dekasan+Kawarayamachi+Osaka", "", "3-5-17 Kawarayamachi, Chuo-ku. 11 AM to 4 PM, about a dozen seats, takeout, and it can sell out. The egg sandwich has no meat listed. The steak sandwich is not halal. New Year hours not confirmed yet."],
     ["Daiki-suisan conveyor sushi","https://www.google.com/maps?q=Daiki-suisan+kaitenzushi+Dotombori","fish","Dotonbori. Omar A's pick. Open every day of the year. Counter seats, so 6 of us may sit in two rows. Ask about mirin in the sauces."],
     ["585 Shokudo","https://r.gnavi.co.jp/187d4m390000/","halal","The new name of Asian Spice 585. OCAT 5F by JR Namba: halal ramen, tendon and a shabu-shabu buffet (book 2 days ahead), with a prayer room. Closed Dec 31 and Jan 1."],
     ["Honolu","https://www.google.com/maps/search/?api=1&query=Halal+Ramen+Honolu+Namba","halal","Halal ramen. Closed Sundays and holidays, so not on Jan 1."],
@@ -2033,6 +2099,7 @@ const DAYS = [
     {t:"Night", b:"Karaoke through midnight", pic:"karaoke", n:"Jankara Dotonbori (the main store, not the small Daruma branch; its big rooms book in the Jankara app) or Round1 Sennichimae (karaoke, bowling, arcade). Both 24 hours. Bring ID late at night. The subway did not run all night last New Year's Eve, so plan to walk back.", map:"Round1 Sennichimae Osaka", key:true},
    ],
    food:[
+    ["Honolu Premier Kyoto Gion", "https://www.google.com/maps/search/?api=1&query=Honolu+Premier+Kyoto+Gion", "halal", "Lunch option next to Gyumon: halal-certified ramen, 126 Saitocho, Shimogyo-ku, 3 min on foot from Kyoto-Kawaramachi Station. 11:30 AM to 9 PM daily; New Year hours not confirmed yet."],
     ["Gyumon Kyoto Nishiki","https://www.google.com/maps/search/?api=1&query=Gyumon+Kyoto+Nishiki","halal","Lunch, first pick: halal wagyu by Nishiki Market, with a prayer room for diners. New Year hours not posted yet."],
     ["Gyumon Kyoto Station","https://www.google.com/maps/search/?api=1&query=Gyumon+Kyoto+Station","halal","Lunch fallback: halal, books on TableCheck."],
     ["Yoshiya, Arashiyama","https://www.google.com/maps/search/?api=1&query=Yoshiya+Arashiyama+halal","halal","Halal-certified, from 11 AM, if we're hungry before Nishiki."],
@@ -2113,6 +2180,9 @@ const DAYS = [
     {t:"5:00 PM", b:"Capybara cafe, all six", pic:"capybara", n:"Booked: Capybara Cafe moffu, Harajuku (1-6-9 Jingumae, 1F). 30 minutes with the capybaras plus all-you-can-drink, ¥4,000 each, no refunds. Be at the door by 4:55: entry opens 5 minutes before the slot and there is no waiting area. From wanko soba in Shinjuku it is about 10 min on the Yamanote line.", map:"Capybara Cafe moffu Harajuku", key:true},
     {t:"About 8 PM", b:"Last dinner together", n:"We pick the place on the Vote tab. Ginza Kagari is off: its bowls are chicken broth with pork and chicken chashu. The place has to take a booking and stay open late."},
    ],
+   food:[
+    ["Good Morning Cafe Nowadays (breakfast option)", "https://www.google.com/maps/search/?api=1&query=GOOD+MORNING+CAFE+NOWADAYS+Sendagaya", "", "From Tamachi, Sendagaya is on the way to Harajuku. Toast Plate: thick toast, an egg, yogurt and a drink, ¥830 (about $5), no meat; ¥680 (about $4) if ordered 7 to 8 AM. Skip the big Morning Plate (bacon or sausage). Year-end closing days aren't posted yet."],
+   ],
  },
  { id:"jan-5", pic:"nezu", city:"Tokyo", cc:"tok", kan:"東京", short:"teamLab, last day", title:"teamLab Planets, last day all together", stay:"tokyo2", people:6,
    pray:"Haneda Terminal 3, 3F; Narita Terminal 1 has rooms on 2F after security and 3F before.",
@@ -2139,11 +2209,11 @@ const FLIGHTS = [
  { who:"Amine, Eb, Mousa", note:"Three separate bookings on the same flights. 1 free checked bag each way.",
    out:[["SDF","8:00 AM Thu Dec 24","AA 3700","DFW",""],["DFW","","AA 175","HND","6:25 PM Fri Dec 25"]],
    back:[["HND","8:25 PM Tue Jan 5","AA 176","DFW","5:25 PM Jan 5"],["DFW","7:57 PM","AA 3666","SDF","11:05 PM Jan 5"]],
-   ground:["Arrive: Haneda Terminal 3, then the train to the Kita-Shinjuku apartment, about 5 minutes on foot from Shin-Okubo or Takadanobaba.","Leave: Amine, Eb and Mousa leave Tamachi at 3:45 PM on Jan 5, to be at the Haneda counter by about 4:25 PM (the Dallas connection is tight). Mita station, by the Tamachi hotel, has a direct train, about 35 min."]},
+   ground:["Arrive: Haneda Terminal 3, then Keikyu and the Toei Oedo line to Higashi-Nakano. The Kita-Shinjuku apartment is about 10 minutes on foot from Higashi-Nakano or Okubo station (15 from Shin-Okubo).","Leave: Amine, Eb and Mousa leave Tamachi at 3:45 PM on Jan 5, to be at the Haneda counter by about 4:25 PM (the Dallas connection is tight). Mita station, by the Tamachi hotel, has a direct train, about 35 min."]},
  { who:"Sam", note:"Flies Narita both ways.",
    out:[["SDF","7:00 AM Sun Dec 27","UA 3422","ORD","7:49 AM"],["ORD","10:40 AM","UA 867","NRT","3:15 PM Mon Dec 28"]],
    back:[["NRT","6:00 PM Tue Jan 5","UA 868","ORD","2:50 PM Jan 5"],["ORD","5:50 PM","UA 3598","SDF","8:29 PM Jan 5"]],
-   ground:["Arrive: Narita, then the train to the Kita-Shinjuku apartment, about 5 minutes on foot from Shin-Okubo or Takadanobaba.","Leave: head out of Tamachi by about 1:10 PM on Jan 5. About 1.5 hours by train from Mita to Narita Terminal 1."]},
+   ground:["Arrive: Narita Terminal 1, then the Narita Express straight to Shibuya to meet the group for Shibuya Sky at 6:20 PM. The suitcase goes in a locker first.","Leave: head out of Tamachi by about 1:10 PM on Jan 5. About 1.5 hours by train from Mita to Narita Terminal 1."]},
  { who:"Fawwaz", note:"From Chicago he flies home to Louisville on his own American ticket.",
    out:[["ORD","10:30 AM Mon Dec 28","UA 7938 (ANA)","NRT","3:00 PM Tue Dec 29"]],
    back:[["HND","6:20 PM Mon Jan 11","UA 882","ORD","3:10 PM Jan 11"]],
@@ -2151,7 +2221,7 @@ const FLIGHTS = [
  { who:"Hadey", note:"Flies from Casablanca through Doha to Narita. Flies home from Haneda on Jan 11 on UA 882, the same flight as Fawwaz.",
    out:[["CMN","2:30 PM Sat Dec 26","QR 1398","DOH","12:15 AM Sun Dec 27"],["DOH","2:15 AM Sun Dec 27","QR 806","NRT","5:55 PM Sun Dec 27"]],
    back:[["HND","6:20 PM Mon Jan 11","UA 882","ORD","3:10 PM Jan 11"],["ORD","5:50 PM","UA 3598","SDF","8:29 PM Jan 11"]],
-   ground:["Arrive: by train from Narita into the city. He reaches the stay in the evening, roughly 8 to 9:30 PM, depending on which stay is picked and how fast immigration is.","He stays in Japan until Jan 11, with no group plans after Jan 5."]},
+   ground:["Arrive: Narita Terminal 2, then the Narita Express to Shinjuku and the JR Chuo-Sobu local to Higashi-Nakano. He reaches the stay about 9 to 9:45 PM.","He stays in Japan until Jan 11, with no group plans after Jan 5."]},
 ];
 
 /* Stays: every option is booked with free cancellation. The group picks one per stop.
@@ -2185,7 +2255,7 @@ const STOPS = [
       rooms:"3 bedrooms plus a sofa bed in the living room. 7 sleeping spots: 3 full beds, 3 futons and the sofa bed. 2 small bathrooms to wash in, 1 toilet, kitchen.",
       link:"",
       addrEn:"Kita-Shinjuku 4-14-8, Yamazaki Building, room 301, Shinjuku-ku, Tokyo", addrJp:"東京都新宿区北新宿4-14-8 山崎ビル 301号室", nameJp:"山崎ビル 301号室", phone:"+81 3-6705-5554",
-      station:"About 5 min on foot to Shin-Okubo or Takadanobaba.",
+      station:"About 10 min on foot from Higashi-Nakano (JR Chuo-Sobu local and Toei Oedo line) or Okubo (JR Chuo-Sobu local), and 15 min from Shin-Okubo (Yamanote line). 3rd floor, stairs only.",
       inout:"Self check-in 4 PM to midnight with a door code; the host confirmed our 9 to 10:30 PM arrival on Dec 25. Check-out 10 AM.",
       cancel:"Dec 19 for Dec 25, Dec 20 for the rest",
       pros:["Saves about $930 for the group","One shared place to hang out","Kitchen, and 2 bathrooms to wash in"],
@@ -2749,7 +2819,7 @@ const TABS = [
  {id:"frames", label:"Frames", k:"画"},
  {id:"more", label:"More", k:"他", mobile:true, only:"mobile"},
 ];
-const MORE_IDS = ["bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake"];
+const MORE_IDS = ["arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pic = (id, cls="thumb", set="one") => (id && typeof PICS!=="undefined" && PICS[id]) ? `<img class="${cls}" src="img/${id}.webp" alt="" loading="lazy" decoding="async" data-lb="${id}" data-lbset="${set}" role="button" tabindex="0">` : "";
@@ -2932,7 +3002,7 @@ function drawPath(map, key, opts={}){
   const p = PATHS[key]; if(!p) return;
   const coords = p.via.map(pt).filter(Boolean);
   const col = CITYCOL[p.c];
-  const style = p.mode==="shinkansen" ? {weight:5,opacity:.9} : p.mode==="bus" ? {weight:4,opacity:.85,dashArray:"2 8",lineCap:"round"} : {weight:3.5,opacity:.85};
+  const style = p.mode==="shinkansen" ? {weight:5,opacity:.9} : p.mode==="bus" ? {weight:4,opacity:.85,dashArray:"2 8",lineCap:"round"} : p.mode==="walk" ? {weight:3,opacity:.9,dashArray:"1 6",lineCap:"round"} : {weight:3.5,opacity:.85};
   if(p.trip && !opts.solid) style.opacity = .6, style.weight = Math.min(style.weight,3);
   if(p.mode==="shinkansen") L.polyline(coords,{color:"#fff",weight:style.weight+3,opacity:.8}).addTo(map);
   const line = L.polyline(coords,{color:col,...style}).addTo(map);
@@ -3042,7 +3112,7 @@ function viewHome(){
   }
   const upcoming = DEADLINES.filter(d=>Date.parse(dlMoment(d))>=now).sort((a,b)=>(isMine(b)-isMine(a)) || (Date.parse(dlMoment(a))-Date.parse(dlMoment(b)))).slice(0,3);
   const votes = VOTES.map(v=>fold(`<span class="hanko sm" aria-hidden="true">決</span><span style="flex:1">${esc(v.t)}<span class="tiny muted" style="display:block;font-weight:500">Decide by ${esc(v.by)}</span></span>`, `<p class="small" style="margin:0">${esc(v.n)}</p>${v.go?`<div class="daylinks"><a class="btn ghost" href="${v.go}">Go there</a></div>`:""}`, false, "plain")).join("");
-  return hero + homeNowCard() + pushCard() + alarmToday() + pbTodayCard() + updToday() + wishBox("home") + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + bucketHomeCard() + forYou
+  return hero + homeNowCard() + arriveHomeCard() + pushCard() + notifyHint() + extraCard(true) + alarmToday() + pbTodayCard() + updToday() + wishBox("home") + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + bucketHomeCard() + forYou
    + (ti<0 && upcoming.length ? secHead("Next up","次","<a href='#book'>All deadlines</a>") + `<div class="card tight">${upcoming.map(dlFold).join("")}</div>` : "")
    + secHead("Open decisions","決める") + `<div class="card tight">${votes}</div>`
    + `<div style="margin-top:14px">${fold(`${ICON.ppl} Who's in Japan when`, timeline())}</div>`
@@ -3147,7 +3217,7 @@ function viewFlights(){
      const body = `<p class="small muted" style="margin:0 0 6px">${esc(f.note)}</p>
      ${f.out.length?`<h4 class="tiny muted caps">There</h4>${f.out.map(legHtml).join("")}`:""}
      ${f.back.length?`<h4 class="tiny muted caps" style="margin-top:12px">Home</h4>${f.back.map(legHtml).join("")}`:""}
-     ${f.ground.length?`<div class="notes"><h4>Airport and train</h4><ul>${f.ground.map(g=>`<li>${esc(g)}</li>`).join("")}</ul></div>`:""}`;
+     ${f.ground.length?`<div class="notes"><h4>Airport and train</h4><ul>${f.ground.map(g=>`<li>${esc(g)}</li>`).join("")}</ul></div>`:""}${arriveLink(i)}`;
      const sum = `<span class="hanko sm ${mine?'':'ind'}" aria-hidden="true">${mine?"私":"飛"}</span><span style="flex:1">${esc(f.who)}${mine?' <span class="chip c-red">You</span>':""}<span class="tiny muted" style="display:block;font-weight:500">${f.out.length?`Lands ${esc(f.out[f.out.length-1][4])} · ${homeLine(f)}`:"Not booked yet"}</span></span>`;
      return fold(sum, body, mine, "big", `data-ctx="flight|${i}|Flights: ${esc(f.who)}"`);}).join("")
    + `<div style="margin-top:14px">${fold(`${ICON.ppl} Who's in Japan when`, timeline()+`<span data-logspot="4"></span>`)}</div>`;
@@ -4067,7 +4137,7 @@ function viewVote(sub){
     + byDay.map(x=>({...x, items: vfiltOn && me ? x.items.filter(keepV) : x.items})).filter(x=>x.items.length).map(x=>fold(`<span class="hanko sm ind" aria-hidden="true">${esc(x.d.kan)}</span>${dayLabel(x.i)} · ${esc(x.d.short)}`, x.items.map(voteRow).join(""), vfiltOn && !!me, "big")).join("")
     + updDropped();
   return secHead("Vote","投票", vote.all ? `<button class="linkbtn" data-votereload>Refresh</button>` : "")
-    + segs + status + who
+    + segs + status + who + extraCard(false)
     + (seg==="stays" ? rankSection() : plan());
 }
 document.addEventListener("input", e=>{ const r=e.target.closest("[data-vote]"); if(!r) return; const v=+r.value; r.style.setProperty("--vc", vcol(v)); r.parentElement.classList.remove("unset"); const lab=document.querySelector(`[data-vlab="${r.dataset.vote}"]`); if(lab){ lab.textContent = `You: ${VLAB[v]}`; lab.classList.remove("muted"); } });
@@ -4076,7 +4146,7 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 function viewMore(){
-  const items = [["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
+  const items = [["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frame print set","Your frames as 4 x 6 cards to print and carry"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
   return secHead("More","他") + `<div class="morelist">${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>`;
 }
 
@@ -4369,7 +4439,7 @@ function openPicker(){
 let keepScroll = false;
 function render(){
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:viewCal, day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:viewCal, day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   setNav(v); document.body.dataset.view = v;
@@ -6117,7 +6187,7 @@ function viewFrames(sub){
     body = (pairs.length ? `<h3 class="fr-sec">Side by side <span>${pairs.length}</span></h3><div class="fr-grid">${pairs.map(r => frCard(r)).join("")}</div>` : "")
       + (alone.length ? `<h3 class="fr-sec">The frame alone, no matching photo yet <span>${alone.length}</span></h3><div class="fr-grid">${alone.map(r => frCard(r)).join("")}</div>` : "")
       + (rest.length ? `<h3 class="fr-sec">No picture of the frame yet <span>${rest.length}</span></h3><div class="card fr-rows">${rest.map(frRow).join("")}</div>` : ""); }
-  return secHead("Frames", "画", `${FRAMES.length} in the list`) +
+  return secHead("Frames", "画", `${FRAMES.length} in the list · <a href="#prints">My print set</a>`) +
   `<p class="small muted fr-intro">Shots Amine is recreating at the real places, like his <a href="${FR_POST}" target="_blank" rel="noopener">Italy post</a>. Tap a picture to watch fans shoot it.</p>
   ${frFilters()}
   <p class="small muted fr-count" style="margin:6px 2px 10px">${list.length} frame${list.length === 1 ? "" : "s"}${n ? ` · <button class="linkbtn" data-frclear>Clear all</button>` : ""}</p>
@@ -7449,6 +7519,375 @@ document.addEventListener("click", e => {
   if(e.target.closest("[data-rpall]")){ rp.only = null; rpFeed(); return; }
 });
 
+/* ===================================================================
+   v116 (Dec 15): arrival guides (Puran's H-0133), which notifications (Nihon's H-0139),
+   the "One extra" vote (H-0134), the frame print set (H-0136) and a generic deck viewer.
+   =================================================================== */
+
+/* ---- Arrival guides (H-0133). Checked on Google Maps on Dec 14: walking times, the lines, the walk from Higashi-Nakano.
+   Departure times, fares and platforms were not checked against a December timetable, so every card has a Maps button.
+   Never a door code here. ---- */
+const APT_LL = "35.706566,139.692307";
+const APT_JP = "東京都新宿区北新宿4-14-8 山崎ビル 301";
+const gDir = (from, to, mode) => "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(from) + "&destination=" + encodeURIComponent(to) + "&travelmode=" + mode;
+const ARR_WALK = [
+ {t:"At JR Higashi-Nakano, leave by the East Exit (東口). Coming from Shinjuku it's at the back of the train, so ride in the last car. The East Exit is stairs only. With a heavy suitcase, take the lift at the West Exit and walk back east along the tracks, a few minutes more.", jp:"東中野駅 東口", en:"Higashi-Nakano Station, East Exit"},
+ {t:"Outside the East Exit, turn right at the stamp shop はんこ村 (about 45 m). That puts you on Kuken-dori (区検通り). After a few steps turn left and walk about 90 m, then turn right and walk about 110 m. A small Metro Park car park is on your left on this stretch. It ends at a bridge."},
+ {t:"Cross Daito Bridge (大東橋) over the Kanda River. If you've just crossed a small river, you're on the right road."},
+ {t:"Keep straight on Omachi-dori (大町通り) for 250 m, about 3 minutes."},
+ {t:"Turn right (a short 35 m block), then take the first left."},
+ {t:"Walk 110 m. The building is on the right, beside a parking lot: Yamazaki Building (山崎ビル), room 301. It's on the 3rd floor, stairs only.", jp:APT_JP, en:"Kita-Shinjuku 4-14-8, Yamazaki Building, room 301"},
+];
+const ARRIVALS = [
+ {id:"trio", who:["Amine","Eb","Mousa"], flight:0, title:"Haneda to the apartment", when:"Fri Dec 25 · land 6:25 PM · Haneda Terminal 3",
+  sum:"About 1 hr 10 min from the platform, about ¥800 (about $5) each, one change. You reach the apartment about 9 to 10:30 PM.",
+  steps:[
+   {t:"After customs you come out on 2F. The train gates are on the same floor, right by arrivals. Add Suica to your Wallet first if you haven't.", jp:"羽田空港第3ターミナル駅 京急線", en:"Haneda Airport Terminal 3 Station, Keikyu Line"},
+   {t:"Keikyu Line from Haneda Airport Terminal 3. Take a train that runs through to the Toei Asakusa Line: the board says Aoto, Keisei-Takasago, Inzai-Makinohara or Narita Airport. Not one that ends at Shinagawa or goes to Yokohama. Ride to Daimon, about 25 min, no change.", jp:"大門", en:"Daimon"},
+   {t:"At Daimon change to the Toei Oedo Line toward Roppongi, Tochomae and Hikarigaoka. Ride to Higashi-Nakano, about 25 min.", jp:"都営大江戸線 光が丘方面 東中野", en:"Toei Oedo Line toward Hikarigaoka, to Higashi-Nakano"},
+   {t:"At Higashi-Nakano take exit A1, the one signed for JR and the Kanda River. It has a lift. It comes up on the west side of the JR station, so allow about 4 minutes more: walk east past the JR station to its East Exit side, then follow the walk from step 6.", jp:"A1出口 JR線・神田川方面", en:"Exit A1, toward JR and the Kanda River"},
+  ], walkFrom:1,
+  extra:["Backup if the through train is confusing: Keikyu to Shinagawa, the JR Yamanote Line (signs for Shibuya and Shinjuku) to Shinjuku, then the yellow JR Chuo-Sobu local one stop to Okubo, and walk 11 min (Okubo map button below). Two changes, and Shinjuku is a big station with bags.",
+         "Self check-in with the door code Amine has. The host knows we arrive about 9 to 10:30 PM."],
+  maps:[["Haneda to the apartment", gDir("Haneda Airport Terminal 3", APT_LL, "transit")], ["Walk from Higashi-Nakano", gDir("Higashi-Nakano Station", APT_LL, "walking")], ["Walk from Okubo", gDir("Okubo Station Shinjuku", APT_LL, "walking")]]},
+ {id:"hadey", who:["Hadey"], flight:3, title:"Narita to the apartment", when:"Sun Dec 27 · lands 5:55 PM · Narita Terminal 2 (QR 806)",
+  sum:"About 2 hours from the station, about ¥3,250 (about $20). You reach the apartment about 9 to 9:45 PM.",
+  steps:[
+   {t:"Immigration and bags take about an hour, so expect to reach the trains about 7 PM. The station is under the terminal: Narita Airport Terminal 2·3 Station.", jp:"空港第2ビル駅", en:"Narita Airport Terminal 2·3 Station"},
+   {t:"Take the JR Narita Express (N'EX) to Shinjuku, about 1 hr 25 min, about ¥3,250 (about $20). Buy the ticket at the JR counter or a machine; every seat is reserved. Ask for a ticket through to Higashi-Nakano, so it covers the change.", jp:"成田エクスプレス 新宿 → 東中野", en:"Narita Express to Shinjuku, then to Higashi-Nakano"},
+   {t:"At Shinjuku change to the yellow JR Chuo-Sobu Line local toward Nakano and Mitaka (platform 16, check the sign). Ride 2 stops to Higashi-Nakano, in the last car.", jp:"中央・総武線 各駅停車 中野・三鷹方面 東中野", en:"JR Chuo-Sobu local toward Nakano and Mitaka, to Higashi-Nakano"},
+  ], walkFrom:0,
+  extra:["Cheaper and about as fast: the Keisei Skyliner to Nippori (about 40 min, about ¥2,600), then the JR Yamanote Line toward Ikebukuro and Shinjuku to Shin-Okubo (about 20 min), then a 15 min walk. About ¥2,800 (about $18) in all.",
+         "One of the three can meet you at Higashi-Nakano. We'll set the time in the chat.",
+         "Yen: the 7-Eleven ATM in the arrivals hall has an English menu and takes a debit card."],
+  maps:[["Narita T2 to the apartment", gDir("Narita Airport Terminal 2", APT_LL, "transit")], ["Walk from Higashi-Nakano", gDir("Higashi-Nakano Station", APT_LL, "walking")]]},
+ {id:"sam", who:["Sam"], flight:1, title:"Narita to Shibuya, then home with us", when:"Mon Dec 28 · lands 3:15 PM · Narita Terminal 1 (UA 867)",
+  sum:"About 1 hr 20 min on the N'EX, no change. You meet us in Shibuya for Shibuya Sky at 6:20 PM.",
+  warn:["Shibuya Sky is booked for 6:20 to 6:39 PM and late arrivals can be turned away. Have your passport in hand at the entrance (there's no QR code).",
+        "Shibuya Sky doesn't let suitcases in. Yours goes in a locker first (step 4)."],
+  steps:[
+   {t:"Expect to reach the trains about 4:15 to 4:30 PM. The station is under Terminal 1: Narita Airport Station.", jp:"成田空港駅", en:"Narita Airport Station"},
+   {t:"Buy the N'EX round-trip ticket for foreign passports, about ¥5,000 (about $31), good for 14 days. It covers today and your ride back to Narita on Jan 5. Buy it at the JR East Travel Service Center in the terminal, with your passport.", jp:"成田エクスプレス 往復きっぷ（訪日外国人用）", en:"N'EX round-trip ticket for foreign passports"},
+   {t:"Take the JR Narita Express (N'EX) straight to Shibuya, about 1 hr 20 min, no change. An N'EX leaving about 4:45 PM reaches Shibuya just after 6.", jp:"成田エクスプレス 渋谷", en:"Narita Express to Shibuya"},
+   {t:"One of us meets you at JR Shibuya (we'll set the spot before Dec 28). Your suitcase goes in a large coin locker on floor B1 of Shibuya Scramble Square, the same building as Shibuya Sky, about ¥700 (about $4). It fits a suitcase up to about 86 cm tall.", jp:"渋谷スクランブルスクエア B1 コインロッカー", en:"Shibuya Scramble Square, B1, coin lockers"},
+   {t:"If those lockers are full: ecbo cloak at Big Echo Shibuya Center-Gai, across the crossing, about ¥800 (about $5), open 24 hours, and you can book it ahead."},
+   {t:"After Shibuya Sky, get your suitcase and ride back with us: the JR Yamanote Line to Shinjuku, the yellow Chuo-Sobu local 2 stops to Higashi-Nakano, then the walk below, about 10 min."},
+  ], walkFrom:0, walkFold:true,
+  extra:["Yen: the 7-Eleven ATM in the arrivals hall has an English menu and takes a debit card."],
+  maps:[["Narita T1 to Shibuya", gDir("Narita Airport Terminal 1", "Shibuya Scramble Square", "transit")], ["Walk from Higashi-Nakano", gDir("Higashi-Nakano Station", APT_LL, "walking")]]},
+ {id:"fawwaz", who:["Fawwaz"], flight:2, title:"Narita to the apartment, then Asakusa", when:"Tue Dec 29 · lands 3:00 PM · Narita Terminal 1 (UA 7938, flown by ANA)",
+  sum:"Apartment first, about 6:15 PM. Then Asakusa by 7:30 PM for dinner at Panga at 8.",
+  steps:[
+   {t:"Expect to reach the trains about 4:00 to 4:15 PM. The station is under Terminal 1: Narita Airport Station.", jp:"成田空港駅", en:"Narita Airport Station"},
+   {t:"Take the JR Narita Express (N'EX) to Shinjuku, about 1 hr 25 min, about ¥3,250 (about $20). You fly home from Haneda, so a one-way ticket is right. Ask for a ticket through to Higashi-Nakano.", jp:"成田エクスプレス 新宿 → 東中野", en:"Narita Express to Shinjuku, then to Higashi-Nakano"},
+   {t:"At Shinjuku, the yellow JR Chuo-Sobu Line local toward Nakano and Mitaka (platform 16, check the sign), 2 stops to Higashi-Nakano. Ride in the last car.", jp:"中央・総武線 各駅停車 中野・三鷹方面 東中野", en:"JR Chuo-Sobu local toward Nakano and Mitaka, to Higashi-Nakano"},
+  ], walkFrom:0,
+  after:[
+   {t:"Amine sends you the door code on the day. Drop the bags and leave the apartment by 6:40 PM."},
+   {t:"Walk 11 min to Okubo Station. Take the yellow JR Chuo-Sobu local toward Chiba to Asakusabashi (about 22 min), then the Toei Asakusa Line toward Oshiage, 2 stops to Asakusa. About 45 min door to door, about ¥400.", jp:"大久保 → 浅草橋（千葉方面）→ 都営浅草線 浅草", en:"Okubo to Asakusabashi, then the Toei Asakusa Line to Asakusa"},
+   {t:"Panga is at Kaminarimon 2-1-13, 4th floor, about a minute from Asakusa Station Exit 4. We meet about 7:30; dinner is at 8:00 PM.", jp:"台東区雷門2-1-13 4階", en:"Kaminarimon 2-1-13, 4th floor (Panga)"},
+  ],
+  extra:["If your flight is more than about 45 min late, skip the apartment: put your bag in a locker at Asakusa Station and come straight to Panga.",
+         "Yen: the 7-Eleven ATM in the arrivals hall has an English menu and takes a debit card."],
+  maps:[["Narita T1 to the apartment", gDir("Narita Airport Terminal 1", APT_LL, "transit")], ["Walk from Higashi-Nakano", gDir("Higashi-Nakano Station", APT_LL, "walking")], ["Apartment to Panga", gDir(APT_LL, "Halal Wagyu Yakiniku Panga Asakusa", "transit")]]},
+];
+const arrFor = name => ARRIVALS.find(a => a.who.includes(name));
+const arrShow = s => s.jp ? ` <button class="btn ghost sm arr-show" data-show="${esc(s.jp)}" data-title="Please help me get here" data-sub="${esc(s.en || "")}">Show</button>` : "";
+function arrSteps(list, start){ return list.map((s, i) => `<li class="arr-st"><span class="arr-n">${start + i}</span><div><p>${esc(s.t)}${arrShow(s)}</p></div></li>`).join(""); }
+function arrCard(a, open){
+  let n = 1;
+  const head = `<ol class="arr-ol">${arrSteps(a.steps, n)}</ol>`; n += a.steps.length;
+  const walk = ARR_WALK.slice(a.walkFrom);
+  const walkHtml = `<h4 class="arr-h">The last 10 minutes, on foot</h4><ol class="arr-ol">${arrSteps(walk, n)}</ol>`; n += walk.length;
+  const after = a.after ? `<h4 class="arr-h">Then to dinner</h4><ol class="arr-ol">${arrSteps(a.after, n)}</ol>` : "";
+  const warn = a.warn ? `<div class="arr-warn">${a.warn.map(w => `<p>${esc(w)}</p>`).join("")}</div>` : "";
+  const maps = `<div class="arr-maps">${a.maps.map(m => `<a class="btn ghost sm" href="${esc(m[1])}" target="_blank" rel="noopener">${ICON.map}${esc(m[0])}</a>`).join("")}<button class="btn ghost sm" data-show="${esc(APT_JP)}" data-title="Please take us here" data-sub="Kita-Shinjuku 4-14-8, Yamazaki Building, room 301">${ICON.taxi}Taxi card</button></div>`;
+  const body = `<p class="arr-sum">${esc(a.sum)}</p>${warn}${head}${a.walkFold ? fold("The walk home from Higashi-Nakano (with the group)", `<ol class="arr-ol">${arrSteps(walk, n - walk.length)}</ol>`) : walkHtml}${after}`
+    + (a.extra ? `<ul class="arr-x">${a.extra.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "") + maps;
+  const mine = ME && a.who.includes(ME);
+  const sum = `<span class="hanko sm ${mine ? "" : "ind"}" aria-hidden="true">着</span><span style="flex:1">${esc(a.who.join(", "))}: ${esc(a.title)}${mine ? ' <span class="chip c-red">You</span>' : ""}<span class="tiny muted" style="display:block;font-weight:500">${esc(a.when)}</span></span>`;
+  return `<div id="arr-${a.id}">${fold(sum, body, open, "big")}</div>`;
+}
+function viewArrive(sub){
+  const me = ME && arrFor(ME);
+  const order = ARRIVALS.slice().sort((x, y) => (me === y) - (me === x));
+  return secHead("Arrival guides", "着") + `<p class="lead">Airport to the apartment, one step at a time. Tap <b>Show</b> to hold a step up to station staff. The apartment is about 10 minutes on foot from Higashi-Nakano or Okubo station (15 from Shin-Okubo), up 3 floors of stairs.</p>`
+    + order.map(a => arrCard(a, sub ? sub === a.id : a === me)).join("")
+    + `<p class="tiny muted" style="margin-top:12px">Checked on Google Maps on Dec 14: the walking times, the lines, and the walk from Higashi-Nakano. Exact departure times, fares and platforms weren't checked against a December timetable, so on the day the Maps button wins.</p>`;
+}
+function arriveLink(flightIdx){ const a = ARRIVALS.find(x => x.flight === flightIdx); return a ? `<a class="btn ghost sm" style="margin-top:8px" href="#arrive/${a.id}">Step-by-step arrival guide</a>` : ""; }
+function arriveHomeCard(){
+  const p = meP(); if(!p) return ""; const a = arrFor(p.name); if(!a) return "";
+  const today = jstToday(), day = DAYS_ISO[p.from]; if(today > day) return "";
+  const on = today === day;
+  return `<a class="card arr-home${on ? " on" : ""}" href="#arrive/${a.id}"><span class="hanko ${on ? "" : "ind"}" aria-hidden="true">着</span><div><b>${on ? "Today: " : ""}Your arrival guide</b><small>${esc(a.title)}, step by step. Works with no signal.</small></div></a>`;
+}
+
+/* ---- Which notifications (H-0139). Stored on the server (/push/prefs), so every phone and the agents see the same.
+   Two rows are locked on. The prayer row is the same setting as the switch on the Today card. ---- */
+const NP_LOCKED = [["Things only you have to do", "To-do reminders with a deadline (Visit Japan Web, medicine, online check-in, the kart permit) and the alarms for things you're part of."],
+                   ["Travel days and in Japan", "A meeting time or place change, a plan change for today, a missed train or someone lost, and anything sent only to you."]];
+const NP_KINDS = [["notes", "Replies to your notes", "When Puran-sama or Kodu-senpai answers you."],
+                  ["votes", "Votes and group decisions", "A new vote, or one closing soon. If you haven't voted, the 2-hour warning still comes."],
+                  ["money", "Money", "Something new on your tab, pay-back reminders, a payback to confirm."],
+                  ["pray", "Prayer reminders in Japan", "Dhuhr and Asr, 30 minutes before sunset, and Maghrib and Isha at night. Same switch as on the Today card."],
+                  ["fun", "Fun extras", "New food finds, new frames, Seen online posts."]];
+const np = {on: null, for: null, err: false, busy: false};
+async function npLoad(){
+  if(!ME || ME === "guest" || np.busy || (np.on && np.for === ME)) return;
+  np.busy = true; np.err = false;
+  try{ const j = await crewFetch("/push/prefs?person=" + encodeURIComponent(ME)); np.on = j.on; np.for = ME; }catch(_){ np.err = true; }
+  np.busy = false; if((location.hash.split("/")[0] || "") === "#notify"){ keepScroll = true; render(); }
+}
+const lockSvg = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>';
+function viewNotify(){
+  if(!meP()) return secHead("Which notifications", "鈴") + `<div class="card"><b>Pick who you are first.</b> <button class="btn red sm" data-pickme>Who's this?</button></div>`;
+  store.set("j26-npseen", 1);
+  if(!np.on || np.for !== ME) npLoad();
+  const rows = !np.on || np.for !== ME ? (np.err ? `<div class="soft">Couldn't load your choices. <button class="linkbtn" data-npreload>Try again</button></div>` : `<p class="small muted">Loading your choices…</p>`)
+    : NP_KINDS.map(k => `<label class="np-row"><input type="checkbox" data-npk="${k[0]}" ${np.on[k[0]] ? "checked" : ""}><span><b>${esc(k[1])}</b><small>${esc(k[2])}</small></span></label>`).join("");
+  const lock = NP_LOCKED.map(k => `<label class="np-row lock"><input type="checkbox" checked disabled><span><b>${lockSvg} ${esc(k[0])}</b><small>${esc(k[1])}</small></span></label>`).join("");
+  const p = pushPerm(), off = p === "default" || p === "denied" || (p === "granted" && store.get("j26-push", {}).person !== ME);
+  return secHead("Which notifications", "鈴") + `<p class="lead">Untick what you'd rather not get. It's saved for your name, so it holds on every phone.</p>`
+    + (off ? pushCard() : "")
+    + `<div class="card"><h4 class="arr-h" style="margin-top:0">Always on</h4><p class="tiny muted" style="margin:0 0 6px">These stay on: in Japan they're how we reach you.</p>${lock}<h4 class="arr-h">Your choice</h4>${rows}</div>`;
+}
+function notifyHint(){
+  if(!meP() || store.get("j26-npseen", 0) || pushPerm() !== "granted" || store.get("j26-push", {}).person !== ME) return "";
+  return `<a class="card arr-home" href="#notify"><span class="hanko ind" aria-hidden="true">鈴</span><div><b>Choose which notifications you get</b><small>Untick the ones you don't want. The essential ones stay on.</small></div></a>`;
+}
+
+/* ---- "One extra: pick one" (H-0134). Item extra-one in the votes table: 1 sumo, 2 katana, 3 karate, 0 none.
+   Closes Thu Dec 17, 9 PM ET. Puran prices the winner; nothing is booked by the vote. ---- */
+const EXTRA = {item:"extra-one", closes:Date.parse("2026-12-18T02:00:00Z"), closeTxt:"Thu Dec 17, 9 PM ET",
+  intro:"The plan has room for ONE of these without moving anything. Which should Puran chase?",
+  opts:[{s:1, n:"Sumo show, Asakusa Sumo Club", when:"Tue Dec 29, 3:00 PM Tokyo time", cost:"About $100 each", d:"2 hours with ex-wrestlers; 8 guests are drawn to step in the ring.", c:"Fawwaz lands at 3 PM that day and misses it. The hot pot that comes with it is not halal. No real tournament runs while we're there.", link:"https://www.headout.com/ja/sumo-wrestling-tokyo-tickets/sumo-show-with-chanko-nabe-dinner-souvenir-photo-ring-challenge-asakusa-e-37250/"},
+        {s:2, n:"Real sword cutting, Samurai Theater Tokyo", when:"Shinjuku, date to be found", cost:"¥13,000, about $82 each", d:"Cut with a real katana.", c:"Dates over New Year aren't confirmed yet.", link:"https://experiences.travel.rakuten.com/experiences/42052"},
+        {s:3, n:"Private karate lesson", when:"1.5 hours, date to be found", cost:"About $155 each", d:"A private lesson for the group.", c:"The only slots shown are 5:45 PM on Jan 1 to 5, and each clashes with the plan.", link:"https://www.airbnb.com/experiences/5377663"},
+        {s:0, n:"None, save the money", when:"", cost:"$0", d:"", c:""}]};
+const extraOpen = () => Date.now() < EXTRA.closes;
+function extraCard(compact){
+  if(compact && !extraOpen()) return "";
+  const me = meP(), rows = (vote.all || []).filter(v => v.item === EXTRA.item), mine = me ? rows.find(v => v.person === me.name) : null;
+  const who = s => rows.filter(v => v.score === s).map(v => v.person);
+  const notYet = VOTERS.map(p => p.name).filter(n => !rows.some(v => v.person === n));
+  const open = extraOpen();
+  const opt = o => { const w = who(o.s), on = mine && mine.score === o.s;
+    return `<button class="xo-opt${on ? " on" : ""}" ${open ? `data-xo="${o.s}"` : "disabled"} aria-pressed="${!!on}"><span class="xo-top"><b>${esc(o.n)}</b>${w.length ? `<span class="chip c-ind">${w.length}</span>` : ""}</span>`
+      + (o.when || o.cost ? `<small>${esc([o.when, o.cost].filter(Boolean).join(" · "))}</small>` : "")
+      + (o.d ? `<small>${esc(o.d)}</small>` : "") + (o.c ? `<small class="xo-c">Catch: ${esc(o.c)}</small>` : "")
+      + (w.length ? `<span class="xo-who">${w.map(n => face(n, "xs")).join("")}<span class="tiny muted">${w.map(esc).join(", ")}</span></span>` : "") + `</button>`; };
+  const head = `<div class="xo-h"><span class="hanko sm" aria-hidden="true">一</span><b>One extra: pick one</b><span class="tiny muted">${open ? `Closes ${EXTRA.closeTxt}` : "Closed"}</span></div>`;
+  if(compact) return `<a class="card arr-home" href="#vote/plan"><span class="hanko" aria-hidden="true">一</span><div><b>New vote: one extra, pick one</b><small>Sumo, katana, karate or none. ${mine ? "You picked. Tap to change." : "One tap."} Closes ${EXTRA.closeTxt}.</small></div></a>`;
+  return `<div class="card xo" data-ctx="vote|extra-one|One extra: pick one">${head}<p class="small" style="margin:6px 0 10px">${esc(EXTRA.intro)} Nothing gets booked by the vote.</p>`
+    + (me || !open ? "" : `<p class="small"><button class="btn red sm" data-pickme>Pick who you are to vote</button></p>`)
+    + `<div class="xo-grid">${EXTRA.opts.map(opt).join("")}</div>`
+    + (notYet.length && vote.all ? `<p class="tiny muted" style="margin:8px 0 0">Not yet: ${notYet.map(esc).join(", ")}</p>` : "")
+    + (open ? "" : `<p class="tiny muted" style="margin:6px 0 0">Closed ${EXTRA.closeTxt}. Puran prices the winner with an exact slot and brings it to Amine.</p>`) + `</div>`;
+}
+async function extraVote(s){
+  const me = meP(); if(!me){ openPicker(); return; }
+  if(!extraOpen()){ toast("This vote has closed."); return; }
+  vote.all = vote.all || [];
+  const prev = vote.all.find(v => v.item === EXTRA.item && v.person === me.name), old = prev ? prev.score : null;
+  if(prev) prev.score = s; else vote.all.push({item: EXTRA.item, person: me.name, score: s, updated: new Date().toISOString()});
+  keepScroll = true; render();
+  try{ const r = await fetch(VOTE_API, {method:"POST", headers:{"X-Key":VOTE_KEY, "Content-Type":"application/json"}, body:JSON.stringify({item: EXTRA.item, person: me.name, score: s})});
+    if(!r.ok) throw new Error(r.status); toast("Saved: " + EXTRA.opts.find(o => o.s === s).n.split(",")[0]); }
+  catch(_){ if(prev) prev.score = old; else vote.all = vote.all.filter(v => !(v.item === EXTRA.item && v.person === me.name)); keepScroll = true; render(); toast("Couldn't save. Check your connection and try again."); }
+}
+
+/* ---- My print set (H-0136): every frame with a picture, minus the ones you thumbed down, in trip order
+   (by day, then the shortest walk between spots), exported as 4 x 6 inch cards (1800 x 1200 px JPGs). ---- */
+const prn = {busy: false, done: 0, total: 0};
+function prnSet(){
+  const me = meP(); if(!me) return {keep: [], out: []};
+  const mineV = r => ((frv.all && frv.all[r.id]) || {})[me.name] || 0;
+  const pics = FRAMES.filter(frPic), keep = pics.filter(r => mineV(r) >= 0), out = pics.filter(r => mineV(r) < 0);
+  const groups = {}; keep.forEach(r => { const k = frDayOrder(r); (groups[k] = groups[k] || []).push(r); });
+  const d2 = (a, b) => (!a.ll || !b.ll) ? 9 : (a.ll[0] - b.ll[0]) ** 2 + (a.ll[1] - b.ll[1]) ** 2;
+  const ordered = [];
+  Object.keys(groups).map(Number).sort((a, b) => a - b).forEach(k => {
+    const left = groups[k].slice().sort((a, b) => FR_FITS.findIndex(f => f[0] === a.fit) - FR_FITS.findIndex(f => f[0] === b.fit) || (b.ll ? b.ll[1] : 0) - (a.ll ? a.ll[1] : 0));
+    let cur = left.shift(); ordered.push(cur);
+    while(left.length){ left.sort((a, b) => d2(cur, a) - d2(cur, b)); cur = left.shift(); ordered.push(cur); }
+  });
+  return {keep: ordered, out};
+}
+const prnDay = r => { const k = frDayKey(r.days[0] || ""); return /^Any/.test(k) ? "Any Tokyo day" : k; };
+const prnSpot = r => r.loc || r.shot;
+function viewPrints(){
+  const me = meP();
+  if(!me) return secHead("My print set", "刷") + `<div class="card"><b>Pick who you are first.</b> <button class="btn red sm" data-pickme>Who's this?</button></div>`;
+  if(!frv.all && !frv.err) frVLoad();
+  const {keep, out} = prnSet();
+  const row = (r, i, kept) => `<div class="prn-row"><img src="${frSrc(r)}" alt="" loading="lazy" decoding="async"><div class="prn-t"><b>${kept ? `${i + 1}. ` : ""}${esc(r.shot)}</b><small>${esc(prnDay(r))} · ${esc(r.stn || "")}</small></div>`
+    + `<button class="btn ghost sm" data-prnx="${esc(r.id)}">${kept ? "Don't print" : "Put back"}</button></div>`;
+  const can = typeof navigator.canShare === "function";
+  return secHead("My print set", "刷", `<a href="#frames">Frames</a>`)
+    + `<p class="lead">Every frame with a picture, in trip order: by day, then the shortest walk between spots. Tap <b>Don't print</b> to leave one out (it counts as your thumbs down). Each card comes out 4 x 6 inches with the show, the spot, the day and the station on a thin strip.</p>`
+    + (!frv.all ? `<p class="small muted">${frv.err ? "Couldn't load your thumbs. Showing every frame." : "Loading your thumbs…"}</p>` : "")
+    + `<div class="card prn-go"><b>${keep.length} cards to print</b><span class="small muted">Print by Tue Dec 22.</span><div class="prn-btns">`
+    + (can ? `<button class="btn red sm" data-prnsave ${prn.busy ? "disabled" : ""}>${prn.left && prn.left.length ? `Save to Photos (${Math.min(20, prn.left.length)} of ${prn.left.length} left)` : "Save to Photos"}</button>` : "")
+    + `<button class="btn ${can ? "ghost" : "red"} sm" data-prnzip ${prn.busy ? "disabled" : ""}>Download all (zip)</button></div>`
+    + (prn.busy ? `<p class="small muted" style="margin:6px 0 0">Making cards: ${prn.done} of ${prn.total}…</p>` : "")
+    + (can ? `<p class="tiny muted" style="margin:6px 0 0">Save to Photos goes 20 at a time, for a kiosk that prints from your camera roll.</p>` : "") + `</div>`
+    + keep.map((r, i) => row(r, i, true)).join("")
+    + (out.length ? fold(`Left out (${out.length})`, out.map(r => row(r, 0, false)).join("")) : "");
+}
+function prnLoadImg(src){ return new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; }); }
+async function prnCard(r, i){
+  const W = 1800, H = 1200, S = 130, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d"); g.fillStyle = "#111"; g.fillRect(0, 0, W, H - S);
+  const im = await prnLoadImg(frSrc(r)), k = Math.min(W / im.width, (H - S) / im.height), w = im.width * k, h = im.height * k;
+  g.drawImage(im, (W - w) / 2, (H - S - h) / 2, w, h);
+  g.fillStyle = "#fff"; g.fillRect(0, H - S, W, S);
+  g.fillStyle = "#1c1a17"; g.textBaseline = "middle";
+  const fit = (t, size, weight, max) => { let s = size; g.font = `${weight} ${s}px -apple-system, Helvetica, Arial, sans-serif`; while(g.measureText(t).width > max && s > 22){ s -= 2; g.font = `${weight} ${s}px -apple-system, Helvetica, Arial, sans-serif`; } return t; };
+  g.fillText(fit(`${r.work} · ${prnSpot(r)}`, 44, "700", W - 80), 40, H - S + 42);
+  g.fillStyle = "#6b655c"; g.fillText(fit(`${i + 1}. ${prnDay(r)} · ${r.stn || ""}`, 34, "500", W - 80), 40, H - S + 94);
+  return await new Promise(ok => c.toBlob(ok, "image/jpeg", 0.9));
+}
+const prnName = (r, i) => `${String(i + 1).padStart(2, "0")}-${prnDay(r).replace(/[^A-Za-z0-9]+/g, "")}-${(r.work || "frame").replace(/[^A-Za-z0-9]+/g, "").slice(0, 28)}.jpg`;
+async function prnMake(list){
+  prn.busy = true; prn.done = 0; prn.total = list.length; keepScroll = true; render();
+  const files = [];
+  for(let i = 0; i < list.length; i++){
+    try{ const b = await prnCard(list[i], i); files.push({name: prnName(list[i], i), blob: b}); }catch(_){}
+    prn.done = i + 1; const el = document.querySelector(".prn-go .small.muted"); if(el) el.textContent = `Making cards: ${prn.done} of ${prn.total}…`;
+  }
+  prn.busy = false; keepScroll = true; render(); return files;
+}
+/* a plain zip with no compression (JPGs are already compressed) */
+const CRC_T = (() => { const t = new Uint32Array(256); for(let n = 0; n < 256; n++){ let c = n; for(let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for(let i = 0; i < u.length; i++) c = CRC_T[(c ^ u[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+async function makeZip(files){
+  const parts = [], central = [], enc = new TextEncoder(); let off = 0;
+  for(const f of files){
+    const data = new Uint8Array(await f.blob.arrayBuffer()), name = enc.encode(f.name), crc = crc32(data);
+    const lh = new DataView(new ArrayBuffer(30)); lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(8, 0, true);
+    lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, name.length, true);
+    parts.push(new Uint8Array(lh.buffer), name, data);
+    const ch = new DataView(new ArrayBuffer(46)); ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
+    ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, name.length, true); ch.setUint32(42, off, true);
+    central.push(new Uint8Array(ch.buffer), name);
+    off += 30 + name.length + data.length;
+  }
+  const csize = central.reduce((a, b) => a + b.length, 0), end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, csize, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(end.buffer)], {type: "application/zip"});
+}
+async function prnZip(){
+  const files = await prnMake(prnSet().keep); if(!files.length){ toast("Nothing to print."); return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(await makeZip(files)); a.download = "FramePrints4x6.zip"; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); toast(`${files.length} cards in the zip.`);
+}
+/* Sharing needs a fresh tap, so the first tap makes the cards and each later tap shares the next 20. */
+async function prnSave(){
+  const files = (await prnMake(prnSet().keep)).map(f => new File([f.blob], f.name, {type: "image/jpeg"}));
+  if(!files.length){ toast("Nothing to print."); return; }
+  prn.left = files; keepScroll = true; render(); toast("Cards ready. Tap Save to Photos.");
+}
+function prnSaveNext(){
+  const batch = (prn.left || []).slice(0, 20); if(!batch.length) return;
+  navigator.share({files: batch}).then(() => { prn.left = prn.left.slice(batch.length); keepScroll = true; render(); if(prn.left.length) toast(`${prn.left.length} left. Tap Save to Photos again.`); else toast("All saved."); })
+    .catch(e => { if(!(e && e.name === "AbortError")) toast("Your phone wouldn't share these. Try Download all."); });
+}
+
+/* ---- Decks: a generic swipe viewer. Everything it shows comes from the server, and only to a phone linked to one of
+   the deck's people (Money page link). Nothing about any deck is in the site's files. ---- */
+const pdS = {deck: null, data: null, err: "", busy: false, last: [], dev: null};
+async function pdCall(body){
+  const r = await fetch(CREW_API + "/pd", {method:"POST", headers:{"X-Key":VOTE_KEY, "Content-Type":"application/json"}, body:JSON.stringify({token:tabToken(), deck:pdS.deck, ...body})});
+  const j = await r.json().catch(() => ({})); if(!r.ok) throw Object.assign(new Error(j.error || r.status), {code: j.error || r.status}); return j;
+}
+async function pdLoad(){
+  if(pdS.busy) return; pdS.busy = true; pdS.err = "";
+  try{ pdS.data = await pdCall({act:"read"}); }
+  catch(e){ pdS.data = null; pdS.err = e.code === "none" ? "none" : "net";
+    if(pdS.err === "none"){ try{ const r = await fetch(CREW_API + "/tab", {method:"POST", headers:{"X-Key":VOTE_KEY, "Content-Type":"application/json"}, body:JSON.stringify({token:tabToken(), act:"read", person:(meP() || PEOPLE[0]).name})}); pdS.dev = ((await r.json()) || {}).device || null; }catch(_){ pdS.dev = null; } } }
+  pdS.busy = false; if((location.hash.split("/")[0] || "") === "#pd"){ keepScroll = true; render(); }
+}
+function pdTally(card){ const sw = (pdS.data.swipes || []).filter(w => w.card === card); return {yes: sw.filter(w => w.v > 0).map(w => w.person), no: sw.filter(w => w.v < 0).map(w => w.person)}; }
+function viewPd(sub){
+  const deck = /^[a-z0-9-]{2,24}$/.test(sub || "") ? sub : "";
+  if(pdS.deck !== deck){ pdS.deck = deck; pdS.data = null; pdS.err = ""; pdS.last = []; }
+  const nothing = msg => `<div class="card" style="margin-top:20px"><p class="small" style="margin:0">${msg}</p></div>`;
+  if(!deck) return nothing("Nothing here.");
+  if(!pdS.data && !pdS.err && !pdS.busy) pdLoad();
+  if(pdS.err === "net") return nothing(`Couldn't connect. <button class="linkbtn" data-pdre>Try again</button>`);
+  if(pdS.err === "none"){
+    if(!pdS.dev && meP()) return nothing(`This page opens only on a phone linked to your name. <button class="btn red sm" data-pdlink>Link this phone to ${esc(ME)}</button>`);
+    if(!meP()) return nothing(`Pick who you are first. <button class="btn red sm" data-pickme>Who's this?</button>`);
+    if(pdS.dev && pdS.dev.status !== "active") return nothing("This phone is waiting for Kodu's OK. Try again later.");
+    return nothing("Nothing here.");
+  }
+  if(!pdS.data) return nothing("Loading…");
+  const D = pdS.data, d = D.deck || {}, me = D.me, mineOf = id => ((D.swipes || []).find(w => w.card === id && w.person === me) || {}).v || 0;
+  const todo = D.cards.filter(c => !mineOf(c.id)), cur = todo[0];
+  const swipeCard = cur ? `<div class="pd-card" data-pdcard="${cur.id}">${cur.img ? `<img src="${esc(cur.img)}" alt="" referrerpolicy="no-referrer" decoding="async" onerror="this.remove()">` : ""}
+      <div class="pd-meta"><b>${esc(cur.name || "")}</b><small>${esc(cur.line || "")}</small><small>${esc(cur.price || "")}</small>${cur.link ? `<a class="btn ghost sm" href="${esc(cur.link)}" target="_blank" rel="noopener noreferrer">${esc(d.open || "Open")}</a>` : ""}</div></div>
+      <div class="pd-btns"><button class="pd-no" data-pdsw="${cur.id}|-1" aria-label="${esc(d.no || "No")}">✕</button><span class="tiny muted">${todo.length} of ${D.cards.length} left</span><button class="pd-yes" data-pdsw="${cur.id}|1" aria-label="${esc(d.yes || "Yes")}">✓</button></div>`
+    : `<div class="card"><b>You've been through all ${D.cards.length}.</b> Change any answer in the list below.</div>`;
+  const undo = pdS.last.length ? `<p style="text-align:center;margin:6px 0 0"><button class="linkbtn" data-pdundo>Undo</button></p>` : "";
+  const n = D.people.length;
+  const tallied = D.cards.map(c => ({c, t: pdTally(c.id)}));
+  const all = tallied.filter(x => x.t.yes.length === n), two = tallied.filter(x => x.t.yes.length === n - 1 && n > 2);
+  const mrow = x => `<li><b>${esc(x.c.name || "")}</b> <span class="tiny muted">${esc(x.c.line || "")}</span>${x.c.link ? ` <a href="${esc(x.c.link)}" target="_blank" rel="noopener noreferrer">${esc(d.open || "Open")}</a>` : ""}</li>`;
+  const matches = `<div class="card"><h4 class="arr-h" style="margin-top:0">${esc(d.matches || "Matches")}</h4>`
+    + (all.length ? `<p class="small" style="margin:4px 0"><b>${esc(d.all || "All yes")}</b></p><ul class="plainlist">${all.map(mrow).join("")}</ul>` : "")
+    + (two.length ? `<p class="small" style="margin:8px 0 4px"><b>${esc(d.two || "Two yes")}</b></p><ul class="plainlist">${two.map(mrow).join("")}</ul>` : "")
+    + (!all.length && !two.length ? `<p class="small muted" style="margin:0">None yet.</p>` : "") + `</div>`;
+  const everyone = fold(`Everyone's answers`, `<ul class="plainlist pd-all">${tallied.map(x => { const v = mineOf(x.c.id);
+      return `<li><b>${esc(x.c.name || "")}</b> <span class="tiny muted">yes: ${x.t.yes.map(esc).join(", ") || "none"} · no: ${x.t.no.map(esc).join(", ") || "none"}</span> <span class="pd-mini"><button class="${v > 0 ? "on" : ""}" data-pdsw="${x.c.id}|1">✓</button><button class="${v < 0 ? "on" : ""}" data-pdsw="${x.c.id}|-1">✕</button></span></li>`; }).join("")}</ul>`);
+  const qs = (d.questions || []).map(q => { const vs = (D.votes || []).filter(v => v.q === q.q), mine = (vs.find(v => v.person === me) || {}).choice;
+    return `<div class="pd-q"><b class="small">${esc(q.t)}</b><div class="pd-opts">${q.opts.map(o => { const w = vs.filter(v => v.choice === o[0]).map(v => v.person);
+      return `<button class="${mine === o[0] ? "on" : ""}" data-pdq="${esc(q.q)}|${esc(o[0])}">${esc(o[1])}${w.length ? `<small>${w.map(esc).join(", ")}</small>` : ""}</button>`; }).join("")}</div></div>`; }).join("");
+  return secHead(esc(d.title || "Deck"), "札") + (d.intro ? `<p class="lead">${esc(d.intro)}</p>` : "")
+    + swipeCard + undo + matches + (qs ? `<div class="card">${qs}</div>` : "") + everyone
+    + (d.terms ? `<p class="tiny muted" style="margin-top:12px">${esc(d.terms)}</p>` : "");
+}
+async function pdSwipe(card, v, fromStack){
+  if(!pdS.data) return;
+  const me = pdS.data.me, sw = pdS.data.swipes, prev = sw.find(w => w.card === card && w.person === me), old = prev ? prev.v : 0;
+  if(v === 0 || (prev && prev.v === v && !fromStack)){ pdS.data.swipes = sw.filter(w => !(w.card === card && w.person === me)); v = 0; }
+  else if(prev) prev.v = v; else sw.push({card, person: me, v});
+  if(fromStack) pdS.last.push({card, old});
+  keepScroll = true; render();
+  try{ pdS.data = await pdCall({act:"swipe", card, v}); }catch(_){ toast("That didn't save. Check your connection."); pdLoad(); }
+  keepScroll = true; render();
+}
+/* drag a card left or right */
+(() => { let st = null;
+  document.addEventListener("pointerdown", e => { const c = e.target.closest("[data-pdcard]"); if(!c || e.target.closest("a,button")) return; st = {c, x: e.clientX, y: e.clientY, id: +c.dataset.pdcard}; c.setPointerCapture && c.setPointerCapture(e.pointerId); });
+  document.addEventListener("pointermove", e => { if(!st) return; const dx = e.clientX - st.x; st.c.style.transform = `translateX(${dx}px) rotate(${dx / 25}deg)`; st.c.classList.toggle("yes", dx > 60); st.c.classList.toggle("no", dx < -60); });
+  const end = e => { if(!st) return; const dx = e.clientX - st.x, s = st; st = null;
+    if(Math.abs(dx) > 90){ s.c.style.transition = "transform .18s"; s.c.style.transform = `translateX(${dx > 0 ? 600 : -600}px) rotate(${dx > 0 ? 20 : -20}deg)`; setTimeout(() => pdSwipe(s.id, dx > 0 ? 1 : -1, true), 170); }
+    else { s.c.style.transform = ""; s.c.classList.remove("yes", "no"); } };
+  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+})();
+
+/* ---- clicks for everything above ---- */
+document.addEventListener("click", async e => {
+  const t = e.target;
+  const xo = t.closest("[data-xo]"); if(xo){ extraVote(+xo.dataset.xo); return; }
+  const nk = t.closest("[data-npk]"); if(nk){ const k = nk.dataset.npk, on = nk.checked; if(!np.on) return; np.on[k] = on;
+    if(k === "pray" && typeof J !== "undefined" && J.pray) Object.values(J.pray).forEach(p => p.off = !on);
+    try{ await crewFetch("/push/prefs", {person: ME, kind: k, on}); toast(on ? "On." : "Off. You won't get these on your phone."); }
+    catch(_){ np.on[k] = !on; nk.checked = !on; toast("That didn't save. Check your connection."); } return; }
+  if(t.closest("[data-npreload]")){ np.err = false; npLoad(); return; }
+  const px = t.closest("[data-prnx]"); if(px){ prn.left = null; frVote(px.dataset.prnx, -1).then(() => { keepScroll = true; render(); }); setTimeout(() => { keepScroll = true; render(); }, 50); return; }
+  if(t.closest("[data-prnzip]")){ if(!prn.busy) prnZip(); return; }
+  if(t.closest("[data-prnsave]")){ if(prn.busy) return; if(prn.left && prn.left.length){ prnSaveNext(); return; } prnSave(); return; }
+  const ps = t.closest("[data-pdsw]"); if(ps){ const [c, v] = ps.dataset.pdsw.split("|").map(Number); const fromStack = !!ps.closest(".pd-btns"); pdSwipe(c, v, fromStack); return; }
+  if(t.closest("[data-pdundo]")){ const l = pdS.last.pop(); if(l) pdSwipe(l.card, l.old, false); return; }
+  const pq = t.closest("[data-pdq]"); if(pq){ const [q, choice] = pq.dataset.pdq.split("|"); try{ pdS.data = await pdCall({act:"vote", q, choice}); }catch(_){ toast("That didn't save."); } keepScroll = true; render(); return; }
+  if(t.closest("[data-pdre]")){ pdS.err = ""; pdLoad(); return; }
+  if(t.closest("[data-pdlink]")){ const me = meP(); if(!me) return;
+    try{ const r = await fetch(CREW_API + "/tab", {method:"POST", headers:{"X-Key":VOTE_KEY, "Content-Type":"application/json"}, body:JSON.stringify({token:tabToken(), act:"claim", person:me.name, ua:navigator.userAgent})}); pdS.dev = ((await r.json()) || {}).device || null; }catch(_){ toast("Couldn't link. Try again."); }
+    pdS.err = ""; pdS.data = null; pdLoad(); return; }
+});
+
 /* ---- log hunt reward: the sakura garden ---- */
 let skBusy = false;
 function sakuraReward(){
@@ -7770,5 +8209,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v115-->
+<!--j26-end:v116-->
 </html>
