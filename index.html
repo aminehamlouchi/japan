@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=116,done=0;
+(function(){var V=117,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -1879,7 +1879,7 @@ a.card.arr-home.on{border:2px solid var(--red,#c63f28)}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 116;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 117;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 15, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -4146,7 +4146,7 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 function viewMore(){
-  const items = [["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frame print set","Your frames as 4 x 6 cards to print and carry"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
+  const items = [...pdMore(), ["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frame print set","Your frames as 4 x 6 cards to print and carry"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
   return secHead("More","他") + `<div class="morelist">${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>`;
 }
 
@@ -7796,9 +7796,13 @@ function prnSaveNext(){
 
 /* ---- Decks: a generic swipe viewer. Everything it shows comes from the server, and only to a phone linked to one of
    the deck's people (Money page link). Nothing about any deck is in the site's files. ---- */
-const pdS = {deck: null, data: null, err: "", busy: false, last: [], dev: null};
+const pdS = {deck: null, data: null, err: "", busy: false, last: [], dev: null, bad: false};
+/* v117 (Amine, Dec 15): a locked entry in More for three names, opened with a key the server checks */
+const PD_MORE = {names: ["Amine", "Eb", "Mousa"], deck: "b3"};
+const pdMore = () => ME && PD_MORE.names.includes(ME) ? [["pd/" + PD_MORE.deck, "秘", "Locked", "Key needed"]] : [];
+const pdKey = () => store.get("j26-pdk-" + pdS.deck, "");
 async function pdCall(body){
-  const r = await fetch(CREW_API + "/pd", {method:"POST", headers:{"X-Key":VOTE_KEY, "Content-Type":"application/json"}, body:JSON.stringify({token:tabToken(), deck:pdS.deck, ...body})});
+  const r = await fetch(CREW_API + "/pd", {method:"POST", headers:{"X-Key":VOTE_KEY, "Content-Type":"application/json"}, body:JSON.stringify({token:tabToken(), deck:pdS.deck, key:pdKey(), person:ME || "", ...body})});
   const j = await r.json().catch(() => ({})); if(!r.ok) throw Object.assign(new Error(j.error || r.status), {code: j.error || r.status}); return j;
 }
 async function pdLoad(){
@@ -7817,10 +7821,8 @@ function viewPd(sub){
   if(!pdS.data && !pdS.err && !pdS.busy) pdLoad();
   if(pdS.err === "net") return nothing(`Couldn't connect. <button class="linkbtn" data-pdre>Try again</button>`);
   if(pdS.err === "none"){
-    if(!pdS.dev && meP()) return nothing(`This page opens only on a phone linked to your name. <button class="btn red sm" data-pdlink>Link this phone to ${esc(ME)}</button>`);
     if(!meP()) return nothing(`Pick who you are first. <button class="btn red sm" data-pickme>Who's this?</button>`);
-    if(pdS.dev && pdS.dev.status !== "active") return nothing("This phone is waiting for Kodu's OK. Try again later.");
-    return nothing("Nothing here.");
+    return `<div class="card" style="margin-top:20px"><b>${lockSvg} Locked</b><p class="small" style="margin:6px 0 10px">Type the key.</p><form data-pdkey style="display:flex;gap:8px"><input name="k" autocomplete="off" autocapitalize="characters" spellcheck="false" style="flex:1;font:inherit;padding:8px 10px;border:1.5px solid var(--line2);border-radius:10px;background:var(--card);color:var(--ink)" aria-label="Key"><button class="btn red sm">Open</button></form>${pdS.bad ? `<p class="small" style="color:var(--red);margin:8px 0 0">That key didn't open it.</p>` : ""}</div>`;
   }
   if(!pdS.data) return nothing("Loading…");
   const D = pdS.data, d = D.deck || {}, me = D.me, mineOf = id => ((D.swipes || []).find(w => w.card === id && w.person === me) || {}).v || 0;
@@ -7867,6 +7869,13 @@ async function pdSwipe(card, v, fromStack){
   document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
 })();
 
+document.addEventListener("submit", async e => {
+  const f = e.target.closest("[data-pdkey]"); if(!f) return; e.preventDefault();
+  const k = (f.querySelector("input").value || "").trim(); if(!k) return;
+  store.set("j26-pdk-" + pdS.deck, k); pdS.err = ""; pdS.data = null; await pdLoad();
+  if(!pdS.data){ store.set("j26-pdk-" + pdS.deck, ""); pdS.bad = true; } else pdS.bad = false;
+  keepScroll = true; render();
+});
 /* ---- clicks for everything above ---- */
 document.addEventListener("click", async e => {
   const t = e.target;
@@ -8209,5 +8218,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v116-->
+<!--j26-end:v117-->
 </html>
