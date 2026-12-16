@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=119,done=0;
+(function(){var V=120,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -1818,13 +1818,26 @@ a.card.arr-home.on{border:2px solid var(--red,#c63f28)}
 .xo-opt small{font-size:13px;color:var(--muted,#6b655c)}
 .xo-opt .xo-c{color:#8a5a12}
 .xo-who{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:4px}
-.prn-go{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
-.prn-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.prn-row{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.prn-row img{width:84px;height:56px;object-fit:cover;border-radius:6px;flex:0 0 84px;background:#eee}
-.prn-t{flex:1;min-width:0}
-.prn-t b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis}
-.prn-t small{color:var(--muted,#6b655c);font-size:12px}
+.prn-bar{position:sticky;top:58px;z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 -16px 10px;padding:9px 16px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.prn-n{flex:1;font-size:15px}
+.prn-seg{margin:0 0 6px}
+.prn-dayh{display:flex;align-items:baseline;gap:10px;margin:16px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.prn-dayh b{font-family:var(--display);font-size:17px}
+.prn-dayh .prn-dayn{flex:1}
+.prn-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:760px){.prn-grid{grid-template-columns:repeat(4,1fr)}}
+.prn-tile{position:relative;min-width:0;display:flex;flex-direction:column}
+.prn-pic{position:relative;display:block;width:100%;padding:0;border:3px solid transparent;border-radius:12px;background:#111;overflow:hidden;cursor:pointer;aspect-ratio:3/2}
+.prn-pic img{display:block;width:100%;height:100%;object-fit:contain;opacity:.6;filter:grayscale(.35);transition:opacity .12s}
+.prn-ck{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.35);color:transparent;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+.prn-tile.on .prn-pic{border-color:var(--red)}
+.prn-tile.on .prn-pic img{opacity:1;filter:none}
+.prn-tile.on .prn-ck{background:var(--red);color:#fff}
+.prn-cap{padding:5px 2px 0;min-width:0}
+.prn-cap b{display:block;font-size:13px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prn-cap small{display:block;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prn-eye{align-self:flex-start;border:0;background:none;padding:2px 2px 0;font:inherit;font-size:12px;color:var(--indigo);text-decoration:underline;cursor:pointer}
+.prn-prev img{display:block;width:100%;border-radius:8px;border:1px solid var(--line2)}
 .pd-card{position:relative;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.12);touch-action:pan-y;user-select:none;max-width:420px;margin:0 auto}
 .pd-card img{display:block;width:100%;height:min(44vh,360px);object-fit:cover;object-position:center top;pointer-events:none;-webkit-user-drag:none}
 .pd-card.yes{box-shadow:0 0 0 4px #47663f}
@@ -1907,6 +1920,10 @@ body[data-view="pd"] #app{overflow-x:hidden}
 .tl-k.booked{background:var(--red-soft);border-left:4px solid var(--red)}
 .tl-k.set{background:var(--indigo-soft);border-left:4px solid var(--indigo)}
 .tl-k.flex{background:var(--gold-soft);border:1px dashed var(--line2);border-left:4px solid var(--gold)}
+
+/* ---- v120: Kodu's look ---- */
+.agp-Kodu .agp-big img,.agp-Kodu .agp-t img{mix-blend-mode:multiply}
+.inb-face{width:1.5em;height:1.5em;vertical-align:-.4em;margin-right:6px}
 </style>
 </head>
 <body>
@@ -1941,7 +1958,7 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 119;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 120;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 16, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -4774,12 +4791,16 @@ const AGENT_LOOK = {
   Puran: {dir: "puran", cls: "", pose: {sent: "done", loading: "searching", empty: "reading", err: "confused"},
     pics: "pose-wave pose-done pose-cheering pose-thumbsup pose-bow pose-bell pose-coffee pose-laptop pose-reading pose-searching pose-thinking pose-proclaiming pose-laughing pose-confused pose-shocked pose-facepalm pose-moping pose-warning pose-sleeping face-happy face-laughing face-love face-wink face-thumbs-up face-smug face-thinking face-confused face-sleepy face-sad face-angry"},
   Chekku: {dir: "chekku", cls: " ck-pose", pose: {sent: "thumbs-up", loading: "thinking", empty: "sleepy", err: "confused"},
+    pics: "pose-waving pose-thumbs-up pose-cheering pose-wink pose-dancing pose-flexing pose-proclaiming pose-dramatic pose-love pose-smug pose-laughing pose-thinking pose-praying pose-confused pose-shocked pose-facepalm pose-moping pose-angry pose-sleepy face-happy face-laughing face-love face-wink face-thumbs-up face-smug face-thinking face-confused face-shocked face-sleepy face-sad face-angry"},
+  /* v120 (Amine, Dec 16): Kodu has a drawn look. Cut from two sheets with no resizing, so the files are as sharp as the
+     art allows: poses 200 x 267 on white, faces 256 x 256 with the background taken out. */
+  Kodu: {dir: "kodu", cls: "", pose: {sent: "thumbs-up", loading: "thinking", empty: "sleepy", err: "confused"},
     pics: "pose-waving pose-thumbs-up pose-cheering pose-wink pose-dancing pose-flexing pose-proclaiming pose-dramatic pose-love pose-smug pose-laughing pose-thinking pose-praying pose-confused pose-shocked pose-facepalm pose-moping pose-angry pose-sleepy face-happy face-laughing face-love face-wink face-thumbs-up face-smug face-thinking face-confused face-shocked face-sleepy face-sad face-angry"}
 };
 const agentFace = (id, cls = "pu-face") => AGENT_LOOK[id] ? `<img class="${cls}" data-agpic="${id}" draggable="false" src="img/${AGENT_LOOK[id].dir}/face.webp" alt="" width="20" height="20" loading="lazy" decoding="async">` : "";
 const agentPose = (id, moment) => { const L = AGENT_LOOK[id] || AGENT_LOOK.Puran; return `<img class="pu-pose${L.cls}" src="img/${L.dir}/${L.pose[moment]}.webp" alt="" width="180" height="240" loading="lazy" decoding="async">`; };
 /* a byline: the agent's face before the name when the author is Puran or Chekku */
-const puranBy = name => { const n = String(name || ""), id = /^puran/i.test(n) ? "Puran" : /^chekku/i.test(n) ? "Chekku" : null; return id ? `${agentFace(id)}${esc(n)}` : esc(n); };
+const puranBy = name => { const n = String(name || ""), id = /^puran/i.test(n) ? "Puran" : /^chekku/i.test(n) ? "Chekku" : /^kodu/i.test(n) ? "Kodu" : null; return id ? `${agentFace(id)}${esc(n)}` : esc(n); };
 /* ---- v98: the agents' pictures (Amine, Dec 3: "let them have a way to see the agents pics, maybe if they hold down on
    them in the report popup"). Hold any agent's face, anywhere on the site, and a small viewer opens with all of that
    agent's pictures: one bigger picture and a strip to pick from. A plain tap also opens it when the face isn't part of
@@ -4791,7 +4812,7 @@ function agpRender(){
   const ov = document.getElementById("agpOv"); if(!ov || !agp.id) return;
   const a = rpAgent(agp.id), list = agpList(agp.id), cur = list[agp.i] || list[0];
   const others = Object.keys(AGENT_LOOK).filter(k => k !== agp.id);
-  ov.innerHTML = `<div class="agp-card" role="dialog" aria-modal="true" aria-label="Pictures of ${esc(a.name)}">
+  ov.innerHTML = `<div class="agp-card agp-${agp.id}" role="dialog" aria-modal="true" aria-label="Pictures of ${esc(a.name)}">
     <div class="agp-head"><div><b>${esc(a.name)}</b><span class="small muted"> · ${esc(a.does)}</span></div><button class="rp-close" data-agpclose aria-label="Close">×</button></div>
     <div class="agp-big"><img src="${agpSrc(agp.id, cur)}" alt="${esc(a.name)}, ${esc(cur.replace(/^(pose|face)-/, "").replace("-", " "))}" draggable="false"></div>
     <div class="agp-strip" role="group" aria-label="Pick a picture">${list.map((n, i) => `<button class="agp-t" data-agpi="${i}" aria-pressed="${i === agp.i}" aria-label="${esc(n.replace(/^(pose|face)-/, "").replace("-", " "))}"><img src="${agpSrc(agp.id, n)}" alt="" loading="lazy" decoding="async" draggable="false"></button>`).join("")}</div>
@@ -6994,6 +7015,8 @@ function bellPaint(){
 const inbWhen = iso => { const d = new Date(iso), mins = Math.round((Date.now() - d) / 60000);
   if(mins < 1) return "just now"; if(mins < 60) return `${mins} min ago`; if(mins < 24 * 60) return `${Math.round(mins / 60)} h ago`;
   return d.toLocaleString("en-US", {timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit"}); };
+/* v120: a notice from an agent carries that agent's face (Kodu's on "Site update live" and "Kodu-senpai replied") */
+const inbFace = t => { const id = /^(Site update live|Kodu-senpai)/.test(t || "") ? "Kodu" : /^Puran-sama/.test(t || "") ? "Puran" : /^Chekku-chan/.test(t || "") ? "Chekku" : null; return id ? agentFace(id, "pu-face inb-face").replace(` data-agpic="${id}"`, "") : ""; };
 function viewInbox(){
   const me = meP(); inbLoad();
   const head = secHead("Notifications", "知", inb.all ? `<button class="linkbtn" data-inbreload>Refresh</button>` : "");
@@ -7002,7 +7025,7 @@ function viewInbox(){
   const seen = store.get(inbSeenKey(), 0);
   if(inb.all.length && inb.all[0].id > seen){ store.set(inbSeenKey(), inb.all[0].id); setTimeout(bellPaint, 0); }
   const list = inb.all.length ? `<ul class="inb-list">${inb.all.map(x => { const h = (x.url || "").replace(/^\.\//, "") || "#home";
-      return `<li${x.id > seen ? ' class="new"' : ""}><a href="${esc(h.startsWith("#") ? h : "#home")}"><span class="inb-t"><b>${esc(x.title || "Japan")}</b><span class="tiny muted">${esc(inbWhen(x.at))}</span></span><span class="small">${esc(x.body || "")}</span></a></li>`; }).join("")}</ul>`
+      return `<li${x.id > seen ? ' class="new"' : ""}><a href="${esc(h.startsWith("#") ? h : "#home")}"><span class="inb-t"><b>${inbFace(x.title)}${esc(x.title || "Japan")}</b><span class="tiny muted">${esc(inbWhen(x.at))}</span></span><span class="small">${esc(x.body || "")}</span></a></li>`; }).join("")}</ul>`
     : `<p class="small muted" style="margin:0">Nothing yet. Every notification the site sends you shows up here, even if your phone has push turned off.</p>`;
   return head + `<p class="small muted" style="margin:-4px 2px 10px">Everything the site has sent you, newest first. Tap one to open it.</p><div class="card tight">${list}</div>`;
 }
@@ -7789,43 +7812,86 @@ async function extraVote(s){
   catch(_){ if(prev) Object.assign(prev, old); else vote.all = vote.all.filter(v => !(v.item === EXTRA.item && v.person === me.name)); keepScroll = true; render(); toast("Couldn't save. Check your connection and try again."); }
 }
 
-/* ---- My print set (H-0136): every frame with a picture, minus the ones you thumbed down, in trip order
-   (by day, then the shortest walk between spots), exported as 4 x 6 inch cards (1800 x 1200 px JPGs). ---- */
-const prn = {busy: false, done: 0, total: 0};
-function prnSet(){
-  const me = meP(); if(!me) return {keep: [], out: []};
-  const mineV = r => ((frv.all && frv.all[r.id]) || {})[me.name] || 0;
-  const pics = FRAMES.filter(frPic), keep = pics.filter(r => mineV(r) >= 0), out = pics.filter(r => mineV(r) < 0);
-  const groups = {}; keep.forEach(r => { const k = frDayOrder(r); (groups[k] = groups[k] || []).push(r); });
-  const d2 = (a, b) => (!a.ll || !b.ll) ? 9 : (a.ll[0] - b.ll[0]) ** 2 + (a.ll[1] - b.ll[1]) ** 2;
-  const ordered = [];
+/* ---- My print set (H-0136; rebuilt in v120 after Amine: "I did the frame thing but I don't like the UX").
+   A grid of the pictures themselves. Tap a picture to pick it for printing, tap again to take it out. Picks are their own
+   list on the server (/prints), apart from thumbs. Before a first pick, the set starts as every pictured frame you
+   haven't thumbed down, so earlier "Don't print" taps still count. Exported in trip order (by day, then the shortest
+   walk between spots) as 4 x 6 inch cards (1800 x 1200 px JPGs). ---- */
+const prn = {busy: false, done: 0, total: 0, picks: null, for: null, loaded: false, err: false, show: "all", t: 0};
+const prnPics = () => FRAMES.filter(frPic);
+function prnOrder(list){
+  const groups = {}; list.forEach(r => { const k = frDayOrder(r); (groups[k] = groups[k] || []).push(r); });
+  const d2 = (a, b) => (!a.ll || !b.ll) ? 9 : (a.ll[0] - b.ll[0]) ** 2 + (a.ll[1] - b.ll[1]) ** 2, out = [];
   Object.keys(groups).map(Number).sort((a, b) => a - b).forEach(k => {
     const left = groups[k].slice().sort((a, b) => FR_FITS.findIndex(f => f[0] === a.fit) - FR_FITS.findIndex(f => f[0] === b.fit) || (b.ll ? b.ll[1] : 0) - (a.ll ? a.ll[1] : 0));
-    let cur = left.shift(); ordered.push(cur);
-    while(left.length){ left.sort((a, b) => d2(cur, a) - d2(cur, b)); cur = left.shift(); ordered.push(cur); }
+    let cur = left.shift(); out.push(cur);
+    while(left.length){ left.sort((a, b) => d2(cur, a) - d2(cur, b)); cur = left.shift(); out.push(cur); }
   });
-  return {keep: ordered, out};
+  return out;
 }
+function prnSeed(){ const me = meP(), down = r => me && (((frv.all && frv.all[r.id]) || {})[me.name] || 0) < 0; return new Set(prnPics().filter(r => !down(r)).map(r => r.id)); }
+const prnPicked = () => prn.picks || prnSeed();
+function prnSet(){ const pk = prnPicked(); return {keep: prnOrder(prnPics().filter(r => pk.has(r.id)))}; }
+async function prnLoad(){
+  if(!ME || ME === "guest" || prn.loading) return; prn.loading = true; prn.err = false;
+  try{ const j = await crewFetch("/prints?person=" + encodeURIComponent(ME)); prn.picks = Array.isArray(j.ids) ? new Set(j.ids) : null; prn.for = ME; prn.loaded = true; }catch(_){ prn.err = true; }
+  prn.loading = false; if((location.hash.split("/")[0] || "") === "#prints"){ keepScroll = true; render(); }
+}
+function prnSaveSoon(){ clearTimeout(prn.t); prn.t = setTimeout(async () => { try{ await crewFetch("/prints", {person: ME, ids: [...prn.picks]}); }catch(_){ toast("Your picks didn't save. Check your connection; they'll try again on your next tap."); } }, 700); }
 const prnDay = r => { const k = frDayKey(r.days[0] || ""); return /^Any/.test(k) ? "Any Tokyo day" : k; };
 const prnSpot = r => r.loc || r.shot;
+function prnBar(){
+  const n = prnPicked().size, can = typeof navigator.canShare === "function", left = prn.left && prn.left.length;
+  return `<b class="prn-n">${n} picked</b>`
+    + (prn.busy ? `<span class="small muted prn-prog">Making cards: ${prn.done} of ${prn.total}…</span>`
+      : (can ? `<button class="btn red sm" data-prnsave ${n ? "" : "disabled"}>${left ? `Save next ${Math.min(20, prn.left.length)} (${prn.left.length} left)` : "Save to Photos"}</button>` : "")
+        + `<button class="btn ${can ? "ghost" : "red"} sm" data-prnzip ${n ? "" : "disabled"}>Zip</button>`);
+}
 function viewPrints(){
   const me = meP();
   if(!me) return secHead("My print set", "刷") + `<div class="card"><b>Pick who you are first.</b> <button class="btn red sm" data-pickme>Who's this?</button></div>`;
   if(!frv.all && !frv.err) frVLoad();
-  const {keep, out} = prnSet();
-  const row = (r, i, kept) => `<div class="prn-row"><img src="${frSrc(r)}" alt="" loading="lazy" decoding="async"><div class="prn-t"><b>${kept ? `${i + 1}. ` : ""}${esc(r.shot)}</b><small>${esc(prnDay(r))} · ${esc(r.stn || "")}</small></div>`
-    + `<button class="btn ghost sm" data-prnx="${esc(r.id)}">${kept ? "Don't print" : "Put back"}</button></div>`;
-  const can = typeof navigator.canShare === "function";
+  if(prn.for !== ME){ prn.picks = null; prn.loaded = false; prn.left = null; }
+  if(!prn.loaded && !prn.err) prnLoad();
+  const pk = prnPicked(), all = prnOrder(prnPics());
+  const shown = prn.show === "in" ? all.filter(r => pk.has(r.id)) : prn.show === "out" ? all.filter(r => !pk.has(r.id)) : all;
+  const tile = r => { const on = pk.has(r.id);
+    return `<div class="prn-tile${on ? " on" : ""}" data-prnid="${esc(r.id)}"><button class="prn-pic" data-prnt="${esc(r.id)}" aria-pressed="${on}" aria-label="${esc(r.shot)}, ${on ? "picked" : "not picked"}"><img src="${frSrc(r)}" alt="" loading="lazy" decoding="async"><span class="prn-ck" aria-hidden="true">✓</span></button>`
+      + `<div class="prn-cap"><b>${esc(r.shot)}</b><small>${esc(r.stn || prnSpot(r))}</small></div><button class="prn-eye" data-prnprev="${esc(r.id)}" aria-label="Preview the printed card">Preview</button></div>`; };
+  let html = "", lastDay = null;
+  shown.forEach(r => { const d = prnDay(r);
+    if(d !== lastDay){ if(lastDay !== null) html += `</div>`; const inDay = all.filter(x => prnDay(x) === d), nIn = inDay.filter(x => pk.has(x.id)).length;
+      html += `<div class="prn-dayh" data-prnday="${esc(d)}"><b>${esc(d)}</b><span class="tiny muted prn-dayn">${nIn} of ${inDay.length}</span><button class="linkbtn tiny" data-prnall="${esc(d)}|1">All</button><button class="linkbtn tiny" data-prnall="${esc(d)}|0">None</button></div><div class="prn-grid">`; lastDay = d; }
+    html += tile(r); });
+  if(lastDay !== null) html += `</div>`;
+  const seg = [["all", `All ${all.length}`], ["in", `Picked ${pk.size}`], ["out", `Not picked ${all.length - pk.size}`]].map(x => `<button data-prnshow="${x[0]}" aria-pressed="${prn.show === x[0]}">${x[1]}</button>`).join("");
   return secHead("My print set", "刷", `<a href="#frames">Frames</a>`)
-    + `<p class="lead">Every frame with a picture, in trip order: by day, then the shortest walk between spots. Tap <b>Don't print</b> to leave one out (it counts as your thumbs down). Each card comes out 4 x 6 inches with the show, the spot, the day and the station on a thin strip.</p>`
-    + (!frv.all ? `<p class="small muted">${frv.err ? "Couldn't load your thumbs. Showing every frame." : "Loading your thumbs…"}</p>` : "")
-    + `<div class="card prn-go"><b>${keep.length} cards to print</b><span class="small muted">Print by Tue Dec 22.</span><div class="prn-btns">`
-    + (can ? `<button class="btn red sm" data-prnsave ${prn.busy ? "disabled" : ""}>${prn.left && prn.left.length ? `Save to Photos (${Math.min(20, prn.left.length)} of ${prn.left.length} left)` : "Save to Photos"}</button>` : "")
-    + `<button class="btn ${can ? "ghost" : "red"} sm" data-prnzip ${prn.busy ? "disabled" : ""}>Download all (zip)</button></div>`
-    + (prn.busy ? `<p class="small muted" style="margin:6px 0 0">Making cards: ${prn.done} of ${prn.total}…</p>` : "")
-    + (can ? `<p class="tiny muted" style="margin:6px 0 0">Save to Photos goes 20 at a time, for a kiosk that prints from your camera roll.</p>` : "") + `</div>`
-    + keep.map((r, i) => row(r, i, true)).join("")
-    + (out.length ? fold(`Left out (${out.length})`, out.map(r => row(r, 0, false)).join("")) : "");
+    + `<p class="lead">Tap a picture to pick it for printing. Tap it again to take it out. <b>Preview</b> shows the 4 x 6 card exactly as it prints. Print by Tue Dec 22.</p>`
+    + (prn.err ? `<div class="soft small">Couldn't load your picks. <button class="linkbtn" data-prnreload>Try again</button></div>` : !prn.loaded ? `<p class="small muted">Loading your picks…</p>` : "")
+    + `<div class="prn-bar" id="prnBar">${prnBar()}</div>`
+    + `<div class="seg prn-seg" role="group" aria-label="Show">${seg}</div>`
+    + (shown.length ? html : `<p class="small muted">Nothing here.</p>`)
+    + `<p class="tiny muted" style="margin-top:14px">Cards come out in trip order: by day, then the shortest walk between spots. On an iPhone, Save to Photos goes 20 at a time, for a kiosk that prints from your camera roll. Zip is for a computer. A frame is missing? New frames are Puran's: send the scene to Puran-sama.</p>`;
+}
+function prnPaint(){   // after a tap: update what changed without redrawing the page
+  const pk = prnPicked(), bar = document.getElementById("prnBar"); if(bar) bar.innerHTML = prnBar();
+  document.querySelectorAll(".prn-tile").forEach(t => { const on = pk.has(t.dataset.prnid); t.classList.toggle("on", on); const b = t.querySelector(".prn-pic"); if(b) b.setAttribute("aria-pressed", on); });
+  const all = prnPics();
+  document.querySelectorAll(".prn-dayh").forEach(h => { const inDay = all.filter(x => prnDay(x) === h.dataset.prnday); h.querySelector(".prn-dayn").textContent = `${inDay.filter(x => pk.has(x.id)).length} of ${inDay.length}`; });
+  const seg = document.querySelectorAll(".prn-seg button"); if(seg.length === 3){ seg[1].textContent = `Picked ${pk.size}`; seg[2].textContent = `Not picked ${all.length - pk.size}`; }
+}
+function prnToggle(ids, on){
+  if(!prn.loaded || (!prn.picks && !frv.all && !frv.err)){ toast("One second, your picks are still loading."); return; }
+  if(!prn.picks) prn.picks = prnSeed();
+  ids.forEach(id => { const want = on == null ? !prn.picks.has(id) : on; if(want) prn.picks.add(id); else prn.picks.delete(id); });
+  prn.left = null; prnPaint(); prnSaveSoon();
+}
+async function prnPreview(id){
+  const r = FRAMES.find(x => x.id === id); if(!r) return;
+  const order = prnSet().keep, i = Math.max(0, order.findIndex(x => x.id === id));
+  openSheet("tlOv", `<div class="bd-card" role="dialog" aria-modal="true" aria-labelledby="prvT"><div class="bd-top"><h2 id="prvT">The printed card</h2><button class="theme-btn" data-shclose aria-label="Close">✕</button></div><div id="prvBox" class="prn-prev"><p class="small muted">Making the card…</p></div><p class="tiny muted" style="margin:8px 0 0">4 x 6 inches. The whole picture, as large as it fits, with the show, the spot, the day and the station on the strip.</p></div>`);
+  try{ const b = await prnCard(r, i), u = URL.createObjectURL(b), box = document.getElementById("prvBox"); if(box) box.innerHTML = `<img src="${u}" alt="Preview of the printed card for ${esc(r.shot)}">`; }
+  catch(_){ const box = document.getElementById("prvBox"); if(box) box.innerHTML = `<p class="small">Couldn't make this card. The picture didn't load.</p>`; }
 }
 function prnLoadImg(src){ return new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; }); }
 async function prnCard(r, i){
@@ -7842,13 +7908,13 @@ async function prnCard(r, i){
 }
 const prnName = (r, i) => `${String(i + 1).padStart(2, "0")}-${prnDay(r).replace(/[^A-Za-z0-9]+/g, "")}-${(r.work || "frame").replace(/[^A-Za-z0-9]+/g, "").slice(0, 28)}.jpg`;
 async function prnMake(list){
-  prn.busy = true; prn.done = 0; prn.total = list.length; keepScroll = true; render();
+  prn.busy = true; prn.done = 0; prn.total = list.length; prnPaint();
   const files = [];
   for(let i = 0; i < list.length; i++){
     try{ const b = await prnCard(list[i], i); files.push({name: prnName(list[i], i), blob: b}); }catch(_){}
-    prn.done = i + 1; const el = document.querySelector(".prn-go .small.muted"); if(el) el.textContent = `Making cards: ${prn.done} of ${prn.total}…`;
+    prn.done = i + 1; const el = document.querySelector(".prn-prog"); if(el) el.textContent = `Making cards: ${prn.done} of ${prn.total}…`;
   }
-  prn.busy = false; keepScroll = true; render(); return files;
+  prn.busy = false; prnPaint(); return files;
 }
 /* a plain zip with no compression (JPGs are already compressed) */
 const CRC_T = (() => { const t = new Uint32Array(256); for(let n = 0; n < 256; n++){ let c = n; for(let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -7878,11 +7944,11 @@ async function prnZip(){
 async function prnSave(){
   const files = (await prnMake(prnSet().keep)).map(f => new File([f.blob], f.name, {type: "image/jpeg"}));
   if(!files.length){ toast("Nothing to print."); return; }
-  prn.left = files; keepScroll = true; render(); toast("Cards ready. Tap Save to Photos.");
+  prn.left = files; prnPaint(); toast("Cards ready. Tap Save again to put them in Photos.");
 }
 function prnSaveNext(){
   const batch = (prn.left || []).slice(0, 20); if(!batch.length) return;
-  navigator.share({files: batch}).then(() => { prn.left = prn.left.slice(batch.length); keepScroll = true; render(); if(prn.left.length) toast(`${prn.left.length} left. Tap Save to Photos again.`); else toast("All saved."); })
+  navigator.share({files: batch}).then(() => { prn.left = prn.left.slice(batch.length); prnPaint(); if(prn.left.length) toast(`${prn.left.length} left. Tap Save again.`); else toast("All saved."); })
     .catch(e => { if(!(e && e.name === "AbortError")) toast("Your phone wouldn't share these. Try Download all."); });
 }
 
@@ -7975,7 +8041,11 @@ document.addEventListener("click", async e => {
     try{ await crewFetch("/push/prefs", {person: ME, kind: k, on}); toast(on ? "On." : "Off. You won't get these on your phone."); }
     catch(_){ np.on[k] = !on; nk.checked = !on; toast("That didn't save. Check your connection."); } return; }
   if(t.closest("[data-npreload]")){ np.err = false; npLoad(); return; }
-  const px = t.closest("[data-prnx]"); if(px){ prn.left = null; frVote(px.dataset.prnx, -1).then(() => { keepScroll = true; render(); }); setTimeout(() => { keepScroll = true; render(); }, 50); return; }
+  const pt = t.closest("[data-prnt]"); if(pt){ prnToggle([pt.dataset.prnt]); return; }
+  const pa = t.closest("[data-prnall]"); if(pa){ const [d, on] = pa.dataset.prnall.split("|"); prnToggle(prnPics().filter(r => prnDay(r) === d).map(r => r.id), on === "1"); return; }
+  const pv = t.closest("[data-prnprev]"); if(pv){ prnPreview(pv.dataset.prnprev); return; }
+  const psh = t.closest("[data-prnshow]"); if(psh){ prn.show = psh.dataset.prnshow; keepScroll = true; render(); return; }
+  if(t.closest("[data-prnreload]")){ prn.err = false; prnLoad(); return; }
   if(t.closest("[data-prnzip]")){ if(!prn.busy) prnZip(); return; }
   if(t.closest("[data-prnsave]")){ if(prn.busy) return; if(prn.left && prn.left.length){ prnSaveNext(); return; } prnSave(); return; }
   const ps = t.closest("[data-pdsw]"); if(ps){ const [c, v] = ps.dataset.pdsw.split("|").map(Number); const fromStack = !!ps.closest(".pd-btns"); pdSwipe(c, v, fromStack); return; }
@@ -8419,5 +8489,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v119-->
+<!--j26-end:v120-->
 </html>

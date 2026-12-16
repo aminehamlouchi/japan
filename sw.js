@@ -1,7 +1,7 @@
 // Keeps a copy of the trip page on the phone so it opens without signal.
 // C holds the page and changes with every deploy. S holds photos, icons, fonts, the map library and
 // map tiles, and is kept across deploys so nothing has to be downloaded again.
-const C = "j26-v119";
+const C = "j26-v120";
 const S = "j26-static";
 const SHELL = ["./icon.png", "./icon-192.png", "./icon-512.png", "./manifest.webmanifest"];
 const WAIT = 4000; // on weak signal, show the saved copy after this long and update it in the background
@@ -124,7 +124,8 @@ self.addEventListener("push", e => {
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = {body: e.data ? e.data.text() : ""}; }
   const n = (d && d.notification) || e.notification || {};
   const title = d.title || n.title || "Japan", tag = d.tag || n.tag || "";
-  const opt = {body: d.body || n.body || "", icon: "./icon-192.png", badge: "./icon-192.png", data: {url: d.url || n.navigate || "./"}};
+  const kodu = /^(Site update live|Kodu-senpai)/.test(title);   // v120: Kodu's notices carry Kodu's face where the phone shows a picture
+  const opt = {body: d.body || n.body || "", icon: kodu ? "./img/kodu/face-192.png" : "./icon-192.png", badge: "./icon-192.png", data: {url: d.url || n.navigate || "./"}};
   if (tag) { opt.tag = tag; opt.renotify = true; }   // a newer notification with the same tag alerts again
   e.waitUntil(self.registration.showNotification(title, opt).catch(() => self.registration.showNotification(title, {body: opt.body, data: opt.data})));
 });
