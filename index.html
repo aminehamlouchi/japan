@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=129,done=0;
+(function(){var V=130,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -1811,12 +1811,21 @@ a.card.arr-home.on{border:2px solid var(--red,#c63f28)}
 .xo-h b{flex:1}
 .xo-grid{display:grid;grid-template-columns:1fr;gap:8px}
 @media (min-width:640px){.xo-grid{grid-template-columns:1fr 1fr}}
-.xo-opt{text-align:left;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);padding:10px 12px;font:inherit;color:inherit;display:flex;flex-direction:column;gap:3px;cursor:pointer}
+.xo-opt{text-align:left;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.xo-tap{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;display:flex;flex-direction:column;gap:3px;cursor:pointer;width:100%}
+.xo-tap[disabled]{cursor:default}
+.xo-opt .ip-strip{margin:2px 0 0}
+.xo-more{margin:0}
+.xo-dl{margin:0}
+.xo-dl dt{font-weight:650;font-size:13px;margin-top:8px}
+.xo-dl dt:first-child{margin-top:0}
+.xo-dl dd{margin:2px 0 0;font-size:14px;line-height:1.45}
 .xo-opt.on{border-color:var(--red,#c63f28);background:var(--red-soft)}
 .xo-opt[disabled]{cursor:default}
 .xo-top{display:flex;gap:8px;align-items:center;justify-content:space-between}
 .xo-opt small{font-size:13px;color:var(--muted,#6b655c)}
 .xo-opt .xo-c{color:#8a5a12}
+:root[data-theme="dark"] .xo-opt .xo-c{color:#e0b469}
 .xo-who{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:4px}
 .prn-bar{position:sticky;top:58px;z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 -16px 10px;padding:9px 16px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .prn-n{flex:1;font-size:15px}
@@ -2065,7 +2074,7 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 129;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 130;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 16, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -7976,15 +7985,42 @@ function notifyHint(){
 }
 
 /* ---- "One extra" (H-0134), ranked since v118 (Amine, Dec 15: "make the one extra vote ranked choice").
-   Item extra-one in the votes table: score is the first choice (1 sumo, 2 katana, 3 karate, 0 none) and note holds the
+   Item extra-one in the votes table: score is the first choice (1 sumo, 2 samurai experience, which was katana cutting until Dec 16, 3 karate, 0 none) and note holds the
    whole ranking, best first ("2,1,0"). A vote with no note is a ranking of one. Counted by instant runoff.
    Closes Fri Dec 18, 9 PM ET (moved from Dec 17 by Amine, H-0148). Puran prices the winner; nothing is booked by the vote. ---- */
 const EXTRA = {item:"extra-one", closes:Date.parse("2026-12-19T02:00:00Z"), closeTxt:"Fri Dec 18, 9 PM ET",
   intro:"The plan has room for ONE of these without moving anything. Tap them in order, best first, and leave out any you'd never do.",
-  opts:[{s:1, k:"Sumo", n:"Sumo show, Asakusa Sumo Club", when:"Tue Dec 29, 3:00 PM Tokyo time", cost:"About $100 each", d:"2 hours with ex-wrestlers; 8 guests are drawn to step in the ring.", c:"Fawwaz lands at 3 PM that day and misses it. The hot pot that comes with it is not halal. No real tournament runs while we're there."},
-        {s:2, k:"Katana", n:"Real sword cutting, Samurai Theater Tokyo", when:"Shinjuku, date to be found", cost:"¥13,000, about $82 each", d:"Cut with a real katana.", c:"Dates over New Year aren't confirmed yet."},
-        {s:3, k:"Karate", n:"Private karate lesson", when:"1.5 hours, date to be found", cost:"About $155 each", d:"A private lesson for the group.", c:"The only slots shown are 5:45 PM on Jan 1 to 5, and each clashes with the plan."},
-        {s:0, k:"None", n:"None, save the money", when:"", cost:"$0", d:"", c:""}]};
+  /* H-0150 (Dec 16): details and pictures per option; option 2 became the Samurai Experience. Pictures live in item_pics
+     under extra-one-1, -2 and -3. The option numbers never change, so nobody's ranking moves. */
+  opts:[{s:1, k:"Sumo", n:"Sumo show, Asakusa Sumo Club", when:"Asakusa · 2 hours", cost:"About $99 each",
+          d:"Retired wrestlers show their practice and their moves, then fight a best-of-three match.",
+          c:"The chicken hot pot that comes with it is not halal.",
+          more:[["What it is", "A 2-hour show by retired sumo wrestlers. A geisha dance opens it, then the wrestlers show morning practice and their winning moves and fight a best-of-three match. Eight guests per show are drawn by lottery to step into the ring, so a turn is not guaranteed."],
+                ["Included", "All-you-can-eat chicken hot pot with a Japanese set meal and one drink, a gift bag, a printed photo with a wrestler and a framed group photo."],
+                ["Food", "The chicken hot pot is not halal. A vegetarian meal can be requested at least 2 days ahead, or guests may bring their own food."],
+                ["Cost", "About $99 each. Free to cancel up to 24 hours before."],
+                ["When", "Shows run every day at 12:00, 3:00, 6:00 and 8:30 PM. With all six of us, the slots that fit are Sun Jan 3 at 8:30 PM (after the karts) or Mon Jan 4 at 12:00 (in place of Tokyo Dome City, with wanko soba right after at 3). New Year dates are not confirmed yet."],
+                ["Where", "Asakusa."]],
+          src:[["headout.com", "https://www.headout.com/ja/sumo-wrestling-tokyo-tickets/sumo-show-with-chanko-nabe-dinner-souvenir-photo-ring-challenge-asakusa-e-37250/"]]},
+        {s:2, k:"Samurai", n:"Samurai Experience, Samurai Theater Tokyo", when:"Kagurazaka · 60 minutes", cost:"¥9,800, about $62 each",
+          d:"Dress in kimono and hakama, learn the sword, then fight a samurai in a staged sword fight.",
+          chg:"Changed Dec 16: the shop stopped real-sword cutting because Japan tightened the rules, and the other Tokyo places we checked only use replica swords.",
+          more:[["What it is", "At Samurai Theater Tokyo you change into a kimono and hakama, learn how to hold and swing a sword, watch a cutting demonstration, then fight a samurai dressed as a villain in a staged sword fight. Filming with our own phones is allowed."],
+                ["Cost", "¥9,800 each, about $62. Cancelling inside a week costs 30%, the day before 50%, the day itself 100%."],
+                ["Size and length", "60 minutes, 1 to 10 people, so all six fit."],
+                ["When", "Weekdays at 10:30 AM, 1:00, 2:30 and 4:00 PM; weekends at 10:30 AM, 12:30, 2:30 and 4:30 PM. Best fit with all six: Mon Jan 4 at 10:30 AM or 1:00 PM, two subway stops from Tokyo Dome City and done before wanko soba at 3. New Year dates are not confirmed yet."],
+                ["Where", "40 Yokoteramachi, Shinjuku-ku (Kagurazaka), in the basement of a temple, 3 minutes from Ushigome-Kagurazaka Station on the Oedo Line."]],
+          src:[["samurai-theater.com", "https://www.samurai-theater.com/en/experience/"], ["why the cutting stopped", "https://www.samurai-theater.com/en/trial_cutting/"]]},
+        {s:3, k:"Karate", n:"Karate lesson, Tokyo Private Karate Experience", when:"Sumida, near Asakusa · 1.5 hours", cost:"$155 each",
+          d:"Basics, no-contact sparring and pad work with Ryo, a karate instructor and champion. Beginners are fine.",
+          c:"The only times on sale are 5:45 to 7:15 PM on Jan 1 to 5, and each clashes with the plan. It only happens if the teacher opens a daytime slot.",
+          more:[["What it is", "\"Tokyo Private Karate Experience\" with Ryo, a karate instructor and champion. Bows and breathing, warm-up, the basics (punches, kicks, blocks, stances), no-contact sparring and pad work. Beginners are fine, it is taught in English, and equipment is lent."],
+                ["Cost", "$155 each. Free to cancel up to 1 day before."],
+                ["Length", "About 1.5 hours."],
+                ["Where", "A studio called BIG SHIP in Sumida City, near Asakusa."],
+                ["The catch", "The only times on sale are 5:45 to 7:15 PM on Jan 1 to 5, with nothing in December. On our Tokyo days that clashes with the karts (Jan 3, check-in 5:30 PM, paid) and the capybara cafe (Jan 4 at 5 PM, no refunds), and on Jan 5 people are leaving for the airport. So it only happens if the teacher opens a daytime private slot, and Puran is asking him. Two other karate lessons were checked: one in Sangenjaya has nothing on Jan 4, and one near Nakano-sakaue shows no dates."]],
+          src:[["airbnb.com", "https://www.airbnb.com/experiences/5377663"]]},
+        {s:0, k:"None", n:"None, save the money", when:"", cost:"$0", d:"Tokyo Dome City stays as the Jan 4 morning.", c:""}]};
 const extraOpen = () => Date.now() < EXTRA.closes;
 const ORD = ["1st", "2nd", "3rd", "4th"];
 const xoName = s => (EXTRA.opts.find(o => o.s === s) || {}).k || "?";
@@ -8009,12 +8045,15 @@ function extraCard(compact){
   if(compact && !extraOpen()) return "";
   const me = meP(), rows = (vote.all || []).filter(v => v.item === EXTRA.item), myRow = me ? rows.find(v => v.person === me.name) : null, mine = myRow ? xoRank(myRow) : [];
   const open = extraOpen();
-  if(compact) return `<a class="card arr-home" href="#vote/plan"><span class="hanko" aria-hidden="true">一</span><div><b>Vote: one extra, rank them</b><small>Sumo, katana, karate or none. ${mine.length ? "You've ranked. Tap to change." : "Tap them in order."} Closes ${EXTRA.closeTxt}.</small></div></a>`;
+  if(compact) return `<a class="card arr-home" href="#vote/plan"><span class="hanko" aria-hidden="true">一</span><div><b>Vote: one extra, rank them</b><small>Sumo, samurai, karate or none. ${mine.length ? "You've ranked. Tap to change." : "Tap them in order."} Closes ${EXTRA.closeTxt}.</small></div></a>`;
   const opt = o => { const r = mine.indexOf(o.s), who = rows.map(v => ({p: v.person, i: xoRank(v).indexOf(o.s)})).filter(x => x.i >= 0).sort((a, b) => a.i - b.i);
-    return `<button class="xo-opt${r >= 0 ? " on" : ""}" ${open ? `data-xo="${o.s}"` : "disabled"} aria-pressed="${r >= 0}"><span class="xo-top"><b>${esc(o.n)}</b>${r >= 0 ? `<span class="chip c-red">Your ${ORD[r]}</span>` : ""}</span>`
+    const more = o.more ? fold("Details", `<dl class="xo-dl">${o.more.map(([h, t]) => `<dt>${esc(h)}</dt><dd>${esc(t)}</dd>`).join("")}</dl>`
+        + `<p class="tiny muted" style="margin:8px 0 0">Source: ${o.src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</p>`, !!foldOpen["xo" + o.s], "xo-more", `data-keep="xo${o.s}"`) : "";
+    return `<div class="xo-opt${r >= 0 ? " on" : ""}"><button class="xo-tap" ${open ? `data-xo="${o.s}"` : "disabled"} aria-pressed="${r >= 0}"><span class="xo-top"><b>${esc(o.n)}</b>${r >= 0 ? `<span class="chip c-red">Your ${ORD[r]}</span>` : open ? `<span class="chip">Tap to rank</span>` : ""}</span>`
       + (o.when || o.cost ? `<small>${esc([o.when, o.cost].filter(Boolean).join(" · "))}</small>` : "")
-      + (o.d ? `<small>${esc(o.d)}</small>` : "") + (o.c ? `<small class="xo-c">Catch: ${esc(o.c)}</small>` : "")
-      + (who.length ? `<span class="xo-who"><span class="tiny muted">${who.map(x => `${esc(x.p)} ${ORD[x.i]}`).join(" · ")}</span></span>` : "") + `</button>`; };
+      + (o.d ? `<small>${esc(o.d)}</small>` : "") + (o.c ? `<small class="xo-c">Catch: ${esc(o.c)}</small>` : "") + (o.chg ? `<small class="xo-c">${esc(o.chg)}</small>` : "") + `</button>`
+      + (o.s && typeof itemPics === "function" ? itemPics("extra-one-" + o.s) : "") + more
+      + (who.length ? `<span class="xo-who"><span class="tiny muted">${who.map(x => `${esc(x.p)} ${ORD[x.i]}`).join(" · ")}</span></span>` : "") + `</div>`; };
   const c = rows.length ? xoCount(rows) : null;
   const tally = t => Object.keys(t).map(Number).sort((a, b) => t[b] - t[a]).map(s => `${xoName(s)} ${t[s]}`).join(", ");
   const standing = c && c.winner != null ? `<div class="xo-res"><b>${open ? "Winning so far" : "Winner"}: ${esc(xoName(c.winner))}</b>`
@@ -8961,5 +9000,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v129-->
+<!--j26-end:v130-->
 </html>
