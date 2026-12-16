@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=120,done=0;
+(function(){var V=121,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -1820,23 +1820,50 @@ a.card.arr-home.on{border:2px solid var(--red,#c63f28)}
 .xo-who{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:4px}
 .prn-bar{position:sticky;top:58px;z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 -16px 10px;padding:9px 16px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .prn-n{flex:1;font-size:15px}
-.prn-seg{margin:0 0 6px}
+.prn-n .tiny{font-weight:500}
 .prn-dayh{display:flex;align-items:baseline;gap:10px;margin:16px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
 .prn-dayh b{font-family:var(--display);font-size:17px}
-.prn-dayh .prn-dayn{flex:1}
-.prn-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media (min-width:760px){.prn-grid{grid-template-columns:repeat(4,1fr)}}
-.prn-tile{position:relative;min-width:0;display:flex;flex-direction:column}
-.prn-pic{position:relative;display:block;width:100%;padding:0;border:3px solid transparent;border-radius:12px;background:#111;overflow:hidden;cursor:pointer;aspect-ratio:3/2}
-.prn-pic img{display:block;width:100%;height:100%;object-fit:contain;opacity:.6;filter:grayscale(.35);transition:opacity .12s}
-.prn-ck{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.35);color:transparent;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
-.prn-tile.on .prn-pic{border-color:var(--red)}
-.prn-tile.on .prn-pic img{opacity:1;filter:none}
-.prn-tile.on .prn-ck{background:var(--red);color:#fff}
-.prn-cap{padding:5px 2px 0;min-width:0}
-.prn-cap b{display:block;font-size:13px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.prn-cap small{display:block;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.prn-eye{align-self:flex-start;border:0;background:none;padding:2px 2px 0;font:inherit;font-size:12px;color:var(--indigo);text-decoration:underline;cursor:pointer}
+.fx-w{padding:0 5px;border-radius:5px;color:#fff;font-size:.92em}
+.fx-w.g{background:#2e7d46}.fx-w.k{background:var(--indigo)}.fx-w.r{background:#c63f28}
+.fx-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.fx-chips::-webkit-scrollbar{display:none}
+.fx-chip{flex:0 0 auto;font:inherit;font-size:13px;font-weight:600;padding:6px 10px;border-radius:999px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink2);cursor:pointer;white-space:nowrap}
+.fx-chip b{font-weight:800}
+.fx-chip.s-p{border-color:#2e7d46}.fx-chip.s-k{border-color:var(--indigo)}.fx-chip.s-d{border-color:#c63f28}
+.fx-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.fx-chip.s-p[aria-pressed="true"]{background:#2e7d46;border-color:#2e7d46;color:#fff}
+.fx-chip.s-k[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.fx-chip.s-d[aria-pressed="true"]{background:#c63f28;border-color:#c63f28;color:#fff}
+.fx-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 4px}
+@media (min-width:760px){.fx-filters{grid-template-columns:repeat(4,1fr)}}
+.fx-sel{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fx-sel span{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.fx-sel select,.fx-sel input{font:inherit;font-size:14px;padding:7px 8px;border:1.5px solid var(--line2);border-radius:10px;background:var(--card);color:var(--ink);min-width:0;width:100%;box-sizing:border-box}
+.fx-sel.wide{grid-column:1/-1}
+.fx-can{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink2)}
+.fx-can input{width:18px;height:18px;accent-color:var(--red)}
+.fx-bulk{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 0}
+.fx-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 10px}
+@media (min-width:760px){.fx-grid{grid-template-columns:repeat(4,1fr)}}
+.fx-tile{min-width:0;display:flex;flex-direction:column}
+.fx-pic{position:relative;display:block;width:100%;padding:0;border:3px solid var(--line2);border-radius:12px;background:#111;overflow:hidden;cursor:pointer;aspect-ratio:3/2}
+.fx-pic img{display:block;width:100%;height:100%;object-fit:contain}
+.fx-nopic{display:flex;align-items:center;justify-content:center;height:100%;color:#aaa;font-size:12px}
+.fx-tag{position:absolute;left:0;right:0;bottom:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(0,0,0,.65);color:#fff;font-size:10.5px;padding:2px 6px;text-align:left}
+.fx-tile.st-p .fx-pic{border-color:#2e7d46}
+.fx-tile.st-k .fx-pic{border-color:var(--indigo)}
+.fx-tile.st-d .fx-pic{border-color:#c63f28}
+.fx-tile.st-d .fx-pic img{opacity:.5;filter:grayscale(.6)}
+.fx-cap{padding:5px 2px 4px;min-width:0}
+.fx-cap b{display:block;font-size:13px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-cap small{display:block;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-btns{display:flex;gap:5px}
+.fx-b{flex:1 1 0;min-width:0;height:36px;border-radius:9px;border:2px solid;background:var(--card);font:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:0 2px}
+.fx-b.g{border-color:#2e7d46;color:#2e7d46}.fx-b.k{border-color:var(--indigo);color:var(--indigo)}.fx-b.r{border-color:#c63f28;color:#c63f28}
+.fx-b.g[aria-pressed="true"]{background:#2e7d46;color:#fff}
+.fx-b.k[aria-pressed="true"]{background:var(--indigo);color:#fff}
+.fx-b.r[aria-pressed="true"]{background:#c63f28;color:#fff}
+.fx-btns.big .fx-b{height:44px;font-size:14.5px}
 .prn-prev img{display:block;width:100%;border-radius:8px;border:1px solid var(--line2)}
 .pd-card{position:relative;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.12);touch-action:pan-y;user-select:none;max-width:420px;margin:0 auto}
 .pd-card img{display:block;width:100%;height:min(44vh,360px);object-fit:cover;object-position:center top;pointer-events:none;-webkit-user-drag:none}
@@ -1958,7 +1985,7 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 120;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 121;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 16, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -4226,7 +4253,7 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 function viewMore(){
-  const items = [...pdMore(), ["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frame print set","Your frames as 4 x 6 cards to print and carry"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
+  const items = [...pdMore(), ["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
   return secHead("More","他") + `<div class="morelist">${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>`;
 }
 
@@ -6271,7 +6298,7 @@ function viewFrames(sub){
     body = (pairs.length ? `<h3 class="fr-sec">Side by side <span>${pairs.length}</span></h3><div class="fr-grid">${pairs.map(r => frCard(r)).join("")}</div>` : "")
       + (alone.length ? `<h3 class="fr-sec">The frame alone, no matching photo yet <span>${alone.length}</span></h3><div class="fr-grid">${alone.map(r => frCard(r)).join("")}</div>` : "")
       + (rest.length ? `<h3 class="fr-sec">No picture of the frame yet <span>${rest.length}</span></h3><div class="card fr-rows">${rest.map(frRow).join("")}</div>` : ""); }
-  return secHead("Frames", "画", `${FRAMES.length} in the list · <a href="#prints">My print set</a>`) +
+  return secHead("Frames", "画", `${FRAMES.length} in the list · <a href="#prints">Print, pic or drop</a>`) +
   `<p class="small muted fr-intro">Shots Amine is recreating at the real places, like his <a href="${FR_POST}" target="_blank" rel="noopener">Italy post</a>. Tap a picture to watch fans shoot it.</p>
   ${frFilters()}
   <p class="small muted fr-count" style="margin:6px 2px 10px">${list.length} frame${list.length === 1 ? "" : "s"}${n ? ` · <button class="linkbtn" data-frclear>Clear all</button>` : ""}</p>
@@ -7812,12 +7839,14 @@ async function extraVote(s){
   catch(_){ if(prev) Object.assign(prev, old); else vote.all = vote.all.filter(v => !(v.item === EXTRA.item && v.person === me.name)); keepScroll = true; render(); toast("Couldn't save. Check your connection and try again."); }
 }
 
-/* ---- My print set (H-0136; rebuilt in v120 after Amine: "I did the frame thing but I don't like the UX").
-   A grid of the pictures themselves. Tap a picture to pick it for printing, tap again to take it out. Picks are their own
-   list on the server (/prints), apart from thumbs. Before a first pick, the set starts as every pictured frame you
-   haven't thumbed down, so earlier "Don't print" taps still count. Exported in trip order (by day, then the shortest
-   walk between spots) as 4 x 6 inch cards (1800 x 1200 px JPGs). ---- */
-const prn = {busy: false, done: 0, total: 0, picks: null, for: null, loaded: false, err: false, show: "all", t: 0};
+/* ---- My frames (H-0136). v121, after Amine: "i want to be able to filter and sort, i want a green and red button for
+   each, and i want options to drop, print or just keep as a pic to take but not a print".
+   Every frame in the catalogue gets one of three marks, kept per person on the server (/prints, a map of frame id to
+   "p" print, "k" keep as a picture to take, "d" drop); no mark means undecided. Before a first mark the set starts
+   from the old thumbs: thumbs down is a drop, every other frame with a printable picture is a print.
+   Prints export in trip order (by day, then the shortest walk between spots) as 4 x 6 inch cards (1800 x 1200 px). ---- */
+const prn = {busy: false, done: 0, total: 0, marks: null, for: null, loaded: false, err: false, t: 0, arm: "",
+  f: Object.assign({st: "all", show: "", day: "", kind: "", q: "", sort: "trip", can: false}, store.get("j26-fx", {}), {q: ""})};
 const prnPics = () => FRAMES.filter(frPic);
 function prnOrder(list){
   const groups = {}; list.forEach(r => { const k = frDayOrder(r); (groups[k] = groups[k] || []).push(r); });
@@ -7829,70 +7858,118 @@ function prnOrder(list){
   });
   return out;
 }
-function prnSeed(){ const me = meP(), down = r => me && (((frv.all && frv.all[r.id]) || {})[me.name] || 0) < 0; return new Set(prnPics().filter(r => !down(r)).map(r => r.id)); }
-const prnPicked = () => prn.picks || prnSeed();
-function prnSet(){ const pk = prnPicked(); return {keep: prnOrder(prnPics().filter(r => pk.has(r.id)))}; }
+function prnSeed(){ const me = meP(), m = {}; FRAMES.forEach(r => { const v = me ? (((frv.all && frv.all[r.id]) || {})[me.name] || 0) : 0; if(v < 0) m[r.id] = "d"; else if(frPic(r)) m[r.id] = "p"; }); return m; }
+const prnMarks = () => prn.marks || prnSeed();
+const prnMark = r => prnMarks()[r.id] || "";
+function prnSet(){ const m = prnMarks(); return {keep: prnOrder(prnPics().filter(r => m[r.id] === "p"))}; }
 async function prnLoad(){
   if(!ME || ME === "guest" || prn.loading) return; prn.loading = true; prn.err = false;
-  try{ const j = await crewFetch("/prints?person=" + encodeURIComponent(ME)); prn.picks = Array.isArray(j.ids) ? new Set(j.ids) : null; prn.for = ME; prn.loaded = true; }catch(_){ prn.err = true; }
+  try{ const j = await crewFetch("/prints?person=" + encodeURIComponent(ME));
+    let m = j.marks && typeof j.marks === "object" ? j.marks : null;
+    if(m && j.legacy){ const old = m; m = {}; prnPics().forEach(r => m[r.id] = old[r.id] === "p" ? "p" : "d"); }   // the short-lived v120 list: listed is a print, the rest were taken out
+    prn.marks = m; prn.for = ME; prn.loaded = true; }catch(_){ prn.err = true; }
   prn.loading = false; if((location.hash.split("/")[0] || "") === "#prints"){ keepScroll = true; render(); }
 }
-function prnSaveSoon(){ clearTimeout(prn.t); prn.t = setTimeout(async () => { try{ await crewFetch("/prints", {person: ME, ids: [...prn.picks]}); }catch(_){ toast("Your picks didn't save. Check your connection; they'll try again on your next tap."); } }, 700); }
-const prnDay = r => { const k = frDayKey(r.days[0] || ""); return /^Any/.test(k) ? "Any Tokyo day" : k; };
+function prnSaveSoon(){ clearTimeout(prn.t); prn.t = setTimeout(async () => { try{ await crewFetch("/prints", {person: ME, marks: prn.marks}); }catch(_){ toast("That didn't save. Check your connection; it tries again on your next tap."); } }, 700); }
+const prnDay = r => { const k = frDayKey((r.days && r.days[0]) || ""); return /^Any/.test(k) ? "Any Tokyo day" : (k || "No day yet"); };
 const prnSpot = r => r.loc || r.shot;
+const prnSeries = r => String(r.work || "").split(/ \(| \/ |: | S\d| 0$/)[0].trim() || "Other";
+const prnLikes = r => Object.values((frv.all && frv.all[r.id]) || {}).filter(v => v > 0).length;
+const PRN_ST = [["all", "All"], ["", "Undecided"], ["p", "Print"], ["k", "Pic only"], ["d", "Dropped"]];
+function prnCounts(){ const m = prnMarks(), c = {all: FRAMES.length, "": 0, p: 0, k: 0, d: 0}; FRAMES.forEach(r => c[m[r.id] || ""]++); return c; }
+function prnShown(){
+  const f = prn.f, m = prnMarks(), q = f.q.trim().toLowerCase();
+  let list = FRAMES.filter(r => (f.st === "all" || (m[r.id] || "") === f.st) && (!f.show || prnSeries(r) === f.show) && (!f.kind || r.type === f.kind)
+    && (!f.day || (r.days || []).some(d => frDayKey(d) === f.day)) && (!f.can || frPic(r))
+    && (!q || [r.work, r.shot, r.loc, r.stn, r.scene].join(" ").toLowerCase().includes(q)));
+  list = prnOrder(list);
+  if(f.sort === "show") list = list.map((r, i) => [r, i]).sort((a, b) => prnSeries(a[0]).localeCompare(prnSeries(b[0])) || a[1] - b[1]).map(x => x[0]);
+  else if(f.sort === "liked") list = list.map((r, i) => [r, i]).sort((a, b) => prnLikes(b[0]) - prnLikes(a[0]) || a[1] - b[1]).map(x => x[0]);
+  else if(f.sort === "todo"){ const o = {"": 0, p: 1, k: 2, d: 3}; list = list.map((r, i) => [r, i]).sort((a, b) => o[m[a[0].id] || ""] - o[m[b[0].id] || ""] || a[1] - b[1]).map(x => x[0]); }
+  return list;
+}
 function prnBar(){
-  const n = prnPicked().size, can = typeof navigator.canShare === "function", left = prn.left && prn.left.length;
-  return `<b class="prn-n">${n} picked</b>`
+  const c = prnCounts(), can = typeof navigator.canShare === "function", n = prnSet().keep.length;
+  return `<b class="prn-n">${n} to print<span class="tiny muted"> · ${c.k} pic only · ${c[""]} undecided</span></b>`
     + (prn.busy ? `<span class="small muted prn-prog">Making cards: ${prn.done} of ${prn.total}…</span>`
-      : (can ? `<button class="btn red sm" data-prnsave ${n ? "" : "disabled"}>${left ? `Save next ${Math.min(20, prn.left.length)} (${prn.left.length} left)` : "Save to Photos"}</button>` : "")
+      : (can ? `<button class="btn red sm" data-prnsave ${n ? "" : "disabled"}>${prn.left && prn.left.length ? `Save next ${Math.min(20, prn.left.length)} (${prn.left.length} left)` : "Save prints"}</button>` : "")
         + `<button class="btn ${can ? "ghost" : "red"} sm" data-prnzip ${n ? "" : "disabled"}>Zip</button>`);
+}
+function prnChips(){ const c = prnCounts(); return PRN_ST.map(x => `<button class="fx-chip s-${x[0] || "u"}" data-fxst="${x[0]}" aria-pressed="${prn.f.st === x[0]}">${x[1]} <b>${c[x[0]]}</b></button>`).join(""); }
+function prnTile(r){
+  const st = prnMark(r), can = frPic(r);
+  const btn = (m, cls, label) => `<button class="fx-b ${cls}" data-fxset="${esc(r.id)}|${m}" aria-pressed="${st === m}">${label}</button>`;
+  return `<div class="fx-tile st-${st || "u"}" data-fxid="${esc(r.id)}"><button class="fx-pic" data-fxopen="${esc(r.id)}" aria-label="Look at ${esc(r.shot)}">${r.img ? `<img src="${frSrc(r)}" alt="" loading="lazy" decoding="async">` : `<span class="fx-nopic">No picture yet</span>`}${can ? "" : `<span class="fx-tag">${r.img ? "Spot photo, no frame" : "No frame yet"}</span>`}</button>`
+    + `<div class="fx-cap"><b>${esc(r.shot)}</b><small>${esc(prnSeries(r))} · ${esc(prnDay(r))}</small></div>`
+    + `<div class="fx-btns">${can ? btn("p", "g", "Print") + btn("k", "k", "Pic") : btn("k", "g", "Keep")}${btn("d", "r", "Drop")}</div></div>`;
+}
+function prnListHtml(){
+  const list = prnShown(), f = prn.f, m = prnMarks();
+  if(!list.length) return `<p class="small muted" style="margin-top:14px">Nothing matches. <button class="linkbtn" data-fxclear>Clear the filters</button></p>`;
+  const head = f.sort === "trip" ? prnDay : f.sort === "show" ? prnSeries : null;
+  let html = `<div class="fx-bulk"><span class="tiny muted">All ${list.length} shown:</span>${[["p", "Print"], ["k", "Pic only"], ["d", "Drop"]].map(x => `<button class="linkbtn tiny" data-fxbulk="${x[0]}">${prn.arm === x[0] ? `Tap again: ${x[1].toLowerCase()} ${list.length}` : x[1]}</button>`).join("")}</div>`, last = null, open = false;
+  list.forEach(r => { if(head){ const h = head(r); if(h !== last){ if(open) html += `</div>`; html += `<div class="prn-dayh"><b>${esc(h)}</b><span class="tiny muted">${list.filter(x => head(x) === h).length}</span></div><div class="fx-grid">`; open = true; last = h; } }
+    else if(!open){ html += `<div class="fx-grid" style="margin-top:10px">`; open = true; }
+    html += prnTile(r); });
+  return html + `</div>`;
 }
 function viewPrints(){
   const me = meP();
-  if(!me) return secHead("My print set", "刷") + `<div class="card"><b>Pick who you are first.</b> <button class="btn red sm" data-pickme>Who's this?</button></div>`;
+  if(!me) return secHead("My frames", "刷") + `<div class="card"><b>Pick who you are first.</b> <button class="btn red sm" data-pickme>Who's this?</button></div>`;
   if(!frv.all && !frv.err) frVLoad();
-  if(prn.for !== ME){ prn.picks = null; prn.loaded = false; prn.left = null; }
+  if(prn.for !== ME){ prn.marks = null; prn.loaded = false; prn.left = null; }
   if(!prn.loaded && !prn.err) prnLoad();
-  const pk = prnPicked(), all = prnOrder(prnPics());
-  const shown = prn.show === "in" ? all.filter(r => pk.has(r.id)) : prn.show === "out" ? all.filter(r => !pk.has(r.id)) : all;
-  const tile = r => { const on = pk.has(r.id);
-    return `<div class="prn-tile${on ? " on" : ""}" data-prnid="${esc(r.id)}"><button class="prn-pic" data-prnt="${esc(r.id)}" aria-pressed="${on}" aria-label="${esc(r.shot)}, ${on ? "picked" : "not picked"}"><img src="${frSrc(r)}" alt="" loading="lazy" decoding="async"><span class="prn-ck" aria-hidden="true">✓</span></button>`
-      + `<div class="prn-cap"><b>${esc(r.shot)}</b><small>${esc(r.stn || prnSpot(r))}</small></div><button class="prn-eye" data-prnprev="${esc(r.id)}" aria-label="Preview the printed card">Preview</button></div>`; };
-  let html = "", lastDay = null;
-  shown.forEach(r => { const d = prnDay(r);
-    if(d !== lastDay){ if(lastDay !== null) html += `</div>`; const inDay = all.filter(x => prnDay(x) === d), nIn = inDay.filter(x => pk.has(x.id)).length;
-      html += `<div class="prn-dayh" data-prnday="${esc(d)}"><b>${esc(d)}</b><span class="tiny muted prn-dayn">${nIn} of ${inDay.length}</span><button class="linkbtn tiny" data-prnall="${esc(d)}|1">All</button><button class="linkbtn tiny" data-prnall="${esc(d)}|0">None</button></div><div class="prn-grid">`; lastDay = d; }
-    html += tile(r); });
-  if(lastDay !== null) html += `</div>`;
-  const seg = [["all", `All ${all.length}`], ["in", `Picked ${pk.size}`], ["out", `Not picked ${all.length - pk.size}`]].map(x => `<button data-prnshow="${x[0]}" aria-pressed="${prn.show === x[0]}">${x[1]}</button>`).join("");
-  return secHead("My print set", "刷", `<a href="#frames">Frames</a>`)
-    + `<p class="lead">Tap a picture to pick it for printing. Tap it again to take it out. <b>Preview</b> shows the 4 x 6 card exactly as it prints. Print by Tue Dec 22.</p>`
-    + (prn.err ? `<div class="soft small">Couldn't load your picks. <button class="linkbtn" data-prnreload>Try again</button></div>` : !prn.loaded ? `<p class="small muted">Loading your picks…</p>` : "")
+  const f = prn.f, cnt = (key, of) => { const c = {}; FRAMES.forEach(r => of(r).forEach(k => c[k] = (c[k] || 0) + 1)); return c; };
+  const shows = cnt("s", r => [prnSeries(r)]), days = cnt("d", r => [...new Set((r.days || []).map(frDayKey))]), kinds = cnt("k", r => [r.type || "Other"]);
+  const sel = (key, label, opts) => `<label class="fx-sel"><select data-fxsel="${key}" aria-label="${label}">${opts.map(o => `<option value="${esc(o[0])}" ${String(f[key]) === o[0] ? "selected" : ""}>${esc(o[1])}</option>`).join("")}</select></label>`;
+  const dayOrder = k => { const i = FR_DAYS.findIndex(x => x.k === k); return i < 0 ? 99 : i; };
+  const filters = `<div class="fx-filters">`
+    + sel("show", "Show", [["", `All shows`]].concat(Object.keys(shows).sort((a, b) => shows[b] - shows[a] || a.localeCompare(b)).map(k => [k, `${k} (${shows[k]})`])))
+    + sel("day", "Day", [["", "All days"]].concat(Object.keys(days).sort((a, b) => dayOrder(a) - dayOrder(b)).map(k => [k, `${k} (${days[k]})`])))
+    + sel("kind", "Kind", [["", "All kinds"]].concat(Object.keys(kinds).sort((a, b) => kinds[b] - kinds[a]).map(k => [k, `${k} (${kinds[k]})`])))
+    + sel("sort", "Sort by", [["trip", "Sort: trip order"], ["show", "Sort: show, A to Z"], ["liked", "Sort: group's thumbs up"], ["todo", "Sort: undecided first"]])
+    + `<label class="fx-sel wide"><input type="search" data-fxq value="${esc(f.q)}" placeholder="Search a show, a place, a station" autocomplete="off" aria-label="Search"></label>`
+    + `<label class="fx-can"><input type="checkbox" data-fxcan ${f.can ? "checked" : ""}> Only frames that can print</label></div>`;
+  return secHead("My frames", "刷", `<a href="#frames">Frames</a>`)
+    + `<p class="small" style="margin:-4px 0 10px"><b class="fx-w g">Print</b> to hold it up at the spot, <b class="fx-w k">Pic</b> to take the photo with no print, <b class="fx-w r">Drop</b> to skip it. Tap a picture to see it big. Print by Tue Dec 22.</p>`
+    + (prn.err ? `<div class="soft small">Couldn't load your choices. <button class="linkbtn" data-prnreload>Try again</button></div>` : !prn.loaded ? `<p class="small muted">Loading your choices…</p>` : "")
     + `<div class="prn-bar" id="prnBar">${prnBar()}</div>`
-    + `<div class="seg prn-seg" role="group" aria-label="Show">${seg}</div>`
-    + (shown.length ? html : `<p class="small muted">Nothing here.</p>`)
-    + `<p class="tiny muted" style="margin-top:14px">Cards come out in trip order: by day, then the shortest walk between spots. On an iPhone, Save to Photos goes 20 at a time, for a kiosk that prints from your camera roll. Zip is for a computer. A frame is missing? New frames are Puran's: send the scene to Puran-sama.</p>`;
+    + `<div class="fx-chips" id="fxChips" role="group" aria-label="Show which">${prnChips()}</div>` + filters
+    + `<div id="fxList">${prnListHtml()}</div>`
+    + `<p class="tiny muted" style="margin-top:14px">Prints come out in trip order: by day, then the shortest walk between spots. On an iPhone, Save prints goes 20 at a time into Photos, for a kiosk that prints from your camera roll. Zip is for a computer. A frame is missing? New frames are Puran's: send the scene to Puran-sama.</p>`;
 }
+function prnRelist(){ prn.arm = ""; const el = document.getElementById("fxList"); if(el) el.innerHTML = prnListHtml(); const ch = document.getElementById("fxChips"); if(ch) ch.innerHTML = prnChips(); const {q, ...keep} = prn.f; store.set("j26-fx", keep); }
 function prnPaint(){   // after a tap: update what changed without redrawing the page
-  const pk = prnPicked(), bar = document.getElementById("prnBar"); if(bar) bar.innerHTML = prnBar();
-  document.querySelectorAll(".prn-tile").forEach(t => { const on = pk.has(t.dataset.prnid); t.classList.toggle("on", on); const b = t.querySelector(".prn-pic"); if(b) b.setAttribute("aria-pressed", on); });
-  const all = prnPics();
-  document.querySelectorAll(".prn-dayh").forEach(h => { const inDay = all.filter(x => prnDay(x) === h.dataset.prnday); h.querySelector(".prn-dayn").textContent = `${inDay.filter(x => pk.has(x.id)).length} of ${inDay.length}`; });
-  const seg = document.querySelectorAll(".prn-seg button"); if(seg.length === 3){ seg[1].textContent = `Picked ${pk.size}`; seg[2].textContent = `Not picked ${all.length - pk.size}`; }
+  const bar = document.getElementById("prnBar"); if(bar) bar.innerHTML = prnBar();
+  const ch = document.getElementById("fxChips"); if(ch) ch.innerHTML = prnChips();
+  const m = prnMarks();
+  document.querySelectorAll(".fx-tile").forEach(t => { const st = m[t.dataset.fxid] || ""; t.className = "fx-tile st-" + (st || "u"); t.querySelectorAll(".fx-b").forEach(b => b.setAttribute("aria-pressed", b.dataset.fxset.split("|")[1] === st)); });
 }
-function prnToggle(ids, on){
-  if(!prn.loaded || (!prn.picks && !frv.all && !frv.err)){ toast("One second, your picks are still loading."); return; }
-  if(!prn.picks) prn.picks = prnSeed();
-  ids.forEach(id => { const want = on == null ? !prn.picks.has(id) : on; if(want) prn.picks.add(id); else prn.picks.delete(id); });
+function prnReady(){ if(!prn.loaded || (!prn.marks && !frv.all && !frv.err)){ toast("One second, your choices are still loading."); return false; } if(!prn.marks) prn.marks = prnSeed(); return true; }
+function prnSetMark(ids, mark, toggle){
+  if(!prnReady()) return;
+  ids.forEach(id => { const r = FRAMES.find(x => x.id === id); if(!r) return; let m = mark; if(m === "p" && !frPic(r)) m = "k";
+    if(toggle && prn.marks[id] === m) delete prn.marks[id]; else prn.marks[id] = m; });
   prn.left = null; prnPaint(); prnSaveSoon();
 }
 async function prnPreview(id){
   const r = FRAMES.find(x => x.id === id); if(!r) return;
-  const order = prnSet().keep, i = Math.max(0, order.findIndex(x => x.id === id));
-  openSheet("tlOv", `<div class="bd-card" role="dialog" aria-modal="true" aria-labelledby="prvT"><div class="bd-top"><h2 id="prvT">The printed card</h2><button class="theme-btn" data-shclose aria-label="Close">✕</button></div><div id="prvBox" class="prn-prev"><p class="small muted">Making the card…</p></div><p class="tiny muted" style="margin:8px 0 0">4 x 6 inches. The whole picture, as large as it fits, with the show, the spot, the day and the station on the strip.</p></div>`);
-  try{ const b = await prnCard(r, i), u = URL.createObjectURL(b), box = document.getElementById("prvBox"); if(box) box.innerHTML = `<img src="${u}" alt="Preview of the printed card for ${esc(r.shot)}">`; }
+  const can = frPic(r), order = prnSet().keep, i = Math.max(0, order.findIndex(x => x.id === id)), st = prnMark(r);
+  const btn = (m, cls, label) => `<button class="fx-b ${cls}" data-fxset="${esc(r.id)}|${m}" data-fxsheet aria-pressed="${st === m}">${label}</button>`;
+  openSheet("tlOv", `<div class="bd-card" role="dialog" aria-modal="true" aria-labelledby="prvT"><div class="bd-top"><h2 id="prvT">${esc(r.shot)}</h2><button class="theme-btn" data-shclose aria-label="Close">✕</button></div>
+    <p class="small muted" style="margin:0 0 8px">${esc(r.work)} · ${esc(prnDay(r))}${r.stn ? " · " + esc(r.stn) : ""}</p>
+    ${r.img ? `<div class="prn-prev"><img src="${frSrc(r)}" alt=""></div>` : `<p class="small muted">No picture for this one yet.</p>`}
+    ${r.scene ? `<p class="small" style="margin:8px 0 0">${esc(r.scene)}</p>` : ""}
+    <div class="fx-btns big" style="margin-top:12px">${can ? btn("p", "g", "Print") + btn("k", "k", "Pic only") : btn("k", "g", "Keep, pic to take")}${btn("d", "r", "Drop")}</div>
+    ${can ? `<h4 class="arr-h">The printed card (4 x 6 inches)</h4><div id="prvBox" class="prn-prev"><p class="small muted">Making the card…</p></div>` : `<p class="tiny muted" style="margin:10px 0 0">${r.img ? "This is a photo of the spot, not a frame from the show, so there's nothing to print. Puran adds frames." : "No frame picture yet. Puran adds frames."}</p>`}</div>`);
+  if(!can) return;
+  try{ const b = await prnCard(r, i), u = URL.createObjectURL(b), box = document.getElementById("prvBox"); if(box) box.innerHTML = `<img src="${u}" alt="Preview of the printed card">`; }
   catch(_){ const box = document.getElementById("prvBox"); if(box) box.innerHTML = `<p class="small">Couldn't make this card. The picture didn't load.</p>`; }
 }
+document.addEventListener("change", e => { const t = e.target;
+  if(t.matches && t.matches("[data-fxsel]")){ prn.f[t.dataset.fxsel] = t.value; prnRelist(); }
+  else if(t.matches && t.matches("[data-fxcan]")){ prn.f.can = t.checked; prnRelist(); } });
+document.addEventListener("input", e => { const t = e.target; if(t.matches && t.matches("[data-fxq]")){ prn.f.q = t.value; clearTimeout(prn.qt); prn.qt = setTimeout(prnRelist, 180); } });
 function prnLoadImg(src){ return new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; }); }
 async function prnCard(r, i){
   const W = 1800, H = 1200, S = 130, c = document.createElement("canvas"); c.width = W; c.height = H;
@@ -8041,10 +8118,14 @@ document.addEventListener("click", async e => {
     try{ await crewFetch("/push/prefs", {person: ME, kind: k, on}); toast(on ? "On." : "Off. You won't get these on your phone."); }
     catch(_){ np.on[k] = !on; nk.checked = !on; toast("That didn't save. Check your connection."); } return; }
   if(t.closest("[data-npreload]")){ np.err = false; npLoad(); return; }
-  const pt = t.closest("[data-prnt]"); if(pt){ prnToggle([pt.dataset.prnt]); return; }
-  const pa = t.closest("[data-prnall]"); if(pa){ const [d, on] = pa.dataset.prnall.split("|"); prnToggle(prnPics().filter(r => prnDay(r) === d).map(r => r.id), on === "1"); return; }
-  const pv = t.closest("[data-prnprev]"); if(pv){ prnPreview(pv.dataset.prnprev); return; }
-  const psh = t.closest("[data-prnshow]"); if(psh){ prn.show = psh.dataset.prnshow; keepScroll = true; render(); return; }
+  const fs = t.closest("[data-fxset]"); if(fs){ const [id, m] = fs.dataset.fxset.split("|"); prnSetMark([id], m, true);
+    if(fs.hasAttribute("data-fxsheet")){ const st = prnMarks()[id] || ""; fs.parentNode.querySelectorAll(".fx-b").forEach(x => x.setAttribute("aria-pressed", x.dataset.fxset.split("|")[1] === st)); } return; }
+  const fo = t.closest("[data-fxopen]"); if(fo){ prnPreview(fo.dataset.fxopen); return; }
+  const fst = t.closest("[data-fxst]"); if(fst){ prn.f.st = fst.dataset.fxst; prnRelist(); return; }
+  const fb = t.closest("[data-fxbulk]"); if(fb){ const m = fb.dataset.fxbulk;
+    if(prn.arm !== m){ prn.arm = m; const el = document.getElementById("fxList"); if(el) el.innerHTML = prnListHtml(); clearTimeout(prn.at); prn.at = setTimeout(() => { if(prn.arm){ prn.arm = ""; const e2 = document.getElementById("fxList"); if(e2) e2.innerHTML = prnListHtml(); } }, 4000); return; }
+    prn.arm = ""; prnSetMark(prnShown().map(r => r.id), m, false); const el = document.getElementById("fxList"); if(el) el.innerHTML = prnListHtml(); return; }
+  if(t.closest("[data-fxclear]")){ Object.assign(prn.f, {st: "all", show: "", day: "", kind: "", q: "", can: false}); keepScroll = true; render(); return; }
   if(t.closest("[data-prnreload]")){ prn.err = false; prnLoad(); return; }
   if(t.closest("[data-prnzip]")){ if(!prn.busy) prnZip(); return; }
   if(t.closest("[data-prnsave]")){ if(prn.busy) return; if(prn.left && prn.left.length){ prnSaveNext(); return; } prnSave(); return; }
@@ -8489,5 +8570,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v120-->
+<!--j26-end:v121-->
 </html>
