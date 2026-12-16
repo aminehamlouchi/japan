@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=122,done=0;
+(function(){var V=123,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -1966,6 +1966,15 @@ body[data-view="pd"] #app{overflow-x:hidden}
 .tn-top{display:flex;align-items:center;gap:10px}
 .sheet .big.long{font-size:clamp(20px,5.4vw,30px);word-break:normal;overflow-wrap:anywhere;line-break:strict;white-space:pre-line}
 .tn-box{width:100%;font:inherit;font-size:15px;line-height:1.5;resize:vertical;white-space:pre-wrap}
+
+/* v123: a photo in the chat */
+.ai-cam{flex:none;min-width:44px!important;padding:0 10px;height:44px}
+.ai-att{display:flex;align-items:center;gap:10px;padding:8px 0 0}
+.ai-att[hidden]{display:none}
+.ai-th{position:relative;flex:none}
+.ai-th img{display:block;height:56px;max-width:96px;border-radius:8px;object-fit:cover;border:1px solid var(--line2)}
+.ai-th button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);font-size:12px;line-height:1;cursor:pointer}
+.ai-ph{display:block;max-width:160px;max-height:160px;border-radius:12px;margin:0 0 4px;border:1px solid var(--line2)}
 </style>
 </head>
 <body>
@@ -2000,7 +2009,7 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 122;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 123;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 16, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -5626,7 +5635,27 @@ const aiThinking = () => `<div class="ai-m bot has-mood">${aiLab()}${ptHtml()}</
 
 /* ---- Puran-sama's chat (v49 as Amine AI, renamed in v99). A bot that answers from the site's own data. 30 questions a day each.
    Since v59 (Oct 23, Amine's request) every chat is kept and Amine, only Amine, can read them; the chat says so. ---- */
-const ai = {st:null, msgs:[], busy:false};
+const ai = {st:null, msgs:[], busy:false, photo:null};
+/* v123: in Japan the chat knows the time there and answers for the street; and a question can carry one photo
+   (a menu, a sign, a ticket machine). The phone shrinks the photo first; the server passes it on and keeps only the words. */
+const aiJp = () => !!(ai.st && ai.st.jp);
+const aiPhotos = () => !!(ai.st && ai.st.photos);
+const AI_CAM = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>';
+async function aiPhotoPick(file){
+  if(!file) return;
+  try{
+    const bm = await createImageBitmap(file), cv = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(bm, 0, 0, w, h); return c; };
+    const k = Math.min(1, 1280 / Math.max(bm.width, bm.height)), big = cv(Math.round(bm.width * k), Math.round(bm.height * k));
+    const t = Math.min(1, 320 / Math.max(bm.width, bm.height)), small = cv(Math.round(bm.width * t), Math.round(bm.height * t));
+    ai.photo = {data: big.toDataURL("image/jpeg", 0.8).split(",")[1], url: small.toDataURL("image/jpeg", 0.7)};
+  }catch(e){ ai.photo = null; toast("Couldn't read that photo. Try another one."); }
+  aiAttDraw();
+}
+function aiAttDraw(){
+  const el = document.getElementById("aiAtt"); if(!el) return;
+  el.hidden = !ai.photo;
+  el.innerHTML = ai.photo ? `<span class="ai-th"><img src="${ai.photo.url}" alt="The photo you added"><button data-aiphx aria-label="Remove the photo">✕</button></span><span class="tiny muted">Photo added. Ask about it, or just tap Ask.</span>` : "";
+}
 const aiOn = () => !!(ai.st && ai.st.on);
 async function aiLoad(){
   if(!meP() || gateOn()) return;
@@ -5635,7 +5664,7 @@ async function aiLoad(){
 }
 function aiCard(){
   if(!aiOn() || !meP()) return "";
-  const s = ai.st, sub = s.paused ? "Resting until next month. The chat used this month's budget." : s.left > 0 ? `The chat that was Amine AI. Ask about the plan, the stays, money or Japan and get an answer now. ${s.left} of ${s.daily} questions left today.` : "That's today's questions. More tomorrow.";
+  const s = ai.st, sub = s.paused ? "Resting until next month. The chat used this month's budget." : s.left > 0 ? (aiJp() ? `Ask what's next, where to eat or pray, or send a photo of a menu or a sign. ${s.left} of ${s.daily} questions left today.` : `The chat that was Amine AI. Ask about the plan, the stays, money or Japan and get an answer now. ${s.left} of ${s.daily} questions left today.`) : "That's today's questions. More tomorrow.";
   return `<button class="pn-open ai-card" data-aiopen>${aiFace()}<span><b>Ask Puran-sama <span class="chip c-line">bot</span></b><span class="small muted">${sub}</span></span><span aria-hidden="true">›</span></button>`;
 }
 /* safe, tiny markdown: **bold**, [text](#page) links inside the site, "- " bullets, line breaks */
@@ -5650,20 +5679,22 @@ function aiMd(s){
   return out.join("");
 }
 const AI_STARTERS = ["What do I owe for the stays so far?", "What's the plan for my first day?", "Which Tokyo stay is the best value?", "What do I need to do this week?"];
+const AI_STARTERS_JP = ["What's next today?", "Where do we pray next?", "What's for dinner tonight?", "How do we get back to the stay?"];
 /* the first time someone opens the chat on this phone, a short intro comes before anything else */
 function aiIntroHtml(){
   return `<div class="ai-intro"><div class="ai-intro-h"><img class="ai-mood" data-agpic="Puran" draggable="false" src="${ptSrc("pose-wave")}" alt=""><h3>Meet Puran-sama's chat</h3></div><ul>
     <li><b>Ask anything about the trip.</b> The plan for any day, the stays, what you pay, what's due, bags, prayer, or how things work in Japan. She answers in a few seconds, from what's on this site.</li>
     <li><b>This chat is a bot.</b> It used to be called Amine AI. It can get things wrong, so check anything important on the site.</li>
     <li><b>Chat or note?</b> The chat answers right away. A note, from the Report bubble, goes to the agents, who look into it and reply later. If you bring up a good idea or a problem here, she offers to send it as a note for you, and only sends after you say yes.</li>
+${aiPhotos() ? `<li><b>Send a photo.</b> A menu, a sign or a ticket machine: tap the camera and she reads it and says what matters. The photo itself isn't saved.</li>` : ""}
     <li><b>${(ai.st && ai.st.daily) || 30} questions a day each.</b> Amine can read your chats with it (only Amine, nobody else in the group).</li></ul>
     <button class="btn red" data-aiintro style="width:100%;justify-content:center">Got it, let me ask</button></div>`;
 }
 function aiLogHtml(){
   if(!ai.msgs.length && !store.get("j26-aiintro", false)) return aiIntroHtml();
-  if(!ai.msgs.length) return `<div class="ai-hi"><p class="small">Hi ${esc(ME)}. Ask me anything about the trip. I answer from what's on this site. Some ideas:</p><div class="ai-st">${AI_STARTERS.map(q=>`<button class="chip c-line" data-aiask="${esc(q)}">${esc(q)}</button>`).join("")}</div></div>`;
+  if(!ai.msgs.length) return `<div class="ai-hi"><p class="small">Hi ${esc(ME)}. ${aiJp() ? "Ask me what's next, or add a photo of a menu or a sign and I'll read it." : "Ask me anything about the trip. I answer from what's on this site."} Some ideas:</p><div class="ai-st">${(aiJp() ? AI_STARTERS_JP : AI_STARTERS).map(q=>`<button class="chip c-line" data-aiask="${esc(q)}">${esc(q)}</button>`).join("")}</div></div>`;
   const lastBot = ai.busy ? -1 : ai.msgs.map(m => m.role).lastIndexOf("assistant");
-  return ai.msgs.map((m, k) => m.role === "user" ? `<div class="ai-m me${m.err?" err":""}"><div class="ai-b">${esc(m.content)}</div></div>`
+  return ai.msgs.map((m, k) => m.role === "user" ? `<div class="ai-m me${m.err?" err":""}">${m.img ? `<img class="ai-ph" src="${m.img}" alt="Your photo">` : ""}<div class="ai-b">${esc(m.content)}</div></div>`
     : aiBotMsg(m, k === lastBot, `${m.err ? `<p>${esc(m.content)}</p>` : aiMd(m.content)}${(m.notes||[]).map(n=>`<button class="chip c-green ai-sent" data-ainotes>Sent to ${esc(n.agent)} ›</button>`).join("")}`)).join("")
     + (ai.busy ? aiThinking() : "");
 }
@@ -5672,24 +5703,28 @@ function aiHtml(){
   return `<div class="bd-card ai-sheet" role="dialog" aria-modal="true" aria-labelledby="aiT"><div class="bd-top"><h2 id="aiT">${aiFace()} Puran-sama <span class="chip c-line">bot</span></h2><button class="theme-btn" data-shclose aria-label="Close">✕</button></div>
     <p class="tiny muted" style="margin:0 0 8px">A bot with Puran's name. It can get things wrong. Amine can read these chats. <span id="aiLeft">${aiLeftTxt()}</span>${ME===AILOG_WHO ? ` <button class="linkbtn" data-ailog>Everyone's chats</button>` : ""}</p>
     <div class="ai-log" id="aiLog" aria-live="polite">${aiLogHtml()}</div>
-    <div class="ai-in"><textarea id="aiText" rows="2" maxlength="1500" placeholder="Ask about the plan, the stays, money, Japan…" aria-label="Your question for Puran-sama"></textarea><button class="btn red" id="aiSend">Ask</button></div></div>`;
+    <div class="ai-att" id="aiAtt" hidden></div>
+    <div class="ai-in">${aiPhotos() ? `<button class="btn ghost ai-cam" id="aiCam" aria-label="Add a photo of a menu or a sign">${AI_CAM}</button><input type="file" id="aiFile" accept="image/*" hidden>` : ""}<textarea id="aiText" rows="2" maxlength="1500" placeholder="${aiJp() ? "Ask what's next, or add a photo…" : "Ask about the plan, the stays, money, Japan…"}" aria-label="Your question for Puran-sama"></textarea><button class="btn red" id="aiSend">Ask</button></div></div>`;
 }
 function aiDraw(){ const l = document.getElementById("aiLog"); if(!l) return; l.innerHTML = aiLogHtml(); l.scrollTop = l.scrollHeight; const n = document.getElementById("aiLeft"); if(n) n.textContent = aiLeftTxt(); const b = document.getElementById("aiSend"); if(b){ b.disabled = ai.busy; b.textContent = ai.busy ? "…" : "Ask"; } }
 function openAi(){
   if(!meP()){ openPicker(); return; }
   if(ai.st && ai.st.on === false){ toast("The chat is off right now. Send a note with the Report to Puran-sama bubble instead."); return; }
-  ptPreload(); closeReport(); openSheet("aiOv", aiHtml()); aiDraw(); const t = document.getElementById("aiText"); if(t && innerWidth >= 760) t.focus();
+  ptPreload(); closeReport(); openSheet("aiOv", aiHtml()); aiDraw(); aiAttDraw(); const t = document.getElementById("aiText"); if(t && innerWidth >= 760) t.focus();
   aiLoad();
 }
-const AI_ERR = {limit:"That's your questions for today. More tomorrow. You can still send a note any time with the Report to Puran-sama bubble.",
+const AI_ERR = {photos:"That's today's photos. You can still ask in words, and more photos open up tomorrow.", limit:"That's your questions for today. More tomorrow. You can still send a note any time with the Report to Puran-sama bubble.",
   paused:"The chat is resting until next month. It used this month's budget. The agents still answer notes.", off:"The chat is off right now. Send a note with the Report to Puran-sama bubble instead."};
 async function aiSend(text){
-  text = String(text || "").trim(); if(!text || ai.busy || !meP()) return;
+  text = String(text || "").trim(); const ph = ai.photo;
+  if(!text && ph) text = "What does this say, and what should I know?";
+  if(!text || ai.busy || !meP()) return;
   const t = document.getElementById("aiText"); if(t) t.value = "";
-  const mine = {role:"user", content:text}; ai.msgs.push(mine); ai.busy = true; ptStart(text); aiDraw();
-  const hist = ai.msgs.filter(m=>!m.err).map(m=>({role:m.role, content:m.content})).slice(-12);
+  const mine = {role:"user", content:text}; if(ph) mine.img = ph.url;
+  ai.photo = null; aiAttDraw(); ai.msgs.push(mine); ai.busy = true; ptStart(text); aiDraw();
+  const hist = ai.msgs.filter(m=>!m.err).map(m=>({role:m.role, content:(m.img && m !== mine ? "[I sent a photo with this] " : "") + m.content})).slice(-12);
   try{
-    const r = await fetch(CREW_API + "/ai", {method:"POST", headers:{"X-Key":VOTE_KEY, "Content-Type":"application/json"}, body:JSON.stringify({person:ME, page:location.hash || "#home", messages:hist})});
+    const r = await fetch(CREW_API + "/ai", {method:"POST", headers:{"X-Key":VOTE_KEY, "Content-Type":"application/json"}, body:JSON.stringify(Object.assign({person:ME, page:location.hash || "#home", messages:hist}, ph ? {image:ph.data, image_type:"image/jpeg"} : {}))});
     const j = await r.json().catch(()=>({}));
     if(r.ok && j.reply){ ai.msgs.push({role:"assistant", content:j.reply, notes:j.notes || [], mood:j.mood || ""}); if(ai.st) ai.st.left = j.left; if(j.notes && j.notes.length){ rp.all = null; loadNotes(true); } }
     else { mine.err = true; ai.msgs.push({role:"assistant", err:true, errKind:j.error || "", content:AI_ERR[j.error] || "Something went wrong on my end. Try again in a minute."});
@@ -5701,10 +5736,13 @@ document.addEventListener("click", e=>{
   if(e.target.closest("[data-aiopen]")){ openAi(); return; }
   if(e.target.closest("[data-aiintro]")){ store.set("j26-aiintro", Date.now()); aiDraw(); const t = document.getElementById("aiText"); if(t) t.focus({preventScroll:true}); return; }
   if(e.target.id === "aiSend"){ const t = document.getElementById("aiText"); aiSend(t && t.value); return; }
+  if(e.target.closest("#aiCam")){ const f = document.getElementById("aiFile"); if(f){ f.value = ""; f.click(); } return; }
+  if(e.target.closest("[data-aiphx]")){ ai.photo = null; aiAttDraw(); return; }
   const q = e.target.closest("[data-aiask]"); if(q){ aiSend(q.dataset.aiask); return; }
   if(e.target.closest("[data-ainotes]")){ closeSheets(); openReport(); return; }
   if(e.target.closest("[data-aigo]")){ closeSheets(); return; }
 });
+document.addEventListener("change", e=>{ if(e.target.id === "aiFile") aiPhotoPick(e.target.files && e.target.files[0]); });
 document.addEventListener("keydown", e=>{ if(e.target.id === "aiText" && e.key === "Enter" && !e.shiftKey && innerWidth >= 760){ e.preventDefault(); aiSend(e.target.value); } });
 
 /* ---- v52 (Amine, Oct 21): the bags chat. "just talk to users until you get what u need then cut them off and if they
@@ -7431,7 +7469,7 @@ function nowCard(t, preview){
       ${more.length ? fold(`<span class="tiny">${more.length} more</span>`, `<ul class="nw-more">${more.map(c => `<li><a href="${c.href}">${esc(c.title)}</a> <span class="tiny muted">${esc(c.why)}</span></li>`).join("")}</ul>`, false, "nw-f") : ""}`;
   } else sug = `<div class="tiny muted nw-lab">Free time. Add ideas to the <a href="#bucket">bucket lists</a> and they'll show up here.</div>`;
   const near = fold(`<span class="small">Nearby: food, konbini, mosques</span>`, nearHtml(m), false, "nw-f", `data-near`);
-  const log = `<div class="nw-log"><button class="btn ghost sm" data-tellpuran="" data-cititle="">Tell Puran what we're up to</button><a class="btn ghost sm" href="#journal">Post photos</a></div>`;
+  const log = `<div class="nw-log"><button class="btn ghost sm" data-tellpuran="" data-cititle="">Tell Puran what we're up to</button><a class="btn ghost sm" href="#journal">Post photos</a>${preview ? "" : `<button class="btn ghost sm" data-aiopen>Ask the chat</button><a class="btn ghost sm" href="#phrases">Phrases</a>`}</div>`;
   return `<section class="card nw">${preview ? "" : `<div class="eyebrow">Right now · ${jstClk(t)} in Japan</div>`}${nx}${then}${sug}${log}${prayLine(t, m.iso)}${near}</section>`;
 }
 function nearHtml(m){
@@ -8761,5 +8799,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v122-->
+<!--j26-end:v123-->
 </html>
