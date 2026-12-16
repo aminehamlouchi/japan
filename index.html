@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=125,done=0;
+(function(){var V=126,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -1979,6 +1979,43 @@ body[data-view="pd"] #app{overflow-x:hidden}
 /* v125: Fawwaz arrival card (H-0144) */
 .arr-wh{text-transform:uppercase;font-size:11px!important;letter-spacing:.06em;opacity:.8;margin-bottom:2px!important}
 .arr-x .arr-show{margin-left:6px}
+
+/* v126: the locked shortcut on Today */
+.pd-home{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.pd-home small{display:block;color:var(--muted)}
+/* v126: a deck can pick a look. "p" is a soft profile-card look. */
+.pd-tag{position:absolute;top:12px;left:12px;background:var(--pk,#c63f28);color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:4px 10px;z-index:1}
+.pd-stars{color:#ffb400;letter-spacing:2px;font-size:15px}.pd-stars i{color:#e6dfe2;font-style:normal}
+.pd-th-p{--pk:#ff5f8f;--pk2:#ff9dba;--pks:#fff0f5;--pki:#4a2b3a;--pkm:#8a6475;background:linear-gradient(180deg,#ffdbe7,#fff3f7 240px,#fffafc);border-radius:24px;padding:16px 12px 18px;margin:8px -4px 0;color:var(--pki);font-family:ui-rounded,"Hiragino Maru Gothic ProN","Arial Rounded MT Bold",system-ui,sans-serif}
+.pd-th-p .pd-hd{display:flex;align-items:center;justify-content:space-between;margin:2px 6px 10px}
+.pd-th-p .pd-hd b{font-size:24px;color:var(--pk);letter-spacing:.01em}
+.pd-th-p .pd-hd span{background:#fff;color:var(--pk);font-weight:800;border-radius:999px;padding:3px 11px;font-size:13px;box-shadow:0 2px 8px rgba(255,95,143,.18)}
+.pd-th-p .lead{color:var(--pkm);margin:0 6px 12px;font-size:15px}
+.pd-th-p .muted,.pd-th-p .tiny{color:var(--pkm)}
+.pd-th-p a{color:var(--pk)}
+.pd-th-p .pd-card{border-radius:26px;border:4px solid #fff;background:#fff;box-shadow:0 12px 32px rgba(255,95,143,.25)}
+.pd-th-p .pd-card img{border-radius:20px 20px 0 0}
+.pd-th-p .pd-card.yes{box-shadow:0 0 0 4px var(--pk),0 12px 32px rgba(255,95,143,.25)}
+.pd-th-p .pd-card.no{box-shadow:0 0 0 4px #b9bec7,0 12px 32px rgba(0,0,0,.1)}
+.pd-th-p .pd-meta{padding:12px 16px 14px;gap:4px;color:var(--pki)}
+.pd-th-p .pd-meta b{font-size:23px}
+.pd-th-p .pd-meta small{color:var(--pkm);font-size:14px}
+.pd-th-p .pd-price{align-self:flex-start;background:var(--pks);color:var(--pk)!important;font-weight:800;border-radius:999px;padding:4px 12px;margin-top:4px}
+.pd-th-p .pd-meta .btn{border-radius:999px;border-color:var(--pk2);color:var(--pk);background:#fff}
+.pd-th-p .pd-btns{gap:26px;margin:14px 0 6px}
+.pd-th-p .pd-btns button{width:66px;height:66px;font-size:28px;box-shadow:0 8px 18px rgba(74,43,58,.16)}
+.pd-th-p .pd-no{background:#fff;color:#9aa0a8;border:2px solid #e6e8ec}
+.pd-th-p .pd-yes{background:linear-gradient(135deg,var(--pk),#ff8a6a);color:#fff}
+.pd-th-p .card{background:#fff;border:0;border-radius:20px;box-shadow:0 6px 18px rgba(255,95,143,.13);color:var(--pki)}
+.pd-th-p .arr-h{color:var(--pk)}
+.pd-th-p .pd-opts button{border-radius:999px;border-color:#ffd0de;background:#fff;color:var(--pki);padding:8px 14px}
+.pd-th-p .pd-opts button.on{background:var(--pk);border-color:var(--pk);color:#fff}
+.pd-th-p .pd-opts small{color:var(--pkm)}.pd-th-p .pd-opts button.on small{color:#ffe3ec}
+.pd-th-p .pd-mini button{background:#fff;color:var(--pki);border-color:#ffd0de}
+.pd-th-p .pd-mini button.on{background:var(--pk);border-color:var(--pk);color:#fff}
+.pd-th-p details{background:#fff;border-radius:18px;border:0;box-shadow:0 6px 18px rgba(255,95,143,.13);color:var(--pki)}
+.pd-th-p details summary{color:var(--pki)}
+.pd-th-p .linkbtn{color:var(--pk)}
 </style>
 </head>
 <body>
@@ -2013,7 +2050,7 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 125;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 126;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 16, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -3246,7 +3283,7 @@ function viewHome(){
   }
   const upcoming = DEADLINES.filter(d=>Date.parse(dlMoment(d))>=now).sort((a,b)=>(isMine(b)-isMine(a)) || (Date.parse(dlMoment(a))-Date.parse(dlMoment(b)))).slice(0,3);
   const votes = VOTES.map(v=>fold(`<span class="hanko sm" aria-hidden="true">決</span><span style="flex:1">${esc(v.t)}<span class="tiny muted" style="display:block;font-weight:500">Decide by ${esc(v.by)}</span></span>`, `<p class="small" style="margin:0">${esc(v.n)}</p>${v.go?`<div class="daylinks"><a class="btn ghost" href="${v.go}">Go there</a></div>`:""}`, false, "plain")).join("");
-  return hero + homeNowCard() + tonightCard() + arriveHomeCard() + pushCard() + notifyHint() + extraCard(true) + alarmToday() + pbTodayCard() + updToday() + wishBox("home") + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + bucketHomeCard() + forYou
+  return hero + homeNowCard() + tonightCard() + arriveHomeCard() + pushCard() + notifyHint() + extraCard(true) + pdHomeCard() + alarmToday() + pbTodayCard() + updToday() + wishBox("home") + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + bucketHomeCard() + forYou
    + (ti<0 && upcoming.length ? secHead("Next up","次","<a href='#book'>All deadlines</a>") + `<div class="card tight">${upcoming.map(dlFold).join("")}</div>` : "")
    + secHead("Open decisions","決める") + `<div class="card tight">${votes}</div>`
    + `<div style="margin-top:14px">${fold(`${ICON.ppl} Who's in Japan when`, timeline())}</div>`
@@ -8126,14 +8163,25 @@ const pdS = {deck: null, data: null, err: "", busy: false, last: [], dev: null, 
 const PD_MORE = {names: ["Amine", "Eb", "Mousa"], deck: "b3"};
 const pdMore = () => ME && PD_MORE.names.includes(ME) ? [["pd/" + PD_MORE.deck, "秘", "Locked", "Key needed"]] : [];
 const pdKey = () => store.get("j26-pdk-" + pdS.deck, "");
+/* v126 (Amine, Dec 16: "It's not taking my passkey"): the key form had lost its handler in an earlier rewrite, so Open reloaded
+   the page with the key in the address and nothing was saved. The form is handled here again, a wrong key says so, and a key
+   left in the address by the broken form is wiped. Also a shortcut on Today, for the deck's three names only. */
+try{ if(/[?&]k=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash); }catch(e){}
+document.addEventListener("submit", e => {
+  const f = e.target.closest && e.target.closest("[data-pdkey]"); if(!f) return; e.preventDefault();
+  const k = String((f.querySelector("input[name=k]") || {}).value || "").trim(); if(!k || pdS.busy) return;
+  store.set("j26-pdk-" + pdS.deck, k); pdS.tried = true; pdS.bad = false; pdS.err = ""; pdS.data = null; pdLoad(); keepScroll = true; render();
+});
+const pdHomeCard = () => ME && PD_MORE.names.includes(ME) ? `<a class="card pd-home" href="#pd/${PD_MORE.deck}"><span class="hanko sm ind" aria-hidden="true">秘</span><div><b>Locked</b><small>Key needed</small></div><span aria-hidden="true" style="margin-left:auto">›</span></a>` : "";
 async function pdCall(body){
   const r = await fetch(CREW_API + "/pd", {method:"POST", headers:{"X-Key":VOTE_KEY, "Content-Type":"application/json"}, body:JSON.stringify({token:tabToken(), deck:pdS.deck, key:pdKey(), person:ME || "", ...body})});
   const j = await r.json().catch(() => ({})); if(!r.ok) throw Object.assign(new Error(j.error || r.status), {code: j.error || r.status}); return j;
 }
 async function pdLoad(){
   if(pdS.busy) return; pdS.busy = true; pdS.err = "";
-  try{ pdS.data = await pdCall({act:"read"}); }
+  try{ pdS.data = await pdCall({act:"read"}); pdS.bad = false; pdS.tried = false; }
   catch(e){ pdS.data = null; pdS.err = e.code === "none" ? "none" : "net";
+    if(pdS.err === "none" && pdS.tried){ pdS.bad = true; pdS.tried = false; store.set("j26-pdk-" + pdS.deck, ""); }
     if(pdS.err === "none"){ try{ const r = await fetch(CREW_API + "/tab", {method:"POST", headers:{"X-Key":VOTE_KEY, "Content-Type":"application/json"}, body:JSON.stringify({token:tabToken(), act:"read", person:(meP() || PEOPLE[0]).name})}); pdS.dev = ((await r.json()) || {}).device || null; }catch(_){ pdS.dev = null; } } }
   pdS.busy = false; if((location.hash.split("/")[0] || "") === "#pd"){ keepScroll = true; render(); }
 }
@@ -8152,9 +8200,11 @@ function viewPd(sub){
   if(!pdS.data) return nothing("Loading…");
   const D = pdS.data, d = D.deck || {}, me = D.me, mineOf = id => ((D.swipes || []).find(w => w.card === id && w.person === me) || {}).v || 0;
   const todo = D.cards.filter(c => !mineOf(c.id)), cur = todo[0];
-  const swipeCard = cur ? `<div class="pd-card" data-pdcard="${cur.id}">${cur.img ? `<img src="${esc(cur.img)}" alt="" referrerpolicy="no-referrer" decoding="async" onerror="this.remove()">` : ""}
-      <div class="pd-meta"><b>${esc(cur.name || "")}</b><small>${esc(cur.line || "")}</small><small>${esc(cur.price || "")}</small>${cur.link ? `<a class="btn ghost sm" href="${esc(cur.link)}" target="_blank" rel="noopener noreferrer">${esc(d.open || "Open")}</a>` : ""}</div></div>
-      <div class="pd-btns"><button class="pd-no" data-pdsw="${cur.id}|-1" aria-label="${esc(d.no || "No")}">✕</button><span class="tiny muted">${todo.length} of ${D.cards.length} left</span><button class="pd-yes" data-pdsw="${cur.id}|1" aria-label="${esc(d.yes || "Yes")}">✓</button></div>`
+  const th = /^[a-z0-9]{1,8}$/.test(d.theme || "") ? d.theme : "";   // v126: the deck picks a look; the words and icons come from the deck too
+  const stars = c => c.stars ? `<span class="pd-stars" aria-label="${esc(String(c.stars))} out of 5">${"★".repeat(Math.round(c.stars))}<i>${"★".repeat(5 - Math.round(c.stars))}</i></span>` : "";
+  const swipeCard = cur ? `<div class="pd-card" data-pdcard="${cur.id}">${cur.tag ? `<span class="pd-tag">${esc(cur.tag)}</span>` : ""}${cur.img ? `<img src="${esc(cur.img)}" alt="" referrerpolicy="no-referrer" decoding="async" onerror="this.remove()">` : ""}
+      <div class="pd-meta"><b>${esc(cur.name || "")}</b>${stars(cur)}<small>${esc(cur.line || "")}</small>${cur.price ? `<small class="pd-price">${esc(cur.price)}</small>` : ""}${cur.link ? `<a class="btn ghost sm" href="${esc(cur.link)}" target="_blank" rel="noopener noreferrer">${esc(d.open || "Open")}</a>` : ""}</div></div>
+      <div class="pd-btns"><button class="pd-no" data-pdsw="${cur.id}|-1" aria-label="${esc(d.no || "No")}">${esc(d.noIcon || "✕")}</button><span class="tiny muted">${todo.length} of ${D.cards.length} left</span><button class="pd-yes" data-pdsw="${cur.id}|1" aria-label="${esc(d.yes || "Yes")}">${esc(d.yesIcon || "✓")}</button></div>`
     : `<div class="card"><b>You've been through all ${D.cards.length}.</b> Change any answer in the list below.</div>`;
   const undo = pdS.last.length ? `<p style="text-align:center;margin:6px 0 0"><button class="linkbtn" data-pdundo>Undo</button></p>` : "";
   const n = D.people.length;
@@ -8170,9 +8220,10 @@ function viewPd(sub){
   const qs = (d.questions || []).map(q => { const vs = (D.votes || []).filter(v => v.q === q.q), mine = (vs.find(v => v.person === me) || {}).choice;
     return `<div class="pd-q"><b class="small">${esc(q.t)}</b><div class="pd-opts">${q.opts.map(o => { const w = vs.filter(v => v.choice === o[0]).map(v => v.person);
       return `<button class="${mine === o[0] ? "on" : ""}" data-pdq="${esc(q.q)}|${esc(o[0])}">${esc(o[1])}${w.length ? `<small>${w.map(esc).join(", ")}</small>` : ""}</button>`; }).join("")}</div></div>`; }).join("");
-  return secHead(esc(d.title || "Deck"), "札") + (d.intro ? `<p class="lead">${esc(d.intro)}</p>` : "")
+  const head = th ? `<div class="pd-hd"><b>${esc(d.title || "Deck")}</b><span>${D.cards.length}</span></div>` : secHead(esc(d.title || "Deck"), "札");
+  return `<div class="pd-wrap${th ? " pd-th-" + th : ""}">` + head + (d.intro ? `<p class="lead">${esc(d.intro)}</p>` : "")
     + swipeCard + undo + matches + (qs ? `<div class="card">${qs}</div>` : "") + everyone
-    + (d.terms ? `<p class="tiny muted" style="margin-top:12px">${esc(d.terms)}</p>` : "");
+    + (d.terms ? `<p class="tiny muted" style="margin-top:12px">${esc(d.terms)}</p>` : "") + `</div>`;
 }
 async function pdSwipe(card, v, fromStack){
   if(!pdS.data) return;
@@ -8818,5 +8869,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v125-->
+<!--j26-end:v126-->
 </html>
