@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=121,done=0;
+(function(){var V=122,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -1951,6 +1951,21 @@ body[data-view="pd"] #app{overflow-x:hidden}
 /* ---- v120: Kodu's look ---- */
 .agp-Kodu .agp-big img,.agp-Kodu .agp-t img{mix-blend-mode:multiply}
 .inb-face{width:1.5em;height:1.5em;vertical-align:-.4em;margin-right:6px}
+
+/* v122: arrival cards, the three rules at the top (H-0144) */
+.arr-rules{margin:0 0 10px;padding:10px 12px 10px 34px;border-radius:10px;background:var(--indigo-soft);font-weight:700;font-size:15px;line-height:1.4}
+.arr-rules li{margin:3px 0}
+.arr-st p b{font-weight:800}
+
+/* v122: phrases and tonight's message */
+.ph-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.ph-h{display:flex;align-items:center;gap:8px;margin:16px 0 8px;font-size:16px}
+.ph-row[hidden],.ph-sec[hidden]{display:none}
+.ph-row .jp{font-size:18px;line-height:1.45}
+.ph-btns{display:flex;flex-direction:column;gap:6px;flex:none}
+.tn-top{display:flex;align-items:center;gap:10px}
+.sheet .big.long{font-size:clamp(20px,5.4vw,30px);word-break:normal;overflow-wrap:anywhere;line-break:strict;white-space:pre-line}
+.tn-box{width:100%;font:inherit;font-size:15px;line-height:1.5;resize:vertical;white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -1985,7 +2000,7 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 121;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 122;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 16, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -2118,26 +2133,26 @@ const DAYS = [
    items:[
     {t:"Morning", b:"Akihabara", pic:"akihabara", n:"Electronics, anime, retro games, arcades. Shops open 10 to 11 AM.", link:"https://www.japan-guide.com/e/e3003.html", key:true},
     {t:"Lunch", b:"Hangry Joe's", n:"Halal-certified fried chicken in Akihabara, 11 AM to 11 PM."},
-    {t:"12:30 PM", k:"reze-walk", b:"Chainsaw Man Reze walk (Jinbocho)", n:"The phone booth where Denji meets Reze, the Onnazaka stairs, the street by the Aoi Building and the café that stands in for Café Futamichi. All within a 10 min walk. Akihabara to Ochanomizu is 1 stop on the Chuo-Sobu line; from Ochanomizu the Chuo rapid goes straight to Nakano (about 15 min). About an hour. The booth is a working public phone: keep it quick and leave no flowers.", map:"Kanda Jinbocho 1-44", key:true},
+    {t:"12:30 PM", k:"reze-walk", free:true, b:"Chainsaw Man Reze walk (Jinbocho)", n:"The phone booth where Denji meets Reze, the Onnazaka stairs, the street by the Aoi Building and the café that stands in for Café Futamichi. All within a 10 min walk. Akihabara to Ochanomizu is 1 stop on the Chuo-Sobu line; from Ochanomizu the Chuo rapid goes straight to Nakano (about 15 min). About an hour. The booth is a working public phone: keep it quick and leave no flowers.", map:"Kanda Jinbocho 1-44", key:true},
     {t:"Afternoon", b:"Nakano Broadway", pic:"nakano", n:"Retro anime and manga mall (Mandarake). Shops open around noon.", link:"https://www.japan-guide.com/e/e3069.html", key:true},
    ],
    food:[
     ["Hangry Joe's","https://www.google.com/maps/search/?api=1&query=Hangry+Joe%27s+Akihabara","halal","Akihabara lunch. Halal-certified fried chicken, 11 AM to 11 PM."],
    ],
-   notes:["Hadey lands at Narita at 5:55 PM and reaches the stay about 9 to 9:45 PM. His step-by-step guide is in More > Arrival guides."],
+   notes:["Hadey lands at Narita at 5:55 PM. He rides the Narita Express to Shinjuku, where one of us meets him on the platform, and is home about 9:15 to 10 PM. His step-by-step guide is in More > Arrival guides."],
  },
  { id:"dec-28", pic:"shibuya-sky", city:"Tokyo", cc:"tok", kan:"東京", short:"JJK walk, Shibuya Sky, JoJo", title:"Jujutsu Kaisen walk, Shibuya Sky, JoJo World", stay:"tokyo1", people:5,
    pray:"Shibuya PARCO has a prayer room with a wudu area on 5F, one floor below JoJo World and the Pokémon Center.",
-   travel:"Harajuku to Shibuya is one stop on the Yamanote line, or a 15 min walk. Sam takes the Keisei line in from Narita.",
+   travel:"Harajuku to Shibuya is one stop on the Yamanote line, or a 15 min walk. Sam takes the Narita Express from Narita straight to Shibuya.",
    pins:["harajuku","sky","jojo","shibuya","nrt"],
    items:[
     {t:"11 AM", b:"P.S.FA JoJo suit stop (Shinjuku East)", n:"Eb's find. P.S.FA's JoJo collab came out Nov 26. P.S.FA Shinjuku East sells the JoJo collab suits (confirmed by the shop on Instagram, Dec 4) and has the photo spots. Open 11 AM to 9 PM, Dec 26 to 28. About 30 to 45 minutes, free to look. Then Yamanote line 2 stops to Harajuku.", pic:"psfa-jojo", key:true},
     {t:"Late morning", b:"Free morning in Harajuku", n:"The capybara cafe moved to Mon Jan 4 so all six can come.", k:"capybara"},
     {t:"Early afternoon", b:"Jujutsu Kaisen walk: the Shibuya Incident spots", n:"About 1.5 hours on foot from Harajuku down to Shibuya, matching scenes from the anime: Meiji-jingumae Station Exit 2, south on Meiji-dori, the Miyashita Park footbridge, the JR New South Exit and Shibuya Stream (Nanami), Hikarie and the B5F Fukutoshin line Platform 5 where Gojo gets sealed, the B4F and B3F concourses, the B2F Hachiko gate, Hachiko and the Scramble, then Mark City (the Taro Okamoto mural), Dogenzaka and 109. The platform is inside the fare gates, so tap in with Suica. Dhuhr fits at the PARCO 5F prayer room. The breakup KFC (Gojo and Geto) is on Dec 26, not today.", map:"Shibuya Station", go:"#frames/dec-28", goLabel:"Today's frames"},
-    {t:"3:15 PM", b:"Sam lands at Narita", n:"He reaches central Tokyo around 6 PM and meets us in Shibuya."},
+    {t:"3:15 PM", b:"Sam lands at Narita", n:"He reaches Shibuya at 5:37 or 6:08 PM and we meet him on the platform."},
     {t:"~4:40 PM", b:"Maghrib at Shibuya PARCO 5F", n:"Prayer room with wudu, 11 AM to 9 PM, one floor below JoJo World. Maghrib is 4:35 PM. Sam reaches Shibuya about 6 PM and can pray on arrival (Isha is 6:02 PM).", map:"Shibuya PARCO"},
     {t:"Evening", b:"JoJo World Shibuya", pic:"jojo-shibuya", n:"PARCO 6F, plan 2 hours, open until 9 PM. Free entry, attractions ¥660 to ¥990. It may switch to numbered tickets over the holidays, so check @THE_JOJO_WORLD the night before.", link:"https://bandainamco-am.co.jp/official_shop/jojo/tokyo/", key:true},
-    {t:"~6:20 PM", b:"Shibuya Sky at night, with Sam", pic:"shibuya-sky", n:"Moved from sunset to the evening so Sam can come (he reaches Shibuya about 6 PM): a night view instead. Tickets go on sale 2 weeks ahead; Puran pins the exact entry time, and Amine buys them Dec 13 or 14.", link:"https://www.shibuya-scramble-square.com/sky/", key:true},
+    {t:"6:20 PM", b:"Shibuya Sky at night, with Sam", pic:"shibuya-sky", n:"Booked: entry is 6:20 to 6:39 PM, and late arrivals can be turned away. Bring your passport. A night view, moved from sunset so Sam can come (he reaches Shibuya at 5:37 or 6:08 PM). Suitcases can't go up, so Sam's goes in a locker on floor B1 first.", link:"https://www.shibuya-scramble-square.com/sky/", key:true},
     {t:"", b:"Pokémon Center Shibuya", pic:"pokecenter", n:"Same floor as JoJo World.", link:"https://www.pokemon.co.jp/shop/en/"},
     {t:"", b:"Mugiwara Store Shibuya (One Piece)", n:"The biggest Straw Hat shop, on 6F of MAGNET by SHIBUYA109 at the crossing (not in PARCO). 10 AM to 9 PM.", map:"MAGNET by SHIBUYA109"},
     {t:"Night", b:"Shibuya crossing on the way out (we cross it again on Jan 3 with everyone)", pic:"shibuya-night", map:"Shibuya Scramble Crossing"},
@@ -2319,7 +2334,7 @@ const FLIGHTS = [
  { who:"Sam", note:"Flies Narita both ways.",
    out:[["SDF","7:00 AM Sun Dec 27","UA 3422","ORD","7:49 AM"],["ORD","10:40 AM","UA 867","NRT","3:15 PM Mon Dec 28"]],
    back:[["NRT","6:00 PM Tue Jan 5","UA 868","ORD","2:50 PM Jan 5"],["ORD","5:50 PM","UA 3598","SDF","8:29 PM Jan 5"]],
-   ground:["Arrive: Narita Terminal 1, then the Narita Express straight to Shibuya to meet the group for Shibuya Sky at 6:20 PM. The suitcase goes in a locker first.","Leave: head out of Tamachi by about 1:10 PM on Jan 5. About 1.5 hours by train from Mita to Narita Terminal 1."]},
+   ground:["Arrive: Narita Terminal 1, then the Narita Express straight to Shibuya, where one of us meets him on the platform, for Shibuya Sky at 6:20 PM. The suitcase goes in a locker first.","Leave: head out of Tamachi by about 1:10 PM on Jan 5. About 1.5 hours by train from Mita to Narita Terminal 1."]},
  { who:"Fawwaz", note:"From Chicago he flies home to Louisville on his own American ticket.",
    out:[["ORD","10:30 AM Mon Dec 28","UA 7938 (ANA)","NRT","3:00 PM Tue Dec 29"]],
    back:[["HND","6:20 PM Mon Jan 11","UA 882","ORD","3:10 PM Jan 11"]],
@@ -2327,7 +2342,7 @@ const FLIGHTS = [
  { who:"Hadey", note:"Flies from Casablanca through Doha to Narita. Flies home from Haneda on Jan 11 on UA 882, the same flight as Fawwaz.",
    out:[["CMN","2:30 PM Sat Dec 26","QR 1398","DOH","12:15 AM Sun Dec 27"],["DOH","2:15 AM Sun Dec 27","QR 806","NRT","5:55 PM Sun Dec 27"]],
    back:[["HND","6:20 PM Mon Jan 11","UA 882","ORD","3:10 PM Jan 11"],["ORD","5:50 PM","UA 3598","SDF","8:29 PM Jan 11"]],
-   ground:["Arrive: Narita Terminal 2, then the Narita Express to Shinjuku and the JR Chuo-Sobu local to Higashi-Nakano. He reaches the stay about 9 to 9:45 PM.","He stays in Japan until Jan 11, with no group plans after Jan 5."]},
+   ground:["Arrive: Narita Terminal 2, then the Narita Express to Shinjuku, its last stop, where one of us meets him on the platform.","He stays in Japan until Jan 11, with no group plans after Jan 5."]},
 ];
 
 /* Stays: every option is booked with free cancellation. The group picks one per stop.
@@ -2713,7 +2728,7 @@ const VOTE_ITEMS = [
  {id:"nakano", name:"Nakano Broadway", day:"dec-27", when:"Dec 27 afternoon", cost:"Free", time:"1.5 to 2 hours", book:"Shops open around noon.", why:"Retro anime and manga mall: Mandarake floors, figures, old games. Where the collectors go instead of Akihabara.", link:"https://www.japan-guide.com/e/e3069.html"},
  {id:"shinjuku-night", name:"Shinjuku at night", day:"dec-26", when:"Dec 26 night", cost:"Free, food extra", time:"2 hours", book:"Nothing to book.", why:"Omoide Yokocho alleys, the Godzilla head, Kabukicho lights. Dinner nearby at Gyumon (halal wagyu ramen) or AIN SOPH (vegan).", link:"https://www.japan-guide.com/e/e3011.html"},
  {id:"akihabara", name:"Akihabara", day:"dec-27", when:"Dec 27 morning", cost:"Free", time:"2 to 3 hours", book:"Shops open 10 to 11 AM.", why:"Electronics, anime, retro games, arcades. Multi-floor shops like Super Potato and the Radio Kaikan.", link:"https://www.japan-guide.com/e/e3003.html"},
- {id:"shibuya-sky", name:"Shibuya Sky at night", day:"dec-28", when:"Dec 28, about 6:20 PM, with Sam", cost:"¥2,700 to ¥3,400 ($17 to $22) online, depending on the slot", time:"1 hour", book:"Web tickets go on sale 2 weeks ahead, at midnight Japan time (10 AM Dec 13 for us), and sunset slots go first. Sunset is 4:35 PM, so we aim for 4:00 PM entry.", why:"Open-air roof of Shibuya Scramble Square, 229 m up, with the crossing below. The best city view on the trip.", link:"https://www.shibuya-scramble-square.com/sky/"},
+ {id:"shibuya-sky", name:"Shibuya Sky at night", day:"dec-28", when:"Dec 28, about 6:20 PM, with Sam", cost:"¥2,700 to ¥3,400 ($17 to $22) online, depending on the slot", time:"1 hour", book:"Booked for all six: entry is 6:20 to 6:39 PM on Dec 28. Late arrivals can be turned away, and you need your passport at the entrance.", why:"Open-air roof of Shibuya Scramble Square, 229 m up, with the crossing below. The best city view on the trip.", link:"https://www.shibuya-scramble-square.com/sky/"},
  {id:"jojo-shibuya", name:"JoJo World Shibuya", day:"dec-28", when:"Dec 28 evening", cost:"Free entry, attractions ¥660 to ¥990 ($4 to $6) each", time:"2 hours", book:"Open until 9 PM. May switch to numbered tickets over the holidays; we check the night before.", why:"JoJo's Bizarre Adventure attraction and shop on PARCO 6F. Osaka's is bigger and villain themed, so this is the warm-up.", link:"https://bandainamco-am.co.jp/official_shop/jojo/tokyo/"},
  {id:"pokecenter", name:"Pokémon Center Shibuya", day:"dec-28", when:"Dec 28 evening, same floor as JoJo World", cost:"Free", time:"30 to 45 minutes", book:"Nothing to book. Same floor as JoJo World.", why:"The flagship Pokémon store, with the Shibuya-only Mewtwo statue.", link:"https://www.pokemon.co.jp/shop/en/"},
  {id:"camii", name:"Tokyo Camii mosque", day:"dec-29", when:"Dec 29 morning", cost:"Free", time:"1 hour", book:"Nothing to book. Yoyogi-Uehara station.", why:"The big Ottoman-style mosque in Tokyo, with a halal market attached. We pray there.", link:"https://tokyocamii.org/"},
@@ -2925,7 +2940,7 @@ const TABS = [
  {id:"frames", label:"Frames", k:"画"},
  {id:"more", label:"More", k:"他", mobile:true, only:"mobile"},
 ];
-const MORE_IDS = ["arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake"];
+const MORE_IDS = ["phrases","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pic = (id, cls="thumb", set="one") => (id && typeof PICS!=="undefined" && PICS[id]) ? `<img class="${cls}" src="img/${id}.webp" alt="" loading="lazy" decoding="async" data-lb="${id}" data-lbset="${set}" role="button" tabindex="0">` : "";
@@ -3218,7 +3233,7 @@ function viewHome(){
   }
   const upcoming = DEADLINES.filter(d=>Date.parse(dlMoment(d))>=now).sort((a,b)=>(isMine(b)-isMine(a)) || (Date.parse(dlMoment(a))-Date.parse(dlMoment(b)))).slice(0,3);
   const votes = VOTES.map(v=>fold(`<span class="hanko sm" aria-hidden="true">決</span><span style="flex:1">${esc(v.t)}<span class="tiny muted" style="display:block;font-weight:500">Decide by ${esc(v.by)}</span></span>`, `<p class="small" style="margin:0">${esc(v.n)}</p>${v.go?`<div class="daylinks"><a class="btn ghost" href="${v.go}">Go there</a></div>`:""}`, false, "plain")).join("");
-  return hero + homeNowCard() + arriveHomeCard() + pushCard() + notifyHint() + extraCard(true) + alarmToday() + pbTodayCard() + updToday() + wishBox("home") + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + bucketHomeCard() + forYou
+  return hero + homeNowCard() + tonightCard() + arriveHomeCard() + pushCard() + notifyHint() + extraCard(true) + alarmToday() + pbTodayCard() + updToday() + wishBox("home") + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + bucketHomeCard() + forYou
    + (ti<0 && upcoming.length ? secHead("Next up","次","<a href='#book'>All deadlines</a>") + `<div class="card tight">${upcoming.map(dlFold).join("")}</div>` : "")
    + secHead("Open decisions","決める") + `<div class="card tight">${votes}</div>`
    + `<div style="margin-top:14px">${fold(`${ICON.ppl} Who's in Japan when`, timeline())}</div>`
@@ -3447,7 +3462,7 @@ function viewInfo(){
    + `<div class="card" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><b style="flex:1;min-width:160px">Emergency</b><span data-logspot="8"></span><a class="btn red sm" href="tel:110">Police 110</a><a class="btn red sm" href="tel:119">Ambulance 119</a><a class="btn ghost sm" href="tel:+815038162787">Visitor hotline</a></div>`
    + (typeof PICS!=="undefined" && Object.keys(PICS).length ? `<div style="margin-top:10px">${fold(`<span class="hanko sm ind" aria-hidden="true">写</span>Photo credits`, `<p class="small muted" style="margin:0 0 6px">Photos of the places we might stay are each place's own, shown from its Booking.com listing. The two DATTEBAYO! ramen photos are frames from a TikTok Amine shared. Every other photo is from Wikimedia Commons under its own license. Tap a name for the original.</p><ul class="small" style="margin:0;padding-left:18px">${Object.entries(PICS).map(([k,v])=>`<li><a href="${v.u}" target="_blank" rel="noopener">${esc(v.f)}</a> by ${esc(v.a||"unknown")}, ${esc(v.l)}</li>`).join("")}</ul>`)}</div>` : "")
    + `<div class="card tight" style="margin-top:12px">${ess}</div>`
-   + `<div style="margin-top:12px">${fold(`<span class="hanko sm" aria-hidden="true">言</span>Food phrases to show staff`, phrases)}</div>`
+   + `<div style="margin-top:12px">${fold(`<span class="hanko sm" aria-hidden="true">言</span>Food phrases to show staff`, phrases + `<p class="small" style="margin:10px 0 0"><a href="#phrases">All phrases: trains, shops, stays, prayer and help</a></p>`)}</div>`
    + `<p class="tiny muted">The visitor hotline is the Japan National Tourism Organization's, 24 hours, in English: +81 50-3816-2787.</p>`
    + `<div class="soft small"><a href="${DOC_URL}" target="_blank" rel="noopener">Mission Control doc</a> has the group's wants list.</div>`;
 }
@@ -4253,7 +4268,7 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 function viewMore(){
-  const items = [...pdMore(), ["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
+  const items = [...pdMore(), ["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
   return secHead("More","他") + `<div class="morelist">${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>`;
 }
 
@@ -4280,9 +4295,9 @@ const isBig = b => b.k!=="carry";
 const over160 = b => isBig(b) && bagCm(b) > 160;
 const BAG_CHOICES = {
   A:{t:"Carry-on only", n:"No big bag. Nothing to arrange."},
-  B:{t:"Ship it straight to Tamachi", n:"Send the big bag from the first Tokyo stay on Dec 29 or the morning of Dec 30, addressed to the Tamachi hotel for Jan 3. Osaka and Fuji with a backpack only. About ¥3,000 to ¥3,500. The Tamachi hotel says yes and keeps it for free, but it has to arrive on Jan 3, our check-in day. Write Ibrahim Jouja and the check-in date, Jan 3, on the label."},
+  B:{t:"Ship it straight to Tamachi", n:"Send the big bag from the first Tokyo stay on Dec 29 or the morning of Dec 30, addressed to the Tamachi hotel for Jan 3. Osaka and Fuji with a backpack only. About ¥3,000 to ¥3,500. The Tamachi hotel says yes and keeps it for free, but it has to arrive on Jan 3, our check-in day. Write Amine Hamlouchi and the check-in date, Jan 3, 2027, on the label."},
   C:{t:"Ship it twice: to Osaka, then to Tamachi", n:"Send it by the morning of Dec 29 to the Osaka stay, so it's there on Dec 30. Then send it on Jan 1 (by 10 AM Jan 2 at the latest) to Tamachi for Jan 3. You have it in Osaka. About ¥3,000 to ¥3,500 each time. Only works if our Osaka stay can receive it.",
-     more:"R Hotel can (label: Amine Hamlouchi, delivery on Dec 30). APA can, if the receiver on the label is your own name and the shipping is prepaid. Yume no Yado can, for a ¥3,000 handling fee, if we give the host the delivery hour on Dec 30. At Kishinosato, Tsuruhashi and LUMI HOUSE, one of us has to be there when it comes, so pick an evening time on Dec 30. Crystal Court can't. The second shipment, to Tamachi, has to arrive on Jan 3."},
+     more:"R Hotel can (label: Amine Hamlouchi, delivery on Dec 30). APA can, if the receiver on the label is your own name and the shipping is prepaid. Yume no Yado can, for a ¥3,000 handling fee, if we give the host the delivery hour on Dec 30. At Kishinosato, Tsuruhashi and LUMI HOUSE, one of us has to be there when it comes, so pick an evening time on Dec 30. Crystal Court can't. The second shipment, to Tamachi, has to arrive on Jan 3, with Amine Hamlouchi and the check-in date, Jan 3, 2027, on the label."},
   D:{t:"Keep it with me", n:"It rides the bullet trains on Dec 30 and Jan 2 and the buses to and from Fuji. A bag over 160 cm (63 in) needs an oversized-baggage seat, which Puran books at the one-month sale."}};
 function bagDraft(){
   const me = meP(); if(!me) return null;
@@ -4546,7 +4561,7 @@ function openPicker(){
 let keepScroll = false;
 function render(){
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {phrases:viewPhrases, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   setNav(v); document.body.dataset.view = v;
@@ -4574,7 +4589,7 @@ document.addEventListener("click", e=>{
   const bd = e.target.closest("[data-breakdown]"); if(bd){ openBreakdown(); return; }
   if(e.target.closest("[data-bdclose]") || e.target.id==="bdOv"){ $("#bdOv").classList.remove("open"); document.body.classList.remove("noscroll"); return; }
   const s = e.target.closest("[data-show]");
-  if(s){ $("#sheetTitle").textContent = s.dataset.title||""; $("#sheetBig").textContent = s.dataset.show; $("#sheetSub").textContent = s.dataset.sub||""; $("#sheet").classList.add("open"); $("#sheetClose").focus(); }
+  if(s){ $("#sheetTitle").textContent = s.dataset.title||""; $("#sheetBig").textContent = s.dataset.show; $("#sheetBig").classList.toggle("long", s.dataset.show.length > 36); $("#sheetSub").textContent = s.dataset.sub||""; $("#sheet").classList.add("open"); $("#sheetClose").focus(); }
 });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ $("#sheet").classList.remove("open"); const b=$("#bdOv"); if(b){ b.classList.remove("open"); document.body.classList.remove("noscroll"); } if(ME!=null) $("#whoOv").classList.remove("open"); }
   if((e.key==="Enter"||e.key===" ") && e.target.matches && e.target.matches("tr[data-combo], .opt.sel")){ e.preventDefault(); e.target.click(); } });
@@ -7351,7 +7366,7 @@ function planOf(iso){
     else { const sl = SLOTS.find(x => x[0].test(t)); if(sl){ s = jstAt(iso, sl[1]); e = jstAt(iso, sl[2]); } else if(/^after|^on the way/i.test(t)){ s = prev[1]; e = prev[1] + 2 * 3600e3; } else { s = jstAt(iso, 9); e = jstAt(iso, 21); }
       const to = /to (\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i.exec(t); if(to) e = jstAt(iso, +to[1] % 12 + (/pm/i.test(to[3]) ? 12 : 0) + (+to[2] || 0) / 60); }
     prev = [s, e];
-    return {i, it, s, e, fixed, booked: fixed && (BOOKED.test(it.b + " " + (it.n || "")) || !!it.k), key: !!it.key};
+    return {i, it, s, e, fixed, booked: fixed && !it.free && (BOOKED.test(it.b + " " + (it.n || "")) || !!it.k), key: !!it.key};   // free: a set time that is a plan, not a booking (the Reze walk)
   });
 }
 const doneKey = "j26-nowdone";
@@ -7663,31 +7678,45 @@ const ARRIVALS = [
   extra:["Backup if the through train is confusing: Keikyu to Shinagawa, the JR Yamanote Line (signs for Shibuya and Shinjuku) to Shinjuku, then the yellow JR Chuo-Sobu local one stop to Okubo, and walk 11 min (Okubo map button below). Two changes, and Shinjuku is a big station with bags.",
          "Self check-in with the door code Amine has. The host knows we arrive about 9 to 10:30 PM."],
   maps:[["Haneda to the apartment", gDir("Haneda Airport Terminal 3", APT_LL, "transit")], ["Walk from Higashi-Nakano", gDir("Higashi-Nakano Station", APT_LL, "walking")], ["Walk from Okubo", gDir("Okubo Station Shinjuku", APT_LL, "walking")]]},
- {id:"hadey", who:["Hadey"], flight:3, title:"Narita to the apartment", when:"Sun Dec 27 · lands 5:55 PM · Narita Terminal 2 (QR 806)",
-  sum:"About 2 hours from the station, about ¥3,250 (about $20). You reach the apartment about 9 to 9:45 PM.",
+ {id:"hadey", who:["Hadey"], flight:3, title:"Narita to Shinjuku, then home with us", when:"Sun Dec 27 · lands 5:55 PM · Narita Terminal 2 (QR 806)",
+  sum:"One train, no changes: the Narita Express to Shinjuku, its last stop. One of us is on the platform and takes you home (2 stops, then a 10 min walk).",
+  rules:true,
   steps:[
-   {t:"Immigration and bags take about an hour, so expect to reach the trains about 7 PM. The station is under the terminal: Narita Airport Terminal 2·3 Station.", jp:"空港第2ビル駅", en:"Narita Airport Terminal 2·3 Station"},
-   {t:"Take the JR Narita Express (N'EX) to Shinjuku, about 1 hr 25 min, about ¥3,250 (about $20). Buy the ticket at the JR counter or a machine; every seat is reserved. Ask for a ticket through to Higashi-Nakano, so it covers the change.", jp:"成田エクスプレス 新宿 → 東中野", en:"Narita Express to Shinjuku, then to Higashi-Nakano"},
-   {t:"At Shinjuku change to the yellow JR Chuo-Sobu Line local toward Nakano and Mitaka (platform 16, check the sign). Ride 2 stops to Higashi-Nakano, in the last car.", jp:"中央・総武線 各駅停車 中野・三鷹方面 東中野", en:"JR Chuo-Sobu local toward Nakano and Mitaka, to Higashi-Nakano"},
-  ], walkFrom:0,
-  extra:["Cheaper and about as fast: the Keisei Skyliner to Nippori (about 40 min, about ¥2,600), then the JR Yamanote Line toward Ikebukuro and Shinjuku to Shin-Okubo (about 20 min), then a 15 min walk. About ¥2,800 (about $18) in all.",
-         "One of the three can meet you at Higashi-Nakano. We'll set the time in the chat.",
+   {t:"After customs at Terminal 2, follow the signs for Railways (鉄道) down to floor B1. Expect to be there about 7:00 PM. Use **JR** (JR東日本), not Keisei.", jp:"JR線 成田エクスプレス", en:"JR, Narita Express"},
+   {t:"Buy a one-way Narita Express ticket to **Shinjuku** on the next train, at a JR ticket machine (English button) or the JR ticket office: ¥3,330 (about $21). You fly home from Haneda, so one-way is right.", jp:"成田エクスプレス 新宿まで 次の列車 大人1枚", en:"Narita Express to Shinjuku, next train, one adult"},
+   {t:"Trains: **7:20 PM** (reaches Shinjuku 8:40 PM), **7:53 PM** (9:18 PM), **8:47 PM** (10:09 PM) and **9:47 PM** (11:12 PM, the last one). Take the first one you can."},
+   {t:"Sit in the car and seat printed on your ticket and stay there. The train splits in two at Tokyo Station, and your ticket puts you in the half that goes to Shinjuku."},
+   {t:"Text the group: which train and your car number."},
+   {t:"Ride to the **last stop, Shinjuku** (新宿). Everyone gets off there.", jp:"新宿 終点", en:"Shinjuku, last stop"},
+   {t:"**Step off and stop on the platform, by the door you came out of.** One of us is there. Don't go through any gate."},
+   {t:"We ride with you on the yellow Chuo-Sobu local, 2 stops to Higashi-Nakano, and walk you to the apartment (about 10 min). We help you pay the small extra fare (about $1) at the machine there."},
+  ], walkFrom:0, walkFold:true,
+  extra:["Missed the 9:47 PM: text us before you buy anything and we send you the route. Other trains run later.",
+         "Wrong stop: stay on that platform and text us the station name on the sign.",
          "Yen: the 7-Eleven ATM in the arrivals hall has an English menu and takes a debit card."],
-  maps:[["Narita T2 to the apartment", gDir("Narita Airport Terminal 2", APT_LL, "transit")], ["Walk from Higashi-Nakano", gDir("Higashi-Nakano Station", APT_LL, "walking")]]},
+  forUs:"Whoever meets him rides Higashi-Nakano to Shinjuku, taps out and back in at Shinjuku (so the fare gates stay right), and waits on the Narita Express platform (5 or 6, the board shows which) at his car number. Leave the apartment 25 minutes before his train arrives.",
+  maps:[["Narita T2 to Shinjuku", gDir("Narita Airport Terminal 2", "Shinjuku Station", "transit")], ["Walk from Higashi-Nakano", gDir("Higashi-Nakano Station", APT_LL, "walking")]]},
  {id:"sam", who:["Sam"], flight:1, title:"Narita to Shibuya, then home with us", when:"Mon Dec 28 · lands 3:15 PM · Narita Terminal 1 (UA 867)",
-  sum:"About 1 hr 20 min on the N'EX, no change. You meet us in Shibuya for Shibuya Sky at 6:20 PM.",
-  warn:["Shibuya Sky is booked for 6:20 to 6:39 PM and late arrivals can be turned away. Have your passport in hand at the entrance (there's no QR code).",
-        "Shibuya Sky doesn't let suitcases in. Yours goes in a locker first (step 4)."],
+  sum:"One train, no changes: the Narita Express to Shibuya. One of us is on the platform when you get off. Shibuya Sky is at 6:20 PM.",
+  rules:true,
+  warn:["**Be on the 4:19 PM or the 4:44 PM train.** The 4:44 is the last one that makes Shibuya Sky (entry 6:20 to 6:39 PM, and late arrivals can be turned away).",
+        "Passport in hand at the Shibuya Sky entrance. Suitcases can't go up, so yours goes in a locker first."],
   steps:[
-   {t:"Expect to reach the trains about 4:15 to 4:30 PM. The station is under Terminal 1: Narita Airport Station.", jp:"成田空港駅", en:"Narita Airport Station"},
-   {t:"Buy the N'EX round-trip ticket for foreign passports, about ¥5,000 (about $31), good for 14 days. It covers today and your ride back to Narita on Jan 5. Buy it at the JR East Travel Service Center in the terminal, with your passport.", jp:"成田エクスプレス 往復きっぷ（訪日外国人用）", en:"N'EX round-trip ticket for foreign passports"},
-   {t:"Take the JR Narita Express (N'EX) straight to Shibuya, about 1 hr 20 min, no change. An N'EX leaving about 4:45 PM reaches Shibuya just after 6.", jp:"成田エクスプレス 渋谷", en:"Narita Express to Shibuya"},
-   {t:"One of us meets you at JR Shibuya (we'll set the spot before Dec 28). Your suitcase goes in a large coin locker on floor B1 of Shibuya Scramble Square, the same building as Shibuya Sky, about ¥700 (about $4). It fits a suitcase up to about 86 cm tall.", jp:"渋谷スクランブルスクエア B1 コインロッカー", en:"Shibuya Scramble Square, B1, coin lockers"},
-   {t:"If those lockers are full: ecbo cloak at Big Echo Shibuya Center-Gai, across the crossing, about ¥800 (about $5), open 24 hours, and you can book it ahead."},
+   {t:"After customs follow the signs for Railways (鉄道) down to floor B1. Expect to be there about 4:15 PM. Use **JR** (JR東日本), not Keisei.", jp:"JR線 成田エクスプレス", en:"JR, Narita Express"},
+   {t:"Buy a Narita Express ticket to **Shibuya** on the next train, at a JR ticket machine (English button) or the JR East Travel Service Center. The round-trip ticket for foreign passports (about ¥5,000, about $31, good for 14 days) also covers your ride back on Jan 5. **If the counter line would make you miss the 4:44, buy a one-way at a machine instead** (¥3,330, about $21).", jp:"成田エクスプレス 渋谷まで 次の列車 大人1枚", en:"Narita Express to Shibuya, next train, one adult"},
+   {t:"Sit in the car and seat printed on your ticket and stay there. The train splits in two at Tokyo Station, and your ticket puts you in the half that goes to Shibuya."},
+   {t:"Text the group: which train and your car number."},
+   {t:"The stops are Terminal 2, Tokyo, Shinagawa, then **Shibuya** (渋谷). The 4:19 arrives at **5:37 PM**. The 4:44 arrives at **6:08 PM**. Get off at Shibuya. Do not ride on to Shinjuku.", jp:"渋谷", en:"Shibuya"},
+   {t:"**Step off and stop on the platform, by the door you came out of.** One of us is on the platform (platform 3). Don't go through any gate."},
+   {t:"We walk you to Shibuya Scramble Square: your suitcase goes into a large locker on floor B1 (about ¥700, about $4), then we go up to Shibuya Sky.", jp:"渋谷スクランブルスクエア B1 コインロッカー", en:"Shibuya Scramble Square, B1, coin lockers"},
    {t:"After Shibuya Sky, get your suitcase and ride back with us: the JR Yamanote Line to Shinjuku, the yellow Chuo-Sobu local 2 stops to Higashi-Nakano, then the walk below, about 10 min."},
   ], walkFrom:0, walkFold:true,
-  extra:["Yen: the 7-Eleven ATM in the arrivals hall has an English menu and takes a debit card."],
-  maps:[["Narita T1 to Shibuya", gDir("Narita Airport Terminal 1", "Shibuya Scramble Square", "transit")], ["Walk from Higashi-Nakano", gDir("Higashi-Nakano Station", APT_LL, "walking")]]},
+  extra:["Missed the 4:44: you miss Shibuya Sky (no refund on your ticket, about $21). Take the 5:16 PM, which reaches Shibuya at 6:41 PM, and do the same thing: get off at Shibuya and wait on the platform. One of us comes down to get you.",
+         "Wrong stop, or you rode on to Shinjuku: stay on that platform and text us.",
+         "If the Scramble Square lockers are full: ecbo cloak at Big Echo Shibuya Center-Gai, across the crossing, about ¥800 (about $5), open 24 hours, and you can book it ahead.",
+         "Yen: the 7-Eleven ATM in the arrivals hall has an English menu and takes a debit card."],
+  forUs:"Whoever meets him buys a platform ticket at JR Shibuya (入場券, ¥160) or taps in with Suica, and waits on platform 3 at his car number from 5:30 PM (the 4:19 train) or 6:00 PM (the 4:44 train). Leave through the Central Gate (中央改札), which opens onto Shibuya Scramble Square.",
+  maps:[["Narita T1 to Shibuya", gDir("Narita Airport Terminal 1", "Shibuya Station", "transit")], ["Walk from Higashi-Nakano", gDir("Higashi-Nakano Station", APT_LL, "walking")]]},
  {id:"fawwaz", who:["Fawwaz"], flight:2, title:"Narita to the apartment, then Asakusa", when:"Tue Dec 29 · lands 3:00 PM · Narita Terminal 1 (UA 7938, flown by ANA)",
   sum:"Apartment first, about 6:15 PM. Then Asakusa by 7:30 PM for dinner at Panga at 8.",
   steps:[
@@ -7706,17 +7735,21 @@ const ARRIVALS = [
 ];
 const arrFor = name => ARRIVALS.find(a => a.who.includes(name));
 const arrShow = s => s.jp ? ` <button class="btn ghost sm arr-show" data-show="${esc(s.jp)}" data-title="Please help me get here" data-sub="${esc(s.en || "")}">Show</button>` : "";
-function arrSteps(list, start){ return list.map((s, i) => `<li class="arr-st"><span class="arr-n">${start + i}</span><div><p>${esc(s.t)}${arrShow(s)}</p></div></li>`).join(""); }
+const arrTxt = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+const ARR_RULES = ["One train. No changes.", "When you get off, stop. We come to you.", "Text the group when you sit down (which train, which car). If anything goes wrong, stay where you are and text."];
+function arrSteps(list, start){ return list.map((s, i) => `<li class="arr-st"><span class="arr-n">${start + i}</span><div><p>${arrTxt(s.t)}${arrShow(s)}</p></div></li>`).join(""); }
 function arrCard(a, open){
   let n = 1;
   const head = `<ol class="arr-ol">${arrSteps(a.steps, n)}</ol>`; n += a.steps.length;
   const walk = ARR_WALK.slice(a.walkFrom);
   const walkHtml = `<h4 class="arr-h">The last 10 minutes, on foot</h4><ol class="arr-ol">${arrSteps(walk, n)}</ol>`; n += walk.length;
   const after = a.after ? `<h4 class="arr-h">Then to dinner</h4><ol class="arr-ol">${arrSteps(a.after, n)}</ol>` : "";
-  const warn = a.warn ? `<div class="arr-warn">${a.warn.map(w => `<p>${esc(w)}</p>`).join("")}</div>` : "";
+  const warn = a.warn ? `<div class="arr-warn">${a.warn.map(w => `<p>${arrTxt(w)}</p>`).join("")}</div>` : "";
+  const rules = a.rules ? `<ol class="arr-rules">${ARR_RULES.map(r => `<li>${esc(r)}</li>`).join("")}</ol>` : "";
+  const forUs = a.forUs ? fold(`For whoever meets ${esc(a.who[0])}`, `<p class="small" style="margin:0">${arrTxt(a.forUs)}</p>`) : "";
   const maps = `<div class="arr-maps">${a.maps.map(m => `<a class="btn ghost sm" href="${esc(m[1])}" target="_blank" rel="noopener">${ICON.map}${esc(m[0])}</a>`).join("")}<button class="btn ghost sm" data-show="${esc(APT_JP)}" data-title="Please take us here" data-sub="Kita-Shinjuku 4-14-8, Yamazaki Building, room 301">${ICON.taxi}Taxi card</button></div>`;
-  const body = `<p class="arr-sum">${esc(a.sum)}</p>${warn}${head}${a.walkFold ? fold("The walk home from Higashi-Nakano (with the group)", `<ol class="arr-ol">${arrSteps(walk, n - walk.length)}</ol>`) : walkHtml}${after}`
-    + (a.extra ? `<ul class="arr-x">${a.extra.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "") + maps;
+  const body = `<p class="arr-sum">${esc(a.sum)}</p>${rules}${warn}${head}${a.walkFold ? fold("The walk home from Higashi-Nakano (with the group)", `<ol class="arr-ol">${arrSteps(walk, n - walk.length)}</ol>`) : walkHtml}${after}`
+    + (a.extra ? (a.rules ? `<h4 class="arr-h">If something goes wrong</h4>` : "") + `<ul class="arr-x">${a.extra.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "") + forUs + maps;
   const mine = ME && a.who.includes(ME);
   const sum = `<span class="hanko sm ${mine ? "" : "ind"}" aria-hidden="true">着</span><span style="flex:1">${esc(a.who.join(", "))}: ${esc(a.title)}${mine ? ' <span class="chip c-red">You</span>' : ""}<span class="tiny muted" style="display:block;font-weight:500">${esc(a.when)}</span></span>`;
   return `<div id="arr-${a.id}">${fold(sum, body, open, "big")}</div>`;
@@ -7726,7 +7759,7 @@ function viewArrive(sub){
   const order = ARRIVALS.slice().sort((x, y) => (me === y) - (me === x));
   return secHead("Arrival guides", "着") + `<p class="lead">Airport to the apartment, one step at a time. Tap <b>Show</b> to hold a step up to station staff. The apartment is about 10 minutes on foot from Higashi-Nakano or Okubo station (15 from Shin-Okubo), up 3 floors of stairs.</p>`
     + order.map(a => arrCard(a, sub ? sub === a.id : a === me)).join("")
-    + `<p class="tiny muted" style="margin-top:12px">Checked on Google Maps on Dec 14: the walking times, the lines, and the walk from Higashi-Nakano. Exact departure times, fares and platforms weren't checked against a December timetable, so on the day the Maps button wins.</p>`;
+    + `<p class="tiny muted" style="margin-top:12px">All times are Japan time. Hadey's and Sam's trains, fares and platforms were checked on Dec 16 against the December timetable for their dates. For the other two cards, the lines and walking times were checked on Google Maps on Dec 14 but the exact departure times weren't, so on the day the Maps button wins there.</p>`;
 }
 function arriveLink(flightIdx){ const a = ARRIVALS.find(x => x.flight === flightIdx); return a ? `<a class="btn ghost sm" style="margin-top:8px" href="#arrive/${a.id}">Step-by-step arrival guide</a>` : ""; }
 function arriveHomeCard(){
@@ -8249,6 +8282,164 @@ document.addEventListener("click", e => {
   const ev = t.closest("[data-tlev]"); if(ev){ const [day, i] = ev.dataset.tlev.split("|"); const html = tlSheet(day, +i); if(html) openSheet("tlOv", html); return; }
 });
 
+/* v122 (council ruling H-0108, due before Dec 20): two things for the days in Japan, both built into the page so they work with no signal.
+   1. Phrases (#phrases): every phrase has a Show card to hold up to staff, and a Say button where the phone can read Japanese aloud.
+   2. Tonight's message (#tonight): a short text about tomorrow, seven lines at most, that Amine or Eb copies into the group chat.
+      It is built from the plan, so a plan change changes the message. Format to be agreed with Puran (H-0146). */
+
+/* ---- 1. Phrases. [English, Japanese, how to say it]. The first Food row is the whole food rule on one card. ---- */
+const PHRASEBOOK = [
+ {id:"food", t:"Food", k:"食", list:[
+  ["Our food rule, on one card: no pork, no non-halal meat, no alcohol. Fish and vegetables are fine. Which dishes can we eat?", "宗教上の理由で、豚肉、ハラールでないお肉、アルコール（お酒・みりん）が食べられません。\n魚と野菜は大丈夫です。\n食べられる料理はどれですか？", "Shūkyō-jō no riyū de, buta-niku, harāru de nai o-niku, arukōru ga taberaremasen. Sakana to yasai wa daijōbu desu. Taberareru ryōri wa dore desu ka?"],
+  ["Is there pork in this?", "豚肉は入っていますか？", "Buta-niku wa haitte imasu ka?"],
+  ["Is there any meat or meat broth in this?", "お肉や、お肉のだしは入っていますか？", "O-niku ya, o-niku no dashi wa haitte imasu ka?"],
+  ["Is there alcohol (sake or mirin) in it?", "お酒やみりんは入っていますか？", "O-sake ya mirin wa haitte imasu ka?"],
+  ["Is this halal?", "これはハラールですか？", "Kore wa harāru desu ka?"],
+  ["No meat, please.", "お肉なしでお願いします。", "O-niku nashi de onegaishimasu."],
+  ["Fish and vegetables are fine.", "魚と野菜は大丈夫です。", "Sakana to yasai wa daijōbu desu."],
+  ["We are a group of 6.", "6人です。", "Roku-nin desu."],
+  ["We have a reservation. (show the booking)", "予約しています。", "Yoyaku shite imasu."],
+  ["This one, please. (point at the menu)", "これをください。", "Kore o kudasai."],
+  ["Water, please.", "お水をください。", "O-mizu o kudasai."],
+  ["The check, please.", "お会計をお願いします。", "O-kaikei o onegaishimasu."],
+  ["Can we pay separately?", "別々に払えますか？", "Betsubetsu ni haraemasu ka?"],
+  ["Can I pay by card?", "カードで払えますか？", "Kādo de haraemasu ka?"],
+  ["Thank you, that was delicious. (when you leave)", "ごちそうさまでした。", "Gochisōsama deshita."],
+ ]},
+ {id:"train", t:"Trains and directions", k:"駅", list:[
+  ["I'm lost. Could you help me?", "道に迷いました。助けていただけますか？", "Michi ni mayoimashita. Tasukete itadakemasu ka?"],
+  ["How do I get here? (show the map or the address)", "ここへはどうやって行きますか？", "Koko e wa dō yatte ikimasu ka?"],
+  ["Which platform is this train? (show the ticket)", "この電車は何番線ですか？", "Kono densha wa nan-bansen desu ka?"],
+  ["Does this train stop here? (show the station name)", "この電車はここに止まりますか？", "Kono densha wa koko ni tomarimasu ka?"],
+  ["Where is the exit?", "出口はどこですか？", "Deguchi wa doko desu ka?"],
+  ["Where are the coin lockers?", "コインロッカーはどこですか？", "Koin rokkā wa doko desu ka?"],
+  ["Where is the toilet?", "トイレはどこですか？", "Toire wa doko desu ka?"],
+  ["My card won't let me out. Fare adjustment, please.", "改札を出られません。精算をお願いします。", "Kaisatsu o deraremasen. Seisan o onegaishimasu."],
+  ["I left something on the train.", "電車に忘れ物をしました。", "Densha ni wasuremono o shimashita."],
+  ["I got separated from my friends. May I wait here?", "友達とはぐれました。ここで待ってもいいですか？", "Tomodachi to haguremashita. Koko de matte mo ii desu ka?"],
+  ["Please take us here. (taxi, show the address)", "ここまでお願いします。", "Koko made onegaishimasu."],
+ ]},
+ {id:"shop", t:"Shops and konbini", k:"買", list:[
+  ["How much is this?", "これはいくらですか？", "Kore wa ikura desu ka?"],
+  ["Tax-free, please. (show your passport)", "免税でお願いします。", "Menzei de onegaishimasu."],
+  ["A bag, please.", "袋をください。", "Fukuro o kudasai."],
+  ["No bag, thank you.", "袋はいりません。", "Fukuro wa irimasen."],
+  ["Please heat it up.", "温めてください。", "Atatamete kudasai."],
+  ["Do you have a bigger size?", "もっと大きいサイズはありますか？", "Motto ōkii saizu wa arimasu ka?"],
+  ["Can I try this on?", "試着してもいいですか？", "Shichaku shite mo ii desu ka?"],
+  ["I'd like to ship this suitcase. (konbini or hotel desk)", "この荷物を宅急便で送りたいです。", "Kono nimotsu o takkyūbin de okuritai desu."],
+  ["To this hotel, to arrive on January 3. (show the Tamachi address)", "このホテルに、1月3日着でお願いします。", "Kono hoteru ni, ichi-gatsu mikka chaku de onegaishimasu."],
+ ]},
+ {id:"stay", t:"Stays", k:"宿", list:[
+  ["We have a reservation.", "予約しています。", "Yoyaku shite imasu."],
+  ["Could you keep our bags?", "荷物を預かってもらえますか？", "Nimotsu o azukatte moraemasu ka?"],
+  ["A suitcase should have arrived for us.", "荷物が届いているはずです。", "Nimotsu ga todoite iru hazu desu."],
+  ["Could you call a taxi?", "タクシーを呼んでもらえますか？", "Takushī o yonde moraemasu ka?"],
+ ]},
+ {id:"manners", t:"Prayer and manners", k:"礼", list:[
+  ["Excuse me. / Sorry.", "すみません。", "Sumimasen."],
+  ["Thank you!", "ありがとうございます！", "Arigatō gozaimasu!"],
+  ["Is there a prayer room?", "礼拝室はありますか？", "Reihaishitsu wa arimasu ka?"],
+  ["May I pray here quietly for a few minutes?", "ここで数分、静かにお祈りしてもいいですか？", "Koko de sūfun, shizuka ni o-inori shite mo ii desu ka?"],
+  ["May I take a photo?", "写真を撮ってもいいですか？", "Shashin o totte mo ii desu ka?"],
+  ["Could you take our photo?", "写真を撮っていただけますか？", "Shashin o totte itadakemasu ka?"],
+  ["I don't understand Japanese.", "日本語がわかりません。", "Nihongo ga wakarimasen."],
+  ["Do you speak English?", "英語は話せますか？", "Eigo wa hanasemasu ka?"],
+ ]},
+ {id:"help", t:"Help", k:"助", list:[
+  ["Please help me.", "助けてください。", "Tasukete kudasai."],
+  ["Please call an ambulance.", "救急車を呼んでください。", "Kyūkyūsha o yonde kudasai."],
+  ["I feel sick.", "気分が悪いです。", "Kibun ga warui desu."],
+  ["Where is the police box?", "交番はどこですか？", "Kōban wa doko desu ka?"],
+  ["I lost my passport.", "パスポートをなくしました。", "Pasupōto o nakushimashita."],
+  ["I lost my phone.", "携帯電話をなくしました。", "Keitai denwa o nakushimashita."],
+  ["I lost my wallet.", "財布をなくしました。", "Saifu o nakushimashita."],
+ ]},
+];
+const phS = {c: "all"};
+const phCanSay = () => { try{ return "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function"; }catch(e){ return false; } };
+function phRow(p){
+  const say = phCanSay() ? `<button class="btn ghost sm" data-say="${esc(p[1])}" aria-label="Say it aloud">Say</button>` : "";
+  return `<div class="phrase ph-row" data-phs="${esc((p[0] + " " + p[2] + " " + p[1]).toLowerCase())}"><div><div class="jp" lang="ja">${esc(p[1]).replace(/\n/g, "<br>")}</div><div class="small muted">${esc(p[0])}</div><div class="tiny muted"><i>${esc(p[2])}</i></div></div><div class="ph-btns"><button class="btn sm" data-show="${esc(p[1])}" data-title="Excuse me" data-sub="${esc(p[0])}">Show</button>${say}</div></div>`;
+}
+function viewPhrases(){
+  const chips = [["all", "All"]].concat(PHRASEBOOK.map(c => [c.id, c.t])).map(c => `<button class="fx-chip" data-phc="${c[0]}" aria-pressed="${phS.c === c[0]}">${esc(c[1])}</button>`).join("");
+  const secs = PHRASEBOOK.map(c => `<section class="ph-sec" data-phsec="${c.id}" ${phS.c !== "all" && phS.c !== c.id ? "hidden" : ""}><h3 class="ph-h"><span class="hanko sm ind" aria-hidden="true">${c.k}</span>${esc(c.t)}</h3><div class="card tight">${c.list.map(phRow).join("")}</div></section>`).join("");
+  return secHead("Phrases", "言") + `<p class="lead">Tap <b>Show</b> and hold the phone up to staff: the Japanese fills the screen.${phCanSay() ? " <b>Say</b> reads it aloud." : ""} All of this works with no signal.</p>
+    <input class="inp" type="search" data-phq placeholder="Search: pork, locker, platform..." aria-label="Search phrases" autocomplete="off" style="width:100%;margin-bottom:8px">
+    <div class="fx-chips" role="group" aria-label="Kind of phrase">${chips}</div>${secs}<p class="small muted ph-none" hidden>No phrase matches that. Try one word, like "bag" or "exit".</p>
+    <p class="tiny muted" style="margin-top:12px">Taxi cards with each stay's address are on <a href="#stays">Stays</a>. For anything longer, the Puran-sama chat on Today can translate, and can read a photo of a menu or a sign.</p>`;
+}
+function phFilter(){
+  const q = ((document.querySelector("[data-phq]") || {}).value || "").trim().toLowerCase(); let any = false;
+  document.querySelectorAll(".ph-sec").forEach(sec => {
+    let n = 0;
+    sec.querySelectorAll(".ph-row").forEach(r => { const ok = !q || r.dataset.phs.includes(q); r.hidden = !ok; if(ok) n++; });
+    const on = (q || phS.c === "all" || phS.c === sec.dataset.phsec) && n > 0; sec.hidden = !on; if(on) any = true;
+  });
+  const none = document.querySelector(".ph-none"); if(none) none.hidden = any;
+}
+document.addEventListener("input", e => { if(e.target.matches && e.target.matches("[data-phq]")) phFilter(); });
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-phc]");
+  if(c){ phS.c = c.dataset.phc; document.querySelectorAll("[data-phc]").forEach(b => b.setAttribute("aria-pressed", b === c)); const q = document.querySelector("[data-phq]"); if(q) q.value = ""; phFilter(); return; }
+  const s = e.target.closest("[data-say]");
+  if(s){ try{ const u = new SpeechSynthesisUtterance(s.dataset.say.replace(/\n/g, " ")); u.lang = "ja-JP"; u.rate = 0.85; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(err){ toast("This phone can't read it aloud. Use Show instead."); } }
+});
+
+/* ---- 2. Tonight's message. One text about the next day, seven lines at most. ---- */
+const TN_MAX = 7;
+function tnLines(iso){
+  const i = DAYS_ISO.indexOf(iso); if(i < 0) return null;
+  const d = DAYS[i], plan = planOf(iso), L = [];   // [priority, text]: the lowest priority is cut first
+  const isMove = p => PEOPLE.some(x => new RegExp("\\b" + x.name + "\\b").test(p.it.b)) && /\b(lands?|heads?|leaves?)\b/i.test(p.it.b);
+  const tm = p => { const t = String(p.it.t || "").replace(/^~/, "about "); return /^\d/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); };
+  L.push([9, `Tomorrow, ${fmtIso(iso)}: ${d.short || d.title}`]);
+  const first = plan.find(p => !isMove(p));
+  if(first) L.push([7, `First up: ${first.it.b}${first.it.t ? ` (${tm(first)})` : ""}`]);
+  const booked = plan.filter(p => p.booked && !isMove(p) && p !== first);
+  booked.slice(0, 2).forEach((p, n) => L.push([8 - n * 3, `Booked: ${p.it.b}, ${tm(p)}. Don't be late.`]));
+  const moves = plan.filter(isMove);
+  if(moves.length) L.push([6, moves.map(p => `${p.it.b}, ${tm(p)}`).join(". ") + "."]);
+  const prev = DAYS[i - 1];
+  if(prev && prev.stay && d.stay && prev.stay !== d.stay) L.push([6.5, "We change stays tomorrow, so pack tonight."]);
+  const sp = spotOf(iso), st = sunTimes(iso, sp[0], sp[1]);
+  L.push([4, `Dhuhr ${jstClk(st.dhuhr)}, sunset ${jstClk(st.maghrib)} (${sp[2]}).`]);
+  L.push([9, `Full plan: https://aminehamlouchi.com/japan/#day/${d.id}`]);
+  while(L.length > TN_MAX){ let lo = 0; L.forEach((x, n) => { if(x[0] < L[lo][0]) lo = n; }); L.splice(lo, 1); }
+  return L.map(x => x[1]);
+}
+const tnText = iso => { const L = tnLines(iso); return L ? L.join("\n") : ""; };
+/* the day the message is about: tomorrow in Japan, or today when it's past midnight and the night isn't over */
+function tnTarget(t = Date.now()){ const h = new Date(t + 9 * 3600e3).getUTCHours(); return jstIso(h < 4 ? t : t + 24 * 3600e3); }
+const tnWho = () => ME === "Amine" || ME === "Eb";
+async function tnCopy(text){
+  try{ await navigator.clipboard.writeText(text); toast("Copied. Paste it in the group chat."); }
+  catch(e){ const ta = document.querySelector("#tnBox"); if(ta){ ta.focus(); ta.select(); try{ document.execCommand("copy"); toast("Copied. Paste it in the group chat."); return; }catch(e2){} } toast("Couldn't copy. Open the message and copy it by hand."); }
+}
+function tonightCard(){
+  if(!tnWho()) return ""; const t = Date.now(), h = new Date(t + 9 * 3600e3).getUTCHours();
+  if(!(h >= 18 || h < 4)) return ""; const iso = tnTarget(t); if(!tnText(iso)) return "";
+  return `<div class="card tn-card"><div class="tn-top"><span class="hanko sm ind" aria-hidden="true">夜</span><div><b>Tonight's message for the group</b><small class="muted" style="display:block">About ${esc(fmtIso(iso))}. Copy it, then paste it in the chat.</small></div></div><div class="row" style="margin-top:8px"><button class="btn sm" data-tncopy="${iso}">Copy the message</button><a class="btn ghost sm" href="#tonight">See or edit</a></div></div>`;
+}
+const tnS = {day: null};
+function viewTonight(sub){
+  const live = tripOn() && DAYS_ISO.includes(tnTarget());
+  const iso = (sub && DAYS[DAYS.findIndex(d => d.id === sub)] && DAYS_ISO[DAYS.findIndex(d => d.id === sub)]) || tnS.day || (live ? tnTarget() : DAYS_ISO[3]);
+  tnS.day = iso; const text = tnText(iso), n = text.split("\n").length;
+  return secHead("Tonight's message", "夜") + `<p class="lead">One short text about the next day, for Amine or Eb to paste into the group chat each evening in Japan. It is built from the plan, so it is always the current plan. Edit it before you copy if you want.</p>
+    <div class="card tight"><label class="small" for="tnDay"><b>Which day is it about?</b></label>
+    <select id="tnDay" class="inp" style="width:100%;margin:6px 0 10px">${DAYS_ISO.map((x, i) => `<option value="${x}" ${x === iso ? "selected" : ""}>${esc(fmtIso(x))} · ${esc(DAYS[i].short)}</option>`).join("")}</select>
+    <textarea id="tnBox" class="inp tn-box" rows="${Math.max(7, n + 1)}" aria-label="Tonight's message">${esc(text)}</textarea>
+    <div class="row" style="margin-top:8px;gap:8px"><button class="btn" data-tncopy="box">Copy the message</button><span class="tiny muted">${n} of ${TN_MAX} lines at most.</span></div></div>
+    <p class="tiny muted" style="margin-top:10px">In Japan, a Copy button for this also sits on Today from 6 PM, for Amine and Eb only. The site never sends anything to the group by itself.</p>`;
+}
+document.addEventListener("change", e => { if(e.target && e.target.id === "tnDay"){ tnS.day = e.target.value; keepScroll = true; render(); } });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-tncopy]"); if(!b) return;
+  const box = document.querySelector("#tnBox"); tnCopy(b.dataset.tncopy === "box" && box ? box.value : tnText(b.dataset.tncopy));
+});
+
 /* ---- log hunt reward: the sakura garden ---- */
 let skBusy = false;
 function sakuraReward(){
@@ -8570,5 +8761,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v121-->
+<!--j26-end:v122-->
 </html>
