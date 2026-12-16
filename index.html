@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=128,done=0;
+(function(){var V=129,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2027,6 +2027,10 @@ body[data-view="pd"] #app{overflow-x:hidden}
 .ip-big img{width:100%;max-height:68vh;object-fit:contain;display:block}
 .ip-big .lb-arr{position:absolute;top:50%;transform:translateY(-50%)}
 .ip-big .lb-arr.l{left:6px}.ip-big .lb-arr.r{right:6px}
+
+/* v129: the "No signal, saved copy" pill */
+.off-pill{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 64px);z-index:60;border:0;border-radius:999px;padding:6px 14px;background:var(--ink);color:var(--paper);font:inherit;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.2);max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.off-pill[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -2061,7 +2065,7 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 128;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 129;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 16, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -2189,12 +2193,12 @@ const DAYS = [
  },
  { id:"dec-27", pic:"akihabara", city:"Tokyo", cc:"tok", kan:"東京", short:"Akihabara, Nakano", title:"Akihabara and Nakano Broadway", stay:"tokyo1", people:4,
    pray:"No mosque on today's route. Pray at the stay before heading out, or ask a quiet corner at a hotel lobby.",
-   travel:"Akihabara to Nakano is about 20 min on the Chuo line (rapid). Akihabara to Ochanomizu 1 stop (Chuo-Sobu), then Chuo rapid to Nakano.",
+   travel:"For the Reze walk: Akihabara to Suidobashi is 2 stops on the yellow Chuo-Sobu local. After the walk, Ochanomizu to Nakano is about 15 min on the Chuo rapid.",
    pins:["akiba","reze","nakano"],
    items:[
     {t:"Morning", b:"Akihabara", pic:"akihabara", n:"Electronics, anime, retro games, arcades. Shops open 10 to 11 AM.", link:"https://www.japan-guide.com/e/e3003.html", key:true},
     {t:"Lunch", b:"Hangry Joe's", n:"Halal-certified fried chicken in Akihabara, 11 AM to 11 PM."},
-    {t:"12:30 PM", k:"reze-walk", free:true, b:"Chainsaw Man Reze walk (Jinbocho)", n:"The phone booth where Denji meets Reze, the Onnazaka stairs, the street by the Aoi Building and the café that stands in for Café Futamichi. All within a 10 min walk. Akihabara to Ochanomizu is 1 stop on the Chuo-Sobu line; from Ochanomizu the Chuo rapid goes straight to Nakano (about 15 min). About an hour. The booth is a working public phone: keep it quick and leave no flowers.", map:"Kanda Jinbocho 1-44", key:true},
+    {t:"12:30 PM", k:"reze-walk", free:true, b:"Chainsaw Man Reze walk (Jinbocho)", n:"In the film's order: take the yellow Chuo-Sobu local from Akihabara 2 stops to Suidobashi, then walk to the phone booth where Denji meets Reze (by the Catholic Kanda Church), the street by the Aoi Building, the alley, the café that stands in for Café Futamichi (Trois Bagues Vert), and up the Onnazaka stairs. Finish at Ochanomizu Station and take the Chuo rapid straight to Nakano (about 15 min). About 1.6 km and 23 minutes of walking, an hour with photos. The booth is a working public phone: keep it quick and leave no flowers.", map:"Catholic Kanda Church Tokyo", key:true},
     {t:"Afternoon", b:"Nakano Broadway", pic:"nakano", n:"Retro anime and manga mall (Mandarake). Shops open around noon.", link:"https://www.japan-guide.com/e/e3069.html", key:true},
    ],
    food:[
@@ -2208,8 +2212,8 @@ const DAYS = [
    pins:["harajuku","sky","jojo","shibuya","nrt"],
    items:[
     {t:"11 AM", b:"P.S.FA JoJo suit stop (Shinjuku East)", n:"Eb's find. P.S.FA's JoJo collab came out Nov 26. P.S.FA Shinjuku East sells the JoJo collab suits (confirmed by the shop on Instagram, Dec 4) and has the photo spots. Open 11 AM to 9 PM, Dec 26 to 28. About 30 to 45 minutes, free to look. Then Yamanote line 2 stops to Harajuku.", pic:"psfa-jojo", key:true},
-    {t:"Late morning", b:"Free morning in Harajuku", n:"The capybara cafe moved to Mon Jan 4 so all six can come.", k:"capybara"},
-    {t:"Early afternoon", b:"Jujutsu Kaisen walk: the Shibuya Incident spots", n:"About 1.5 hours on foot from Harajuku down to Shibuya, matching scenes from the anime: Meiji-jingumae Station Exit 2, south on Meiji-dori, the Miyashita Park footbridge, the JR New South Exit and Shibuya Stream (Nanami), Hikarie and the B5F Fukutoshin line Platform 5 where Gojo gets sealed, the B4F and B3F concourses, the B2F Hachiko gate, Hachiko and the Scramble, then Mark City (the Taro Okamoto mural), Dogenzaka and 109. The platform is inside the fare gates, so tap in with Suica. Dhuhr fits at the PARCO 5F prayer room. The breakup KFC (Gojo and Geto) is on Dec 26, not today.", map:"Shibuya Station", go:"#frames/dec-28", goLabel:"Today's frames"},
+    {t:"~12 PM", b:"Free time in Harajuku", n:"After P.S.FA, 2 stops on the Yamanote line. The capybara cafe moved to Mon Jan 4 so all six can come.", k:"capybara", free:true},
+    {t:"Early afternoon", b:"Jujutsu Kaisen walk: the Shibuya Incident spots", n:"Pic ideas (Hadey's reel): the Gojo and Geto duo pose, one arm out and the other crouched low in front, shot from below on the Shibuchika stairs at Shibuya Station; and the two-person crouch in the middle of the Scramble at night. About 1.5 hours on foot from Harajuku down to Shibuya, matching scenes from the anime: Meiji-jingumae Station Exit 2, south on Meiji-dori, the Miyashita Park footbridge, the JR New South Exit and Shibuya Stream (Nanami), Hikarie and the B5F Fukutoshin line Platform 5 where Gojo gets sealed, the B4F and B3F concourses, the B2F Hachiko gate, Hachiko and the Scramble, then Mark City (the Taro Okamoto mural), Dogenzaka and 109. The platform is inside the fare gates, so tap in with Suica. Dhuhr fits at the PARCO 5F prayer room. The breakup KFC (Gojo and Geto) is on Dec 26, not today.", map:"Shibuya Station", go:"#frames/dec-28", goLabel:"Today's frames"},
     {t:"3:15 PM", b:"Sam lands at Narita", n:"He reaches Shibuya at 5:37 or 6:08 PM and we meet him on the platform."},
     {t:"~4:40 PM", b:"Maghrib at Shibuya PARCO 5F", n:"Prayer room with wudu, 11 AM to 9 PM, one floor below JoJo World. Maghrib is 4:35 PM. Sam reaches Shibuya about 6 PM and can pray on arrival (Isha is 6:02 PM).", map:"Shibuya PARCO"},
     {t:"Evening", b:"JoJo World Shibuya", pic:"jojo-shibuya", n:"PARCO 6F, plan 2 hours, open until 9 PM. Free entry, attractions ¥660 to ¥990. It may switch to numbered tickets over the holidays, so check @THE_JOJO_WORLD the night before.", link:"https://bandainamco-am.co.jp/official_shop/jojo/tokyo/", key:true},
@@ -2241,6 +2245,7 @@ const DAYS = [
     ["Asakusa Sushi Ken","https://www.google.com/maps/search/?api=1&query=Asakusa+Sushi+Ken+halal","halal","Halal sushi in Asakusa, certified. Book ahead."],
     ["Gyumon Asakusa","https://www.google.com/maps/search/?api=1&query=Gyumon+Asakusa","halal","Halal wagyu ramen, for lunch."],
     ["Sankyu halal ramen, Asakusa","https://gurunavi.com/en/gjgu200/rst","halal","Lunch option 1. Halal ramen and Japanese food, 3 min from Tsukuba Express Asakusa. Lunch 11 AM to 3 PM, dinner 5 to 8:30 PM."],
+    ["Yoshi's Passion, Asakusa","https://www.google.com/maps/search/?api=1&query=Yoshi%27s+Passion+Asakusa+halal+curry","halal","Another lunch option: halal Japanese curry, 3-22-1 Asakusa. Hours not confirmed yet."],
     ["DATTEBAYO!, Asakusa","https://www.google.com/maps/search/?api=1&query=Dattebayo+ramen+Hanakawado","halal","Lunch option 2, in Asakusa: DATTEBAYO!, halal and vegan ramen, 2-15-6 Hanakawado. Rich chicken ramen ¥1,100 (about $7) or spicy wagyu ramen ¥2,400 (about $15). Pick between the two options on the day.",["dattebayo","dattebayo-2"]],
    ],
  },
@@ -2249,8 +2254,8 @@ const DAYS = [
    travel:"Nozomi 335 from Shinagawa at 8:49 AM, into Shin-Osaka at 11:09 AM. Then the subway to the Osaka stay.",
    pins:["shinagawa","shinosaka","jojoosaka","dotonbori","denden","shinsekai"],
    items:[
-    {t:"Early morning", b:"Check out of the Tokyo stay", n:"Out of the Kita-Shinjuku apartment early for the 8:49 train from Shinagawa (check-out is 10 AM, so no rush otherwise). Choice B bags go to Tamachi from a konbini on the way, if they didn't go yesterday. Fawwaz ships his suitcase from the 7-Eleven by Higashi-Nakano, leaving the apartment at 7:05 AM with one of us."},
-    {t:"8:49 AM", k:"train-dec30", b:"Nozomi 335, Shinagawa to Shin-Osaka", pic:"shinkansen", n:"Booked for all 6, arriving 11:09 AM. Seats: Car 2, row 13 C, D, E and row 14 C, D, E. D and E face Mt Fuji (E is the window), so swap halfway if you like. Leave Kita-Shinjuku in time to be on the platform at Shinagawa before 8:49.", key:true},
+    {t:"7:05 AM", b:"Leave the apartment together for Shinagawa", n:"Check out and all go together. First the 7-Eleven by Higashi-Nakano (1-36-7, open 24 hours), where Fawwaz, and anyone else with a big suitcase, ships it to the Tamachi hotel for Jan 3 (about $20). Then the train from Higashi-Nakano to Shinagawa, to be on the platform before 8:49. Choice B bags can also go from this 7-Eleven."},
+    {t:"8:49 AM", k:"train-dec30", b:"Nozomi 335, Shinagawa to Shin-Osaka", pic:"shinkansen", n:"Booked for all 6, arriving 11:09 AM. Seats: Car 2, row 13 C, D, E and row 14 C, D, E. D and E face Mt Fuji (E is the window), so swap halfway if you like. We leave the apartment together at 7:05 AM.", key:true},
     {t:"Midday", b:"Drop bags at the Osaka stay", n:"The Kishinosato house takes bags around noon, and the host will try to let us in early."},
     {t:"Afternoon", b:"JoJo World Osaka", pic:"jojo-osaka", n:"LUCUA South 10F at Umeda, villain themed and bigger than Shibuya. Plan 2 hours. Umeda is one stop from Shin-Osaka. The Mugiwara Store (One Piece) and Nintendo OSAKA are in the same building, on 13F. Dec 30 is a normal day (10 AM to 8 PM). The floor closes early on Dec 31 and is shut Jan 1 and 2.", link:"https://bandainamco-am.co.jp/official_shop/jojo/osaka/", key:true},
     {t:"Afternoon", b:"Dotonbori and Den Den Town", pic:"dotonbori", n:"Neon canal and the Glico sign, then Osaka's Akihabara 10 min away.", link:"https://www.japan-guide.com/e/e4001.html"},
@@ -2278,12 +2283,13 @@ const DAYS = [
     {t:"Afternoon", b:"Kiyomizu-dera and the Higashiyama lanes", pic:"kiyomizu", n:"For photos.", link:"https://www.japan-guide.com/e/e3901.html"},
     {t:"On the way down", b:"Mochi Mochi (optional)", n:"Live mochi-pounding show on the slope below Kiyomizu-dera, from Hadey's reel. About ¥1,000 to ¥2,000 a piece. Not confirmed open on Dec 31 yet; Puran checks the week of Dec 21.", map:"Mochi Mochi Kiyomizu Kyoto"},
     {t:"Dusk", b:"Fushimi Inari torii tunnel", pic:"inari", n:"Open all night. Walk past the first fork and the crowd thins. Crowd control may start tonight, as it did last year.", link:"https://www.japan-guide.com/e/e3915.html", key:true},
-    {t:"Night", b:"Karaoke through midnight", pic:"karaoke", n:"Jankara Dotonbori (the main store, not the small Daruma branch; its big rooms book in the Jankara app) or Round1 Sennichimae (karaoke, bowling, arcade). Both 24 hours. Bring ID late at night. The subway did not run all night last New Year's Eve, so plan to walk back.", map:"Round1 Sennichimae Osaka", key:true},
+    {t:"Night", b:"Karaoke through midnight", pic:"karaoke", n:"Jankara Dotonbori (the main store, not the small Daruma branch; its big rooms book in the Jankara app) or Round1 Sennichimae (karaoke, bowling, arcade). Both 24 hours. Bring ID late at night. The subway did not run all night last New Year's Eve, so we take 2 taxis back to the house (about 15 min). Walking is about an hour.", map:"Round1 Sennichimae Osaka", key:true},
    ],
    food:[
     ["Honolu Premier Kyoto Gion", "https://www.google.com/maps/search/?api=1&query=Honolu+Premier+Kyoto+Gion", "halal", "Lunch option next to Gyumon: halal-certified ramen, 126 Saitocho, Shimogyo-ku, 3 min on foot from Kyoto-Kawaramachi Station. 11:30 AM to 9 PM daily; New Year hours not confirmed yet."],
     ["Gyumon Kyoto Nishiki","https://www.google.com/maps/search/?api=1&query=Gyumon+Kyoto+Nishiki","halal","Lunch, first pick: halal wagyu by Nishiki Market, with a prayer room for diners. New Year hours not posted yet."],
     ["Gyumon Kyoto Gion","https://www.google.com/maps/search/?api=1&query=Gyumon+Halal+Wagyu+Kyoto+Gion","halal","Lunch fallback: halal wagyu at 279-4 Gionmachi Kitagawa, from 12 PM, walk-in (no reservations)."],
+    ["WAGYUZA Kyoto Flagship","https://www.google.com/maps/search/?api=1&query=WAGYUZA+Kyoto","halal","Lunch option (Mousa's ask): halal A5 wagyu paitan ramen and wagyu gyoza, 3 Higashimaecho, Shimogyo-ku (京都市下京区東前町3), 6 min on foot from Shijo Station and Nishiki Market, with a prayer space. Hours and New Year hours not confirmed yet."],
     ["Yoshiya, Arashiyama","https://www.google.com/maps/search/?api=1&query=Yoshiya+Arashiyama+halal","halal","Halal-certified, from 11 AM, if we're hungry before Nishiki."],
     "Toshikoshi soba (year-crossing noodles) from a konbini tonight, as most households do. Check the label for mirin (みりん).",
     "Dinner in Namba before karaoke: Daiki-suisan Dotonbori (conveyor sushi, open all year, 11 AM to 11 PM) first, Gyumon Dotonbori as the fallback.",
@@ -2294,9 +2300,10 @@ const DAYS = [
    travel:"Kintetsu line from Namba to Nara, about 40 min, ¥680. Then a through train from Kintetsu-Nara to Kobe-Sannomiya with no change, about 1 hr 20 min, ¥1,100. Back to Namba on the Hanshin line, 41 min, ¥420.",
    pins:["nara","kobe"],
    items:[
-    {t:"Before 8:20 AM", b:"Ship big bags to Tamachi (if you picked it)", n:"Choice C on the Bags card: front desk or a konbini near Namba, delivery date Jan 3. One night on a backpack."},
+    {t:"Before 8:20 AM", b:"Ship big bags to Tamachi (if you picked it)", n:"Choice C on the Bags card: from a konbini near the house before we leave, delivery date Jan 3. One night on a backpack."},
     {t:"8:20 AM", b:"Kintetsu train to Nara", n:"From Osaka-Namba, about 40 min. Konbini breakfast on the way. Almost every shop in Japan is shut today."},
     {t:"9 AM", b:"Nara deer park and Todai-ji", pic:"nara", n:"The bowing deer and the Great Buddha hall (8 AM to 5 PM, ¥800). Deer crackers ¥200. Leave Todai-ji by 10:15: Kintetsu-Nara is about 20 min on foot.", link:"https://www.japan-guide.com/e/e4100.html", key:true},
+    {t:"10:15 AM", b:"Leave Todai-ji for Kintetsu-Nara", n:"About a 20 minute walk to the station, platform 1, for the 10:36 train."},
     {t:"10:36 AM", b:"Through train to Kobe-Sannomiya", n:"Kintetsu-Nara, platform 1, the rapid express (快速急行) straight to Kobe-Sannomiya, no change: 1 hr 22 min, ¥1,100, arriving 11:58 AM. Then 10 to 15 min on foot to Kobe Mosque, inside by about 12:15. If we're ahead, the 10:16 AM arrives 11:38. The last one that still works is the 10:56 AM, arriving 12:18 (the adhan is 12:30). Trains run every 20 minutes on the holiday timetable."},
     {t:"By 12:15 PM", b:"Jumu'ah at Kobe Mosque", pic:"kobe", n:"Leave Todai-ji by 10:15 for the through train to Kobe-Sannomiya (about 80 to 90 min), then about 10 to 15 min on foot, so we're inside by about 12:15. Dhuhr is 12:02. The mosque's posted Friday times are adhan 12:30, khutbah 12:50, prayer 1:10 PM; we confirm before the trip. The oldest mosque in Japan (1935). Wudu area on the ground floor; staff show where to leave small bags.", map:"Kobe Muslim Mosque", key:true},
     {t:"Afternoon", b:"Kobe: lunch, then the harbor", n:"Halal lunch on the mosque's street, then Meriken Park on the harbor or the old Kitano houses.", map:"Meriken Park Kobe"},
@@ -2304,6 +2311,7 @@ const DAYS = [
    ],
    food:[
     ["Kobe Shawarma","https://www.google.com/maps/search/?api=1&query=Kobe+Shawarma+Kobe+Muslim+Mosque","halal","Lunch, first pick: next door to the mosque, halal meat, no alcohol, about 1:40 PM after Jumu'ah. Breakfast is a konbini on the way to Nara."],
+    ["Honolu Premier Kobe","https://www.google.com/maps/search/?api=1&query=Honolu+Premier+Kobe","halal","Lunch option: halal ramen and wagyu, TNII Building 1F, 2-11-30 Shimoyamate-dori, next to Ikuta Shrine, 10 min on foot from Kobe Mosque. 11 AM to 9 PM (last order 8:30 PM). Jan 1 hours not confirmed yet."],
     ["Naan Inn","https://www.google.com/maps/search/?api=1&query=Naan+Inn+Kobe","halal","Lunch fallback: halal meat, no alcohol."],
     ["Kobe Beef Steak Sakura","https://www.google.com/maps/search/?api=1&query=Kobe+Beef+Steak+Sakura+Shimoyamatedori","halal","The splurge: halal Kobe beef by Ikuta Shrine. Lunch ends at 2 PM, which is tight after Jumu'ah."],
     "None of the Kobe places have posted Jan 1 hours, and many close on Jan 1. The real backup is halal snacks we buy in Osaka on Dec 30. We confirm hours by email or online before the trip.",
@@ -2315,7 +2323,7 @@ const DAYS = [
    travel:"Hikari 640 from Shin-Osaka at 7:36 AM, into Mishima at 9:57 AM. Then the Fujikyu bus to Kawaguchiko (about 1.5 hours).",
    pins:["shinosaka","mishima","kawaguchiko","ropeway"],
    items:[
-    {t:"About 6:50 AM", b:"Check out in Osaka", n:"Out the door about 6:50 AM for the 7:36 train. Anyone who shipped their big bag sent it yesterday, so today is backpacks only."},
+    {t:"About 6:50 AM", b:"Check out in Osaka", n:"Out the door about 6:50 AM for the 7:36 train. Anyone who shipped their big bag sent it on Jan 1, so today is backpacks only."},
     {t:"7:36 AM", k:"train-jan2", b:"Hikari 640, Shin-Osaka to Mishima", pic:"shinkansen", n:"Booked for all 6, arriving 9:57 AM. Seats: Car 14, row 5 C, D, E and row 6 C, D, E. D and E face Mt Fuji (E is the window). Leave the Osaka house about 6:50 AM.", key:true},
     {t:"10:20 AM", k:"bus-jan2", b:"Fujikyu bus, Mishima to Kawaguchiko", n:"Fujikyu bus 10:20 AM from Mishima Station South Exit (stop 2) to Kawaguchiko Station, arrives 11:50. Booked for all 6, seats together. Be at the stop by 10:05.", map:"Mishima Station South Exit bus stop", key:true},
     {t:"Afternoon", b:"Bikes around the lake", pic:"bikes", n:"Rent at the station and ride the shore with Fuji in view. Last rental is 3 PM in winter, with a 2-hour minimum; Soranoshita, across from the station, takes online reservations.", map:"bicycle rental Kawaguchiko Station", key:true},
@@ -2341,13 +2349,13 @@ const DAYS = [
     {t:"11:50 AM", k:"bus-jan3", b:"Keio bus, Kawaguchiko to Shinjuku", n:"Keio bus 11:50 AM from Kawaguchiko Station to Busta Shinjuku (South Exit), arrives 1:35 PM. Booked for all 6, front two rows (1A to 2B). Be at the stop by 11:35. Amine shows the phone ticket.", map:"Kawaguchiko Station bus stop", key:true},
     {t:"~3 PM", b:"Check in at Tamachi", n:"Drop bags, rest and change. Check-in is 3 PM, and the desk holds bags if we're early. Shipped bags should be waiting at the desk."},
     {t:"Leave Tamachi by ~4 PM", b:"Maghrib at Shibuya PARCO 5F, then the karts", n:"Maghrib is 4:40 PM. Pray at PARCO 5F (open from Jan 2; prayer room 11 AM to 9 PM), then walk about 10 min to Street Kart for the 5:30 PM check-in. Isha after the karts, at dinner. PARCO's Jan 3 hours get checked by Dec 18.", map:"Shibuya PARCO"},
-    {t:"5:30 PM", b:"Street karts in costume, Shibuya", pic:"karts", n:"Booked and paid: Street Kart's Shibuya #1 shop, all 6 of us. Check in at 5:30 PM and we leave at 6, all 6 together in one group with one guide, for 45 to 60 minutes past Shibuya Crossing, Harajuku and Omotesando. ¥19,000 each with full insurance. Bring your original AAA permit (the paper booklet) and your passport, plus your US license. Copies and phone photos are refused, and without them you can't drive and there's no refund. Pick a costume at the shop or bring your own, but no Mario costumes. Wear warm layers: it's open-air and cold at night.", link:"https://streetkart.com/en/", key:true},
+    {t:"5:30 PM", b:"Street karts in costume, Shibuya", pic:"karts", n:"Bring your paper driving permit (the AAA booklet), your passport and your US license: copies and phone photos are refused, and there's no refund. Booked and paid: Street Kart's Shibuya #1 shop, all 6 of us. Check in at 5:30 PM and we leave at 6, all 6 together in one group with one guide, for 45 to 60 minutes past Shibuya Crossing, Harajuku and Omotesando. ¥19,000 each with full insurance. Bring your original AAA permit (the paper booklet) and your passport, plus your US license. Copies and phone photos are refused, and without them you can't drive and there's no refund. Pick a costume at the shop or bring your own, but no Mario costumes. Wear warm layers: it's open-air and cold at night.", link:"https://streetkart.com/en/", key:true},
     {t:"After", b:"Cab or train back", n:"6 of us fit in 2 taxis, about ¥1,000 to ¥1,500 each to Tamachi, 20% more after 10 PM. Trains run until about midnight."},
     {t:"Night", b:"Shibuya crossing with the full group", pic:"shibuya-all", map:"Shibuya Scramble Crossing"},
    ],
    food:[
     "Breakfast: included at Lakeland.",
-    "Lunch after the 1:35 PM bus into Shinjuku: a halal or seafood spot near Busta Shinjuku or Tamachi gets added by Dec 12. Until then, a konbini.",
+    "Lunch after the 1:35 PM bus into Shinjuku: a konbini, or whatever halal or seafood place is open near Busta Shinjuku or Tamachi. We decide on the day.",
     ["Halal Wagyu Stall, Udagawa-cho","https://www.google.com/maps/search/?api=1&query=Halal+Wagyu+Stall+Udagawacho+Shibuya","halal","Dinner after the karts, about 7:30 PM, first pick. Has a prayer space with wudu. Two addresses are listed for it (29-3 and 20-7 Udagawa-cho); it gets checked before the trip."],
     ["Gyumon Yakiniku Shibuya","https://www.google.com/maps/search/?api=1&query=Gyumon+Yakiniku+Shibuya","halal","Dinner fallback: halal-certified, open to 11 PM. Shinjuku-tei Shibuya (halal ramen) is the other fallback."],
    ],
@@ -2358,9 +2366,9 @@ const DAYS = [
    pins:["domecity","harajuku"],
    items:[
     {t:"Morning to 2 PM", k:"jan4", b:"Tokyo Dome City Attractions (Suidobashi)", n:"Amusement park in central Tokyo: the Thunder Dolphin coaster plus about 15 other rides. Opens 10 or 11 AM (January hours aren't posted yet). Leave by about 2:15 PM: Suidobashi to Shinjuku is about 15 min on the JR Chuo-Sobu line, then a short walk to Kabukicho for wanko soba at 3. All-day pass ¥4,900 to ¥5,800 depending on the day, or 5 rides for ¥3,900. Nothing to book: buy at the counter by Gate 21 or LaQua, or at the machines. Everyone pays for themselves.", map:"Tokyo Dome City Attractions", key:true},
-    {t:"3:00 PM", k:"wanko-soba", b:"Wanko soba challenge (Kuru Kuru Wanko, Shinjuku)", n:"All-you-can-eat bite-size soba for 40 minutes off a conveyor belt; stack your bowls to count your score. Standing counter, one soft drink or topping included. Booked for all six. Be there by 2:50 PM; Amine shows the booking on his phone. We can eat it: no alcohol in the broth, fish-based broth. J Gold Bldg 5F, 1-22-9 Kabukicho, 4 min from JR Shinjuku east exit.", map:"Kuru Kuru Wanko Kabukicho", key:true},
+    {t:"3:00 PM", k:"wanko-soba", b:"Wanko soba challenge (Kuru Kuru Wanko, Shinjuku)", n:"All-you-can-eat bite-size soba for 40 minutes off a conveyor belt; stack your bowls to count your score. Standing counter, one soft drink or topping included. Booked for all six. Be there by 2:50 PM; Amine shows the booking on his phone. The broth is fish-based. Ask whether the dipping sauce has mirin before we start (the Phrases page has the line). J Gold Bldg 5F, 1-22-9 Kabukicho, 4 min from JR Shinjuku east exit.", map:"Kuru Kuru Wanko Kabukicho", key:true},
     {t:"5:00 PM", b:"Capybara cafe, all six", pic:"capybara", n:"Booked: Capybara Cafe moffu, Harajuku (1-6-9 Jingumae, 1F). 30 minutes with the capybaras plus all-you-can-drink, ¥4,000 each, no refunds. Be at the door by 4:55: entry opens 5 minutes before the slot and there is no waiting area. From wanko soba in Shinjuku it is about 10 min on the Yamanote line.", map:"Capybara Cafe moffu Harajuku", key:true},
-    {t:"About 8 PM", b:"Last dinner together", n:"We pick the place on the Vote tab. Ginza Kagari is off: its bowls are chicken broth with pork and chicken chashu. The place has to take a booking and stay open late."},
+    {t:"About 8 PM", b:"Last dinner together", n:"The vote chose Diyafa: certified halal A5 wagyu sukiyaki, 2F 2-18-4 Shiba, about 6 min on foot from Mita, by our Tamachi hotel. ¥12,000 to ¥22,000 a course. Not booked yet: it books on TableCheck, and Puran books it once Amine says yes."},
    ],
    food:[
     ["Good Morning Cafe Nowadays (breakfast option)", "https://www.google.com/maps/search/?api=1&query=GOOD+MORNING+CAFE+NOWADAYS+Sendagaya", "", "From Tamachi, Sendagaya is on the way to Harajuku. Toast Plate: thick toast, an egg, yogurt and a drink, ¥830 (about $5), no meat; ¥680 (about $4) if ordered 7 to 8 AM. Skip the big Morning Plate (bacon or sausage). Year-end closing days aren't posted yet."],
@@ -2374,7 +2382,7 @@ const DAYS = [
     {t:"~7:15 AM", b:"Check out of Tamachi", n:"Leave bags at the desk (free storage) and go."},
     {t:"8:00 AM", b:"teamLab Planets, Toyosu", n:"Booked for all 6: entry 8:00 to 8:30 AM. Amine shares the QR tickets before the day, and they can't be refunded. Walk-through digital art, partly in knee-deep water (shorts are lent free). About 1.5 to 2 hours.", link:"https://www.teamlab.art/e/planets/", key:true},
     {t:"10:30 AM", b:"Early lunch at Vegan Ramen UZU", n:"At teamLab Planets, opens 10:30."},
-    {t:"~1:10 PM", b:"Sam heads to Narita", n:"He picks up his bag at Tamachi. Mita to Narita Terminal 1 is about 1.5 hours, and his flight is at 6:00 PM."},
+    {t:"~1:10 PM", b:"Sam heads to Narita", n:"He picks up his bag at Tamachi; his flight is at 6:00 PM. If he bought the Narita Express round trip: JR from Tamachi to Shinagawa, then the Narita Express to Narita Terminal 1. If not: from Mita, the Toei Asakusa Line through to the Keisei Access Express. Either way about 1.5 hours."},
     {t:"Afternoon", b:"Nezu Shrine and Yanaka, or Akihabara round two", pic:"nezu", n:"A mini torii tunnel and an old-town walk, or last shopping in Akihabara.", map:"Nezu Shrine Tokyo"},
     {t:"3:45 PM", b:"Amine, Eb and Mousa leave Tamachi for Haneda", n:"Bags from the Tamachi desk, then Mita straight to Terminal 3, about 35 min, to be at the counter by about 4:25 PM for the 8:25 PM flight. The Dallas connection is tight, so we go early.", key:true},
     {t:"", b:"Fawwaz and Hadey stay in Japan", n:"Until Jan 11. Those days are their own; nothing here is planned for them."},
@@ -2395,7 +2403,7 @@ const FLIGHTS = [
  { who:"Sam", note:"Flies Narita both ways.",
    out:[["SDF","7:00 AM Sun Dec 27","UA 3422","ORD","7:49 AM"],["ORD","10:40 AM","UA 867","NRT","3:15 PM Mon Dec 28"]],
    back:[["NRT","6:00 PM Tue Jan 5","UA 868","ORD","2:50 PM Jan 5"],["ORD","5:50 PM","UA 3598","SDF","8:29 PM Jan 5"]],
-   ground:["Arrive: Narita Terminal 1, then the Narita Express straight to Shibuya, where one of us meets him on the platform, for Shibuya Sky at 6:20 PM. The suitcase goes in a locker first.","Leave: head out of Tamachi by about 1:10 PM on Jan 5. About 1.5 hours by train from Mita to Narita Terminal 1."]},
+   ground:["Arrive: Narita Terminal 1, then the Narita Express straight to Shibuya, where one of us meets him on the platform, for Shibuya Sky at 6:20 PM. The suitcase goes in a locker first.","Leave: head out of Tamachi by about 1:10 PM on Jan 5, about 1.5 hours to Narita Terminal 1: JR to Shinagawa and the Narita Express if he has the round-trip ticket, or Mita and the Keisei Access Express if not."]},
  { who:"Fawwaz", note:"From Chicago he flies home to Louisville on his own American ticket.",
    out:[["ORD","10:30 AM Mon Dec 28","UA 7938 (ANA)","NRT","3:00 PM Tue Dec 29"]],
    back:[["HND","6:20 PM Mon Jan 11","UA 882","ORD","3:10 PM Jan 11"]],
@@ -2721,7 +2729,7 @@ const DEADLINES = [
  {date:"2026-11-10", t:"teamLab Borderless for Jan 4", n:"Dropped Dec 3: the Jan 4 morning is Tokyo Dome City now.", who:"Puran", s:"dropped", link:"https://borderless-azabudai.ticket.teamlab.art/", label:"Early Nov", approx:true},
  {date:"2026-11-07", t:"Smart EX account", n:"Done Nov 7: Amine's account booked both trains, so nobody else needs one.", who:"Amine", s:"done"},
  {date:"2026-11-07", t:"Bullet train Dec 30, Shinagawa to Shin-Osaka", n:"Booked Nov 7: Nozomi 335 at 8:49 AM, all 6 in one booking. Seats moved to the Fuji side on Nov 29: Car 2, 13 C to E and 14 C to E.", who:"Amine and Puran", s:"done"},
- {utc:"2026-12-13T15:00:00Z", t:"Shibuya Sky for Dec 28", n:"Web tickets go on sale 2 weeks ahead, at midnight Japan time (10 AM ET Sat Dec 13). The visit moved to the evening, about 6:20 PM, so Sam can come. Puran pins the exact entry time; Amine buys the tickets Dec 13 or 14.", who:"Puran", s:"open", link:"https://www.shibuya-scramble-square.com/sky/ticket/"},
+ {utc:"2026-12-13T15:00:00Z", t:"Shibuya Sky for Dec 28", n:"Booked Dec 13: six tickets for Mon Dec 28, entry 6:20 to 6:39 PM. Bring your passport.", who:"Puran", s:"done", link:"https://www.shibuya-scramble-square.com/sky/ticket/"},
  {utc:"2026-12-01T09:00:00Z", t:"Pokémon Cafe, all of January", n:"Sold out in about a minute on Dec 1, so it is not booked. Sells out in minutes. One booking takes at most 6, so all of us fit in one.", who:"Puran", s:"dropped", link:"https://reserve.pokemon-cafe.jp/"},
  {date:"2026-11-07", t:"Bullet train Jan 2, Shin-Osaka to Mishima", n:"Booked Nov 7: Hikari 640 at 7:36 AM, all 6 in one booking. Seats moved to the Fuji side on Dec 1: Car 14, 5 C to E and 6 C to E.", who:"Amine and Puran", s:"done"},
  {date:"2026-12-01", t:"Bus Jan 2, Mishima to Kawaguchiko", n:"Booked Dec 1: 10:20 AM from Mishima South Exit, arrives Kawaguchiko 11:50, 6 seats together.", who:"Puran", s:"done"},
@@ -2750,7 +2758,7 @@ const STAYS_SET = {on:"2026-11-02", final:"2026-11-03T15:00:00Z",
   tokyo2:{pro:"A real bed for everyone, 8 minutes from Tamachi and Mita stations, and it holds shipped suitcases.", con:""}},
  bring:"Bring your passport to every stay. Every place checks it when we check in.",
  bags:{tokyo1:"Bags can go in from 1 PM only if the host is told the night before. Big bags shipped with choice B leave from here on Dec 30.",
-  osaka:"Bags can come around noon on Dec 30. Choice C bags ship from Osaka to Tamachi on Jan 2.",
+  osaka:"Bags can come around noon on Dec 30. Choice C bags ship from Osaka to Tamachi on Jan 1.",
   lake:"The desk holds bags if we arrive before 3 PM. One night here on a backpack if your big bag was shipped.",
   tokyo2:"The desk holds shipped suitcases (choices B and C) and our bags after check-out on Jan 5."}};
 const VOTES = [
@@ -2777,7 +2785,7 @@ const VOTE_ITEMS = [
  {id:"dinner-diyafa", name:"Last dinner: Diyafa (halal wagyu sukiyaki)", when:"Jan 4 dinner", open:true, n:"The splurge, near the hotel.", cost:"¥12,000 to ¥22,000 ($76 to $139) a course", time:"2 hours", book:"Book on TableCheck. 2F, 2-18-4 Shiba, about 6 min walk from Mita station, next to our Tamachi hotel.", why:"Certified halal A5 wagyu sukiyaki a few minutes from where we sleep on the last night.", link:"https://www.tablecheck.com/en/diyafa"},
  {id:"meiji", name:"Meiji Jingu hatsumode", when:"Only if we were in Tokyo Jan 1 to 3 (we're not)", open:true, n:"", cost:"Free", time:"1 to 2 hours", book:"No booking.", why:"The New Year's shrine visit in Tokyo, millions of people over three days. We're in Osaka and at Fuji those days, so this only works if the whole plan moved.", link:"https://www.japan-guide.com/e/e3002.html"},
  /* added after voting closed Oct 31: open to vote on (the vote server lists these ids in LATE_VOTES) */
- {id:"wanko-soba", late:true, name:"Wanko soba (all you can eat)", day:"jan-4", when:"Mon Jan 4, 3 PM, Shinjuku, booked for all six", n:"We can eat it: no alcohol in the broth, fish-based broth.", cost:"¥4,700 (about $30)", time:"40 minutes", book:"Booked by Amine for all six in two bookings (the site takes 4 at a time), both confirmed. Free to cancel until the day before.", why:"Kuru Kuru Wanko in Kabukicho: bite-size soba off a conveyor belt for 40 minutes; stack your bowls to count your score.", link:""},
+ {id:"wanko-soba", late:true, name:"Wanko soba (all you can eat)", day:"jan-4", when:"Mon Jan 4, 3 PM, Shinjuku, booked for all six", n:"The broth is fish-based. Ask whether the dipping sauce has mirin before we start.", cost:"¥4,700 (about $30)", time:"40 minutes", book:"Booked by Amine for all six in two bookings (the site takes 4 at a time), both confirmed. Free to cancel until the day before.", why:"Kuru Kuru Wanko in Kabukicho: bite-size soba off a conveyor belt for 40 minutes; stack your bowls to count your score.", link:""},
  {id:"geocaching", late:true, name:"Geocaching in Tokyo", when:"Not on the plan", dropped:true, n:"Hadey's pick.", cost:"Free", time:"2 to 3 hours", book:"Nothing to book. Uses the Geocaching app.", why:"A treasure hunt for hidden caches around Tokyo, found with GPS.", link:"https://www.geocaching.com/"},
  {id:"psfa-jojo", late:true, name:"P.S.FA JoJo suit stop (Shinjuku East)", day:"dec-28", when:"Mon Dec 28, 11 AM in Shinjuku", n:"P.S.FA Shinjuku East sells the JoJo collab suits (confirmed by the shop on Instagram, Dec 4). Open 11 AM to 9 PM, Dec 26 to 28.", cost:"Free to look; the suits cost extra", time:"30 to 45 minutes", book:"Nothing to book. Open 11 AM to 9 PM.", why:"Eb's find: P.S.FA's JoJo's Bizarre Adventure suit collab (out Nov 26). The Shinjuku East shop has photo spots.", link:""},
  {id:"pokepark", name:"PokéPark KANTO", dropped:true, when:"Off for Jan 4", n:"Not picked in the draw (Nov 3). Leftover tickets are only sold on the Japanese site, which needs a Japanese phone number, so it is off for Jan 4.", cost:"Town Pass ¥5,500 (about $35)", time:"Most of the day. The pass runs 11:00 to 19:00", book:"Applied Oct 3 for 6 Town Passes, Mon Jan 4, entry 11:00. The result comes by email around the end of October. Pay by Oct 31 if picked. Hadey enters on his own by Oct 10. If the draw misses us, first-come tickets go on sale Nov 4 at 7 PM Japan time (5 AM for us), at most 2 per purchase and 6 per person.", why:"The new Pokémon park inside Yomiuriland, about 40 min from Shinjuku. Our Town Pass covers Sedge Town and entry to Yomiuriland. It does not include the Pokémon Forest, and a few rides and shows need their own tickets from the official app. Passports are scanned at the gate.", link:"https://www.pokepark-kanto.co.jp/ppark/top/index?languageKind=en_US"},
@@ -3261,7 +3269,7 @@ function viewHome(){
   let hero;
   if(ti>=0){
     const d = DAYS[ti];
-    hero = `<section class="card hero fade">${heroDeco()}<div class="eyebrow">${me?`Hi ${esc(me.name)} · `:""}Day ${ti+1} of 11 · ${esc(d.city)}</div><h1>${menace(esc(d.title))}</h1>${personalLine(ti)}<span data-logspot="0" class="hero-log"></span>
+    hero = `<section class="card hero fade">${heroDeco()}<div class="eyebrow">${me?`Hi ${esc(me.name)} · `:""}Day ${ti+1} of ${DAYS.length} · ${esc(d.city)}</div><h1>${menace(esc(d.title))}</h1>${personalLine(ti)}<span data-logspot="0" class="hero-log"></span>
       ${badgeStrip()}<div class="row" style="margin-top:14px"><a class="btn red" href="#day/${d.id}">Open today's plan</a><a class="btn ghost" href="#map">Map</a></div></section>`;
   } else if(jstToday() > GROUP_END && jstToday() <= LAST_HOME){
     const st = stayers(), names = st.map(p=>p.name).join(" and "), mine = me && st.includes(me);
@@ -3294,7 +3302,7 @@ function viewHome(){
   }
   const upcoming = DEADLINES.filter(d=>Date.parse(dlMoment(d))>=now).sort((a,b)=>(isMine(b)-isMine(a)) || (Date.parse(dlMoment(a))-Date.parse(dlMoment(b)))).slice(0,3);
   const votes = VOTES.map(v=>fold(`<span class="hanko sm" aria-hidden="true">決</span><span style="flex:1">${esc(v.t)}<span class="tiny muted" style="display:block;font-weight:500">Decide by ${esc(v.by)}</span></span>`, `<p class="small" style="margin:0">${esc(v.n)}</p>${v.go?`<div class="daylinks"><a class="btn ghost" href="${v.go}">Go there</a></div>`:""}`, false, "plain")).join("");
-  return hero + homeNowCard() + tonightCard() + arriveHomeCard() + pushCard() + notifyHint() + extraCard(true) + pdHomeCard() + alarmToday() + pbTodayCard() + updToday() + wishBox("home") + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + bucketHomeCard() + forYou
+  return hero + homeNowCard() + tonightCard() + (tripOn() && arrivalNow(Date.now()) ? "" : arriveHomeCard()) + pushCard() + notifyHint() + extraCard(true) + pdHomeCard() + alarmToday() + pbTodayCard() + updToday() + wishBox("home") + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + bucketHomeCard() + forYou
    + (ti<0 && upcoming.length ? secHead("Next up","次","<a href='#book'>All deadlines</a>") + `<div class="card tight">${upcoming.map(dlFold).join("")}</div>` : "")
    + secHead("Open decisions","決める") + `<div class="card tight">${votes}</div>`
    + `<div style="margin-top:14px">${fold(`${ICON.ppl} Who's in Japan when`, timeline())}</div>`
@@ -3512,6 +3520,7 @@ function viewInfo(){
    ["円","Money and ATMs","Pull yen cash before Dec 30. Bank ATMs are down Dec 31 to Jan 3, and small places are cash only. 7-Eleven ATMs keep working."],
    ["駅","Suica","Add Suica to Apple Wallet before you fly and load ¥3,000. It pays for every subway, bus and konbini.", "https://www.jreast.co.jp/multi/en/welcomesuica/welcomesuica.html"],
    ["電","Phone data","Buy a 10-day Japan eSIM and install it before leaving. Don't count on airport wifi."],
+   ["礼","Manners on trains","Wear your backpack on your front. Talk quietly, and no phone calls on board."],
    ["新","Bullet trains","Every seat is reserved-only Dec 26 to Jan 4, and seats open exactly one month ahead on Smart EX. Your card needs 3-D Secure turned on.", "https://smart-ex.jp/en/"],
    ["食","Food","Our rule: fish, vegetarian or halal all count. Independent restaurants close roughly Dec 30 to Jan 3. Konbini (7-Eleven, Lawson, FamilyMart) never close."],
    ["車","Street karts","Booked for Sun Jan 3 in Shibuya: check in by 5:30 PM. Each driver brings the original paper International Driving Permit and passport, plus a US license. Copies and phone photos are refused, and there's no refund."],
@@ -3538,7 +3547,7 @@ function verdict(avg, n){ if(n<2) return n ? "1 vote so far" : "No votes yet"; i
 async function loadVotes(force){
   if(vote.loading || (vote.all && !force)) return;
   vote.loading = true; vote.err = false;
-  try{ const r = await fetch(VOTE_API, {headers:{"X-Key":VOTE_KEY}}); if(!r.ok) throw new Error(r.status); vote.all = (await r.json()).votes || []; reapplyOrders(); setTimeout(syncSeen, 0); }
+  try{ const j = await offFetch("/votes", async () => { const r = await fetch(VOTE_API, {headers:{"X-Key":VOTE_KEY}}); if(!r.ok) throw new Error(r.status); return r.json(); }); vote.all = j.votes || []; reapplyOrders(); setTimeout(syncSeen, 0); }
   catch(e){ vote.err = true; }
   vote.loading = false;
   const v = location.hash.replace("#","").split("/")[0] || "home";
@@ -4160,7 +4169,7 @@ function actionRow(a){
   const me = meP(); const done = me ? actDone(a.id, me.name) : false;
   const who = a.who==="Everyone" ? PEOPLE : PEOPLE.filter(p=>p.name===a.who);
   const doneBy = who.filter(p=>actDone(a.id, p.name)).map(p=>p.name);
-  const p = dparts(a.by); const past = !a.due && Date.parse(a.by+"T23:59:00-04:00") < Date.now();
+  const p = dparts(a.by); const past = !a.due && Date.parse(a.by+"T23:59:00-05:00") < Date.now();
   const dueTx = a.due ? (a.due==="now" ? "do it now" : a.due) : `by ${p.mon} ${p.d}`;
   const pr = me && a.auto ? actProgress(a, me.name) : null, tx = actText(a);
   const sum = `<div class="act-b"><b>${esc(tx.t)}</b>${tx.news&&!done?`<span class="act-news">${esc(tx.news)}</span>`:""}<span class="small muted">${a.who==="Everyone"?"Everyone":esc(a.who)} · ${esc(dueTx)}${past?" · overdue":""}${pr&&!done?` · you: ${pr.n} of ${pr.of} ${pr.word}${pr.missing&&pr.missing.length<=3?`. Left: ${pr.missing.map(esc).join(", ")}`:""}`:""}${a.who==="Everyone"&&vote.all?` · ${doneBy.length} of ${PEOPLE.length} done`:""}</span></div>`;
@@ -4357,7 +4366,7 @@ const over160 = b => isBig(b) && bagCm(b) > 160;
 const BAG_CHOICES = {
   A:{t:"Carry-on only", n:"No big bag. Nothing to arrange."},
   B:{t:"Ship it straight to Tamachi", n:"Send the big bag from the first Tokyo stay on Dec 29 or the morning of Dec 30, addressed to the Tamachi hotel for Jan 3. Osaka and Fuji with a backpack only. About ¥3,000 to ¥3,500. The Tamachi hotel says yes and keeps it for free, but it has to arrive on Jan 3, our check-in day. Write Amine Hamlouchi and the check-in date, Jan 3, 2027, on the label."},
-  C:{t:"Ship it twice: to Osaka, then to Tamachi", n:"Send it by the morning of Dec 29 to the Osaka stay, so it's there on Dec 30. Then send it on Jan 1 (by 10 AM Jan 2 at the latest) to Tamachi for Jan 3. You have it in Osaka. About ¥3,000 to ¥3,500 each time. Only works if our Osaka stay can receive it.",
+  C:{t:"Ship it twice: to Osaka, then to Tamachi", n:"Send it by the morning of Dec 29 to the Osaka stay, so it's there on Dec 30. Then send it on the morning of Jan 1, before the 8:20 train, to Tamachi for Jan 3. You have it in Osaka. About ¥3,000 to ¥3,500 each time. Only works if our Osaka stay can receive it.",
      more:"R Hotel can (label: Amine Hamlouchi, delivery on Dec 30). APA can, if the receiver on the label is your own name and the shipping is prepaid. Yume no Yado can, for a ¥3,000 handling fee, if we give the host the delivery hour on Dec 30. At Kishinosato, Tsuruhashi and LUMI HOUSE, one of us has to be there when it comes, so pick an evening time on Dec 30. Crystal Court can't. The second shipment, to Tamachi, has to arrive on Jan 3, with Amine Hamlouchi and the check-in date, Jan 3, 2027, on the label."},
   D:{t:"Keep it with me", n:"It rides the bullet trains on Dec 30 and Jan 2 and the buses to and from Fuji. A bag over 160 cm (63 in) needs an oversized-baggage seat, which Puran books at the one-month sale."}};
 function bagDraft(){
@@ -4702,7 +4711,30 @@ document.addEventListener("click", e => {
    CREW: profile photos, and notes to the agents ("Report to Puran-sama")
    ===================================================================== */
 const CREW_API = VOTE_API.replace(/\/votes$/, "");
-const crewFetch = (path, body) => fetch(CREW_API + path, body ? {method:"POST", headers:{"X-Key":VOTE_KEY, "Content-Type":"application/json"}, body:JSON.stringify(body)} : {headers:{"X-Key":VOTE_KEY}}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
+/* v129 (Amine, Dec 16: "can we have essential stuff available offline?"): every read from the server keeps its last good
+   answer on this phone. With no signal, or when the server fails, the page shows that copy and a small "No signal" pill
+   says how old it is. Writes (votes, payments, posts) still need a connection. */
+const OFF = {at: 0};
+const offKey = path => "j26-c:" + path;
+function offSave(path, j){ try{ const t = JSON.stringify({at: Date.now(), j}); if(t.length < 400000) localStorage.setItem(offKey(path), t); }catch(e){} }
+function offGet(path){ try{ const t = localStorage.getItem(offKey(path)); return t ? JSON.parse(t) : null; }catch(e){ return null; } }
+function offPaint(){
+  let el = document.getElementById("offPill");
+  if(!OFF.at){ if(el) el.hidden = true; return; }
+  if(!el){ el = document.createElement("button"); el.id = "offPill"; el.className = "off-pill"; el.type = "button"; el.addEventListener("click", () => { OFF.at = 0; offPaint(); location.reload(); }); document.body.appendChild(el); }
+  const d = new Date(OFF.at), same = d.toDateString() === new Date().toDateString();
+  el.textContent = "No signal · saved copy from " + (same ? "" : d.toLocaleDateString("en-US", {month: "short", day: "numeric"}) + ", ") + d.toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"}) + " · tap to retry";
+  el.hidden = false;
+}
+async function offFetch(path, fetcher){
+  try{ const j = await fetcher(); offSave(path, j); if(OFF.at){ OFF.at = 0; offPaint(); } return j; }
+  catch(e){ const c = offGet(path); if(!c) throw e; OFF.at = Math.max(OFF.at, c.at) || c.at; offPaint(); return c.j; }
+}
+const OFF_SKIP = /^\/(push\/sub|frames\?img=)/;
+const crewFetch = (path, body) => {
+  const go = () => fetch(CREW_API + path, body ? {method:"POST", headers:{"X-Key":VOTE_KEY, "Content-Type":"application/json"}, body:JSON.stringify(body)} : {headers:{"X-Key":VOTE_KEY}}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
+  return body || OFF_SKIP.test(path) ? go() : offFetch(path, go);
+};
 const PCOL = {Amine:"#c63f28", Eb:"#2a3c66", Mousa:"#47663f", Sam:"#a87a22", Hadey:"#2b7a80", Fawwaz:"#b05a7a"};
 const ini = name => VOTERS.filter(p=>p.name[0]===name[0]).length > 1 ? name.slice(0,2) : name[0];   // VOTERS, so faces on the vote pages keep the initials they had
 const ensureOv = (id, cls) => document.getElementById(id) || (()=>{ const d=document.createElement("div"); d.id=id; d.className=cls; document.body.appendChild(d); return d; })();
@@ -5882,7 +5914,7 @@ async function tabLoad(force){
   const me = meP(); if(!me || tabSt.loading) return;
   if(tabSt.data && tabSt.for === me.name && !force) return;
   tabSt.loading = true; tabSt.err = false;
-  try{ const j = await tabCall({act:"read", person:me.name}); if(!tabShape(j)) throw new Error("shape"); tabSt.data = j; tabSt.for = me.name; }
+  try{ const j = await offFetch("/tab:" + me.name, async () => { const x = await tabCall({act:"read", person:me.name}); if(!tabShape(x)) throw new Error("shape"); return x; }); tabSt.data = j; tabSt.for = me.name; }
   catch(e){ tabSt.err = true; }
   tabSt.loading = false; badgeSoon();
   const v = location.hash.replace("#","").split("/")[0] || "home"; if(v === "money" || v === "home"){ keepScroll = true; render(); }
@@ -7149,7 +7181,7 @@ async function inbLoad(force){
   const me = meP(); if(!me || inb.loading) return;
   if(inb.all && inb.for === me.name && !force) return;
   inb.loading = true;
-  try{ inb.all = (await crewFetch("/inbox?person=" + encodeURIComponent(me.name))).inbox || []; inb.for = me.name; inb.err = false; }catch(_){ inb.err = true; }
+  try{ inb.all = (await crewFetch("/inbox?person=" + encodeURIComponent(me.name))).inbox || []; inb.for = me.name; inb.err = false; }catch(_){ inb.err = true; inb.errAt = Date.now(); }
   inb.loading = false; bellPaint();
   if((location.hash.replace("#", "").split("/")[0] || "home") === "inbox"){ keepScroll = true; render(); }
 }
@@ -7167,7 +7199,7 @@ const inbWhen = iso => { const d = new Date(iso), mins = Math.round((Date.now() 
 /* v120: a notice from an agent carries that agent's face (Kodu's on "Site update live" and "Kodu-senpai replied") */
 const inbFace = t => { const id = /^(Site update live|Kodu-senpai)/.test(t || "") ? "Kodu" : /^Puran-sama/.test(t || "") ? "Puran" : /^Chekku-chan/.test(t || "") ? "Chekku" : null; return id ? agentFace(id, "pu-face inb-face").replace(` data-agpic="${id}"`, "") : ""; };
 function viewInbox(){
-  const me = meP(); inbLoad();
+  const me = meP(); if(!inb.err || Date.now() - (inb.errAt || 0) > 30e3) inbLoad();   // v129: no retry on every redraw after a failure
   const head = secHead("Notifications", "知", inb.all ? `<button class="linkbtn" data-inbreload>Refresh</button>` : "");
   if(!me) return head + `<div class="card"><p class="small" style="margin:0">Pick who you are first, then your notifications show up here.</p></div>`;
   if(!inb.all) return head + (inb.err ? `<div class="card"><p class="small" style="margin:0">Couldn't load them. <button class="linkbtn" data-inbreload>Try again</button></p></div>` : `<p class="small muted">Loading...</p>`);
@@ -7435,7 +7467,7 @@ function jMedia(m, all){
   return smallSrc ? `<span class="jn-vid"><img src="${smallSrc}" alt="" loading="lazy"><i class="tiny">Video saved to Amine's Mac</i></span>` : "";
 }
 function viewJournal(){
-  if(J.journal === null || stale(J.jAt)) journalLoad();
+  if((J.journal === null && !J.jErr) || (stale(J.jAt) && (!J.jErr || stale(J.jAt + 30e3)))) journalLoad();   // v129: a failed load does not retry on every redraw
   const head = secHead("Trip journal", "記") + `<p class="small muted" style="margin:-4px 0 12px">Photos and videos with a word about them, from all of us. Each one also keeps a small copy here; the full-size originals get saved to Amine's Mac every night or so.</p>`;
   const posts = jArr(J.journal);
   let feed;
@@ -7568,7 +7600,22 @@ async function nearLoad(){
   J.nearBusy = false; jRerender(["home", "now"]);
 }
 function tripOn(t = Date.now()){ const iso = jstIso(t); return iso >= DAYS_ISO[0] && iso <= LAST_HOME; }
-function homeNowCard(){ if(!tripOn()) return ""; if(J.bucket === null && !J.bErr) bucketLoad(); if(J.journal === null && !J.jErr) journalLoad(); return nowCard(Date.now(), false); }
+/* v129 (council, Dec 16): the Right now card knew the time but not who had landed, so Sam, Hadey and Fawwaz were sent to
+   Shibuya while still in the air. Before someone's landing day it shows nothing; from the morning of that day until about
+   3.5 hours after landing it shows their own arrival instead (land, follow the guide, we meet you), with no suggestions. */
+function landAt(p){ const m = /(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i.exec(p.arrive || ""); if(!m) return null; return jstAt(DAYS_ISO[p.from], +m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0) + (+m[2] || 0) / 60); }
+function arrivalNow(t){
+  const p = meP(); if(!p) return null; const land = landAt(p); if(land === null) return null;
+  const iso = jstIso(t), day = DAYS_ISO[p.from];
+  if(iso < day) return "";
+  if(t > land + 3.5 * 3600e3) return null;
+  const a = typeof arrFor === "function" ? arrFor(p.name) : null, guide = a ? `#arrive/${a.id}` : "#arrive";
+  const head = t < land ? `<b>You land at ${esc(p.arrive)}</b><small>in ${inHm(land - t)}</small>` : `<b>You've landed. Follow your arrival guide.</b><small>${esc(a ? a.title : "")}</small>`;
+  return `<section class="card nw nw-arr"><div class="eyebrow">Right now · ${jstClk(t)} in Japan</div><div class="nw-next booked"><span class="nw-what">${head}</span></div>
+    <p class="small" style="margin:8px 0 0">${t < land ? "Nothing to do in Japan until you land. Open the guide when the plane is down: it works with no signal." : "One step at a time. Text the group when you sit down on the train, and if anything goes wrong, stay where you are and text."}</p>
+    <div class="nw-log"><a class="btn red sm" href="${guide}">Your arrival guide</a><a class="btn ghost sm" href="#phrases">Phrases</a></div></section>`;
+}
+function homeNowCard(){ if(!tripOn()) return ""; const ar = arrivalNow(Date.now()); if(ar !== null) return ar; if(J.bucket === null && !J.bErr) bucketLoad(); if(J.journal === null && !J.jErr) journalLoad(); return nowCard(Date.now(), false); }
 function viewNow(sub){
   const live = tripOn();
   const pv = J.preview || (J.preview = {day: DAYS_ISO[3], h: 13});
@@ -7577,7 +7624,8 @@ function viewNow(sub){
   const ctl = live ? "" : `<div class="card tight nw-pv"><b class="small">Preview a moment of the trip</b><p class="tiny muted" style="margin:2px 0 8px">This card sits on Today while we're in Japan. Pick a day and a time to see what it would say.</p>
     <div class="row"><select id="nwDay" class="inp" aria-label="Day">${DAYS_ISO.map((iso, i) => `<option value="${iso}" ${iso === pv.day ? "selected" : ""}>${esc(fmtIso(iso))} · ${esc(DAYS[i].short)}</option>`).join("")}</select>
     <select id="nwHour" class="inp" aria-label="Time">${[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22].map(h => `<option value="${h}" ${h === pv.h ? "selected" : ""}>${jstClk(jstAt("2026-12-28", h))}</option>`).join("")}</select></div></div>`;
-  return secHead("Right now", "今") + ctl + (nowCard(t, !live) || `<div class="card small muted">No plan for that moment.</div>`);
+  const ar = arrivalNow(t);
+  return secHead("Right now", "今") + ctl + ((ar !== null ? ar || `<div class="card small muted">You're not in Japan yet at that moment.</div>` : nowCard(t, !live)) || `<div class="card small muted">No plan for that moment.</div>`);
 }
 
 /* ---- check-ins (v109, Amine: "let us click what we're doing and talk to Puran so he can log what exactly we did") ----
@@ -7775,18 +7823,19 @@ const ARR_WALK = [
 ];
 const ARRIVALS = [
  {id:"trio", who:["Amine","Eb","Mousa"], flight:0, title:"Haneda to the apartment", when:"Fri Dec 25 · land 6:25 PM · Haneda Terminal 3",
-  sum:"About 1 hr 10 min from the platform, about ¥800 (about $5) each, one change. You reach the apartment about 9 to 10:30 PM.",
+  sum:"About 1 hr 10 min from the platform, about ¥800 (about $5) each, two changes. You reach the apartment about 9 to 10:30 PM.",
   steps:[
    {t:"After customs you come out on 2F. The train gates are on the same floor, right by arrivals. Add Suica to your Wallet first if you haven't.", jp:"羽田空港第3ターミナル駅 京急線", en:"Haneda Airport Terminal 3 Station, Keikyu Line"},
    {t:"Keikyu Line from Haneda Airport Terminal 3. Take a train that runs through to the Toei Asakusa Line: the board says Aoto, Keisei-Takasago, Inzai-Makinohara or Narita Airport. Not one that ends at Shinagawa or goes to Yokohama. Ride to Daimon, about 25 min, no change.", jp:"大門", en:"Daimon"},
-   {t:"At Daimon change to the Toei Oedo Line toward Roppongi, Tochomae and Hikarigaoka. Ride to Higashi-Nakano, about 25 min.", jp:"都営大江戸線 光が丘方面 東中野", en:"Toei Oedo Line toward Hikarigaoka, to Higashi-Nakano"},
+   {t:"At Daimon change to the Toei Oedo Line toward Roppongi and Tochomae. Ride to **Tochomae**, about 20 min, where the train ends.", jp:"都営大江戸線 六本木・都庁前方面", en:"Toei Oedo Line toward Roppongi and Tochomae"},
+   {t:"At Tochomae everyone gets off. Take the train for **Hikarigaoka** (光が丘) 3 stops to Higashi-Nakano. If the board shows a train going through to Hikarigaoka from Daimon, stay on it.", jp:"光が丘行き 東中野", en:"Train for Hikarigaoka, to Higashi-Nakano"},
    {t:"At Higashi-Nakano take exit A1, the one signed for JR and the Kanda River. It has a lift. It comes up on the west side of the JR station, so allow about 4 minutes more: walk east past the JR station to its East Exit side, then follow the walk from step 6.", jp:"A1出口 JR線・神田川方面", en:"Exit A1, toward JR and the Kanda River"},
   ], walkFrom:1,
   extra:["Backup if the through train is confusing: Keikyu to Shinagawa, the JR Yamanote Line (signs for Shibuya and Shinjuku) to Shinjuku, then the yellow JR Chuo-Sobu local one stop to Okubo, and walk 11 min (Okubo map button below). Two changes, and Shinjuku is a big station with bags.",
          "Self check-in with the door code Amine has. The host knows we arrive about 9 to 10:30 PM."],
   maps:[["Haneda to the apartment", gDir("Haneda Airport Terminal 3", APT_LL, "transit")], ["Walk from Higashi-Nakano", gDir("Higashi-Nakano Station", APT_LL, "walking")], ["Walk from Okubo", gDir("Okubo Station Shinjuku", APT_LL, "walking")]]},
  {id:"hadey", who:["Hadey"], flight:3, title:"Narita to Shinjuku, then home with us", when:"Sun Dec 27 · lands 5:55 PM · Narita Terminal 2 (QR 806)",
-  sum:"One train, no changes: the Narita Express to Shinjuku, its last stop. One of us is on the platform and takes you home (2 stops, then a 10 min walk).",
+  sum:"One train, no changes: the Narita Express to Shinjuku, its last stop. All three of us are on the platform and take you home (2 stops, then a 10 min walk).",
   rules:true,
   steps:[
    {t:"After customs at Terminal 2, follow the signs for Railways (鉄道) down to floor B1. Expect to be there about 7:00 PM. Use **JR** (JR東日本), not Keisei.", jp:"JR線 成田エクスプレス", en:"JR, Narita Express"},
@@ -7795,16 +7844,17 @@ const ARRIVALS = [
    {t:"Sit in the car and seat printed on your ticket and stay there. The train splits in two at Tokyo Station, and your ticket puts you in the half that goes to Shinjuku."},
    {t:"Text the group: which train and your car number."},
    {t:"Ride to the **last stop, Shinjuku** (新宿). Everyone gets off there.", jp:"新宿 終点", en:"Shinjuku, last stop"},
-   {t:"**Step off and stop on the platform, by the door you came out of.** One of us is there. Don't go through any gate."},
+   {t:"**Step off and stop on the platform, by the door you came out of.** All three of us are on the platform. Don't go through any gate."},
    {t:"We ride with you on the yellow Chuo-Sobu local, 2 stops to Higashi-Nakano, and walk you to the apartment (about 10 min). We help you pay the small extra fare (about $1) at the machine there."},
   ], walkFrom:0, walkFold:true,
-  extra:["Missed the 9:47 PM: text us before you buy anything and we send you the route. Other trains run later.",
+  extra:["On trains, wear your backpack on your front.",
+         "Missed the 9:47 PM: text us before you buy anything and we send you the route. Other trains run later.",
          "Wrong stop: stay on that platform and text us the station name on the sign.",
          "Yen: the 7-Eleven ATM in the arrivals hall has an English menu and takes a debit card."],
-  forUs:"Whoever meets him rides Higashi-Nakano to Shinjuku, taps out and back in at Shinjuku (so the fare gates stay right), and waits on the Narita Express platform (5 or 6, the board shows which) at his car number. Leave the apartment 25 minutes before his train arrives.",
+  forUs:"We ride Higashi-Nakano to Shinjuku, tap out and back in at Shinjuku (so the fare gates stay right), and wait on the Narita Express platform (5 or 6, the board shows which) at his car number. Leave the apartment 25 minutes before his train arrives. Nothing else is planned that evening.",
   maps:[["Narita T2 to Shinjuku", gDir("Narita Airport Terminal 2", "Shinjuku Station", "transit")], ["Walk from Higashi-Nakano", gDir("Higashi-Nakano Station", APT_LL, "walking")]]},
  {id:"sam", who:["Sam"], flight:1, title:"Narita to Shibuya, then home with us", when:"Mon Dec 28 · lands 3:15 PM · Narita Terminal 1 (UA 867)",
-  sum:"One train, no changes: the Narita Express to Shibuya. One of us is on the platform when you get off. Shibuya Sky is at 6:20 PM.",
+  sum:"One train, no changes: the Narita Express to Shibuya. All of us are on the platform when you get off. Shibuya Sky is at 6:20 PM.",
   rules:true,
   warn:["**Be on the 4:19 PM or the 4:44 PM train.** The 4:44 is the last one that makes Shibuya Sky (entry 6:20 to 6:39 PM, and late arrivals can be turned away).",
         "Passport in hand at the Shibuya Sky entrance. Suitcases can't go up, so yours goes in a locker first."],
@@ -7814,15 +7864,15 @@ const ARRIVALS = [
    {t:"Sit in the car and seat printed on your ticket and stay there. The train splits in two at Tokyo Station, and your ticket puts you in the half that goes to Shibuya."},
    {t:"Text the group: which train and your car number."},
    {t:"The stops are Terminal 2, Tokyo, Shinagawa, then **Shibuya** (渋谷). The 4:19 arrives at **5:37 PM**. The 4:44 arrives at **6:08 PM**. Get off at Shibuya. Do not ride on to Shinjuku.", jp:"渋谷", en:"Shibuya"},
-   {t:"**Step off and stop on the platform, by the door you came out of.** One of us is on the platform (platform 3). Don't go through any gate."},
+   {t:"**Step off and stop on the platform, by the door you came out of.** All of us are on the platform (platform 3). Don't go through any gate."},
    {t:"We walk you to Shibuya Scramble Square: your suitcase goes into a large locker on floor B1 (about ¥700, about $4), then we go up to Shibuya Sky.", jp:"渋谷スクランブルスクエア B1 コインロッカー", en:"Shibuya Scramble Square, B1, coin lockers"},
    {t:"After Shibuya Sky, get your suitcase and ride back with us: the JR Yamanote Line to Shinjuku, the yellow Chuo-Sobu local 2 stops to Higashi-Nakano, then the walk below, about 10 min."},
   ], walkFrom:0, walkFold:true,
-  extra:["Missed the 4:44: you miss Shibuya Sky (no refund on your ticket, about $21). Take the 5:16 PM, which reaches Shibuya at 6:41 PM, and do the same thing: get off at Shibuya and wait on the platform. One of us comes down to get you.",
+  extra:["Missed the 4:44: you miss Shibuya Sky (no refund on your ticket, about $21). Take the 5:16 PM, which reaches Shibuya at 6:41 PM, and do the same thing: get off at Shibuya and wait on the platform. We come down to get you.",
          "Wrong stop, or you rode on to Shinjuku: stay on that platform and text us.",
          "If the Scramble Square lockers are full: ecbo cloak at Big Echo Shibuya Center-Gai, across the crossing, about ¥800 (about $5), open 24 hours, and you can book it ahead.",
          "Yen: the 7-Eleven ATM in the arrivals hall has an English menu and takes a debit card."],
-  forUs:"Whoever meets him buys a platform ticket at JR Shibuya (入場券, ¥160) or taps in with Suica, and waits on platform 3 at his car number from 5:30 PM (the 4:19 train) or 6:00 PM (the 4:44 train). Leave through the Central Gate (中央改札), which opens onto Shibuya Scramble Square.",
+  forUs:"Each of us buys a platform ticket at JR Shibuya (入場券, ¥160) or taps in with Suica, and we wait on platform 3 at his car number from 5:30 PM (the 4:19 train) or 6:00 PM (the 4:44 train). Leave through the Central Gate (中央改札), which opens onto Shibuya Scramble Square.",
   maps:[["Narita T1 to Shibuya", gDir("Narita Airport Terminal 1", "Shibuya Station", "transit")], ["Walk from Higashi-Nakano", gDir("Higashi-Nakano Station", APT_LL, "walking")]]},
  {id:"fawwaz", who:["Fawwaz"], flight:2, title:"Narita to the apartment by taxi, then Asakusa", when:"Tue Dec 29 · lands 3:00 PM · Narita Terminal 1 (UA 7938, flown by ANA)",
   sum:"One train to Shinjuku, a taxi to the apartment to drop your bags, then an Uber to Asakusa. We meet you at Kaminarimon at 7:30 PM. Dinner is at 8:00 PM.",
@@ -7841,17 +7891,17 @@ const ARRIVALS = [
    {t:"Show the driver the address: tap Show here, or the Taxi card button at the bottom. About 15 minutes, about ¥1,500 (about $10).", jp:"東京都新宿区北新宿4-14-8 山崎ビル", en:"Kita-Shinjuku 4-14-8, Yamazaki Building", title:"Please take me here"},
    {t:"The apartment is room 301, on the 3rd floor, stairs only. Amine texts you the door code before you land. Drop your bags. You should be there between 6:00 and 6:35 PM."},
    {t:"**Leave by 6:45 PM.** Open Uber, set the destination to **Kaminarimon Gate** (雷門), and text the group \"leaving\". About 40 minutes in evening traffic, about ¥5,000 to ¥5,600 (about $32 to $36).", jp:"雷門（浅草）", en:"Kaminarimon Gate, Asakusa", title:"Please take me here"},
-   {t:"We meet you **at Kaminarimon, the big red lantern gate, at 7:30 PM.** One of us is standing at the gate from 7:20 PM. If you don't see us, stay at the gate and text."},
+   {t:"All of us meet you **at Kaminarimon, the big red lantern gate, at 7:30 PM.** We're at the gate from 7:20 PM. If you don't see us, stay at the gate and text."},
    {t:"Dinner at Panga is two minutes' walk, at 8:00 PM. After dinner we all ride home together."},
   ], noWalk:true,
   bags:["Dec 29: your suitcase stays in the apartment while you are at dinner.",
         "That night: pack a backpack for Dec 30 to Jan 2 (Osaka and Mt Fuji).",
-        "Dec 30, 7:05 AM: one of us walks with you to a 7-Eleven 4 minutes from our station (the Higashi-Nakano 1-chome store, open 24 hours) and you ship the suitcase to our last Tokyo hotel, about $20. It is waiting at the hotel when we check in on Jan 3. Anyone else with a big suitcase ships theirs the same way.",
+        "Dec 30, 7:05 AM: we all leave the apartment together and stop at the 7-Eleven by our station (Higashi-Nakano 1-36-7, open 24 hours), where you ship the suitcase to our last Tokyo hotel, about $20. It is waiting at the hotel when we check in on Jan 3. Anyone else with a big suitcase ships theirs the same way.",
         "Then we take the train to Shinagawa for the 8:49 AM bullet train."],
   extra:[{t:"You are on the 5:16 PM train (Shinjuku 6:46 PM): do the same steps, leave the apartment by 7:15 PM, and have Uber take you straight to Panga. We will be at the table.", jp:"台東区雷門2-1-13 4階", en:"Kaminarimon 2-1-13, 4th floor (Panga)", title:"Please take me here"},
          "You can't make the 5:16 PM train, or your phone has no data: skip the apartment. Go to Keisei instead of JR, tap your phone at the gate, follow the orange signs to platform 1 and take the 6:04 PM Access Express (the sign says 西馬込). It goes straight to Asakusa with no change and arrives at 7:10 PM. Stop outside the ticket gate; we meet you there and your bag goes in a locker next to that gate.",
          "Wrong stop, or lost: stay where you are and text us the name on the nearest sign."],
-  forUs:"Amine texts the door code on the morning of Dec 29, before Fawwaz lands, so it is on his phone even with only airport Wi-Fi. One of us is at Kaminarimon gate from 7:20 PM. If he texts that he has skipped the apartment, one of us is outside the Kaminarimon-side gate (雷門方面改札) of the Toei Asakusa Line station at 7:05 PM; that station has 36 large lockers outside the gates, 27 of them on that side.",
+  forUs:"Amine texts the door code on the morning of Dec 29, before Fawwaz lands, so it is on his phone even with only airport Wi-Fi. We are all at Kaminarimon gate from 7:20 PM. If he texts that he has skipped the apartment, we go to the spot outside the Kaminarimon-side gate (雷門方面改札) of the Toei Asakusa Line station at 7:05 PM; that station has 36 large lockers outside the gates, 27 of them on that side. The optional language cafe (5 to 7 PM) fits before the meet.",
   maps:[["Narita T1 to Shinjuku", gDir("Narita Airport Terminal 1", "Shinjuku Station", "transit")], ["Busta Shinjuku to the apartment", gDir("Busta Shinjuku", APT_LL, "driving")], ["Apartment to Kaminarimon", gDir(APT_LL, "Kaminarimon Gate Asakusa", "driving")]]},
 ];
 const arrFor = name => ARRIVALS.find(a => a.who.includes(name));
@@ -7904,14 +7954,14 @@ const np = {on: null, for: null, err: false, busy: false};
 async function npLoad(){
   if(!ME || ME === "guest" || np.busy || (np.on && np.for === ME)) return;
   np.busy = true; np.err = false;
-  try{ const j = await crewFetch("/push/prefs?person=" + encodeURIComponent(ME)); np.on = j.on; np.for = ME; }catch(_){ np.err = true; }
+  try{ const j = await crewFetch("/push/prefs?person=" + encodeURIComponent(ME)); np.on = j.on; np.for = ME; }catch(_){ np.err = true; np.errAt = Date.now(); }
   np.busy = false; if((location.hash.split("/")[0] || "") === "#notify"){ keepScroll = true; render(); }
 }
 const lockSvg = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>';
 function viewNotify(){
   if(!meP()) return secHead("Which notifications", "鈴") + `<div class="card"><b>Pick who you are first.</b> <button class="btn red sm" data-pickme>Who's this?</button></div>`;
   store.set("j26-npseen", 1);
-  if(!np.on || np.for !== ME) npLoad();
+  if((!np.on || np.for !== ME) && (!np.err || Date.now() - (np.errAt || 0) > 30e3)) npLoad();   // v129: no retry on every redraw after a failure
   const rows = !np.on || np.for !== ME ? (np.err ? `<div class="soft">Couldn't load your choices. <button class="linkbtn" data-npreload>Try again</button></div>` : `<p class="small muted">Loading your choices…</p>`)
     : NP_KINDS.map(k => `<label class="np-row"><input type="checkbox" data-npk="${k[0]}" ${np.on[k[0]] ? "checked" : ""}><span><b>${esc(k[1])}</b><small>${esc(k[2])}</small></span></label>`).join("");
   const lock = NP_LOCKED.map(k => `<label class="np-row lock"><input type="checkbox" checked disabled><span><b>${lockSvg} ${esc(k[0])}</b><small>${esc(k[1])}</small></span></label>`).join("");
@@ -7928,8 +7978,8 @@ function notifyHint(){
 /* ---- "One extra" (H-0134), ranked since v118 (Amine, Dec 15: "make the one extra vote ranked choice").
    Item extra-one in the votes table: score is the first choice (1 sumo, 2 katana, 3 karate, 0 none) and note holds the
    whole ranking, best first ("2,1,0"). A vote with no note is a ranking of one. Counted by instant runoff.
-   Closes Thu Dec 17, 9 PM ET. Puran prices the winner; nothing is booked by the vote. ---- */
-const EXTRA = {item:"extra-one", closes:Date.parse("2026-12-18T02:00:00Z"), closeTxt:"Thu Dec 17, 9 PM ET",
+   Closes Fri Dec 18, 9 PM ET (moved from Dec 17 by Amine, H-0148). Puran prices the winner; nothing is booked by the vote. ---- */
+const EXTRA = {item:"extra-one", closes:Date.parse("2026-12-19T02:00:00Z"), closeTxt:"Fri Dec 18, 9 PM ET",
   intro:"The plan has room for ONE of these without moving anything. Tap them in order, best first, and leave out any you'd never do.",
   opts:[{s:1, k:"Sumo", n:"Sumo show, Asakusa Sumo Club", when:"Tue Dec 29, 3:00 PM Tokyo time", cost:"About $100 each", d:"2 hours with ex-wrestlers; 8 guests are drawn to step in the ring.", c:"Fawwaz lands at 3 PM that day and misses it. The hot pot that comes with it is not halal. No real tournament runs while we're there."},
         {s:2, k:"Katana", n:"Real sword cutting, Samurai Theater Tokyo", when:"Shinjuku, date to be found", cost:"¥13,000, about $82 each", d:"Cut with a real katana.", c:"Dates over New Year aren't confirmed yet."},
@@ -8430,6 +8480,8 @@ const PHRASEBOOK = [
   ["Is there pork in this?", "豚肉は入っていますか？", "Buta-niku wa haitte imasu ka?"],
   ["Is there any meat or meat broth in this?", "お肉や、お肉のだしは入っていますか？", "O-niku ya, o-niku no dashi wa haitte imasu ka?"],
   ["Is there alcohol (sake or mirin) in it?", "お酒やみりんは入っていますか？", "O-sake ya mirin wa haitte imasu ka?"],
+  ["Is it cooked with lard or pork broth?", "ラードや豚のだしは使っていますか？", "Rādo ya buta no dashi wa tsukatte imasu ka?"],
+  ["Can you make it without chicken and without sake?", "鶏肉とお酒なしで作っていただけますか？", "Toriniku to o-sake nashi de tsukutte itadakemasu ka?"],
   ["Is this halal?", "これはハラールですか？", "Kore wa harāru desu ka?"],
   ["No meat, please.", "お肉なしでお願いします。", "O-niku nashi de onegaishimasu."],
   ["Fish and vegetables are fine.", "魚と野菜は大丈夫です。", "Sakana to yasai wa daijōbu desu."],
@@ -8446,6 +8498,9 @@ const PHRASEBOOK = [
   ["I'm lost. Could you help me?", "道に迷いました。助けていただけますか？", "Michi ni mayoimashita. Tasukete itadakemasu ka?"],
   ["How do I get here? (show the map or the address)", "ここへはどうやって行きますか？", "Koko e wa dō yatte ikimasu ka?"],
   ["Which platform is this train? (show the ticket)", "この電車は何番線ですか？", "Kono densha wa nan-bansen desu ka?"],
+  ["One Narita Express ticket to Shinjuku, the next train, please.", "成田エクスプレス、新宿まで、次の列車、大人1枚お願いします。", "Narita Ekusupuresu, Shinjuku made, tsugi no ressha, otona ichi-mai onegaishimasu."],
+  ["One Narita Express ticket to Shibuya, the next train, please.", "成田エクスプレス、渋谷まで、次の列車、大人1枚お願いします。", "Narita Ekusupuresu, Shibuya made, tsugi no ressha, otona ichi-mai onegaishimasu."],
+  ["Where is the taxi stand?", "タクシーのりばはどこですか？", "Takushī noriba wa doko desu ka?"],
   ["Does this train stop here? (show the station name)", "この電車はここに止まりますか？", "Kono densha wa koko ni tomarimasu ka?"],
   ["Where is the exit?", "出口はどこですか？", "Deguchi wa doko desu ka?"],
   ["Where are the coin lockers?", "コインロッカーはどこですか？", "Koin rokkā wa doko desu ka?"],
@@ -8475,6 +8530,7 @@ const PHRASEBOOK = [
  {id:"manners", t:"Prayer and manners", k:"礼", list:[
   ["Excuse me. / Sorry.", "すみません。", "Sumimasen."],
   ["Thank you!", "ありがとうございます！", "Arigatō gozaimasu!"],
+  ["Is there mirin in the sauce?", "このたれにみりんは入っていますか？", "Kono tare ni mirin wa haitte imasu ka?"],
   ["Is there a prayer room?", "礼拝室はありますか？", "Reihaishitsu wa arimasu ka?"],
   ["May I pray here quietly for a few minutes?", "ここで数分、静かにお祈りしてもいいですか？", "Koko de sūfun, shizuka ni o-inori shite mo ii desu ka?"],
   ["May I take a photo?", "写真を撮ってもいいですか？", "Shashin o totte mo ii desu ka?"],
@@ -8487,6 +8543,8 @@ const PHRASEBOOK = [
   ["Please call an ambulance.", "救急車を呼んでください。", "Kyūkyūsha o yonde kudasai."],
   ["I feel sick.", "気分が悪いです。", "Kibun ga warui desu."],
   ["Where is the police box?", "交番はどこですか？", "Kōban wa doko desu ka?"],
+  ["May I charge my phone here?", "ここで携帯を充電してもいいですか？", "Koko de keitai o jūden shite mo ii desu ka?"],
+  ["Is there Wi-Fi?", "Wi-Fiはありますか？", "Wai-fai wa arimasu ka?"],
   ["I lost my passport.", "パスポートをなくしました。", "Pasupōto o nakushimashita."],
   ["I lost my phone.", "携帯電話をなくしました。", "Keitai denwa o nakushimashita."],
   ["I lost my wallet.", "財布をなくしました。", "Saifu o nakushimashita."],
@@ -8525,6 +8583,11 @@ document.addEventListener("click", e => {
 
 /* ---- 2. Tonight's message. One text about the next day, seven lines at most. ---- */
 const TN_MAX = 7;
+/* day-specific must-know lines (council, Dec 16) */
+const TN_EXTRA = {
+  "2026-12-30": ["We leave the apartment together at 7:05 AM: 7-Eleven for the suitcases, then the 8:49 from Shinagawa. Pack tonight."],
+  "2027-01-03": ["Karts tonight: bring the paper driving permit, your passport and your US license. Copies and phone photos are refused."]
+};
 function tnLines(iso){
   const i = DAYS_ISO.indexOf(iso); if(i < 0) return null;
   const d = DAYS[i], plan = planOf(iso), L = [];   // [priority, text]: the lowest priority is cut first
@@ -8539,6 +8602,7 @@ function tnLines(iso){
   if(moves.length) L.push([6, moves.map(p => `${p.it.b}, ${tm(p)}`).join(". ") + "."]);
   const prev = DAYS[i - 1];
   if(prev && prev.stay && d.stay && prev.stay !== d.stay) L.push([6.5, "We change stays tomorrow, so pack tonight."]);
+  (TN_EXTRA[iso] || []).forEach(x => L.push([8.5, x]));
   const sp = spotOf(iso), st = sunTimes(iso, sp[0], sp[1]);
   L.push([4, `Dhuhr ${jstClk(st.dhuhr)}, sunset ${jstClk(st.maghrib)} (${sp[2]}).`]);
   L.push([9, `Full plan: https://aminehamlouchi.com/japan/#day/${d.id}`]);
@@ -8897,5 +8961,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v128-->
+<!--j26-end:v129-->
 </html>
