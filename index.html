@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=118,done=0;
+(function(){var V=119,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -1851,6 +1851,62 @@ a.card.arr-home.on{border:2px solid var(--red,#c63f28)}
 body[data-view="pd"] #app{overflow-x:hidden}
 .pd-meta{padding:10px 14px}
 .pd-btns{margin:10px 0 4px}
+
+/* ---- v119: Calendar > Timeline (blocks on an hour grid) ---- */
+.tl-seg{margin:0 0 12px}
+.tl-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 10px}
+@media (min-width:760px){.tl-strip{grid-template-columns:repeat(12,1fr)}}
+.tl-d{min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0 5px;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.tl-d small{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.tl-d b{font-family:var(--display);font-size:18px;line-height:1.1}
+.tl-d i{width:18px;height:4px;border-radius:2px;background:var(--city);margin-top:2px}
+.tl-d.today b{color:var(--red)}
+.tl-d.notme{opacity:.5}
+.tl-d.on{background:var(--ink);border-color:var(--ink);color:var(--paper);opacity:1}
+.tl-d.on small{color:color-mix(in srgb,var(--paper) 75%,transparent)}
+.tl-d.on.today b{color:var(--paper)}
+.tl-card{padding:12px 10px 12px 6px}
+.tl-title{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:0 4px 10px 8px;border-bottom:1px solid var(--line)}
+.tl-title .eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--city);font-weight:800}
+.tl-title b{font-family:var(--display);font-size:18px;line-height:1.2}
+.tl-title .btn{white-space:nowrap;flex:0 0 auto}
+.tl-heads{display:grid;grid-template-columns:48px repeat(3,1fr);gap:0 6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.tl-heads a{text-decoration:none;color:var(--ink);border-top:4px solid var(--city);padding-top:4px;min-width:0}
+.tl-heads small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.tl-heads b{display:block;font-size:14px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-any{display:grid;grid-template-columns:48px 1fr;gap:0 6px;padding:8px 0;border-bottom:1px solid var(--line);align-items:start}
+.tl-any.multi{grid-template-columns:48px repeat(3,1fr)}
+.tl-anyl{font-size:10.5px;color:var(--muted);text-align:right;padding:5px 6px 0 0;line-height:1.15}
+.tl-any>div{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.tl-chip{font:inherit;font-size:12.5px;font-weight:600;text-align:left;border:1px solid var(--line2);border-left:4px solid var(--gold);background:var(--gold-soft);color:var(--ink);border-radius:7px;padding:4px 8px;cursor:pointer;max-width:100%}
+.tl-grid{display:grid;grid-template-columns:48px 1fr;gap:0 6px;padding-top:8px}
+.tl-grid.n3{grid-template-columns:48px repeat(3,1fr)}
+.tl-hours{position:relative}
+.tl-h{position:relative;box-sizing:border-box}
+.tl-h span{position:absolute;top:-7px;right:6px;font-size:10.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl-col{position:relative;min-width:0;background-image:linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:100% 56px}
+.tl-grid.n3 .tl-col+.tl-col{box-shadow:-3px 0 0 -2px var(--line)}
+.tl-ev{position:absolute;box-sizing:border-box;margin:1px 0 0 1px;padding:3px 6px 2px 7px;border:0;border-left:4px solid var(--indigo);border-radius:7px;background:var(--indigo-soft);color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;gap:0;z-index:2}
+.tl-ev b{font-size:12.5px;line-height:1.2;font-weight:700;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--ln,2);overflow:hidden;flex:0 0 auto}
+.tl-ev small{font-size:10.5px;line-height:1.25;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto}
+.tl-ev.one{flex-direction:row;align-items:center;gap:6px;padding-top:1px;padding-bottom:1px}
+.tl-ev.one b{-webkit-line-clamp:1;flex:1 1 auto;min-width:0}
+.tl-ev.booked{border-left-color:var(--red);background:var(--red-soft)}
+.tl-ev.booked small{color:var(--red);font-weight:700}
+.tl-ev.flex{border:1.5px dashed var(--line2);border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold-soft) 70%,var(--card));z-index:1}
+.tl-ev.key b{font-weight:800}
+.tl-ev:focus-visible,.tl-chip:focus-visible,.tl-d:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.tl-sun{position:absolute;left:0;right:0;height:0;border-top:1px dashed var(--gold);z-index:0;pointer-events:none}
+.tl-pray{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--gold);font-weight:700;margin-top:3px}
+.tl-pray i{width:16px;height:0;border-top:1.5px dashed var(--gold);display:inline-block}
+.tl-now{position:absolute;left:-6px;right:0;height:0;border-top:2px solid var(--red);z-index:3;pointer-events:none}
+.tl-now::before{content:"";position:absolute;left:-1px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.tl-nav{display:flex;justify-content:space-between;margin-top:10px}
+.tl-leg{margin-top:10px}
+.tl-k{width:12px;height:12px;border-radius:3px;display:inline-block}
+.tl-k.booked{background:var(--red-soft);border-left:4px solid var(--red)}
+.tl-k.set{background:var(--indigo-soft);border-left:4px solid var(--indigo)}
+.tl-k.flex{background:var(--gold-soft);border:1px dashed var(--line2);border-left:4px solid var(--gold)}
 </style>
 </head>
 <body>
@@ -1885,8 +1941,8 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 118;   // the version, from the cache name in sw.js; shown in the footer
-const BUILT_ON = 'Dec 15, 2026';   // the build day in Eastern time; data.js uses it for Updated
+const SITE_V = 119;   // the version, from the cache name in sw.js; shown in the footer
+const BUILT_ON = 'Dec 16, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -3151,10 +3207,11 @@ function calCells(){
   }
   return h;
 }
-function viewCal(){
+function viewCal(sub){
+  if(DAYS.some(d=>d.id===sub) || store.get("j26-calview","m")==="tl") return viewTimeline(sub);
   const me = meP();
   const agenda = DAYS.map((d,i)=>`<a href="#day/${d.id}" class="city-${d.cc} ${me&&(i<me.from||i>me.to)?'notme':''}"><div class="dt"><b>${dparts(DAYS_ISO[i]).d}</b><small>${dparts(DAYS_ISO[i]).wd.toUpperCase()}</small></div><div><b>${menace(esc(d.title))}</b><div class="small muted">${esc(d.city)} · ${here(i).length} of us</div></div><span class="go" aria-hidden="true">›</span></a>`).join("");
-  return secHead("Calendar","暦",`Updated ${UPDATED}`) + `<p class="lead">Tap a day for its schedule and map. Jan 6 to 11 are ${listAnd(PEOPLE.filter(p=>p.home && p.home > GROUP_END).map(p=>esc(p.name)))}'s own days, so nothing is planned there.${me?" Faded days are ones you're not part of.":""}</p>
+  return secHead("Calendar","暦",`Updated ${UPDATED}`) + calSeg("m") + `<p class="lead">Tap a day for its schedule and map. Jan 6 to 11 are ${listAnd(PEOPLE.filter(p=>p.home && p.home > GROUP_END).map(p=>esc(p.name)))}'s own days, so nothing is planned there.${me?" Faded days are ones you're not part of.":""}</p>
     <div class="card calwrap"><div class="cal">${calCells()}</div>
     <div class="legend"><span class="city-tok"><i></i>Tokyo</span><span class="city-osa"><i></i>Osaka</span><span class="city-kyo"><i></i>Kyoto</span><span class="city-kob"><i></i>Kobe, Nara</span><span class="city-fuj"><i></i>Mt Fuji</span><span style="color:var(--red)"><b>予</b>Book ahead</span><span style="color:var(--red)"><b>抽</b>Lottery</span><span style="color:var(--indigo)"><b>六</b>All 6</span><span data-logspot="1"></span>${me?'<span style="color:var(--red)"><b style="background:var(--red);color:#fff;border-color:var(--red)">✈</b>You fly out</span><span style="color:var(--red)"><b style="background:var(--red);color:#fff;border-color:var(--red)">着</b>You land</span><span style="color:var(--red)"><b style="background:var(--red);color:#fff;border-color:var(--red)">発</b>You fly home</span>':""}</div></div>
     <div style="margin-top:14px">${fold("List view", `<div class="agenda">${agenda}</div>`)}</div>`;
@@ -3192,7 +3249,7 @@ function viewDay(id){
       <div class="eyebrow">Day ${i+1} · ${p.wd} ${p.mon} ${p.d} · ${esc(d.city)}</div><h1>${menace(esc(d.title))}</h1>${personalLine(i)}
       <div class="small" style="color:var(--ink2);margin-top:8px">${ICON.bed} ${d.sleepNote ? "" : "Sleep: "}${d.sleepNote ? (staysSet() ? `Place to stay: <a href="#where">${esc(d.sleepNote)}</a>` : `Place to stay: ${esc(d.sleepNote)} (<a href="#stays/${s.id}">Tokyo options</a>)`) : `<a href="#stays/${s.id}">${stayOpts}</a>`} · ${ICON.ppl} ${inJ.length} of us ${faces(inJ,"xs")}</div>
     </section>
-    ${secHead("Schedule","予定","Tap for details")}<div class="card"><ul class="items" style="margin-top:4px">${itemsHtml(d)}</ul></div>
+    ${secHead("Schedule","予定",`<a href="#cal/${d.id}">Timeline</a> · Tap for details`)}<div class="card"><ul class="items" style="margin-top:4px">${itemsHtml(d)}</ul></div>
     <div style="margin-top:10px">
       ${fold(`<span class="hanko sm ind" aria-hidden="true">移</span>Getting around`, `<p class="small" style="margin:0">${esc(d.travel)}</p>${d.id==="jan-2"?'<span data-logspot="5"></span>':""}`)}
       ${foodHtml(d)}${prayHtml(d)}${notesHtml(d)}
@@ -4445,7 +4502,7 @@ function openPicker(){
 let keepScroll = false;
 function render(){
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:viewCal, day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   setNav(v); document.body.dataset.view = v;
@@ -5035,11 +5092,11 @@ function boardHtml(){
     <button class="btn red" data-shclose style="width:100%;justify-content:center;margin-top:12px">Done</button></div>`;
 }
 function openSheet(id, html){ const ov = ensureOv(id, "bd-ov"); ov.innerHTML = html; ov.classList.add("open"); document.body.classList.add("noscroll"); const c = ov.querySelector("[data-shclose]"); if(c) c.focus(); }
-function closeSheets(){ const aiWas = !!document.querySelector("#aiOv.open, #bagAiOv.open"); setTimeout(()=>{ if(aiWas && !document.querySelector(".bd-ov.open")) maybePush(); }, 500); let was = false; ["vbOv","bgOv","stOv","cmpOv","bpOv","aiOv","bagAiOv","aiLogOv"].forEach(id=>{ const o = document.getElementById(id); if(o && o.classList.contains("open")){ o.classList.remove("open"); was = true; } }); if(was) document.body.classList.remove("noscroll"); return was; }
+function closeSheets(){ const aiWas = !!document.querySelector("#aiOv.open, #bagAiOv.open"); setTimeout(()=>{ if(aiWas && !document.querySelector(".bd-ov.open")) maybePush(); }, 500); let was = false; ["vbOv","bgOv","stOv","cmpOv","bpOv","aiOv","bagAiOv","aiLogOv","tlOv"].forEach(id=>{ const o = document.getElementById(id); if(o && o.classList.contains("open")){ o.classList.remove("open"); was = true; } }); if(was) document.body.classList.remove("noscroll"); return was; }
 document.addEventListener("click", e=>{
   if(e.target.closest("[data-board]")){ openSheet("vbOv", boardHtml()); return; }
   if(e.target.closest("[data-badges]")){ closePerson(); bdLoad(); openSheet("bgOv", badgeSheet()); return; }
-  if(e.target.closest("[data-shclose]") || e.target.id==="vbOv" || e.target.id==="bgOv" || e.target.id==="stOv" || e.target.id==="cmpOv"){ closeSheets(); if(!e.target.closest("[data-rank],[data-pickme]")) return; }
+  if(e.target.closest("[data-shclose]") || e.target.id==="vbOv" || e.target.id==="tlOv" || e.target.id==="bgOv" || e.target.id==="stOv" || e.target.id==="cmpOv"){ closeSheets(); if(!e.target.closest("[data-rank],[data-pickme]")) return; }
   const go = e.target.closest("[data-boardgo]"); if(go){ const id = go.dataset.boardgo; closeSheets(); if((location.hash||"#home") !== "#vote/plan"){ location.hash = "#vote/plan"; } setTimeout(()=>focusCtx("vote", id), 150); }
 });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ if(!closePerson()) closeSheets(); } if((e.key==="Enter"||e.key===" ") && e.target.dataset && e.target.dataset.vface){ e.preventDefault(); toast(e.target.dataset.vface); } });
@@ -7930,6 +7987,117 @@ document.addEventListener("click", async e => {
     pdS.err = ""; pdS.data = null; pdLoad(); return; }
 });
 
+/* ===================================================================
+   v119 (Amine, Dec 16: "give the calendar a way to look at it like apple calendar, like blocks on a timeline").
+   Calendar > Timeline: one day as blocks on an hour grid, in Japan time. Three days side by side on a wide screen.
+   Built on planOf() (japan.js), so the times are the ones the Right-now card already uses.
+   - a set time is a solid block (red when it's booked); it runs to its written end time, or one hour if none is written
+   - a part of the day ("Morning", "Afternoon") is a dashed block over that part of the day: flexible, not a promise
+   - an item with no time sits in the "Any time" row at the top, like an all-day event
+   =================================================================== */
+const TL = {H: 56, min: 30, day: null};
+const tlHm = (iso, t) => (t - jstAt(iso, 0)) / 3600e3;   // hours since midnight, Japan time
+function tlPlan(iso){
+  const evs = [], any = [];
+  planOf(iso).forEach(p => {
+    const t = String(p.it.t || "").trim();
+    if(!t || (!p.fixed && p.e - p.s >= 11.9 * 3600e3)){ any.push(p); return; }
+    let s = p.s, e = p.e, dflt = p.fixed && !/^(?:leave [^~\d]*?)?(?:by|before) /i.test(t);   // dflt: the one-hour guess, no end written
+    if(p.fixed){ const to = /\bto ~?(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i.exec(t);
+      if(to){ const end = jstAt(iso, +to[1] % 12 + (/pm/i.test(to[3]) ? 12 : 0) + (+to[2] || 0) / 60); if(end > s){ e = end; dflt = false; } } }
+    const v = {i: p.i, it: p.it, s: tlHm(iso, s), e: Math.min(24, tlHm(iso, e)), flex: !p.fixed, booked: p.booked, key: p.key, dflt};
+    if(v.flex && /^on the way/i.test(t)){ v.e = v.s; v.s -= 0.75; }   // "on the way down": the tail end of the thing before it
+    else if(v.flex && /^after\b/i.test(t)) v.e = v.s + 1;   // "After", not "Afternoon"
+    evs.push(v);
+  });
+  const vis = v => Math.max(v.e, v.s + TL.min / 60);   // what a block takes up on screen: at least half an hour, so its name fits
+  const set = evs.filter(v => !v.flex).sort((a, b) => a.s - b.s), fl = evs.filter(v => v.flex);
+  /* a set time with no end written stops when the next set time starts */
+  set.forEach(x => { if(!x.dflt) return; const nx = set.find(y => y.s > x.s + 1e-6); if(nx && nx.s < x.e) x.e = Math.max(nx.s, x.s + 0.25); });
+  /* Flexible blocks give way, so the day reads top to bottom like the plan does:
+     1. a part of the day ends where the next part begins ("Evening" stops when "Night" starts), if that is past its middle;
+     2. at its edges it yields to a set time: it starts after one that was already going, and stops when one begins that
+        runs past its end. A set time in the middle of it stays side by side. Never trimmed below half an hour. */
+  const cut = fl.map(a => Math.min(a.e, ...fl.filter(b => b.s > a.s + 1e-6 && b.s < a.e && b.s >= (a.s + a.e) / 2).map(b => b.s)));
+  fl.forEach((a, k) => a.e = cut[k]);
+  fl.forEach(f => set.forEach(x => { const xe = vis(x); if(!(x.s < f.e - 1e-6 && xe > f.s + 1e-6)) return;
+    if(x.s <= f.s + 1e-6 && xe < (f.s + f.e) / 2 + 1e-6){ if(f.e - xe >= 0.5) f.s = xe; }
+    else if(x.s > f.s && xe >= f.e - 1e-6){ if(x.s - f.s >= 0.5) f.e = x.s; } }));
+  evs.forEach(v => v.ve = vis(v));
+  /* blocks that overlap share the width, side by side. When set times and flexible blocks overlap, the set times keep
+     the left 56% and the flexible ones share the right, so a booked thing is never squeezed thin by "Afternoon". */
+  let group = [], end = -1;
+  const pack = (list, x0, w) => { const cols = []; list.forEach(v => { let c = cols.findIndex(x => x <= v.s + 1e-6); if(c < 0){ c = cols.length; cols.push(0); } cols[c] = v.ve; v.col = c; });
+    list.forEach(v => { v.x = x0 + v.col * w / cols.length; v.w = w / cols.length; }); };
+  const flush = () => { const set = group.filter(v => !v.flex), fl = group.filter(v => v.flex);
+    if(set.length && fl.length){ pack(set, 0, 56); pack(fl, 56, 44); } else pack(group, 0, 100); group = []; };
+  evs.sort((a, b) => a.s - b.s || (a.flex - b.flex) || b.ve - a.ve);
+  evs.forEach(v => { if(group.length && v.s >= end - 1e-6){ flush(); end = -1; } group.push(v); end = Math.max(end, v.ve); });
+  if(group.length) flush();
+  return {evs, any};
+}
+const tlHourTxt = h => (h % 12 || 12) + (h % 24 < 12 ? " AM" : " PM");
+function tlCol(iso, h0, h1, multi){
+  const d = DAYS[DAYS_ISO.indexOf(iso)], {evs} = tlPlan(iso), H = TL.H, y = h => (h - h0) * H;
+  const blocks = evs.map(v => { const h = Math.max(22, (v.ve - v.s) * H - 2), lines = Math.max(1, Math.floor((h - 19) / 15));
+    return `<button class="tl-ev ${v.booked ? "booked" : v.flex ? "flex" : "set"}${v.key ? " key" : ""}${h < 34 ? " one" : ""}" style="top:${y(v.s).toFixed(1)}px;height:${h.toFixed(1)}px;left:${v.x.toFixed(2)}%;width:calc(${v.w.toFixed(2)}% - 3px);--ln:${lines}" data-tlev="${d.id}|${v.i}" aria-label="${esc(v.it.t)}: ${esc(v.it.b)}${v.booked ? ", booked" : ""}"><b>${esc(v.it.b)}</b><small>${esc(v.it.t)}${v.booked ? " · Booked" : ""}</small></button>`; }).join("");
+  /* the prayer window: Dhuhr starts it, Maghrib (sunset) ends it */
+  const sp = spotOf(iso), st = sunTimes(iso, sp[0], sp[1]);
+  const marks = [["Dhuhr", st.dhuhr], ["Maghrib", st.maghrib]].map(m => { const h = tlHm(iso, m[1]); return h > h0 && h < h1 ? `<div class="tl-sun" style="top:${y(h).toFixed(1)}px" title="${m[0]} ${jstClk(m[1])}"></div>` : ""; }).join("");
+  const nowH = jstIso(Date.now()) === iso ? tlHm(iso, Date.now()) : -1;
+  const now = nowH > h0 && nowH < h1 ? `<div class="tl-now" style="top:${y(nowH).toFixed(1)}px" aria-label="Now"></div>` : "";
+  return `<div class="tl-col city-${d.cc}" style="height:${(h1 - h0) * H}px" ${multi ? `aria-label="${esc(fmtIso(iso))}"` : ""}>${marks}${blocks}${now}</div>`;
+}
+function tlDefaultDay(){ const ti = tripIndex(); return DAYS[ti >= 0 ? ti : 0].id; }
+function viewTimeline(dayId){
+  const me = meP();
+  if(dayId && DAYS.some(d => d.id === dayId)) TL.day = dayId;
+  if(!TL.day || !DAYS.some(d => d.id === TL.day)) TL.day = tlDefaultDay();
+  const i0 = DAYS.findIndex(d => d.id === TL.day), n = window.innerWidth >= 760 ? 3 : 1;
+  const first = Math.min(i0, Math.max(0, DAYS.length - n)), idx = Array.from({length: n}, (_, k) => first + k).filter(k => k < DAYS.length);
+  const ti = tripIndex();
+  const strip = DAYS.map((d, i) => { const p = dparts(DAYS_ISO[i]);
+    return `<button class="tl-d city-${d.cc}${idx.includes(i) ? " on" : ""}${i === ti ? " today" : ""}${me && (i < me.from || i > me.to) ? " notme" : ""}" data-tlday="${d.id}" aria-pressed="${i === i0}" aria-label="${p.wd} ${p.mon} ${p.d}, ${esc(d.city)}"><small>${p.wd.toUpperCase()}</small><b>${p.d}</b><i></i></button>`; }).join("");
+  const plans = idx.map(i => tlPlan(DAYS_ISO[i]));
+  const all = plans.flatMap(p => p.evs);
+  /* the grid starts an hour before the first thing and ends after the last one */
+  const h0 = all.length ? Math.max(0, Math.floor(Math.min(...all.map(v => v.s))) - 1) : 8, h1 = all.length ? Math.min(24, Math.max(h0 + 6, Math.ceil(Math.max(...all.map(v => v.ve))))) : 20;
+  const hours = Array.from({length: h1 - h0}, (_, k) => `<div class="tl-h" style="height:${TL.H}px"><span>${tlHourTxt(h0 + k)}</span></div>`).join("");
+  const d0 = DAYS[i0], p0 = dparts(DAYS_ISO[i0]);
+  const prayTxt = i => { const iso = DAYS_ISO[i], sp = spotOf(iso), st = sunTimes(iso, sp[0], sp[1]); return `Dhuhr ${jstClk(st.dhuhr)} · Maghrib ${jstClk(st.maghrib)}`; };
+  const head = n === 1
+    ? `<div class="tl-title city-${d0.cc}"><div><div class="eyebrow">Day ${i0 + 1} · ${p0.wd} ${p0.mon} ${p0.d} · ${esc(d0.city)}</div><b>${menace(esc(d0.title))}</b><div class="tl-pray"><i></i>${prayTxt(i0)}</div></div><a class="btn ghost sm" href="#day/${d0.id}">Full day</a></div>`
+    : `<div class="tl-heads"><span></span>${idx.map(i => { const d = DAYS[i], p = dparts(DAYS_ISO[i]); return `<a class="city-${d.cc}" href="#day/${d.id}"><small>${p.wd} ${p.mon} ${p.d} · ${esc(d.city)}</small><b>${menace(esc(d.short || d.title))}</b><span class="tl-pray"><i></i>${prayTxt(i)}</span></a>`; }).join("")}</div>`;
+  const anyRow = plans.some(p => p.any.length) ? `<div class="tl-any${n > 1 ? " multi" : ""}"><span class="tl-anyl">Any time</span>${idx.map((i, k) => `<div>${plans[k].any.map(p => `<button class="tl-chip" data-tlev="${DAYS[i].id}|${p.i}">${esc(p.it.b)}</button>`).join("")}</div>`).join("")}</div>` : "";
+  const prev = DAYS[i0 - 1], next = DAYS[i0 + 1];
+  return secHead("Calendar", "暦", "Japan time") + calSeg("tl")
+    + `<div class="tl-strip" role="group" aria-label="Pick a day">${strip}</div>`
+    + `<div class="card tl-card">${head}${anyRow}<div class="tl-grid n${n}"><div class="tl-hours">${hours}</div>${idx.map(i => tlCol(DAYS_ISO[i], h0, h1, n > 1)).join("")}</div></div>`
+    + `<div class="tl-nav">${prev ? `<button class="btn ghost sm" data-tlday="${prev.id}">‹ ${dparts(DAYS_ISO[i0 - 1]).wd} ${dparts(DAYS_ISO[i0 - 1]).d}</button>` : "<span></span>"}${next ? `<button class="btn ghost sm" data-tlday="${next.id}">${dparts(DAYS_ISO[i0 + 1]).wd} ${dparts(DAYS_ISO[i0 + 1]).d} ›</button>` : ""}</div>`
+    + `<div class="legend tl-leg"><span><i class="tl-k booked"></i>Booked</span><span><i class="tl-k set"></i>Set time</span><span><i class="tl-k flex"></i>Flexible, about then</span></div>`
+    + `<p class="tiny muted" style="margin:8px 0 0">Tap a block for details. A set time with no end written shows as one hour. Dashed blocks cover a part of the day, like "Afternoon", and can move.</p>`;
+}
+function calSeg(on){ return `<div class="seg tl-seg" role="group" aria-label="Calendar view"><button data-calview="m" aria-pressed="${on === "m"}">Month</button><button data-calview="tl" aria-pressed="${on === "tl"}">Timeline</button></div>`; }
+function tlSheet(dayId, i){
+  const d = DAYS.find(x => x.id === dayId), it = d && d.items[i]; if(!it) return "";
+  const iso = DAYS_ISO[DAYS.indexOf(d)], tags = (it.tags || []).map(t => TAG[t]).join("");
+  const link = (it.link ? `<a class="btn ghost sm" href="${it.link}" target="_blank" rel="noopener">${ICON.link}Website</a>` : it.map ? `<a class="btn ghost sm" href="${mapUrl(it.map)}" target="_blank" rel="noopener">${ICON.map}Map</a>` : "")
+    + (it.go ? `<a class="btn ghost sm" href="${it.go}" data-shclose>${ICON.link}${esc(it.goLabel || "Open")}</a>` : "");
+  return `<div class="bd-card" role="dialog" aria-modal="true" aria-labelledby="tlT"><div class="bd-top"><h2 id="tlT">${menace(esc(it.b))}</h2><button class="theme-btn" data-shclose aria-label="Close">✕</button></div>
+    <p class="small muted" style="margin:0 0 8px">${esc(fmtIso(iso))}${it.t ? " · " + esc(it.t) : " · any time that day"} · ${esc(d.city)}</p>
+    ${tags ? `<div class="row" style="margin-bottom:8px">${tags}</div>` : ""}${pic(it.pic, "thumb", "day:" + d.id) || ""}
+    ${it.n ? `<p class="small" style="margin:8px 0 0;white-space:pre-wrap">${esc(it.n)}</p>` : ""}
+    <div class="daylinks" style="margin-top:12px">${link}<a class="btn ghost sm" href="#day/${d.id}" data-shclose>Open the full day</a></div></div>`;
+}
+document.addEventListener("click", e => {
+  const t = e.target;
+  const cv = t.closest("[data-calview]"); if(cv){ const v = cv.dataset.calview; store.set("j26-calview", v);
+    if(v === "tl"){ if(!TL.day) TL.day = tlDefaultDay(); history.replaceState(null, "", "#cal/" + TL.day); } else history.replaceState(null, "", "#cal");
+    keepScroll = true; render(); return; }
+  const dd = t.closest("[data-tlday]"); if(dd){ TL.day = dd.dataset.tlday; history.replaceState(null, "", "#cal/" + TL.day); keepScroll = true; render(); return; }
+  const ev = t.closest("[data-tlev]"); if(ev){ const [day, i] = ev.dataset.tlev.split("|"); const html = tlSheet(day, +i); if(html) openSheet("tlOv", html); return; }
+});
+
 /* ---- log hunt reward: the sakura garden ---- */
 let skBusy = false;
 function sakuraReward(){
@@ -8251,5 +8419,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v118-->
+<!--j26-end:v119-->
 </html>
