@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=134,done=0;
+(function(){var V=135,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2080,7 +2080,7 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 134;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 135;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 17, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -8601,11 +8601,11 @@ const phCanSay = () => { try{ return "speechSynthesis" in window && typeof Speec
    Shown first, and only on Amine's phone. [English, Japanese, how to say it, sheet title] */
 const NUT_FOR = ["Amine"];
 const NUT_SEC = {id:"nuts", t:"My nut allergy", k:"注", list:[
-  ["Sorry for the trouble. I have a nut allergy. I can't eat these nuts: peanuts, cashews, walnuts, hazelnuts, pecans, macadamias or Brazil nuts. Almonds and pistachios are the exception: I'm not allergic to them, so it's fine if a dish has them. (I'm not asking you to add them.) Could you please check whether this dish has any of the nuts above, including in sauces, oil or desserts? Thank you so much for your help.",
-   "お手数をおかけしてすみません。\n私はナッツアレルギーがあります。\n\n次のナッツは食べられません：\nピーナッツ（落花生）、カシューナッツ、くるみ、ヘーゼルナッツ、ペカンナッツ、マカダミアナッツ、ブラジルナッツ\n\nただし、アーモンドとピスタチオはアレルギーがないので、料理に入っていても大丈夫です。（追加してほしいわけではありません。）\n\nこの料理に上のナッツが入っていないか、ソースや油、デザートも含めて確認していただけますか？\nご迷惑をおかけしますが、よろしくお願いいたします。",
+  ["Sorry for the trouble. I have a nut allergy. (1) Nuts I CAN'T eat: peanuts, cashews, walnuts, hazelnuts, pecans, macadamias, Brazil nuts. If the dish has any of these, please leave them out, or tell me. (2) Almonds and pistachios are FINE. If the dish already has them, keep them in: you don't need to remove them. I'm not asking you to add them. I'm only telling you in case the dish already has them. Could you also check sauces, oil and desserts for the nuts in (1)? Thank you so much.",
+   "お手数をおかけしてすみません。\n私はナッツアレルギーがあります。\n\n① 食べられないナッツ：\nピーナッツ（落花生）、カシューナッツ、くるみ、ヘーゼルナッツ、ペカンナッツ、マカダミアナッツ、ブラジルナッツ\n→ 入っていたら、抜いてください。または教えてください。\n\n② アーモンドとピスタチオは食べられます。\n→ もともと入っている場合は、そのままで大丈夫です。抜かなくていいです。\n→ 追加してほしいという意味ではありません。入っている場合のためにお伝えしているだけです。\n\nソース・油・デザートに①のナッツが入っていないかも、確認していただけますか？\nよろしくお願いいたします。",
    "Otesū o okake shite sumimasen. Nattsu arerugī ga arimasu. Āmondo to pisutachio wa daijōbu desu.", "Allergy / アレルギー"],
   ["Sorry, does this dish have any nuts in it? Could you tell me which ones?", "すみません、この料理にナッツは入っていますか？\nどのナッツか教えていただけますか？", "Sumimasen, kono ryōri ni nattsu wa haitte imasu ka? Dono nattsu ka oshiete itadakemasu ka?", "Allergy / アレルギー"],
-  ["If it's only almonds or pistachios, that's fine. Thank you!", "アーモンドかピスタチオだけなら大丈夫です。\nありがとうございます。", "Āmondo ka pisutachio dake nara daijōbu desu. Arigatō gozaimasu.", "Allergy / アレルギー"],
+  ["If it's only almonds or pistachios, that's fine. Please leave them in. Thank you!", "アーモンドかピスタチオだけなら、そのままで大丈夫です。\n抜かなくていいです。ありがとうございます。", "Āmondo ka pisutachio dake nara, sono mama de daijōbu desu. Nukanakute ii desu. Arigatō gozaimasu.", "Allergy / アレルギー"],
   ["Sorry, do you use peanut oil?", "すみません、ピーナッツオイル（落花生油）は使っていますか？", "Sumimasen, pīnattsu oiru (rakkasei-yu) wa tsukatte imasu ka?", "Allergy / アレルギー"],
   ["If you're not sure, that's okay. I'll order something else.", "わからなければ大丈夫です。\n別の料理にします。", "Wakaranakereba daijōbu desu. Betsu no ryōri ni shimasu.", "Allergy / アレルギー"]]};
 const phBook = () => (meP() && NUT_FOR.includes(meP().name) ? [NUT_SEC] : []).concat(PHRASEBOOK);
@@ -9019,5 +9019,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v134-->
+<!--j26-end:v135-->
 </html>
