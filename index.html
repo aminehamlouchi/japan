@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=135,done=0;
+(function(){var V=136,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2046,6 +2046,40 @@ body[data-view="pd"] #app{overflow-x:hidden}
 
 /* v133: very long Show cards (the nut allergy card) start at the top in a smaller size */
 .sheet .big.long.xlong{font-size:clamp(17px,4.6vw,24px);line-height:1.45}
+
+/* v136: shot list, poses, Reze video */
+.sh-rule{margin:0 0 10px;padding:12px 14px}
+.sh-jump{margin:4px 0 6px}
+.sh-day{margin-top:14px}
+.sh-fr{display:grid;grid-template-columns:1fr;gap:8px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.sh-pic{appearance:none;border:0;padding:0;background:none;cursor:pointer;display:block;width:100%}
+.sh-pic img{width:100%;height:auto;border-radius:8px;display:block;background:#111}
+.sh-b b{display:block;font-size:14px;line-height:1.3}
+.sh-b small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.sh-chks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.sh-chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35;padding:7px 9px;border:1.5px solid var(--line2);border-radius:10px;cursor:pointer;min-height:40px}
+.sh-chk input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--red,#c63f28)}
+.sh-chk.on{border-color:#2f8a4a;background:rgba(47,138,74,.08)}
+.sh-poses{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.sh-pose{display:flex;gap:10px;align-items:center;padding:6px;border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none}
+.sh-pose img{width:40px;height:56px;object-fit:cover;border-radius:6px;flex:none}
+.sh-pose b{display:block;font-size:13px}.sh-pose small{display:block;font-size:11px;color:var(--muted)}
+.sh-rv{display:flex;gap:12px;align-items:center;margin:8px 0;text-decoration:none;color:inherit}
+.sh-rv b,.sh-rv small{display:block}.sh-rv small{color:var(--muted);font-size:13px;margin-top:2px}
+.po-list{display:flex;flex-direction:column;gap:10px}
+.po{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px}
+.po-pic{position:relative;display:block}
+.po-pic img{width:96px;height:150px;object-fit:cover;border-radius:8px;display:block}
+.po-play{position:absolute;inset:auto 6px 6px auto;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;width:26px;height:26px;display:grid;place-items:center;font-size:12px}
+.po-how{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.45}
+.po-how li{margin:2px 0}
+.po-days{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.po.flash{outline:2px solid var(--red,#c63f28)}
+.rv-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.rv-clip{display:grid;grid-template-columns:1fr;gap:8px;align-items:start}
+.rv-clip .sh-chk{margin-top:6px}
+.day-shots{display:inline-block;margin:8px 0 0 6px;padding:4px 10px;border-radius:999px;background:var(--indigo-soft);font-size:14px;font-weight:600;text-decoration:none}
+@media (max-width:340px){.sh-chks{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -2080,7 +2114,7 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 135;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 136;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 17, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -3025,7 +3059,7 @@ const TABS = [
  {id:"frames", label:"Frames", k:"画"},
  {id:"more", label:"More", k:"他", mobile:true, only:"mobile"},
 ];
-const MORE_IDS = ["phrases","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake"];
+const MORE_IDS = ["shots","poses","rezevideo","phrases","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pic = (id, cls="thumb", set="one") => (id && typeof PICS!=="undefined" && PICS[id]) ? `<img class="${cls}" src="img/${id}.webp" alt="" loading="lazy" decoding="async" data-lb="${id}" data-lbset="${set}" role="button" tabindex="0">` : "";
@@ -3390,7 +3424,7 @@ function viewDay(id){
   return `<nav class="daynav" aria-label="Day navigation"><a class="btn ghost" href="#cal">‹ Calendar</a><span class="sp"></span>
       ${prev?`<a class="btn ghost" href="#day/${prev.id}" aria-label="Previous day">‹ ${dparts(DAYS_ISO[i-1]).d}</a>`:""}${next?`<a class="btn ghost" href="#day/${next.id}" aria-label="Next day">${dparts(DAYS_ISO[i+1]).d} ›</a>`:""}</nav>
     <section class="card dayhero city-${d.cc} fade ${d.pic&&PICS[d.pic]?'hasban':''}">${d.pic&&PICS[d.pic]?`<div class="dayban" style="background-image:url(img/${d.pic}.webp)" data-lb="${d.pic}" data-lbset="day:${d.id}" role="button" tabindex="0" aria-label="Open photos for this day"></div>`:""}${isToday?'<span class="today-badge">TODAY</span>':""}<span class="kanv" aria-hidden="true">${d.kan}</span>
-      <div class="eyebrow">Day ${i+1} · ${p.wd} ${p.mon} ${p.d} · ${esc(d.city)}</div><h1>${menace(esc(d.title))}</h1>${personalLine(i)}${d.leave ? `<div class="day-leave">${esc(d.leave)}</div>` : ""}
+      <div class="eyebrow">Day ${i+1} · ${p.wd} ${p.mon} ${p.d} · ${esc(d.city)}</div><h1>${menace(esc(d.title))}</h1>${personalLine(i)}${d.leave ? `<div class="day-leave">${esc(d.leave)}</div>` : ""}${typeof shotDayCount === "function" && shotDayCount(d.id) ? `<a class="day-shots" href="#shots/${d.id}">📸 ${shotDayCount(d.id)} frames to shoot today, and poses</a>` : ""}
       <div class="small" style="color:var(--ink2);margin-top:8px">${ICON.bed} ${d.sleepNote ? "" : "Sleep: "}${d.sleepNote ? (staysSet() ? `Place to stay: <a href="#where">${esc(d.sleepNote)}</a>` : `Place to stay: ${esc(d.sleepNote)} (<a href="#stays/${s.id}">Tokyo options</a>)`) : `<a href="#stays/${s.id}">${stayOpts}</a>`} · ${ICON.ppl} ${inJ.length} of us ${faces(inJ,"xs")}</div>
     </section>
     ${secHead("Schedule","予定",`<a href="#cal/${d.id}">Timeline</a> · Tap for details`)}<div class="card"><ul class="items" style="margin-top:4px">${itemsHtml(d)}</ul></div>
@@ -4354,7 +4388,7 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 function viewMore(){
-  const items = [...pdMore(), ["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
+  const items = [...pdMore(), ["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
   return secHead("More","他") + `<div class="morelist">${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>`;
 }
 
@@ -4647,7 +4681,7 @@ function openPicker(){
 let keepScroll = false;
 function render(){
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {phrases:viewPhrases, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), rezevideo:viewRezeVideo, phrases:viewPhrases, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   setNav(v); document.body.dataset.view = v;
@@ -6451,7 +6485,7 @@ function viewFrames(sub){
     body = (pairs.length ? `<h3 class="fr-sec">Side by side <span>${pairs.length}</span></h3><div class="fr-grid">${pairs.map(r => frCard(r)).join("")}</div>` : "")
       + (alone.length ? `<h3 class="fr-sec">The frame alone, no matching photo yet <span>${alone.length}</span></h3><div class="fr-grid">${alone.map(r => frCard(r)).join("")}</div>` : "")
       + (rest.length ? `<h3 class="fr-sec">No picture of the frame yet <span>${rest.length}</span></h3><div class="card fr-rows">${rest.map(frRow).join("")}</div>` : ""); }
-  return secHead("Frames", "画", `${FRAMES.length} in the list · <a href="#prints">Print, pic or drop</a>`) +
+  return secHead("Frames", "画", `${FRAMES.length} in the list · <a href="#prints">Print, pic or drop</a> · <a href="#shots">Shot list</a>`) +
   `<p class="small muted fr-intro">Shots Amine is recreating at the real places, like his <a href="${FR_POST}" target="_blank" rel="noopener">Italy post</a>. Tap a picture to watch fans shoot it.</p>
   ${frFilters()}
   <p class="small muted fr-count" style="margin:6px 2px 10px">${list.length} frame${list.length === 1 ? "" : "s"}${n ? ` · <button class="linkbtn" data-frclear>Clear all</button>` : ""}</p>
@@ -8180,7 +8214,7 @@ function viewPrints(){
     + `<label class="fx-sel wide"><input type="search" data-fxq value="${esc(f.q)}" placeholder="Search a show, a place, a station" autocomplete="off" aria-label="Search"></label>`
     + `<label class="fx-can"><input type="checkbox" data-fxcan ${f.can ? "checked" : ""}> Only frames that can print</label></div>`;
   return secHead("My frames", "刷", `<a href="#frames">Frames</a>`)
-    + `<p class="small" style="margin:-4px 0 10px"><b class="fx-w g">Print</b> to hold it up at the spot, <b class="fx-w k">Pic</b> to take the photo with no print, <b class="fx-w r">Drop</b> to skip it. Tap a picture to see it big. Print by Tue Dec 22.</p>`
+    + `<p class="small" style="margin:-4px 0 10px"><b class="fx-w g">Print</b> to hold it up at the spot, <b class="fx-w k">Pic</b> to take the photo with no print, <b class="fx-w r">Drop</b> to skip it. Every Print and Pic frame is two photos: the frame shot, and one of just us there. Tap a picture to see it big. Print by Tue Dec 22. <a href="#shots">Our shot list</a></p>`
     + (prn.err ? `<div class="soft small">Couldn't load your choices. <button class="linkbtn" data-prnreload>Try again</button></div>` : !prn.loaded ? `<p class="small muted">Loading your choices…</p>` : "")
     + `<div class="prn-bar" id="prnBar">${prnBar()}</div>`
     + `<div class="fx-chips" id="fxChips" role="group" aria-label="Show which">${prnChips()}</div>` + filters
@@ -8698,6 +8732,156 @@ document.addEventListener("click", e => {
   const box = document.querySelector("#tnBox"); tnCopy(b.dataset.tncopy === "box" && box ? box.value : tnText(b.dataset.tncopy));
 });
 
+/* ---- Our shot list, poses and the Reze video (v136, Amine Dec 17: "Anything with printed pics will also want to take a
+   picture with it, both with the print and just of ourselves being there"; note 47: a page for the poses in the IG group;
+   "for the Reze walk ... we're going to do a side-by-side video. So just have that prepared").
+   #shots     every kept frame, by day, with its photos to take as checkboxes (a print = 2 photos, a pic = 2 photos),
+              that day's pose and shot ideas, and the Reze video on Dec 27. Checks live on this phone only.
+   #poses     the pose and shot ideas from the reels Hadey and Mousa sent in the Japan 2026 Instagram group.
+   #rezevideo the side-by-side video plan for the Reze walk.
+   The list uses Amine's print set (he decides print, pic or drop for the group). ---- */
+const SHOT_DAYS = [["dec-26","Sat Dec 26","Shinjuku"],["dec-27","Sun Dec 27","Akihabara and the Reze walk"],["dec-28","Mon Dec 28","Harajuku and Shibuya"],
+  ["dec-29","Tue Dec 29","Asakusa"],["dec-30","Wed Dec 30","Osaka (and Ogaki, if we go)"],["dec-31","Thu Dec 31","Kyoto"],["jan-1","Fri Jan 1","Nara and Kobe"],
+  ["jan-2","Sat Jan 2","Lake Kawaguchiko"],["jan-3","Sun Jan 3","Fuji, then Shibuya"],["jan-4","Mon Jan 4","Tokyo"],["any","Any free Tokyo time","Fit these in when there's a gap"]];
+const shotDayOf = r => { const k = frDayKey((r.days && r.days[0]) || ""); if(/^Any/.test(k) || !k) return "any";
+  const m = k.match(/^(Dec|Jan) (\d+)/); return m ? (m[1] === "Dec" ? "dec-" : "jan-") + m[2] : "any"; };
+
+/* Pose and shot ideas. ref = the reel it came from (its cover is in img/poses). days = where it fits on our trip. */
+const POSE_REFS = {
+  "shibuya-night": {by:"Hadey", acct:"carragh.m", url:"https://www.instagram.com/reel/Dg_1HSkB6gA/", t:"When in Shibuya"},
+  "from-above":    {by:"Hadey", acct:"carragh.m", url:"https://www.instagram.com/reel/DhAwzQqhKR0/", t:"From above, and the hand to the lens"},
+  "anime-duo":     {by:"Hadey", acct:"yumijapan.tour", url:"https://www.instagram.com/reel/Dgm7YYazq9H/", t:"Best anime duo poses"},
+  "ten-photos":    {by:"Hadey", acct:"lockedinmike_", url:"https://www.instagram.com/reel/DglZnBno-ND/", t:"10/10 photos, Japan trip edition"},
+  "next-station":  {by:"Hadey", acct:"khushiijaiinn_", url:"https://www.instagram.com/reel/DgsMg1Sttq-/", t:"The next station is…"},
+  "montage":       {by:"Hadey", acct:"hxrrysxge", url:"https://www.instagram.com/reel/Dg_2sVLRjkh/", t:"Japan montage"}};
+const POSES = [
+  {id:"hand", g:"Camera tricks", t:"Hand to the lens", ref:"from-above", days:["dec-28","jan-3","dec-30","dec-26"],
+   how:["Switch the camera to 0.5x.", "Hold the phone low, about waist height, tilted up a little.", "One of us reaches a hand toward the lens; the rest stand a step behind.", "Best at night under neon: the Scramble, Dotonbori, Kabukicho."]},
+  {id:"above", g:"Camera tricks", t:"From above", ref:"from-above", days:["dec-28","jan-3"],
+   how:["The photographer stands on a step or the edge of a footbridge and holds the phone up high, pointing down.", "Everyone else crouches close together and looks up at the lens.", "Shibuya's station walkways and the Shibuchika stairs work well."]},
+  {id:"ground", g:"Camera tricks", t:"Low from the ground", ref:"from-above", days:["dec-26","dec-30"],
+   how:["Lay the phone on the ground on 0.5x, lens up, with a 3 second timer.", "Stand or crouch around it so the signs fill the sky behind you.", "Kabukicho's gate and Dotonbori's signs are made for this."]},
+  {id:"spin", g:"Camera tricks", t:"Spin blur at night", ref:"shibuya-night", days:["dec-30","dec-28"],
+   how:["Turn on Live Photo and frame someone in front of bright neon.", "They stay completely still while the photographer twists the phone a little during the shot.", "In Photos, open it, tap Live and choose Long Exposure: the lights swirl around them."]},
+  {id:"gojo-walk", g:"Anime duo poses", t:"Gojo and Geto walk", ref:"anime-duo", days:["dec-28","dec-26"],
+   how:["Two of us walk side by side straight at the camera, hands in pockets, not looking at it.", "Film it or shoot in burst, from a little below.", "Fits the JJK walk in Shibuya and the breakup KFC night."]},
+  {id:"back", g:"Anime duo poses", t:"Back to back, look back", ref:"anime-duo", days:["dec-28","jan-4"],
+   how:["Stand back to back.", "Both turn your heads over the same shoulder toward the camera.", "Shoot at chest height, close in."]},
+  {id:"kick", g:"Anime duo poses", t:"Stair jump kick", ref:"anime-duo", days:["dec-28","dec-27"],
+   how:["One of us jumps off a low step mid-kick; the other leans back like they're dodging.", "Use burst mode (hold the shutter) and pick the best frame.", "Low steps only, and only when nobody else is on the stairs."]},
+  {id:"gojo-geto-stairs", g:"Anime duo poses", t:"Gojo and Geto on the stairs", ref:null, days:["dec-28"],
+   how:["One arm out to the side; the other crouches low in front.", "Shot from below on the Shibuchika stairs at Shibuya Station.", "Hadey's pick for the JJK walk."]},
+  {id:"scramble", g:"The 10/10 shot list", t:"In the middle of the Scramble", ref:"ten-photos", days:["dec-28","jan-3"],
+   how:["Stand still in the middle when the lights change; the crowd streams past you.", "The photographer shoots from the corner, 1x, a little zoomed in.", "One try per light; don't stop the crowd."]},
+  {id:"torii", g:"The 10/10 shot list", t:"Under the torii gates", ref:"ten-photos", days:["dec-31"],
+   how:["Walk a few minutes past the first gates at Fushimi Inari; the crowd thins out.", "Stand in the middle of the tunnel, gates running away behind you."]},
+  {id:"shinkansen", g:"The 10/10 shot list", t:"The bullet train pulling in", ref:"ten-photos", days:["dec-30"],
+   how:["On the platform at Shinagawa, stand well behind the yellow line.", "Shoot as the Nozomi slides in behind you. It's fast, so use burst."]},
+  {id:"lanterns", g:"The 10/10 shot list", t:"A red-lantern alley at night", ref:"ten-photos", days:["dec-26","dec-30"],
+   how:["Omoide Yokocho in Shinjuku, or the side streets of Dotonbori.", "Shoot from the end of the alley so the lanterns line up behind you."]},
+  {id:"tower", g:"The 10/10 shot list", t:"Tokyo Tower at night", ref:"ten-photos", days:["jan-4"],
+   how:["It's a short walk from our Tamachi hotel.", "Stand on the street below with the tower lit up over your shoulder."]},
+  {id:"fuji", g:"The 10/10 shot list", t:"Mt Fuji across the lake", ref:"ten-photos", days:["jan-2","jan-3"],
+   how:["From the lake shore at Kawaguchiko, early morning, when the water is still.", "Fuji behind you, the lake between."]},
+  {id:"stations", g:"For the trip video", t:"\"The next station is…\" clips", ref:"next-station", days:["dec-30","dec-31","jan-1","jan-2"],
+   how:["Grab 2 seconds at every new place: a station sign, a landmark, a street.", "The edit cuts them together to the train announcement. Kyoto, Dotonbori, Fushimi Inari, the karts, Skytree, Fuji all work."]},
+  {id:"montage", g:"For the trip video", t:"Slow wide shots", ref:"montage", days:["jan-2","dec-29","dec-28"],
+   how:["Hold the phone still for 5 seconds on a wide view: Fuji and the lake, Skytree from the river, Akihabara's street.", "No talking; the edit adds the music."]}];
+
+const shotsSt = {marks: null, loading: false, err: false, done: store.get("j26-shots", {})};
+async function shotsLoad(){
+  if(shotsSt.loading) return; shotsSt.loading = true; shotsSt.err = false;
+  try{ const j = await crewFetch("/prints?person=Amine"); shotsSt.marks = (j && j.marks && typeof j.marks === "object") ? j.marks : {}; }
+  catch(_){ shotsSt.err = true; }
+  shotsSt.loading = false; const h = (location.hash.split("/")[0] || ""); if(h === "#shots"){ keepScroll = true; render(); }
+}
+const shotsKept = () => { const m = shotsSt.marks || {}; return FRAMES.filter(r => m[r.id] === "p" || m[r.id] === "k"); };
+const shotDone = k => !!shotsSt.done[k];
+function shotBox(k, label){ return `<label class="sh-chk${shotDone(k) ? " on" : ""}"><input type="checkbox" data-shotchk="${esc(k)}" ${shotDone(k) ? "checked" : ""}> ${label}</label>`; }
+function shotFrame(r){
+  const m = (shotsSt.marks || {})[r.id], p = m === "p";
+  return `<div class="sh-fr">${r.img ? `<button class="sh-pic" data-fxopen="${esc(r.id)}" aria-label="See ${esc(r.shot)} big"><img src="${frSrc(r)}" alt="" loading="lazy" decoding="async"></button>` : ""}
+    <div class="sh-b"><b>${esc(r.shot)}</b><small>${esc(r.loc || "")}${p ? ` · <span class="fx-w g">Print</span>` : ` · <span class="fx-w k">Pic</span>`}</small>
+    <div class="sh-chks">${p ? shotBox(r.id + "|print", "Hold the print up, lined up with the spot") : shotBox(r.id + "|re", "Recreate the shot")}${shotBox(r.id + "|us", "Just us, at the spot")}</div></div></div>`;
+}
+function poseLine(p){ const ref = p.ref && POSE_REFS[p.ref];
+  return `<a class="sh-pose" href="#poses/${esc(p.id)}">${ref ? `<img src="img/poses/pose-${esc(p.ref)}.webp" alt="" loading="lazy">` : `<span class="hanko sm" aria-hidden="true">写</span>`}<span><b>${esc(p.t)}</b><small>${esc(p.g)}</small></span></a>`; }
+function viewShots(sub){
+  if(!shotsSt.marks && !shotsSt.err) shotsLoad();
+  const kept = shotsKept(), all = kept.length;
+  const doneN = kept.reduce((n, r) => n + (shotDone(r.id + "|" + ((shotsSt.marks || {})[r.id] === "p" ? "print" : "re")) ? 1 : 0) + (shotDone(r.id + "|us") ? 1 : 0), 0);
+  let html = secHead("Our shot list", "撮", `<a href="#poses">Poses</a> · <a href="#prints">Print set</a>`)
+    + `<div class="card sh-rule"><b>Every frame is two photos.</b> <span class="small">A <span class="fx-w g">Print</span> frame: one holding the print up, lined up with the real spot, and one of just us there. A <span class="fx-w k">Pic</span> frame: the shot recreated, and one of just us there. Tick them off as you go; the ticks stay on this phone.</span></div>`;
+  if(shotsSt.err) html += `<div class="soft small">Couldn't load the print set. <button class="linkbtn" data-shotsreload>Try again</button></div>`;
+  else if(!shotsSt.marks) html += `<p class="small muted">Loading the print set…</p>`;
+  else html += `<p class="small muted" style="margin:0 0 6px">${all} frames, ${all * 2} photos to take · ${doneN} done</p>`;
+  const jump = SHOT_DAYS.map(d => { const n = kept.filter(r => shotDayOf(r) === d[0]).length; return n || POSES.some(p => p.days.includes(d[0])) || d[0] === "dec-27" ? `<a class="fx-chip" href="#shots/${d[0]}">${esc(d[1].replace(/^\w+ /, ""))}${n ? ` <b>${n}</b>` : ""}</a>` : ""; }).join("");
+  html += `<div class="fx-chips sh-jump">${jump}</div>`;
+  SHOT_DAYS.forEach(d => {
+    const fr = kept.filter(r => shotDayOf(r) === d[0]), ps = POSES.filter(p => p.days.includes(d[0]));
+    if(!fr.length && !ps.length && d[0] !== "dec-27") return;
+    html += `<section class="sh-day" id="sh-${d[0]}"><div class="prn-dayh"><b>${esc(d[1])}</b><span class="tiny muted">${esc(d[2])}</span>${d[0] !== "any" ? ` <a class="tiny" href="#day/${d[0]}">Day plan</a>` : ""}</div>`;
+    if(d[0] === "dec-27") html += `<a class="card sh-rv" href="#rezevideo"><span class="hanko sm" aria-hidden="true">映</span><div><b>Reze walk: the side-by-side video</b><small>What to film at each spot, and how to put it together. The prints and pics below are still on.</small></div></a>`;
+    html += fr.map(shotFrame).join("");
+    if(ps.length) html += `<div class="sh-poses"><span class="tiny muted">Poses and shots for this day</span>${ps.map(poseLine).join("")}</div>`;
+    html += `</section>`;
+  });
+  setTimeout(() => { if(sub){ const el = document.getElementById("sh-" + sub); if(el) el.scrollIntoView({block:"start"}); } }, 250);
+  return html;
+}
+function viewPoses(sub){
+  const groups = [...new Set(POSES.map(p => p.g))];
+  const dayName = id => (SHOT_DAYS.find(d => d[0] === id) || [, id])[1];
+  let html = secHead("Poses and shots", "写", `<a href="#shots">Shot list</a>`)
+    + `<p class="small" style="margin:-4px 0 10px">From the reels Hadey sent in the Japan 2026 group. Each one says how to do it and where it fits on our trip. Tap the picture to watch the reel.</p>`;
+  groups.forEach(g => {
+    html += `<h3 class="arr-h">${esc(g)}</h3><div class="po-list">`;
+    POSES.filter(p => p.g === g).forEach(p => { const ref = p.ref && POSE_REFS[p.ref];
+      html += `<div class="card po" id="po-${esc(p.id)}">${ref ? `<a class="po-pic" href="${esc(ref.url)}" target="_blank" rel="noopener" aria-label="Watch the reel"><img src="img/poses/pose-${esc(p.ref)}.webp" alt="" loading="lazy"><span class="po-play" aria-hidden="true">▶</span></a>` : ""}
+        <div class="po-b"><b>${esc(p.t)}</b><ol class="po-how">${p.how.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+        <div class="po-days">${p.days.map(d => `<a class="chip" href="#shots/${d}">${esc(dayName(d))}</a>`).join(" ")}</div>
+        ${ref ? `<p class="tiny muted" style="margin:6px 0 0">From <a href="${esc(ref.url)}" target="_blank" rel="noopener">@${esc(ref.acct)}</a>, sent by ${esc(ref.by)}</p>` : `<p class="tiny muted" style="margin:6px 0 0">Hadey's idea for the JJK walk</p>`}</div></div>`; });
+    html += `</div>`;
+  });
+  setTimeout(() => { if(sub){ const el = document.getElementById("po-" + sub); if(el){ el.scrollIntoView({block:"center"}); el.classList.add("flash"); } } }, 250);
+  return html;
+}
+
+/* The Reze side-by-side video. Spots in walk order, each with the frame it matches. */
+const REZE_CLIPS = [
+  {id:"423eddf59c5781cab03ecc7482afed91", t:"The phone booth", film:"Stand where the left half of the frame was shot from. One of us steps into the booth and picks up the phone, like Denji.", sec:5},
+  {id:"c0d00000000000000000000000000a01", alt:"2c9b61ba43434fec8ee47957c005c8f3", t:"The street by the Aoi Building", film:"Line the building up with the frame, then one of us walks into shot from the same side the character does.", sec:5},
+  {id:"2bafeeefd025459ab9dd24a17b7f9da4", t:"Walking to the cafe", film:"Follow one of us down the alley from behind, at shoulder height, walking at the same pace.", sec:6},
+  {id:"6b31c431aa034a779dff2ba0c59c5e14", alt:"c0d00000000000000000000000000a02", t:"Reze at the cafe", film:"From outside, framed like the still. Ask before filming inside, and keep other customers out of the shot.", sec:4},
+  {id:"423eddf59c5781bbb329e1d27f190251", t:"The Onnazaka stairs", film:"From the bottom of the stairs, one of us walks up away from the camera.", sec:6}];
+function viewRezeVideo(){
+  const card = c => { const r = FRAMES.find(x => x.id === c.id) || FRAMES.find(x => x.id === c.alt);
+    return `<li class="rv-clip">${r && r.img ? `<button class="sh-pic" data-fxopen="${esc(r.id)}" aria-label="See the frame big"><img src="${frSrc(r)}" alt="" loading="lazy"></button>` : ""}
+      <div><b>${esc(c.t)}</b><p class="small" style="margin:4px 0 0">${esc(c.film)}</p><p class="tiny muted" style="margin:4px 0 0">Film about ${c.sec} seconds, twice. ${shotBox("rv|" + c.id, "Filmed")}</p></div></li>`; };
+  return secHead("Reze walk: side-by-side video", "映", `<a href="#shots/dec-27">Shot list</a>`)
+    + `<p class="small" style="margin:-4px 0 10px">Sun Dec 27, on the Reze walk. Only this walk gets a video. The prints and the photos of just us still happen at each spot too.</p>`
+    + `<h3 class="arr-h">How to film</h3><ul class="po-how small">
+        <li><b>Hold the phone sideways</b>, like the film, at 1x (not 0.5x).</li>
+        <li>Stand where the frame was shot from: hold the print up first and line it up, then film from the same spot.</li>
+        <li>Tap and hold on the screen to lock the focus and brightness before you start.</li>
+        <li>Start 2 seconds early and keep going 2 seconds after; the edit trims it.</li>
+        <li>Move the same way the scene moves: same direction, same speed.</li></ul>`
+    + `<h3 class="arr-h">The clips, in walk order</h3><ol class="rv-list">${REZE_CLIPS.map(card).join("")}</ol>`
+    + `<h3 class="arr-h">Putting it together (CapCut)</h3><ol class="po-how small">
+        <li>New project, 9:16 for a reel.</li>
+        <li>Top half: the film's moment. Bottom half: ours. Same length for each pair.</li>
+        <li>Line up the cut so the movement starts at the same moment in both halves.</li>
+        <li>One sound over the whole thing: the film's track or a song.</li></ol>`
+    + `<p class="tiny muted">The film's clips come from your own copy of the film; the site can't provide them. Without clips, the still from each frame works as the top half.</p>`;
+}
+document.addEventListener("change", e => { const t = e.target; if(!t.matches || !t.matches("[data-shotchk]")) return;
+  const k = t.dataset.shotchk; if(t.checked) shotsSt.done[k] = Date.now(); else delete shotsSt.done[k];
+  store.set("j26-shots", shotsSt.done); const l = t.closest(".sh-chk"); if(l) l.classList.toggle("on", t.checked); });
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-shotsreload]"); if(b){ shotsSt.err = false; shotsLoad(); render(); } });
+
+/* for the day page link: frames kept for that day */
+function shotDayCount(id){ if(!shotsSt.marks){ if(!shotsSt.err && !shotsSt.loading) shotsLoad(); return 0; } return shotsKept().filter(r => shotDayOf(r) === id).length; }
+
 /* ---- log hunt reward: the sakura garden ---- */
 let skBusy = false;
 function sakuraReward(){
@@ -9019,5 +9203,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v135-->
+<!--j26-end:v136-->
 </html>
