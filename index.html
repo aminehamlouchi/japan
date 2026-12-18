@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=140,done=0;
+(function(){var V=141,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2082,6 +2082,21 @@ body[data-view="pd"] #app{overflow-x:hidden}
 @media (max-width:340px){.sh-chks{grid-template-columns:1fr}}
 .food-card{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--indigo-soft)}
 .food-card .ph-btns{flex-direction:row}
+/* Sheikh Abu Zakaria's answers (H-0156) */
+.fq-top p{margin:0 0 8px}
+.fq-h{margin:18px 0 8px;font-size:1.02rem}
+.fq-princ{padding-left:20px;margin:0}
+.fq-princ li{margin:0 0 10px;line-height:1.45}
+.fq-list{display:flex;flex-direction:column;gap:8px}
+.fq-row{padding:10px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.fq-case{font-weight:600;margin-bottom:3px}
+.fq-ans{margin-bottom:3px}
+.fq-mark{display:inline-block;font-size:.72rem;font-weight:600;padding:1px 7px;border-radius:999px;vertical-align:1px;white-space:nowrap}
+.fq-said{background:#dff3e6;color:#1d5c34}
+.fq-app{background:#fff1d6;color:#7a4b00}
+.fq-ask{background:#e4e9ff;color:#2c3e91}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fq-said{background:#1f3b29;color:#a6e3b9}:root:not([data-theme="light"]) .fq-app{background:#3d2f12;color:#f3cf8c}:root:not([data-theme="light"]) .fq-ask{background:#232c52;color:#b8c4ff}}
+:root[data-theme="dark"] .fq-said{background:#1f3b29;color:#a6e3b9}:root[data-theme="dark"] .fq-app{background:#3d2f12;color:#f3cf8c}:root[data-theme="dark"] .fq-ask{background:#232c52;color:#b8c4ff}
 </style>
 </head>
 <body>
@@ -2116,8 +2131,8 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 140;   // the version, from the cache name in sw.js; shown in the footer
-const BUILT_ON = 'Dec 17, 2026';   // the build day in Eastern time; data.js uses it for Updated
+const SITE_V = 141;   // the version, from the cache name in sw.js; shown in the footer
+const BUILT_ON = 'Dec 18, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -3061,7 +3076,7 @@ const TABS = [
  {id:"frames", label:"Frames", k:"画"},
  {id:"more", label:"More", k:"他", mobile:true, only:"mobile"},
 ];
-const MORE_IDS = ["shots","poses","rezevideo","phrases","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake"];
+const MORE_IDS = ["shots","poses","rezevideo","phrases","fiqh","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pic = (id, cls="thumb", set="one") => (id && typeof PICS!=="undefined" && PICS[id]) ? `<img class="${cls}" src="img/${id}.webp" alt="" loading="lazy" decoding="async" data-lb="${id}" data-lbset="${set}" role="button" tabindex="0">` : "";
@@ -4393,7 +4408,7 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 function viewMore(){
-  const items = [...pdMore(), ["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
+  const items = [...pdMore(), ["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
   return secHead("More","他") + `<div class="morelist">${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>`;
 }
 
@@ -4686,7 +4701,7 @@ function openPicker(){
 let keepScroll = false;
 function render(){
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), rezevideo:viewRezeVideo, phrases:viewPhrases, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), rezevideo:viewRezeVideo, phrases:viewPhrases, fiqh:viewFiqhAZ, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   setNav(v); document.body.dataset.view = v;
@@ -8887,6 +8902,74 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
 /* for the day page link: frames kept for that day */
 function shotDayCount(id){ if(!shotsSt.marks){ if(!shotsSt.err && !shotsSt.loading) shotsLoad(); return 0; } return shotsKept().filter(r => shotDayOf(r) === id).length; }
 
+/* ---- Sheikh Abu Zakaria's answers (H-0156). A record of one scholar's opinion, for reference only.
+   Source: projects/fiqh-guide-abu-zakaria.md (Amine's recording, Fri Dec 18, 2026). Nothing in the plan
+   reads from this; it changes no item, food option or card. Marks: said / applied / ask. ---- */
+const FIQH_AZ_MARK = {
+  said: ["fq-said", "He said"],
+  applied: ["fq-app", "Applied from what he said"],
+  ask: ["fq-ask", "Ask him"],
+};
+const FIQH_AZ_PRINCIPLES = [
+  ["Alcohol has two problems: intoxication, and paying for it.", "A tiny amount that can't intoxicate \"by itself is not haram,\" but you must not pay for alcohol, even one cent of it. Paying for a small amount is a minor sin (saghira), not a major one.", ["said"]],
+  ["If you are sure a food has alcohol in it, don't buy it,", "even if the amount is tiny and mixed in.", ["said"]],
+  ["When you can't know, go by what is most common for that kind of place.", "Fancy restaurants: expect alcohol in the cooking, so don't buy. Cheap places: alcohol costs them more, so they most likely don't use it. You can ask or look it up.", ["said"]],
+  ["Prefer halal restaurants.", "There are many in Japan.", ["said"]],
+  ["Meat:", "a halal sign is enough, no need to investigate (the recording is unclear on this exact line). Meat slaughtered by local Japanese (not Muslim, Christian or Jewish) is not okay. A Christian-owned place whose meat comes from Muslim, Christian or Jewish sources is okay.", ["said"]],
+  ["Shared fryers and utensils:", "don't ask, don't worry, unless you actually see it. The Companions ate food given by non-Muslims without asking.", ["said"]],
+  ["A substance that has changed chemically is a new substance", "(istihala), like vinegar from wine, or gelatin. The end product is what counts. He personally avoids buying gelatin, but wouldn't throw it away if he had it.", ["said"]],
+  ["When scholars differ:", "don't pick the easiest or the hardest; follow the one with the most authentic evidence, by relying on a scholar you trust, and ask whether a strict view comes from the text or from interpretation.", ["said"]],
+  ["Travel:", "the view of the Companions. As long as you are traveling and not settling, you shorten prayers, with no day count. Hopping between places counts as traveling.", ["said"]],
+  ["Religious places:", "seeing them from outside is fine. Going inside: the holier the place, the more you stay away. A place whose visit is itself a pilgrimage for them is to be avoided. He named Mount Fuji.", ["said"]],
+  ["Bowing:", "don't do their bow. A small nod of the head, or a hand gesture, to show respect is fine. \"You don't want to sacrifice your morals.\"", ["said"]],
+];
+/* [case, his answer, why, mark] */
+const FIQH_AZ_FOOD = [
+  ["Halal restaurant", "Fine", "Principles 4 and 5", "said"],
+  ["Meat at a normal Japanese place (chicken, beef, pork-free)", "Avoid", "Local slaughter, principle 5", "said"],
+  ["Meat at a Christian-owned or foreign place sourcing from Muslim, Christian or Jewish suppliers", "Fine", "Principle 5", "said"],
+  ["Seafood and vegetable dishes", "Fine, subject to the alcohol rules below", "No slaughter needed", "applied"],
+  ["Vegetarian food from a kitchen that also fries meat", "Fine", "Principle 6", "said"],
+  ["Non-alcoholic beer (0.00% or under 0.5%)", "Don't buy", "He said it shouldn't be bought", "said"],
+  ["Steak flambeed with liquor", "Don't order", "You'd be paying for alcohol you know is there, principles 1 and 2", "applied"],
+  ["Sushi brushed with a sake glaze (nikiri)", "Don't order, or ask for it without", "Same as above", "applied"],
+  ["Dessert soaked in liqueur", "Don't buy", "Same", "applied"],
+  ["Teriyaki, simmered dishes or sauces with mirin or sake", "At a fancy restaurant, assume it's there and skip; at a cheap place, likely fine; ask when you can", "Principles 2 and 3", "applied"],
+  ["Bread or sweets whose label lists alcohol as a preservative", "Don't buy", "The label makes you sure, principle 2", "applied"],
+  ["Plain sushi rice", "Usually fine", "It's seasoned with rice vinegar, and vinegar is a new substance by his principle 7; some places add sake, so at a fancy sushi place ask", "applied"],
+  ["Soy sauce", "Likely fine", "Its trace alcohol comes from brewing, like vinegar, not added alcohol; his vinegar principle points to fine, but he wasn't asked", "ask"],
+  ["Gelatin sweets", "Allowed; he prefers to avoid buying them", "Principle 7", "said"],
+  ["Pork extract, lard, pork broth (tonkotsu)", "Avoid", "Still pork, not changed; basic rule", "applied"],
+  ["Fish broth (dashi)", "Fine unless it has added sake or mirin", "Principles 2 and 3", "applied"],
+];
+const FIQH_AZ_PLACES = [
+  ["Shrines and temples, seen from the street or outside", "Fine", "Principle 10", "said"],
+  ["Going inside shrines and temples", "Avoid, more so the holier the place", "Principle 10", "said"],
+  ["Mount Fuji as a destination", "Avoid going for it", "He named it", "said"],
+  ["Rinsing hands at a shrine's water fountain", "Avoid", "It's the shrine's purification ritual, principle 10", "applied"],
+  ["New Year's crowds at temples and shrines (hatsumode)", "Avoid going in", "A holy place at its holiest time, principle 10", "applied"],
+  ["Buying shrine charms or paper fortunes", "Avoid", "They're religious objects, principle 10", "applied"],
+  ["Japanese bow", "Don't; a small head nod is fine", "Principle 11", "said"],
+  ["Nara deer park", "Fine", "He mentioned his children enjoyed it", "said"],
+];
+const FIQH_AZ_ASK = ["Soy sauce: its trace alcohol comes from brewing, like vinegar. Is it okay? (Amine will ask.)"];
+
+function fqMark(k){ const m = FIQH_AZ_MARK[k] || FIQH_AZ_MARK.said; return `<span class="fq-mark ${m[0]}">${m[1]}</span>`; }
+function fqRows(rows){
+  return `<div class="fq-list">${rows.map(r=>`<div class="fq-row"><div class="fq-case">${esc(r[0])}</div><div class="fq-ans"><b>${esc(r[1])}</b> ${fqMark(r[3])}</div><div class="tiny muted">${esc(r[2])}</div></div>`).join("")}</div>`;
+}
+function viewFiqhAZ(){
+  return secHead("Sheikh Abu Zakaria's answers", "答") + `
+  <div class="card fq-top"><p><b>One scholar's opinion, recorded Dec 18, for anyone who wants it as a reference. Not a rule for the trip.</b></p>
+  <p class="small muted">From Amine's 10-minute recording with Sheikh Abu Zakaria on Fri Dec 18, 2026, written up from a machine transcript that wasn't checked by hand. Nothing in the plan changes because of it. Imam Abu Noor hasn't been asked yet; his answers would get their own card.</p>
+  <p class="small">${fqMark("said")} means the Sheikh said it himself. ${fqMark("applied")} means one of his principles was applied to a case he wasn't asked about, so it isn't his own words. ${fqMark("ask")} means his principles don't settle it clearly.</p></div>
+  <h3 class="fq-h">His principles (how he reasons)</h3>
+  <ol class="fq-princ">${FIQH_AZ_PRINCIPLES.map(p=>`<li><b>${esc(p[0])}</b> ${esc(p[1])} ${fqMark(p[2][0])}</li>`).join("")}</ol>
+  <h3 class="fq-h">Food, case by case</h3>${fqRows(FIQH_AZ_FOOD)}
+  <h3 class="fq-h">Places and customs</h3>${fqRows(FIQH_AZ_PLACES)}
+  <h3 class="fq-h">Still to ask him</h3><ul class="fq-princ">${FIQH_AZ_ASK.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>`;
+}
+
 /* ---- log hunt reward: the sakura garden ---- */
 let skBusy = false;
 function sakuraReward(){
@@ -9208,5 +9291,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v140-->
+<!--j26-end:v141-->
 </html>
