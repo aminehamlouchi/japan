@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=141,done=0;
+(function(){var V=142,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2131,7 +2131,7 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 141;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 142;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 18, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -2971,14 +2971,14 @@ const PLAN_NEWS = {id:"2026-10-23", on:"2026-10-23",
 const SITE_NEWS = {on:"2026-10-23", t:"Tabs on the Money page: who paid for whom, with an itemized receipt for everyone, and Settle up shows the fewest payments that square everyone. Also new: 4 badges (Amine AI, the Home Screen app, notifications, paying back), and Amine can now read chats with Amine AI."};
 const ACTIONS = [
  /* H-0071 (Nov 26, approved by Amine): the pre-trip to-dos, with steps. steps use **bold** and [text](link). due = what the card says instead of the date. */
- {id:"vjw", t:"Visit Japan Web", n:"Japan's online arrival form. It gives you two QR codes to show at the airport instead of paper forms. Done means the QR codes are generated and saved on your phone; an account alone isn't done. Tick it yourself; nobody needs a screenshot.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
-   "Go to [vjw-lp.digital.go.jp](https://vjw-lp.digital.go.jp/en/) and tap **New account**. Sign up with your email and enter the code they send you.",
-   "Log in and tap **Register user details**, then **Yourself**. Scan your passport with your phone camera (or type it in). Answer \"No\" to having a Japanese passport and \"No\" to having a re-entry permit.",
-   "Tap **Register planned entry/return**, then **New registration**. Enter your arrival date in Japan and your own airline and flight number (it's on the [Flights](#flights) page).",
-   "For the address where you're staying, use the first stay: postal code **169-0074**, Tokyo, Shinjuku-ku, **Kita-Shinjuku 4-14-8, Yamazaki Bldg 301**, phone **03-6705-5554**.",
-   "Open **Disembarkation card for foreigner** (immigration): purpose **Tourism**, length of stay is your own number of days, answer the yes or no questions, and register it.",
-   "Open **Customs declaration**: answer the questions (for most of us they're all \"No\"), and register it.",
-   "Tap **Display QR code** for both and take a screenshot of each. You show these at the airport when you land."]},
+ {id:"vjw", t:"Visit Japan Web", n:"Japan's online arrival form. You fill in two parts, immigration and customs, and it gives you ONE QR code that covers both. Done means both parts are registered and the QR code is saved on your phone; an account alone isn't done. Tick it yourself; nobody needs a screenshot.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
+   "**Make an account.** Go to [vjw-lp.digital.go.jp](https://vjw-lp.digital.go.jp/en/) and tap **New account**. Sign up with your email and enter the code they send you.",
+   "**Add your passport.** Log in, tap **Register user details**, then **Yourself**. Scan your passport with your phone camera (or type it in). Answer \"No\" to having a Japanese passport and \"No\" to having a re-entry permit.",
+   "**Register your trip.** Tap **Register planned entry/return**, then **New registration**. Enter your arrival date in Japan and your own airline and flight number (it's on the [Flights](#flights) page). For where you're staying, use the first stay: postal code **169-0074**, Tokyo, Shinjuku-ku, **Kita-Shinjuku 4-14-8, Yamazaki Bldg 301**, phone **03-6705-5554**.",
+   "**Immigration part.** Open the trip you just registered. On its procedure page, fill in the immigration part (the arrival card): purpose **Tourism**, length of stay is your own number of days, answer the yes or no questions, and register it.",
+   "**Customs part.** On the same page, fill in the customs declaration: answer the questions (for most of us they're all \"No\"), and register it. The QR code only works once both parts are registered.",
+   "**Your QR code.** Tap **Display QR Code**, then **Agree and Display QR Code**. There is just one code now: it used to be two, one for immigration and one for customs, but Japan merged them. If you see one code, that's the right one, as long as both parts show as registered.",
+   "**Save it.** Take a screenshot so you have it with no signal, and take a new one if you change anything (an edit makes a new code). At the airport you show the same code twice: at passport control, then at customs after you pick up your bags."]},
  {id:"step", t:"STEP sign-up (optional, recommended)", n:"Free US government sign-up, so the embassy can reach you in an emergency (earthquake, typhoon) and you get alerts.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
    "Go to [step.state.gov](https://step.state.gov) and tap **Enroll**. Create the account (it may send you through Login.gov) and confirm your email.",
    "Tap **Add a trip**. Country: **Japan**. Your own dates in Japan.",
@@ -4248,8 +4248,13 @@ function actionRow(a){
     return mine ? `<button class="act-pp mine${d?" on":""}" data-acttoggle="${a.id}" aria-pressed="${d}"><i aria-hidden="true">${d?"✓":""}</i>${esc(x.name)}</button>` : `<span class="act-pp${d?" on":""}"><i aria-hidden="true">${d?"✓":""}</i>${esc(x.name)}</span>`; }).join("")}</div>` : "";
   const body = `<p class="small" style="margin:0">${esc(tx.news&&!done ? a.n : tx.n)}</p>${steps}${pp}${placesHtml(a)}${a.auto?`<p class="small muted" style="margin:6px 0 0">This one ticks itself. No checkbox.${pr&&pr.missing&&pr.missing.length?` Still missing: ${pr.missing.map(esc).join(", ")}.`:""}</p>`:""}${doneBy.length&&a.who==="Everyone"&&!a.steps?`<p class="small muted" style="margin:6px 0 0">Done: ${faces(doneBy,"xs")} ${doneBy.map(esc).join(", ")}</p>`:""}${a.go||a.link?`<div class="daylinks">${a.go?`<a class="btn red sm" href="${a.go}">Go</a>`:""}${a.link?`<a class="btn ghost sm" href="${a.link}" target="_blank" rel="noopener">${ICON.link}Open the site</a>`:""}</div>`:""}`;
   const chk = !me ? "" : a.auto ? `<span class="act-chk auto ${done?'on':''}" title="${done?'Done':'Ticks itself when finished'}"><span></span></span>` : `<label class="act-chk"><input type="checkbox" data-actdone="${a.id}" ${done?'checked':''} aria-label="Done: ${esc(a.t)}"><span></span></label>`;
-  return `<div class="act ${done?'done':''}" data-ctx="action|${a.id}|${esc(a.t)}">${chk}<div style="flex:1;min-width:0">${fold(sum, body, false, "plain")}</div></div>`;
+  return `<div class="act ${done?'done':''}" data-ctx="action|${a.id}|${esc(a.t)}">${chk}<div style="flex:1;min-width:0">${fold(sum, body, ACT_OPEN.has(a.id), "plain", `data-actfold="${esc(a.id)}"`)}</div></div>`;
 }
+/* Eb's note 48: an opened task card stays open when you switch apps and come back (the page redraws on return). */
+const ACT_OPEN = (()=>{ try{ return new Set(JSON.parse(localStorage.getItem("j26-actopen")||"[]")); }catch(e){ return new Set(); } })();
+document.addEventListener("toggle", e => { const d = e.target; if(!d || !d.dataset || !d.dataset.actfold) return;
+  if(d.open) ACT_OPEN.add(d.dataset.actfold); else ACT_OPEN.delete(d.dataset.actfold);
+  try{ localStorage.setItem("j26-actopen", JSON.stringify([...ACT_OPEN])); }catch(_){} }, true);
 function actionsHub(){
   const me = meP(); const mine = me ? actFor(me) : actFor(null);
   if(!vote.all && !vote.err) loadVotes();
@@ -9291,5 +9296,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v141-->
+<!--j26-end:v142-->
 </html>
