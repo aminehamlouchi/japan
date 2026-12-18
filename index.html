@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=138,done=0;
+(function(){var V=139,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2080,6 +2080,8 @@ body[data-view="pd"] #app{overflow-x:hidden}
 .rv-clip .sh-chk{margin-top:6px}
 .day-shots{display:inline-block;margin:8px 0 0 6px;padding:4px 10px;border-radius:999px;background:var(--indigo-soft);font-size:14px;font-weight:600;text-decoration:none}
 @media (max-width:340px){.sh-chks{grid-template-columns:1fr}}
+.food-card{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--indigo-soft)}
+.food-card .ph-btns{flex-direction:row}
 </style>
 </head>
 <body>
@@ -2114,7 +2116,7 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 138;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 139;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 17, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -2314,7 +2316,7 @@ const DAYS = [
     ["Tendon Matsuyama", "https://www.google.com/maps/search/?api=1&query=Tendon+Matsuyama+Namba+Sennichimae", "halal", "Halal wagyu sukiyaki tendon, ¥3,780 (about $24) a bowl. 1-1-7 Sennichimae, Namba. An option, nothing booked."],
     ["Wabicha (侘茶), matcha", "https://www.google.com/maps/search/?api=1&query=侘茶+難波中2-8-98", "", "Matcha, about 2 min from Namba Station (Namba-naka 2-8-98). 9 AM to 6:30 PM, 6 seats. Cash or PayPay only, no cards. New Year hours not confirmed yet."],
     ["Dekasan, the giant egg sandwich", "https://www.google.com/maps/search/?api=1&query=Dekasan+Kawarayamachi+Osaka", "", "3-5-17 Kawarayamachi, Chuo-ku. 11 AM to 4 PM, about a dozen seats, takeout, and it can sell out. The egg sandwich has no meat listed. The steak sandwich is not halal. New Year hours not confirmed yet."],
-    ["Daiki-suisan conveyor sushi","https://www.google.com/maps?q=Daiki-suisan+kaitenzushi+Dotombori","fish","Dotonbori. Omar A's pick. Open every day of the year. Counter seats, so 6 of us may sit in two rows. Ask about mirin in the sauces."],
+    ["Daiki-suisan conveyor sushi","https://www.google.com/maps?q=Daiki-suisan+kaitenzushi+Dotombori","fish","Dotonbori. Omar A's pick. Open every day of the year. Counter seats, so 6 of us may sit in two rows. Ask about mirin in the sauces. Take plates without the shiny glaze, or ask with the card.",null,["Please no nikiri glaze on my sushi. I will add plain soy sauce myself.","煮切り（にきり）を塗らないでください。\nお醤油は自分でつけます。","Nikiri o nuranaide kudasai. O-shōyu wa jibun de tsukemasu."]],
     ["585 Shokudo","https://r.gnavi.co.jp/187d4m390000/","halal","The new name of Asian Spice 585. OCAT 5F by JR Namba: halal ramen, tendon and a shabu-shabu buffet (book 2 days ahead), with a prayer room. Closed Dec 31 and Jan 1."],
     ["Honolu","https://www.google.com/maps/search/?api=1&query=Halal+Ramen+Honolu+Namba","halal","Halal ramen. Closed Sundays and holidays, so not on Jan 1."],
     ["Marhaba halal ramen","https://www.groovyjapan.com/en/marhaba/","halal","Halal ramen 2 min from the Glico sign (1-5-19 Sennichimae). No alcohol served. 11 AM to 10:30 PM."],
@@ -2342,6 +2344,7 @@ const DAYS = [
     ["Yoshiya, Arashiyama","https://www.google.com/maps/search/?api=1&query=Yoshiya+Arashiyama+halal","halal","Halal-certified, from 11 AM, if we're hungry before Nishiki."],
     "Toshikoshi soba (year-crossing noodles) from a konbini tonight, as most households do. Check the label for mirin (みりん).",
     "Dinner in Namba before karaoke: Daiki-suisan Dotonbori (conveyor sushi, open all year, 11 AM to 11 PM) first, Gyumon Dotonbori as the fallback.",
+    ["Daiki-suisan","https://www.google.com/maps?q=Daiki-suisan+kaitenzushi+Dotombori","fish","Dinner before karaoke, first pick. Take plates without the shiny glaze, or ask with the card.",null,["Please no nikiri glaze on my sushi. I will add plain soy sauce myself.","煮切り（にきり）を塗らないでください。\nお醤油は自分でつけます。","Nikiri o nuranaide kudasai. O-shōyu wa jibun de tsukemasu."]],
    ],
  },
  { id:"jan-1", leave:"Leave the house by 7:25 AM.", pic:"nara", city:"Nara and Kobe", cc:"kob", kan:"神戸", short:"Nara, Jumu'ah Kobe", title:"Deer in Nara, Jumu'ah in Kobe", stay:"osaka", people:6,
@@ -2362,9 +2365,9 @@ const DAYS = [
     ["Kobe Shawarma","https://www.google.com/maps/search/?api=1&query=Kobe+Shawarma+Kobe+Muslim+Mosque","halal","Lunch, first pick: next door to the mosque, halal meat, no alcohol, about 1:40 PM after Jumu'ah. Breakfast is a konbini on the way to Nara."],
     ["Honolu Premier Kobe","https://www.google.com/maps/search/?api=1&query=Honolu+Premier+Kobe","halal","Lunch option: halal ramen and wagyu, TNII Building 1F, 2-11-30 Shimoyamate-dori, next to Ikuta Shrine, 10 min on foot from Kobe Mosque. 11 AM to 9 PM (last order 8:30 PM). Jan 1 hours not confirmed yet."],
     ["Naan Inn","https://www.google.com/maps/search/?api=1&query=Naan+Inn+Kobe","halal","Lunch fallback: halal meat, no alcohol."],
-    ["Kobe Beef Steak Sakura","https://www.google.com/maps/search/?api=1&query=Kobe+Beef+Steak+Sakura+Shimoyamatedori","halal","The splurge: halal Kobe beef by Ikuta Shrine. Lunch ends at 2 PM, which is tight after Jumu'ah."],
+    ["Kobe Beef Steak Sakura","https://www.google.com/maps/search/?api=1&query=Kobe+Beef+Steak+Sakura+Shimoyamatedori","halal","The splurge: halal Kobe beef by Ikuta Shrine. Lunch ends at 2 PM, which is tight after Jumu'ah. Teppanyaki is often flambeed with brandy or wine at the table: show the card when you order.",null,["Please no flambe. Please cook it without brandy, wine or any alcohol.","フランベはしないでください。\nブランデーやワインなどのお酒を使わずに焼いてください。","Furanbe wa shinaide kudasai. Burandē ya wain nado no o-sake o tsukawazu ni yaite kudasai."]],
     "None of the Kobe places have posted Jan 1 hours, and many close on Jan 1. The real backup is halal snacks we buy in Osaka on Dec 30. We confirm hours by email or online before the trip.",
-    ["Daiki-suisan","https://www.google.com/maps?q=Daiki-suisan+kaitenzushi+Dotombori","fish","Dinner back in Dotonbori. Open every day of the year (11 AM to 11 PM). Fallback: a konbini plus the halal snacks."],
+    ["Daiki-suisan","https://www.google.com/maps?q=Daiki-suisan+kaitenzushi+Dotombori","fish","Dinner back in Dotonbori. Open every day of the year (11 AM to 11 PM). Fallback: a konbini plus the halal snacks. Take plates without the shiny glaze, or ask with the card.",null,["Please no nikiri glaze on my sushi. I will add plain soy sauce myself.","煮切り（にきり）を塗らないでください。\nお醤油は自分でつけます。","Nikiri o nuranaide kudasai. O-shōyu wa jibun de tsukemasu."]],
    ],
  },
  { id:"jan-2", leave:"Leave the house by 6:50 AM.", pic:"bikes", city:"Lake Kawaguchiko", cc:"fuj", kan:"富士", short:"Up to Mt Fuji", title:"Up to Mt Fuji", stay:"lake", people:6,
@@ -3407,7 +3410,10 @@ function itemsHtml(d){
     return `<li class="${it.key?'key':''} ${th?'haspic':''}" data-ctx="sched|${d.id}:${d.items.indexOf(it)}|${esc(it.b)}"><div class="t">${esc(it.t)}</div><div class="x">${hasMore?`<details class="it"${uk?` data-keep="it-${uk}"${foldOpen["it-"+uk]?" open":""}`:""}><summary>${head}</summary>${it.n?`<div class="n">${esc(it.n)}</div>`:""}${link?`<div class="daylinks">${link}</div>`:""}${uk?updFold(uk, it.b):""}</details>`:head}${itemPics(uk)}</div>${th}</li>`;
   }).join("");
 }
-function foodHtml(d){ return d.food ? fold(`<span class="hanko sm ind" aria-hidden="true">食</span>Food (${d.food.length})`, `<ul class="plainlist">${d.food.map(f=>Array.isArray(f)?`<li>${f[1]?`<a href="${f[1]}" target="_blank" rel="noopener"><b>${esc(f[0])}</b></a>`:`<b>${esc(f[0])}</b>`} ${FOODTAG[f[2]]||""}<div class="small">${esc(f[3])}</div>${Array.isArray(f[4])?`<div class="food-pics">${f[4].map(id=>pic(id,"thumb food-th")).join("")}</div>`:""}</li>`:`<li>${esc(f)}</li>`).join("")}</ul><p class="tiny muted" style="margin:6px 0 0">Our rule: fish, vegetarian or halal.</p>`, false, "", `data-ctx="food|${d.id}|Food on ${esc(d.short)}"`) : ""; }
+/* a show-staff card on one food item (H-0153): [English, Japanese, how to say it] */
+function foodCard(c){ const say = (typeof phCanSay === "function" && phCanSay()) ? `<button class="btn ghost sm" data-say="${esc(c[1])}" aria-label="Say it aloud">Say</button>` : "";
+  return `<div class="food-card"><div class="small"><b>Card:</b> ${esc(c[0])}</div><div class="ph-btns"><button class="btn sm" data-show="${esc(c[1])}" data-title="Please / お願いします" data-sub="${esc(c[0])}">Show</button>${say}</div></div>`; }
+function foodHtml(d){ return d.food ? fold(`<span class="hanko sm ind" aria-hidden="true">食</span>Food (${d.food.length})`, `<ul class="plainlist">${d.food.map(f=>Array.isArray(f)?`<li>${f[1]?`<a href="${f[1]}" target="_blank" rel="noopener"><b>${esc(f[0])}</b></a>`:`<b>${esc(f[0])}</b>`} ${FOODTAG[f[2]]||""}<div class="small">${esc(f[3])}</div>${Array.isArray(f[4])?`<div class="food-pics">${f[4].map(id=>pic(id,"thumb food-th")).join("")}</div>`:""}${Array.isArray(f[5])?foodCard(f[5]):""}</li>`:`<li>${esc(f)}</li>`).join("")}</ul><p class="tiny muted" style="margin:6px 0 0">Our rule: fish, vegetarian or halal.</p>`, false, "", `data-ctx="food|${d.id}|Food on ${esc(d.short)}"`) : ""; }
 function notesHtml(d){ return d.notes ? fold(`<span class="hanko sm gold" aria-hidden="true">注</span>Heads up`, `<ul class="plainlist">${d.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`, false, "", `data-ctx="headsup|${d.id}|Heads up for ${esc(d.short)}"`) : ""; }
 
 function prayHtml(d){ return d.pray ? fold(`<span class="hanko sm ind" aria-hidden="true">祈</span>Prayer`, `<p class="small" style="margin:0">${esc(d.pray)}</p><p class="tiny muted" style="margin:6px 0 0">Prayer times: Muslim Pro or Halal Navi.</p>`, false, "", `data-ctx="pray|${d.id}|Prayer on ${esc(d.short)}"`) : ""; }
@@ -7624,7 +7630,7 @@ function nowCard(t, preview){
   return `<section class="card nw">${preview ? "" : `<div class="eyebrow">Right now · ${jstClk(t)} in Japan</div>`}${nx}${then}${sug}${log}${prayLine(t, m.iso)}${near}</section>`;
 }
 function nearHtml(m){
-  const food = (m.d && m.d.food || []).map(f => Array.isArray(f) ? `<li><a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])}</a> <span class="chip ${f[2] === "halal" ? "c-ind" : "c-gold"}">${esc(f[2])}</span> <span class="tiny muted">${esc(f[3] || "")}</span></li>` : `<li class="tiny">${esc(f)}</li>`).join("");
+  const food = (m.d && m.d.food || []).map(f => Array.isArray(f) ? `<li><a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])}</a> <span class="chip ${f[2] === "halal" ? "c-ind" : "c-gold"}">${esc(f[2])}</span> <span class="tiny muted">${esc(f[3] || "")}</span>${Array.isArray(f[5]) ? foodCard(f[5]) : ""}</li>` : `<li class="tiny">${esc(f)}</li>`).join("");
   const nb = J.near;
   const live = !J.geo ? `<button class="btn ghost sm" data-nearme>Use my location</button><p class="tiny muted" style="margin:4px 0 0">Shows konbini, halal-tagged places and mosques around you.</p>`
     : J.nearBusy ? `<p class="tiny muted">Looking around you…</p>`
@@ -8558,6 +8564,8 @@ const PHRASEBOOK = [
   ["Is there pork in this?", "豚肉は入っていますか？", "Buta-niku wa haitte imasu ka?"],
   ["Is there any meat or meat broth in this?", "お肉や、お肉のだしは入っていますか？", "O-niku ya, o-niku no dashi wa haitte imasu ka?"],
   ["Is there alcohol (sake or mirin) in it?", "お酒やみりんは入っていますか？", "O-sake ya mirin wa haitte imasu ka?"],
+  ["Please no flambe. Please cook it without brandy, wine or any alcohol. (teppanyaki, Kobe beef)", "フランベはしないでください。\nブランデーやワインなどのお酒を使わずに焼いてください。", "Furanbe wa shinaide kudasai. Burandē ya wain nado no o-sake o tsukawazu ni yaite kudasai.", "Please / お願いします"],
+  ["Please no nikiri glaze on my sushi. I will add plain soy sauce myself.", "煮切り（にきり）を塗らないでください。\nお醤油は自分でつけます。", "Nikiri o nuranaide kudasai. O-shōyu wa jibun de tsukemasu.", "Please / お願いします"],
   ["Is it cooked with lard or pork broth?", "ラードや豚のだしは使っていますか？", "Rādo ya buta no dashi wa tsukatte imasu ka?"],
   ["Can you make it without chicken and without sake?", "鶏肉とお酒なしで作っていただけますか？", "Toriniku to o-sake nashi de tsukutte itadakemasu ka?"],
   ["Is this halal?", "これはハラールですか？", "Kore wa harāru desu ka?"],
@@ -8635,8 +8643,8 @@ const phCanSay = () => { try{ return "speechSynthesis" in window && typeof Speec
    Shown first, and only on Amine's phone. [English, Japanese, how to say it, sheet title] */
 const NUT_FOR = ["Amine"];
 const NUT_SEC = {id:"nuts", t:"My nut allergy", k:"注", list:[
-  ["Sorry for the trouble. I have a nut allergy. (1) Nuts I CAN'T eat: peanuts, cashews, walnuts, hazelnuts, pecans, macadamias, Brazil nuts. If the dish has any of these, please leave them out, or tell me. (2) Almonds and pistachios are FINE. If the dish already has them, keep them in: you don't need to remove them. I'm not asking you to add them. I'm only telling you in case the dish already has them. Could you also check sauces, oil and desserts for the nuts in (1)? Thank you so much.",
-   "お手数をおかけしてすみません。\n私はナッツアレルギーがあります。\n\n① 食べられないナッツ：\nピーナッツ（落花生）、カシューナッツ、くるみ、ヘーゼルナッツ、ペカンナッツ、マカダミアナッツ、ブラジルナッツ\n→ 入っていたら、抜いてください。または教えてください。\n\n② アーモンドとピスタチオは食べられます。\n→ もともと入っている場合は、そのままで大丈夫です。抜かなくていいです。\n→ 追加してほしいという意味ではありません。入っている場合のためにお伝えしているだけです。\n\nソース・油・デザートに①のナッツが入っていないかも、確認していただけますか？\nよろしくお願いいたします。",
+  ["Sorry for the trouble. I have a nut allergy. (1) Nuts I CAN'T eat: peanuts, cashews, walnuts, hazelnuts, pecans, macadamias, Brazil nuts, chestnuts. If the dish has any of these, please leave them out, or tell me. (2) Almonds and pistachios are FINE. If the dish already has them, keep them in: you don't need to remove them. I'm not asking you to add them. I'm only telling you in case the dish already has them. Could you also check sauces, oil and desserts for the nuts in (1)? Thank you so much.",
+   "お手数をおかけしてすみません。\n私はナッツアレルギーがあります。\n\n① 食べられないナッツ：\nピーナッツ（落花生）、カシューナッツ、くるみ、ヘーゼルナッツ、ペカンナッツ、マカダミアナッツ、ブラジルナッツ、栗（くり）\n→ 入っていたら、抜いてください。または教えてください。\n\n② アーモンドとピスタチオは食べられます。\n→ もともと入っている場合は、そのままで大丈夫です。抜かなくていいです。\n→ 追加してほしいという意味ではありません。入っている場合のためにお伝えしているだけです。\n\nソース・油・デザートに①のナッツが入っていないかも、確認していただけますか？\nよろしくお願いいたします。",
    "Otesū o okake shite sumimasen. Nattsu arerugī ga arimasu. Āmondo to pisutachio wa daijōbu desu.", "Allergy / アレルギー"],
   ["Sorry, does this dish have any nuts in it? Could you tell me which ones?", "すみません、この料理にナッツは入っていますか？\nどのナッツか教えていただけますか？", "Sumimasen, kono ryōri ni nattsu wa haitte imasu ka? Dono nattsu ka oshiete itadakemasu ka?", "Allergy / アレルギー"],
   ["If it's only almonds or pistachios, that's fine. Please leave them in. Thank you!", "アーモンドかピスタチオだけなら、そのままで大丈夫です。\n抜かなくていいです。ありがとうございます。", "Āmondo ka pisutachio dake nara, sono mama de daijōbu desu. Nukanakute ii desu. Arigatō gozaimasu.", "Allergy / アレルギー"],
@@ -9203,5 +9211,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v138-->
+<!--j26-end:v139-->
 </html>
