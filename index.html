@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=139,done=0;
+(function(){var V=140,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2116,7 +2116,7 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 139;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 140;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 17, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -2238,7 +2238,7 @@ const DAYS = [
    ],
    food:[
     ["Gyumon","https://www.google.com/maps/search/?api=1&query=Gyumon+Shibuya","halal","Halal wagyu ramen."],
-    ["AIN SOPH","https://en.ain-soph.jp/","vegan","Vegan. Not halal-certified, so ask about mirin or wine in the sauces."],
+    ["AIN SOPH","https://en.ain-soph.jp/","vegan","Vegan. Not halal-certified. Some sauces may use mirin or wine."],
    ],
    notes:["The ONE PIECE BASE SHOP, the official flagship with a life-size Luffy (Shinjuku Marui Main Building 4F, 11 AM to 8 PM). Its December lottery is only for people living in Japan, so we try for a same-day entry ticket in the English ONE PIECE BASE app. Tickets are limited, and each day's details go up that morning on the shop's X account, @op_base_shop. A same-day ticket can't buy the shop kuji, the ONE PIECE ORIGINAL T-SHIRT PRINT or the BASE SHOP limited card collection vol. 1."],
  },
@@ -2316,7 +2316,7 @@ const DAYS = [
     ["Tendon Matsuyama", "https://www.google.com/maps/search/?api=1&query=Tendon+Matsuyama+Namba+Sennichimae", "halal", "Halal wagyu sukiyaki tendon, ¥3,780 (about $24) a bowl. 1-1-7 Sennichimae, Namba. An option, nothing booked."],
     ["Wabicha (侘茶), matcha", "https://www.google.com/maps/search/?api=1&query=侘茶+難波中2-8-98", "", "Matcha, about 2 min from Namba Station (Namba-naka 2-8-98). 9 AM to 6:30 PM, 6 seats. Cash or PayPay only, no cards. New Year hours not confirmed yet."],
     ["Dekasan, the giant egg sandwich", "https://www.google.com/maps/search/?api=1&query=Dekasan+Kawarayamachi+Osaka", "", "3-5-17 Kawarayamachi, Chuo-ku. 11 AM to 4 PM, about a dozen seats, takeout, and it can sell out. The egg sandwich has no meat listed. The steak sandwich is not halal. New Year hours not confirmed yet."],
-    ["Daiki-suisan conveyor sushi","https://www.google.com/maps?q=Daiki-suisan+kaitenzushi+Dotombori","fish","Dotonbori. Omar A's pick. Open every day of the year. Counter seats, so 6 of us may sit in two rows. Ask about mirin in the sauces. Take plates without the shiny glaze, or ask with the card.",null,["Please no nikiri glaze on my sushi. I will add plain soy sauce myself.","煮切り（にきり）を塗らないでください。\nお醤油は自分でつけます。","Nikiri o nuranaide kudasai. O-shōyu wa jibun de tsukemasu."]],
+    ["Daiki-suisan conveyor sushi","https://www.google.com/maps?q=Daiki-suisan+kaitenzushi+Dotombori","fish","Dotonbori. Omar A's pick. Open every day of the year. Counter seats, so 6 of us may sit in two rows. Some pieces are brushed with nikiri, a soy glaze made with sake and mirin."],
     ["585 Shokudo","https://r.gnavi.co.jp/187d4m390000/","halal","The new name of Asian Spice 585. OCAT 5F by JR Namba: halal ramen, tendon and a shabu-shabu buffet (book 2 days ahead), with a prayer room. Closed Dec 31 and Jan 1."],
     ["Honolu","https://www.google.com/maps/search/?api=1&query=Halal+Ramen+Honolu+Namba","halal","Halal ramen. Closed Sundays and holidays, so not on Jan 1."],
     ["Marhaba halal ramen","https://www.groovyjapan.com/en/marhaba/","halal","Halal ramen 2 min from the Glico sign (1-5-19 Sennichimae). No alcohol served. 11 AM to 10:30 PM."],
@@ -2342,9 +2342,8 @@ const DAYS = [
     ["Gyumon Kyoto Gion","https://www.google.com/maps/search/?api=1&query=Gyumon+Halal+Wagyu+Kyoto+Gion","halal","Lunch fallback: halal wagyu at 279-4 Gionmachi Kitagawa, from 12 PM, walk-in (no reservations)."],
     ["WAGYUZA Kyoto Flagship","https://www.google.com/maps/search/?api=1&query=WAGYUZA+Kyoto","halal","Lunch option (Mousa's ask): halal A5 wagyu paitan ramen and wagyu gyoza, 3 Higashimaecho, Shimogyo-ku (京都市下京区東前町3), 6 min on foot from Shijo Station and Nishiki Market, with a prayer space. Hours and New Year hours not confirmed yet."],
     ["Yoshiya, Arashiyama","https://www.google.com/maps/search/?api=1&query=Yoshiya+Arashiyama+halal","halal","Halal-certified, from 11 AM, if we're hungry before Nishiki."],
-    "Toshikoshi soba (year-crossing noodles) from a konbini tonight, as most households do. Check the label for mirin (みりん).",
+    "Toshikoshi soba (year-crossing noodles) from a konbini tonight, as most households do. Konbini soba broth often lists mirin (みりん) on the label.",
     "Dinner in Namba before karaoke: Daiki-suisan Dotonbori (conveyor sushi, open all year, 11 AM to 11 PM) first, Gyumon Dotonbori as the fallback.",
-    ["Daiki-suisan","https://www.google.com/maps?q=Daiki-suisan+kaitenzushi+Dotombori","fish","Dinner before karaoke, first pick. Take plates without the shiny glaze, or ask with the card.",null,["Please no nikiri glaze on my sushi. I will add plain soy sauce myself.","煮切り（にきり）を塗らないでください。\nお醤油は自分でつけます。","Nikiri o nuranaide kudasai. O-shōyu wa jibun de tsukemasu."]],
    ],
  },
  { id:"jan-1", leave:"Leave the house by 7:25 AM.", pic:"nara", city:"Nara and Kobe", cc:"kob", kan:"神戸", short:"Nara, Jumu'ah Kobe", title:"Deer in Nara, Jumu'ah in Kobe", stay:"osaka", people:6,
@@ -2365,9 +2364,9 @@ const DAYS = [
     ["Kobe Shawarma","https://www.google.com/maps/search/?api=1&query=Kobe+Shawarma+Kobe+Muslim+Mosque","halal","Lunch, first pick: next door to the mosque, halal meat, no alcohol, about 1:40 PM after Jumu'ah. Breakfast is a konbini on the way to Nara."],
     ["Honolu Premier Kobe","https://www.google.com/maps/search/?api=1&query=Honolu+Premier+Kobe","halal","Lunch option: halal ramen and wagyu, TNII Building 1F, 2-11-30 Shimoyamate-dori, next to Ikuta Shrine, 10 min on foot from Kobe Mosque. 11 AM to 9 PM (last order 8:30 PM). Jan 1 hours not confirmed yet."],
     ["Naan Inn","https://www.google.com/maps/search/?api=1&query=Naan+Inn+Kobe","halal","Lunch fallback: halal meat, no alcohol."],
-    ["Kobe Beef Steak Sakura","https://www.google.com/maps/search/?api=1&query=Kobe+Beef+Steak+Sakura+Shimoyamatedori","halal","The splurge: halal Kobe beef by Ikuta Shrine. Lunch ends at 2 PM, which is tight after Jumu'ah. Teppanyaki is often flambeed with brandy or wine at the table: show the card when you order.",null,["Please no flambe. Please cook it without brandy, wine or any alcohol.","フランベはしないでください。\nブランデーやワインなどのお酒を使わずに焼いてください。","Furanbe wa shinaide kudasai. Burandē ya wain nado no o-sake o tsukawazu ni yaite kudasai."]],
+    ["Kobe Beef Steak Sakura","https://www.google.com/maps/search/?api=1&query=Kobe+Beef+Steak+Sakura+Shimoyamatedori","halal","The splurge: halal Kobe beef by Ikuta Shrine. Lunch ends at 2 PM, which is tight after Jumu'ah. Teppanyaki here may be flambeed with brandy or wine at the table."],
     "None of the Kobe places have posted Jan 1 hours, and many close on Jan 1. The real backup is halal snacks we buy in Osaka on Dec 30. We confirm hours by email or online before the trip.",
-    ["Daiki-suisan","https://www.google.com/maps?q=Daiki-suisan+kaitenzushi+Dotombori","fish","Dinner back in Dotonbori. Open every day of the year (11 AM to 11 PM). Fallback: a konbini plus the halal snacks. Take plates without the shiny glaze, or ask with the card.",null,["Please no nikiri glaze on my sushi. I will add plain soy sauce myself.","煮切り（にきり）を塗らないでください。\nお醤油は自分でつけます。","Nikiri o nuranaide kudasai. O-shōyu wa jibun de tsukemasu."]],
+    ["Daiki-suisan","https://www.google.com/maps?q=Daiki-suisan+kaitenzushi+Dotombori","fish","Dinner back in Dotonbori. Open every day of the year (11 AM to 11 PM). Fallback: a konbini plus the halal snacks."],
    ],
  },
  { id:"jan-2", leave:"Leave the house by 6:50 AM.", pic:"bikes", city:"Lake Kawaguchiko", cc:"fuj", kan:"富士", short:"Up to Mt Fuji", title:"Up to Mt Fuji", stay:"lake", people:6,
@@ -2419,7 +2418,7 @@ const DAYS = [
    pins:["domecity","harajuku"],
    items:[
     {t:"Morning to 2 PM", k:"jan4", b:"Tokyo Dome City Attractions (Suidobashi)", n:"Amusement park in central Tokyo: the Thunder Dolphin coaster plus about 15 other rides. Opens 10 or 11 AM (January hours aren't posted yet). Leave by about 2:15 PM: Suidobashi to Shinjuku is about 15 min on the JR Chuo-Sobu line, then a short walk to Kabukicho for wanko soba at 3. All-day pass ¥4,900 to ¥5,800 depending on the day, or 5 rides for ¥3,900. Nothing to book: buy at the counter by Gate 21 or LaQua, or at the machines. Everyone pays for themselves.", map:"Tokyo Dome City Attractions", key:true},
-    {t:"3:00 PM", k:"wanko-soba", b:"Wanko soba challenge (Kuru Kuru Wanko, Shinjuku)", n:"All-you-can-eat bite-size soba for 40 minutes off a conveyor belt; stack your bowls to count your score. Standing counter, one soft drink or topping included. Booked for all six. Be there by 2:50 PM; Amine shows the booking on his phone. We can eat it: the regular broth is bonito (fish) stock with no mirin or sake, by the shop's own page. The shop calls itself halal-friendly, not certified. Take the regular broth: the shop says its vegetarian broth is not halal-compliant. Alcohol is sold as an extra drink, so just don't order it. J Gold Bldg 5F, 1-22-9 Kabukicho, 4 min from JR Shinjuku east exit.", map:"Kuru Kuru Wanko Kabukicho", key:true},
+    {t:"3:00 PM", k:"wanko-soba", b:"Wanko soba challenge (Kuru Kuru Wanko, Shinjuku)", n:"All-you-can-eat bite-size soba for 40 minutes off a conveyor belt; stack your bowls to count your score. Standing counter, one soft drink or topping included. Booked for all six. Be there by 2:50 PM; Amine shows the booking on his phone. The regular broth is bonito (fish) stock with no mirin or sake, by the shop's own page. The shop calls itself halal-friendly, not certified, and says its vegetarian broth is not halal-compliant. Alcohol is sold as an extra drink, so just don't order it. J Gold Bldg 5F, 1-22-9 Kabukicho, 4 min from JR Shinjuku east exit.", map:"Kuru Kuru Wanko Kabukicho", key:true},
     {t:"5:00 PM", b:"Capybara cafe, all six", pic:"capybara", n:"Booked: Capybara Cafe moffu, Harajuku (1-6-9 Jingumae, 1F). 30 minutes with the capybaras plus all-you-can-drink, ¥4,000 each, no refunds. Be at the door by 4:55: entry opens 5 minutes before the slot and there is no waiting area. From wanko soba in Shinjuku it is about 10 min on the Yamanote line.", map:"Capybara Cafe moffu Harajuku", key:true},
     {t:"7:30 PM", free:true, b:"Last dinner together: Diyafa", n:"The vote chose Diyafa: certified halal A5 wagyu sukiyaki, 2F 2-18-4 Shiba, about 6 min on foot from Mita, by our Tamachi hotel. ¥10,000 to ¥22,000 ($63 to $139) each at dinner, and everyone orders one menu. Not booked yet. Everyone picks their meal by Sun Dec 20, then Puran books. No pick means the ¥13,000 wagyu set (120 g). Shoes off in the tatami room."},
    ],
@@ -2838,7 +2837,7 @@ const VOTE_ITEMS = [
  {id:"dinner-diyafa", name:"Last dinner: Diyafa (halal wagyu sukiyaki)", when:"Jan 4 dinner", open:true, n:"The splurge, near the hotel.", cost:"¥10,000 to ¥22,000 ($63 to $139) each at dinner", time:"2 hours", book:"Book on TableCheck. 2F, 2-18-4 Shiba, about 6 min walk from Mita station, next to our Tamachi hotel.", why:"Certified halal A5 wagyu sukiyaki a few minutes from where we sleep on the last night.", link:"https://www.tablecheck.com/en/diyafa"},
  {id:"meiji", name:"Meiji Jingu hatsumode", when:"Only if we were in Tokyo Jan 1 to 3 (we're not)", open:true, n:"", cost:"Free", time:"1 to 2 hours", book:"No booking.", why:"The New Year's shrine visit in Tokyo, millions of people over three days. We're in Osaka and at Fuji those days, so this only works if the whole plan moved.", link:"https://www.japan-guide.com/e/e3002.html"},
  /* added after voting closed Oct 31: open to vote on (the vote server lists these ids in LATE_VOTES) */
- {id:"wanko-soba", late:true, name:"Wanko soba (all you can eat)", day:"jan-4", when:"Mon Jan 4, 3 PM, Shinjuku, booked for all six", n:"We can eat it: the regular broth is bonito (fish) stock with no mirin or sake, by the shop's own page. Halal-friendly, not certified. Take the regular broth, not the vegetarian one, and don't order the alcohol.", cost:"¥4,700 (about $30)", time:"40 minutes", book:"Booked by Amine for all six in two bookings (the site takes 4 at a time), both confirmed. Free to cancel until the day before.", why:"Kuru Kuru Wanko in Kabukicho: bite-size soba off a conveyor belt for 40 minutes; stack your bowls to count your score.", link:""},
+ {id:"wanko-soba", late:true, name:"Wanko soba (all you can eat)", day:"jan-4", when:"Mon Jan 4, 3 PM, Shinjuku, booked for all six", n:"The regular broth is bonito (fish) stock with no mirin or sake, by the shop's own page. Halal-friendly, not certified. Take the regular broth, not the vegetarian one, and don't order the alcohol.", cost:"¥4,700 (about $30)", time:"40 minutes", book:"Booked by Amine for all six in two bookings (the site takes 4 at a time), both confirmed. Free to cancel until the day before.", why:"Kuru Kuru Wanko in Kabukicho: bite-size soba off a conveyor belt for 40 minutes; stack your bowls to count your score.", link:""},
  {id:"geocaching", late:true, name:"Geocaching in Tokyo", when:"Not on the plan", dropped:true, n:"Hadey's pick.", cost:"Free", time:"2 to 3 hours", book:"Nothing to book. Uses the Geocaching app.", why:"A treasure hunt for hidden caches around Tokyo, found with GPS.", link:"https://www.geocaching.com/"},
  {id:"psfa-jojo", late:true, name:"P.S.FA JoJo suit stop (Shinjuku East)", day:"dec-28", when:"Mon Dec 28, 11 AM in Shinjuku", n:"P.S.FA Shinjuku East sells the JoJo collab suits (confirmed by the shop on Instagram, Dec 4). Open 11 AM to 9 PM, Dec 26 to 28.", cost:"Free to look; the suits cost extra", time:"30 to 45 minutes", book:"Nothing to book. Open 11 AM to 9 PM.", why:"Eb's find: P.S.FA's JoJo's Bizarre Adventure suit collab (out Nov 26). The Shinjuku East shop has photo spots.", link:""},
  {id:"pokepark", name:"PokéPark KANTO", dropped:true, when:"Off for Jan 4", n:"Not picked in the draw (Nov 3). Leftover tickets are only sold on the Japanese site, which needs a Japanese phone number, so it is off for Jan 4.", cost:"Town Pass ¥5,500 (about $35)", time:"Most of the day. The pass runs 11:00 to 19:00", book:"Applied Oct 3 for 6 Town Passes, Mon Jan 4, entry 11:00. The result comes by email around the end of October. Pay by Oct 31 if picked. Hadey enters on his own by Oct 10. If the draw misses us, first-come tickets go on sale Nov 4 at 7 PM Japan time (5 AM for us), at most 2 per purchase and 6 per person.", why:"The new Pokémon park inside Yomiuriland, about 40 min from Shinjuku. Our Town Pass covers Sedge Town and entry to Yomiuriland. It does not include the Pokémon Forest, and a few rides and shows need their own tickets from the official app. Passports are scanned at the gate.", link:"https://www.pokepark-kanto.co.jp/ppark/top/index?languageKind=en_US"},
@@ -8560,12 +8559,10 @@ document.addEventListener("click", e => {
 /* ---- 1. Phrases. [English, Japanese, how to say it]. The first Food row is the whole food rule on one card. ---- */
 const PHRASEBOOK = [
  {id:"food", t:"Food", k:"食", list:[
-  ["Our food rule, on one card: no pork, no non-halal meat, no alcohol. Fish and vegetables are fine. Which dishes can we eat?", "宗教上の理由で、豚肉、ハラールでないお肉、アルコール（お酒・みりん）が食べられません。\n魚と野菜は大丈夫です。\n食べられる料理はどれですか？", "Shūkyō-jō no riyū de, buta-niku, harāru de nai o-niku, arukōru ga taberaremasen. Sakana to yasai wa daijōbu desu. Taberareru ryōri wa dore desu ka?"],
+  ["Our food rule, on one card: no pork, no non-halal meat, no alcoholic drinks. Fish and vegetables are fine. Which dishes can we eat?", "宗教上の理由で、豚肉とハラールでないお肉は食べられません。\nお酒は飲みません。\n魚と野菜は大丈夫です。\n食べられる料理はどれですか？", "Shūkyō-jō no riyū de, buta-niku to harāru de nai o-niku wa taberaremasen. O-sake wa nomimasen. Sakana to yasai wa daijōbu desu. Taberareru ryōri wa dore desu ka?"],
   ["Is there pork in this?", "豚肉は入っていますか？", "Buta-niku wa haitte imasu ka?"],
   ["Is there any meat or meat broth in this?", "お肉や、お肉のだしは入っていますか？", "O-niku ya, o-niku no dashi wa haitte imasu ka?"],
   ["Is there alcohol (sake or mirin) in it?", "お酒やみりんは入っていますか？", "O-sake ya mirin wa haitte imasu ka?"],
-  ["Please no flambe. Please cook it without brandy, wine or any alcohol. (teppanyaki, Kobe beef)", "フランベはしないでください。\nブランデーやワインなどのお酒を使わずに焼いてください。", "Furanbe wa shinaide kudasai. Burandē ya wain nado no o-sake o tsukawazu ni yaite kudasai.", "Please / お願いします"],
-  ["Please no nikiri glaze on my sushi. I will add plain soy sauce myself.", "煮切り（にきり）を塗らないでください。\nお醤油は自分でつけます。", "Nikiri o nuranaide kudasai. O-shōyu wa jibun de tsukemasu.", "Please / お願いします"],
   ["Is it cooked with lard or pork broth?", "ラードや豚のだしは使っていますか？", "Rādo ya buta no dashi wa tsukatte imasu ka?"],
   ["Can you make it without chicken and without sake?", "鶏肉とお酒なしで作っていただけますか？", "Toriniku to o-sake nashi de tsukutte itadakemasu ka?"],
   ["Is this halal?", "これはハラールですか？", "Kore wa harāru desu ka?"],
@@ -9211,5 +9208,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v139-->
+<!--j26-end:v140-->
 </html>
