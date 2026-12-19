@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=150,done=0;
+(function(){var V=151,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2288,6 +2288,17 @@ body:has(.pa-phone) .rp-bub{display:none}
 .hub-h.lead .pu-pose{height:78px;flex:none}
 .hub-by{font-weight:500;margin-top:3px}
 .hub-by .pu-face{margin-right:4px}
+/* v151 (Eb's note 54, a MacBook Chrome window about 915 px wide): the top tabs wrapped onto a second line ("Info" and
+   "Frames" dropped below). They now stay on one line: a little tighter on narrower windows, and if they still don't
+   fit they slide sideways with a soft fade at the edges. */
+@media (min-width:760px){
+  .tabs-top{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);padding:0 8px}
+  .tabs-top::-webkit-scrollbar{display:none}
+  .tabs-top a{flex:none;white-space:nowrap}
+}
+/* the top bar is as wide as the page column (about 830 px) on every laptop, so the tighter tabs apply at every desktop width */
+@media (min-width:760px){.tabs-top{gap:2px}.tabs-top a{font-size:14px;padding:7px 6px}.brand small{display:none}}
+@media (min-width:760px) and (max-width:980px){.tabs-top{gap:0}.tabs-top a{font-size:13.5px;padding:7px 5px}.brand b{font-size:18px}}
 </style>
 </head>
 <body>
@@ -2322,7 +2333,7 @@ body:has(.pa-phone) .rp-bub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 150;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 151;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 19, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -2456,11 +2467,11 @@ const DAYS = [
     {t:"10:00 AM", b:"Akihabara", pic:"akihabara", n:"Electronics, anime, retro games, arcades. Shops open 10 to 11 AM.", link:"https://www.japan-guide.com/e/e3003.html", key:true},
     {t:"2:15 PM", k:"reze-walk", free:true, b:"Chainsaw Man Reze walk (Jinbocho)", n:"Meet in Akihabara by 2 PM, then go in the film's order: take the yellow Chuo-Sobu local from Akihabara 2 stops to Suidobashi, then walk to the phone booth where Denji meets Reze (by the Catholic Kanda Church), the street by the Aoi Building, the alley, Trois Bagues Vert, the cafe most fans use for Reze's cafe (not confirmed by the film's makers; some fans point to Kissa L, 喫茶エル, in the alley by the Onnazaka stairs, which the walk passes anyway), and up the Onnazaka stairs. Finish at Ochanomizu Station and take the Chuo rapid straight to Nakano (about 15 min). About 1.6 km and 23 minutes of walking, an hour with photos. The booth is a working public phone: keep it quick and leave no flowers.", map:"Catholic Kanda Church Tokyo", key:true},
     {t:"4:30 PM", b:"Nakano Broadway", pic:"nakano", n:"Retro anime and manga mall (Mandarake). Shops open around noon and most close at 8 PM.", link:"https://www.japan-guide.com/e/e3069.html", key:true},
+    {t:"5:55 PM", b:"Hadey lands at Narita", n:"He rides the Narita Express to Shinjuku, where one of us meets him on the platform, and is home about 9:15 to 10 PM. His step-by-step guide is in More > Arrival guides."},
    ],
    food:[
     ["Hangry Joe's","https://www.google.com/maps/search/?api=1&query=Hangry+Joe%27s+Akihabara","halal","Akihabara lunch. Halal-certified fried chicken, 11 AM to 11 PM."],
    ],
-   notes:["Hadey lands at Narita at 5:55 PM. He rides the Narita Express to Shinjuku, where one of us meets him on the platform, and is home about 9:15 to 10 PM. His step-by-step guide is in More > Arrival guides."],
  },
  { id:"dec-28", pic:"shibuya-sky", city:"Tokyo", cc:"tok", kan:"東京", short:"JJK walk, Shibuya Sky, JoJo", title:"Jujutsu Kaisen walk, Shibuya Sky, JoJo World", stay:"tokyo1", people:5,
    pray:"Shibuya PARCO has a prayer room with a wudu area on 5F, one floor below JoJo World and the Pokémon Center.",
@@ -3391,6 +3402,8 @@ function setNav(active){
   const nOpen = myOpenActions().length;
   $(".tabbar").innerHTML = TABS.filter(t=>t.mobile).map(t=>`<a href="#${t.id}" ${t.id===act?'aria-current="page"':''}><span class="k" aria-hidden="true">${t.k}${t.id==="home"&&nOpen?`<i class="badge">${nOpen}</i>`:""}</span>${t.label}</a>`).join("");
   $(".tabs-top").innerHTML = TABS.filter(t=>t.only!=="mobile").map(t=>`<a href="#${t.id}" ${t.id===active||(active==="day"&&t.id==="cal")?'aria-current="page"':''}>${t.label}</a>`).join("");
+  /* v151 (Eb's note 54): on a narrow laptop window the top tabs stay on one line and slide; keep the current one in view */
+  { const tt = $(".tabs-top"), cur = tt.querySelector('[aria-current="page"]'); if(cur && tt.scrollWidth > tt.clientWidth + 1) tt.scrollLeft = Math.max(0, cur.offsetLeft - (tt.clientWidth - cur.offsetWidth) / 2); }
   const me = meP();
   $("#meBtn").innerHTML = me ? `${face(me.name,"hd")}<span class="nm">${esc(me.name)}</span>` : `<span class="av">?</span><span class="nm">Who are you?</span>`;
 }
@@ -3577,7 +3590,7 @@ function viewHome(){
    + (ti<0 && upcoming.length ? secHead("Next up","次","<a href='#book'>All deadlines</a>") + `<div class="card tight">${upcoming.map(dlFold).join("")}</div>` : "")
    + secHead("Open decisions","決める") + `<div class="card tight">${votes}</div>`
    + `<div style="margin-top:14px">${fold(`${ICON.ppl} Who's in Japan when`, timeline())}</div>`
-   + `<div class="soft small" style="margin-top:14px">Want something added? Put it in the wants list at the bottom of the <a href="${DOC_URL}" target="_blank" rel="noopener">Mission Control doc</a>.</div>`;
+   + `<div class="soft small" style="margin-top:14px">Want something added? Put it in the wants list at the bottom of the <a href="${DOC_URL}" target="_blank" rel="noopener">old Mission Control doc</a>. The rest of that doc stopped being updated on Oct 20: the plan is here on the site.</div>`;
 }
 
 function calCells(){
@@ -3830,7 +3843,7 @@ function viewInfo(){
    + `<div class="card tight" style="margin-top:12px">${ess}</div>`
    + `<div style="margin-top:12px">${fold(`<span class="hanko sm" aria-hidden="true">言</span>Food phrases to show staff`, phrases + `<p class="small" style="margin:10px 0 0"><a href="#phrases">All phrases: trains, shops, stays, prayer and help</a></p>`)}</div>`
    + `<p class="tiny muted">The visitor hotline is the Japan National Tourism Organization's, 24 hours, in English: +81 50-3816-2787.</p>`
-   + `<div class="soft small"><a href="${DOC_URL}" target="_blank" rel="noopener">Mission Control doc</a> has the group's wants list.</div>`;
+   + `<div class="soft small">The old <a href="${DOC_URL}" target="_blank" rel="noopener">Mission Control doc</a> still has the group's wants list. The rest of it stopped being updated on Oct 20: the plan is here on the site.</div>`;
 }
 
 /* =====================================================================
@@ -4938,7 +4951,7 @@ function render(){
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   setNav(v); document.body.dataset.view = v;
-  $("#app").innerHTML = views[v]() + `<div class="foot"><div class="seal" aria-hidden="true">旅</div><a class="btn ghost sm" href="${DOC_URL}" target="_blank" rel="noopener">${ICON.link}Mission Control doc</a><div style="margin-top:8px">Version ${typeof SITE_V!=="undefined"?SITE_V:"?"} · Updated ${UPDATED} · Private to the ${PEOPLE.length} of us · Plans change, so check the chat</div></div>`;
+  $("#app").innerHTML = views[v]() + `<div class="foot"><div class="seal" aria-hidden="true">旅</div><a class="btn ghost sm" href="${DOC_URL}" target="_blank" rel="noopener" title="The old Mission Control doc. Only its wants list is still used.">${ICON.link}Wants list (old doc)</a><div style="margin-top:8px">Version ${typeof SITE_V!=="undefined"?SITE_V:"?"} · Updated ${UPDATED} · Private to the ${PEOPLE.length} of us · Plans change, so check the chat</div></div>`;
   placeLog();
   if(keepScroll) window.scrollTo(0,y);
   else if(v==="stays" && sub){ const el=document.getElementById("s-"+sub); if(el) requestAnimationFrame(()=>el.scrollIntoView({behavior:"smooth"})); }
@@ -9636,5 +9649,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v150-->
+<!--j26-end:v151-->
 </html>
