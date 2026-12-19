@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=148,done=0;
+(function(){var V=149,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2237,6 +2237,11 @@ body:has(.pa-phone) .rp-bub{display:none}
 .bk-card{display:flex;gap:12px;align-items:center;margin:0 0 14px;padding:12px}
 .bk-card .pu-pose{height:104px}
 .mine-note .pu-face{width:1.5em;height:1.5em;vertical-align:-.4em;margin-right:6px}
+/* v149: the picture viewer. A tall pose (Bukku's and the lead's are 480 px) stays inside its frame, and with five agents
+   the "See ..." buttons wrap into two rows. */
+.agp-big img{max-height:calc(min(300px,38vh) - 20px)}
+.agp-other{flex-wrap:wrap}
+.agp-other .btn{flex:1 1 42%;justify-content:center}
 </style>
 </head>
 <body>
@@ -2271,7 +2276,7 @@ body:has(.pa-phone) .rp-bub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 148;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 149;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 19, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -5185,12 +5190,16 @@ const AGENT_LOOK = {
   /* v148 (H-0166, Amine said yes on Dec 19): Bukku has a drawn look. 19 poses and 12 faces from projects/bukku-images,
      shrunk for the site (the originals stay there). No background, so the poses sit on the light card like Chekku's. */
   Bukku: {dir: "bukku", cls: " ck-pose", pose: {sent: "thumbs-up", loading: "thinking", empty: "sleepy", err: "confused"},
+    pics: "pose-waving pose-thumbs-up pose-cheering pose-wink pose-dancing pose-flexing pose-proclaiming pose-dramatic pose-love pose-smug pose-laughing pose-thinking pose-praying pose-confused pose-shocked pose-facepalm pose-moping pose-angry pose-sleepy face-happy face-laughing face-love face-wink face-thumbs-up face-smug face-thinking face-confused face-shocked face-sleepy face-sad face-angry"},
+  /* v149 (H-0166 update, Amine Dec 19): the lead, Nihon-Sensei, has a drawn look too. Same 19 poses and 12 faces, from
+     projects/nihon-sensei-images. The lead is not one of the four people send notes to, so RP_LEAD below names him. */
+  Nihon: {dir: "nihon", cls: " ck-pose", pose: {sent: "thumbs-up", loading: "thinking", empty: "sleepy", err: "confused"},
     pics: "pose-waving pose-thumbs-up pose-cheering pose-wink pose-dancing pose-flexing pose-proclaiming pose-dramatic pose-love pose-smug pose-laughing pose-thinking pose-praying pose-confused pose-shocked pose-facepalm pose-moping pose-angry pose-sleepy face-happy face-laughing face-love face-wink face-thumbs-up face-smug face-thinking face-confused face-shocked face-sleepy face-sad face-angry"}
 };
 const agentFace = (id, cls = "pu-face") => AGENT_LOOK[id] ? `<img class="${cls}" data-agpic="${id}" draggable="false" src="img/${AGENT_LOOK[id].dir}/face.webp" alt="" width="20" height="20" loading="lazy" decoding="async">` : "";
 const agentPose = (id, moment) => { const L = AGENT_LOOK[id] || AGENT_LOOK.Puran; return `<img class="pu-pose${L.cls}" src="img/${L.dir}/${L.pose[moment]}.webp" alt="" width="180" height="240" loading="lazy" decoding="async">`; };
 /* a byline: the agent's face before the name when the author is Puran or Chekku */
-const puranBy = name => { const n = String(name || ""), id = /^puran/i.test(n) ? "Puran" : /^chekku/i.test(n) ? "Chekku" : /^kodu/i.test(n) ? "Kodu" : /^bukku/i.test(n) ? "Bukku" : null; return id ? `${agentFace(id)}${esc(n)}` : esc(n); };
+const puranBy = name => { const n = String(name || ""), id = /^puran/i.test(n) ? "Puran" : /^chekku/i.test(n) ? "Chekku" : /^kodu/i.test(n) ? "Kodu" : /^bukku/i.test(n) ? "Bukku" : /^nihon/i.test(n) ? "Nihon" : null; return id ? `${agentFace(id)}${esc(n)}` : esc(n); };
 /* ---- v98: the agents' pictures (Amine, Dec 3: "let them have a way to see the agents pics, maybe if they hold down on
    them in the report popup"). Hold any agent's face, anywhere on the site, and a small viewer opens with all of that
    agent's pictures: one bigger picture and a strip to pick from. A plain tap also opens it when the face isn't part of
@@ -5246,7 +5255,9 @@ const RP_AGENTS = [
   {id:"Bukku", k:"飛", name:"Bukku-san", does:"Flights", eg:"I booked my flight, here are the times. Can I change my seat? My flight moved."},
   {id:"Kodu", k:"築", name:"Kodu-senpai", does:"The site itself: bugs, ideas, how it works", eg:"This looks broken on my phone. Can the map do this? It would be nice if the site showed that."},
 ];
-const rpAgent = id => RP_AGENTS.find(a=>a.id===id) || RP_AGENTS[0];
+/* v149: the lead. Not in the "Send to" picker (notes go to the four above), but his replies, by-lines and pictures use this. */
+const RP_LEAD = {id:"Nihon", k:"導", name:"Nihon-Sensei", does:"The lead: keeps the whole trip on track"};
+const rpAgent = id => RP_AGENTS.find(a=>a.id===id) || (id === "Nihon" || id === "Nihon-Sensei" ? RP_LEAD : RP_AGENTS[0]);
 const rp = { all:null, replies:[], loading:false, err:false, agent:"Puran", ctx:null, useItem:true, draft:"", sending:false, rto:null, rdraft:"", rsending:false, fold:{}, files:[], up:"" };
 function timeAgo(iso){ const s = (Date.now()-Date.parse(iso))/1000; if(!(s>=0)) return "now"; if(s<60) return "now"; if(s<3600) return Math.floor(s/60)+"m ago"; if(s<86400) return Math.floor(s/3600)+"h ago"; if(s<86400*7) return Math.floor(s/86400)+"d ago"; const d = new Date(iso); return MON[d.getMonth()]+" "+d.getDate(); }
 async function loadNotes(force){
@@ -7456,7 +7467,7 @@ const inbWhen = iso => { const d = new Date(iso), mins = Math.round((Date.now() 
   if(mins < 1) return "just now"; if(mins < 60) return `${mins} min ago`; if(mins < 24 * 60) return `${Math.round(mins / 60)} h ago`;
   return d.toLocaleString("en-US", {timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit"}); };
 /* v120: a notice from an agent carries that agent's face (Kodu's on "Site update live" and "Kodu-senpai replied") */
-const inbFace = t => { const id = /^(Site update live|Kodu-senpai)/.test(t || "") ? "Kodu" : /^Puran-sama/.test(t || "") ? "Puran" : /^Chekku-chan/.test(t || "") ? "Chekku" : /^Bukku-san/.test(t || "") ? "Bukku" : null; return id ? agentFace(id, "pu-face inb-face").replace(` data-agpic="${id}"`, "") : ""; };
+const inbFace = t => { const id = /^(Site update live|Kodu-senpai)/.test(t || "") ? "Kodu" : /^Puran-sama/.test(t || "") ? "Puran" : /^Chekku-chan/.test(t || "") ? "Chekku" : /^Bukku-san/.test(t || "") ? "Bukku" : /^Nihon-Sensei/.test(t || "") ? "Nihon" : null; return id ? agentFace(id, "pu-face inb-face").replace(` data-agpic="${id}"`, "") : ""; };
 function viewInbox(){
   const me = meP(); if(!inb.err || Date.now() - (inb.errAt || 0) > 30e3) inbLoad();   // v129: no retry on every redraw after a failure
   const head = secHead("Notifications", "知", inb.all ? `<button class="linkbtn" data-inbreload>Refresh</button>` : "");
@@ -9568,5 +9579,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v148-->
+<!--j26-end:v149-->
 </html>
