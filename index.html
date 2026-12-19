@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=146,done=0;
+(function(){var V=147,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2229,6 +2229,9 @@ body[data-view="pd"] #app{overflow-x:hidden}
 @keyframes pabeat{0%,100%{transform:scale(1)}40%{transform:scale(1.14)}}
 @media (prefers-reduced-motion: reduce){.pa-screen.in,.pa-like.pop,.pa-splash .pa-ic{animation:none}.pa-splash{transition:none}}
 body:has(.pa-phone) .rp-bub{display:none}
+/* v147: a picture strip on a plan row scrolls inside the row and no longer pushes the page sideways (Dec 28, P.S.FA) */
+.items .x{min-width:0}
+.items .x .ip-strip{max-width:100%}
 </style>
 </head>
 <body>
@@ -2263,7 +2266,7 @@ body:has(.pa-phone) .rp-bub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 146;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 147;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 19, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -2301,7 +2304,7 @@ const P = {
  apa:[34.6650,135.5068,"APA Namba hotel (Osaka option)","stay"], kishi:[34.6357,135.4962,"Kishinosato house (Osaka option)","stay"],
  lakeland:[35.5115,138.7495,"Lakeland ryokan (lake option)","stay"], bunny:[35.4985,138.7605,"Bunny Villa (lake option)","stay"], fujinokura:[35.4972,138.7640,"Fujinokura house (lake option)","stay"],
  tamachi:[35.6444,139.7480,"Villa Fontaine Tamachi","stay"],
- shibuya:[35.6595,139.7005,"Shibuya crossing","sight"], gyoen:[35.6852,139.7100,"Shinjuku Gyoen garden","park"], domecity:[35.7056,139.7536,"Tokyo Dome City Attractions (Suidobashi, Korakuen, Kasuga stations)","fun"], harajuku:[35.6716,139.7031,"Harajuku, Takeshita St","shop"],
+ shibuya:[35.6595,139.7005,"Shibuya crossing","sight"], gyoen:[35.6852,139.7100,"Shinjuku Gyoen garden","park"], domecity:[35.7056,139.7536,"Tokyo Dome City Attractions (Suidobashi, Korakuen, Kasuga stations)","fun"], akatsuki:[35.7111,139.7219,"Akatsuki Dojo (Nishi-Waseda)","fun"], harajuku:[35.6716,139.7031,"Harajuku, Takeshita St","shop"],
  nakano:[35.7092,139.6656,"Nakano Broadway","shop"], shinjuku:[35.6938,139.7034,"Shinjuku at night","sight"], akiba:[35.6984,139.7731,"Akihabara","shop"], reze:[35.69775,139.75738,"Reze phone booth, Jinbocho","fun"],
  sky:[35.6584,139.7022,"Shibuya Sky","view"], jojo:[35.6618,139.6987,"JoJo World Shibuya (PARCO)","fun"], camii:[35.6680,139.6747,"Tokyo Camii mosque","mosque"],
  asakusa:[35.7148,139.7967,"Asakusa, Senso-ji","temple"], panga:[35.704854,139.781011,"Panga halal wagyu","food"],
@@ -2527,7 +2530,7 @@ const DAYS = [
     {t:"10:20 AM", k:"bus-jan2", b:"Fujikyu bus, Mishima to Kawaguchiko", n:"Fujikyu bus 10:20 AM from Mishima Station South Exit (stop 2) to Kawaguchiko Station, arrives 11:50. Booked for all 6, seats together. Be at the stop by 10:05.", map:"Mishima Station South Exit bus stop", key:true},
     {t:"Afternoon", b:"Bikes around the lake", pic:"bikes", n:"Rent at the station and ride the shore with Fuji in view. Last rental is 3 PM in winter, with a 2-hour minimum; Soranoshita, across from the station, takes online reservations.", map:"bicycle rental Kawaguchiko Station", key:true},
     {t:"Afternoon", b:"Mt Fuji Panoramic Ropeway", pic:"ropeway", n:"Last ride up 4:20 PM in winter, last ride down 4:40 PM. ¥1,200 round trip from Nov 1.", link:"https://www.mtfujiropeway.jp/en/"},
-    {t:"5 to 6 PM", b:"Check in at Lakeland", pic:"ryokan", n:"Be there by 6: dinner needs us in by 7, and book the private hot spring the moment we check in.", key:true},
+    {t:"5 to 6 PM", b:"Check in at Lakeland", pic:"ryokan", n:"Be there by 6: dinner needs us in by 7, and book the private hot spring the moment we check in. At check-in, also tell the desk that 6 of us need the 10:00 AM shuttle to Kawaguchiko Station on Jan 3. It is the last morning run.", key:true},
     {t:"~5 to 5:30 PM", b:"Maghrib at the stay", n:"Maghrib is 4:43 PM and Isha 6:09 PM, so pray right after check-in. If check-in runs late, the Fujikawaguchiko Masjid is near the station (6713-17 Funatsu).", map:"Fujikawaguchiko Masjid"},
    ],
    food:[
@@ -2537,15 +2540,16 @@ const DAYS = [
     "Breakfast: a konbini or Shin-Osaka station before the 7:36 AM train, or bring something from the Osaka house.",
    ],
  },
- { id:"jan-3", leave:"Leave Lakeland by 11:00 AM, by taxi.", pic:"sunrise", city:"Fuji to Tokyo", cc:"fuj", kan:"富士", short:"Fuji sunrise, night karts", title:"Fuji sunrise, bus to Tokyo, night karts", stay:"tokyo2", people:6,
+ { id:"jan-3", leave:"Check out and take the 10:00 AM shuttle.", pic:"sunrise", city:"Fuji to Tokyo", cc:"fuj", kan:"富士", short:"Fuji sunrise, night karts", title:"Fuji sunrise, bus to Tokyo, night karts", stay:"tokyo2", people:6,
    pray:"Fujikawaguchiko Masjid in the morning. Maghrib (4:40 PM) at Shibuya PARCO 5F on the way to the karts; Isha after the karts, at dinner.",
    travel:"Highway bus Kawaguchiko to Shinjuku, 1 hr 45 min on a normal day. Jan 3 is the New Year's return rush, so we take a bus that leaves by about noon and expect up to 80 min extra. Then the train to Tamachi, and karts at night.",
    pins:["lawson","chureito","fujiq","kawaguchiko","bus","kart"],
    items:[
     {t:"6:55 AM", b:"Sunrise over the lake", pic:"sunrise", key:true},
-    {t:"Morning", b:"Fuji Lawson photo", pic:"lawson", n:"The low tarp barrier doesn't block the shot. Chureito Pagoda too if there's time (400 steps).", map:"Lawson Kawaguchiko Ekimae"},
-    {t:"Morning", b:"Fuji-Q Highland", pic:"fujiq", n:"1 stop from Kawaguchiko. Big coasters and a Naruto area. Undecided whether it's worth the morning.", link:"https://www.fujiq.jp/en/"},
-    {t:"11:00 AM", b:"Leave Lakeland by taxi", n:"The station is 2.3 km away (6 min by car, 33 min on foot), so the front desk calls two taxis for six people with bags. Jan 3 is the return rush, so this leaves plenty of time to be at the bus stop by 11:35.", key:true},
+    {t:"Only with the 8:30 shuttle", free:true, b:"Chureito Pagoda or Fuji-Q Highland", n:"Neither fits the plan below: both need a train from Kawaguchiko Station and back before 11:35. They only work if we check out early and take the 8:30 AM shuttle instead of the 10:00.", link:"https://www.fujiq.jp/en/"},
+    {t:"10:00 AM", b:"Check out and take Lakeland's free shuttle", n:"Check out and take Lakeland's free morning shuttle to Kawaguchiko Station (about 6 min; the 10:00 is its last run, so tell the desk at check-in on Jan 2 that 6 of us need it). Check-out is 10 AM sharp.", key:true},
+    {t:"~10:10 to 11:30 AM", b:"Fuji Lawson photo", pic:"lawson", n:"The Lawson by the station. The low tarp barrier doesn't block the shot.", map:"Lawson Kawaguchiko Ekimae"},
+    {t:"By 11:35 AM", b:"At the bus stop", n:"At Kawaguchiko Station, for the 11:50 Keio bus."},
     {t:"11:50 AM", k:"bus-jan3", b:"Keio bus, Kawaguchiko to Shinjuku", n:"Keio bus 11:50 AM from Kawaguchiko Station to Busta Shinjuku (South Exit), arrives 1:35 PM. Booked for all 6, front two rows (1A to 2B). Be at the stop by 11:35. Amine shows the phone ticket.", map:"Kawaguchiko Station bus stop", key:true},
     {t:"~3 PM", b:"Check in at Tamachi", n:"Drop bags, rest and change. Check-in is 3 PM, and the desk holds bags if we're early. Shipped bags should be waiting at the desk."},
     {t:"Leave Tamachi by ~4 PM", b:"Maghrib at Shibuya PARCO 5F, then the karts", n:"Maghrib is 4:40 PM. Pray at PARCO 5F (PARCO is closed Jan 1 and 2 and reopens Jan 3; Jan 3 hours not posted yet; prayer room 11 AM to 9 PM), then walk about 10 min to Street Kart for the 5:30 PM check-in. Isha after the karts, at dinner. PARCO's Jan 3 hours get checked by Dec 18.", map:"Shibuya PARCO"},
@@ -2560,15 +2564,16 @@ const DAYS = [
     ["Gyumon Yakiniku Shibuya","https://www.google.com/maps/search/?api=1&query=Gyumon+Yakiniku+Shibuya","halal","Dinner fallback: halal-certified, open to 11 PM. Shinjuku-tei Shibuya (halal ramen) is the other fallback."],
    ],
  },
- { id:"jan-4", pic:"capybara", city:"Tokyo", cc:"tok", kan:"東京", short:"Rides, wanko soba, capybaras", title:"Tokyo Dome City, wanko soba, capybaras", stay:"tokyo2", people:6,
+ { id:"jan-4", pic:"capybara", city:"Tokyo", cc:"tok", kan:"東京", short:"Dojo, wanko soba, capybaras", title:"Akatsuki Dojo, wanko soba, capybaras", stay:"tokyo2", people:6,
    pray:"Pray at the hotel before heading out.",
-   travel:"Suidobashi is on the JR Chuo-Sobu line, about 15 min to Shinjuku for the wanko soba. Harajuku is on the Yamanote line, the same loop as the hotel.",
-   pins:["domecity","harajuku"],
+   travel:"The dojo is 7 min on foot from Waseda station on the Tozai line, or 5 min from the Waseda stop on the Toden tram. Takadanobaba, on the Yamanote line, is 1 stop from Waseda. Shinjuku for the wanko soba and Harajuku for the capybaras are on the Yamanote line too, the same loop as the hotel.",
+   pins:["akatsuki","harajuku"],
    items:[
-    {t:"Morning to 2 PM", k:"jan4", b:"Tokyo Dome City Attractions (Suidobashi)", n:"Amusement park in central Tokyo: the Thunder Dolphin coaster plus about 15 other rides. Opens 10 or 11 AM (January hours aren't posted yet). Leave by about 2:15 PM: Suidobashi to Shinjuku is about 15 min on the JR Chuo-Sobu line, then a short walk to Kabukicho for wanko soba at 3. All-day pass ¥4,900 to ¥5,800 depending on the day, or 5 rides for ¥3,900. Nothing to book: buy at the counter by Gate 21 or LaQua, or at the machines. Everyone pays for themselves.", map:"Tokyo Dome City Attractions", key:true},
+    {t:"10:00 to 11:30 AM", b:"Akatsuki Dojo: kickboxing and MMA basics", n:"A private lesson for our group, 10:00 to 11:30 AM. Waseda Trust Building B1F, 1-10-4 Nishi-Waseda, Shinjuku-ku: 5 min on foot from the Waseda stop on the Toden tram, or 7 min from Waseda station on the Tozai line. Five of us train: Amine, Eb, Mousa, Sam and Hadey. Fawwaz sits this one out. Flat ¥30,000 split 5 ways, about $38 each. Bring workout clothes, a towel and water. Gloves are lent. The dojo is sending the payment link.", map:"早稲田総合格闘技ジム 暁道場", key:true},
+    {t:"1:00 PM", free:true, b:"Being decided: sword cutting at HiSUi (Ginza)", n:"Not on the plan yet. The group is deciding whether to add real-sword cutting at HiSUi TOKYO in Ginza at 1 PM, about $118 each. Answers are due Mon Dec 21, 9 PM ET."},
     {t:"3:00 PM", k:"wanko-soba", b:"Wanko soba challenge (Kuru Kuru Wanko, Shinjuku)", n:"All-you-can-eat bite-size soba for 40 minutes off a conveyor belt; stack your bowls to count your score. Standing counter, one soft drink or topping included. Booked for all six. Be there by 2:50 PM; Amine shows the booking on his phone. The regular broth is bonito (fish) stock with no mirin or sake, by the shop's own page. The shop calls itself halal-friendly, not certified, and says its vegetarian broth is not halal-compliant. Alcohol is sold as an extra drink, so just don't order it. J Gold Bldg 5F, 1-22-9 Kabukicho, 4 min from JR Shinjuku east exit.", map:"Kuru Kuru Wanko Kabukicho", key:true},
     {t:"5:00 PM", b:"Capybara cafe, all six", pic:"capybara", n:"Booked: Capybara Cafe moffu, Harajuku (1-6-9 Jingumae, 1F). 30 minutes with the capybaras plus all-you-can-drink, ¥4,000 each, no refunds. Be at the door by 4:55: entry opens 5 minutes before the slot and there is no waiting area. From wanko soba in Shinjuku it is about 10 min on the Yamanote line.", map:"Capybara Cafe moffu Harajuku", key:true},
-    {t:"7:30 PM", free:true, b:"Last dinner together: Diyafa", n:"The vote chose Diyafa: certified halal A5 wagyu sukiyaki, 2F 2-18-4 Shiba, about 6 min on foot from Mita, by our Tamachi hotel. ¥10,000 to ¥22,000 ($63 to $139) each at dinner, and everyone orders one menu. Not booked yet. Everyone picks their meal by Sun Dec 20, then Puran books. No pick means the ¥13,000 wagyu set (120 g). Shoes off in the tatami room."},
+    {t:"7:30 PM", b:"Last dinner together: Diyafa", n:"Booked on TableCheck: Mon Jan 4, 7:30 PM, all 6 of us. Everyone's meal picks are in. Certified halal A5 wagyu sukiyaki, 2F 2-18-4 Shiba, about 6 min on foot from Mita, by our Tamachi hotel. ¥10,000 to ¥22,000 ($63 to $139) each at dinner. Shoes off in the tatami room.", map:"Diyafa 2-18-4 Shiba Minato", key:true},
    ],
    food:[
     ["Good Morning Cafe Nowadays (breakfast option)", "https://www.google.com/maps/search/?api=1&query=GOOD+MORNING+CAFE+NOWADAYS+Sendagaya", "", "From Tamachi, Sendagaya is on the way to Harajuku. Toast Plate: thick toast, an egg, yogurt and a drink, ¥830 (about $5), no meat; ¥680 (about $4) if ordered 7 to 8 AM. Skip the big Morning Plate (bacon or sausage). Year-end closing days aren't posted yet."],
@@ -2926,7 +2931,7 @@ const DEADLINES = [
  {date:"2026-11-10", t:"teamLab Planets for Jan 5, 8 AM", n:"Bought Nov 10: 6 tickets, entry 8:00 to 8:30 AM.", who:"Puran", s:"done"},
  {date:"2026-11-10", t:"Email Kobe Mosque about Jan 1", n:"Answered Nov 10: open for Jumu'ah on Jan 1. Adhan 12:30, khutbah about 12:45, prayer 1:10 PM.", who:"Puran", s:"done"},
  {date:"2026-12-18", t:"Confirm New Year hours (by email or online)", n:"New Year hours for the Kyoto, Kobe and lake meals, PARCO's Jan 3 prayer room and the Jan 1 trains. Puran re-checks them around Dec 18 and updates the plan.", who:"Puran", s:"open", label:"Around Dec 18", approx:true},
- {date:"2026-11-10", t:"teamLab Borderless for Jan 4", n:"Dropped Dec 3: the Jan 4 morning is Tokyo Dome City now.", who:"Puran", s:"dropped", link:"https://borderless-azabudai.ticket.teamlab.art/", label:"Early Nov", approx:true},
+ {date:"2026-11-10", t:"teamLab Borderless for Jan 4", n:"Dropped Dec 3. The Jan 4 morning is Akatsuki Dojo now.", who:"Puran", s:"dropped", link:"https://borderless-azabudai.ticket.teamlab.art/", label:"Early Nov", approx:true},
  {date:"2026-11-07", t:"Smart EX account", n:"Done Nov 7: Amine's account booked both trains, so nobody else needs one.", who:"Amine", s:"done"},
  {date:"2026-11-07", t:"Bullet train Dec 30, Shinagawa to Shin-Osaka", n:"Booked Nov 7: Nozomi 335 at 8:49 AM, all 6 in one booking. Seats moved to the Fuji side on Nov 29: Car 2, 13 C to E and 14 C to E.", who:"Amine and Puran", s:"done"},
  {utc:"2026-12-13T15:00:00Z", t:"Shibuya Sky for Dec 28", n:"Booked Dec 13: six tickets for Mon Dec 28, entry 6:20 to 6:39 PM. Bring your passport.", who:"Puran", s:"done", link:"https://www.shibuya-scramble-square.com/sky/ticket/"},
@@ -2936,7 +2941,7 @@ const DEADLINES = [
  {date:"2026-12-06", t:"Pick the lake stay", n:"Decided Dec 7: A, Lakeland Hotel Mizunosato. Amine, Eb, Mousa and Fawwaz picked A. B and C are being cancelled.", who:"Everyone", s:"done", go:"#lake"},
  {date:"2026-12-03", t:"Bus Jan 3, Kawaguchiko to Shinjuku", n:"Booked Dec 2 on highwaybus.com: Keio bus 11:50 AM from Kawaguchiko Station, arrives Busta Shinjuku 1:35 PM, 6 seats in the front two rows.", who:"Puran", s:"done"},
  {date:"2026-11-15", t:"Panga dinner for 6 on Dec 29", n:"Booked Nov 15: table for 6 at 8:00 PM.", who:"Puran", s:"done"},
- {utc:"2026-12-10T01:00:00Z", t:"Ghibli Museum for Jan 4", n:"Dropped Dec 3: the Jan 4 morning is Tokyo Dome City now.", who:"Puran", s:"dropped", link:"https://www.ghibli-museum.jp/en/tickets/"},
+ {utc:"2026-12-10T01:00:00Z", t:"Ghibli Museum for Jan 4", n:"Dropped Dec 3. The Jan 4 morning is Akatsuki Dojo now.", who:"Puran", s:"dropped", link:"https://www.ghibli-museum.jp/en/tickets/"},
  {date:"2026-11-03", t:"The stays are picked", n:"Rankings locked Sat Oct 31. Kita-Shinjuku, Kishinosato, Lakeland and Tamachi won, and nobody objected, so it's final since 10 AM ET Tue Nov 3.", who:"Everyone", s:"done", go:"#where", label:"Nov 3"},
  {date:"2026-12-20", t:"Street karts for Jan 3, all 6", n:"Booked and paid Oct 23: Shibuya #1, check in 5:30 PM, ¥19,000 each with full insurance.", who:"Puran", s:"done", link:"https://streetkart.com/en/", label:"By Dec 20"},
  {date:"2026-12-27", t:"Last day to drop a kart driver for free", n:"Anyone who can't drive on Jan 3 (no permit) has to be dropped by Dec 27, Japan time, or the ¥19,000 is lost.", who:"Amine", s:"open", label:"By Dec 27"},
@@ -2962,7 +2967,7 @@ const STAYS_SET = {on:"2026-11-02", final:"2026-11-03T15:00:00Z",
   lake:"The desk holds bags if we arrive before 3 PM. One night here on a backpack if your big bag was shipped.",
   tokyo2:"The desk holds shipped suitcases (choices B and C) and our bags after check-out on Jan 5."}};
 const VOTES = [
- {t:"Fuji-Q on the Jan 3 morning", n:"Big coasters and a Naruto area, or a slower Fuji morning. With a noon bus there are only about 2.5 hours in the park (it opens at 9). If Fuji-Q wins, we'd look at a later train back.", by:"December"},
+ {t:"Fuji-Q on the Jan 3 morning", n:"Big coasters and a Naruto area, or a slower Fuji morning. The bus to Tokyo leaves at 11:50 AM, so Fuji-Q only fits if we check out early and take the 8:30 AM shuttle instead of the 10:00 (the park opens at 9).", by:"December"},
 ];
 
 /* Votes: -5 (you couldn't pay me) to 5 (non-negotiable). Stored in a Cloudflare D1 behind the key below; the page is encrypted so the key stays with the group. */
@@ -2970,7 +2975,7 @@ const VOTE_API = "https://votes.aminehamlouchi.com/votes";
 const VOTE_KEY = "cc605414628e1894f282bd08988d8ab22cee27434ef74ae6";
 const VOTE_ITEMS = [
  /* still undecided */
- {id:"fujiq", name:"Fuji-Q Highland", when:"Jan 3 morning, before the bus to Tokyo", open:true, n:"Big coasters and the Naruto village area. Costs the slow Fuji morning (sunrise, Lawson photo, pagoda).", cost:"Entry is free; a one-day ride pass is about ¥7,900 ($50). The Ferris wheel is closed until Jan 31.", time:"Half a day", book:"Passes online, they never sell out. The face-recognition pass needs a face photo uploaded before we go.", why:"Big coasters (Fujiyama, Eejanaika, Takabisha) plus a Naruto village area, one stop from Kawaguchiko station.", link:"https://www.fujiq.jp/en/"},
+ {id:"fujiq", name:"Fuji-Q Highland", when:"Jan 3 morning, only if we take the 8:30 AM shuttle", open:true, n:"Big coasters and the Naruto village area. Costs the slow Fuji morning (sunrise, Lawson photo, pagoda).", cost:"Entry is free; a one-day ride pass is about ¥7,900 ($50). The Ferris wheel is closed until Jan 31.", time:"Half a day", book:"Passes online, they never sell out. The face-recognition pass needs a face photo uploaded before we go.", why:"Big coasters (Fujiyama, Eejanaika, Takabisha) plus a Naruto village area, one stop from Kawaguchiko station.", link:"https://www.fujiq.jp/en/"},
  {id:"ghibli", name:"Ghibli Museum", when:"Not on the plan", dropped:true, n:"Tickets Dec 10, gone in minutes. Closed Dec 27 to Jan 2, open Jan 4 and 5.", cost:"¥1,000 ($6)", time:"2 hours, plus 30 min each way from Shinjuku", book:"Tickets go on sale Dec 10 at 10 AM Japan time (8 PM Dec 9 for us) and sell out in minutes.", why:"Studio Ghibli's museum in Mitaka: original art, the short film, the Catbus room. No photos inside.", link:"https://www.ghibli-museum.jp/en/"},
  {id:"teamlab", name:"teamLab Borderless (Azabudai)", when:"Not on the plan", dropped:true, n:"Azabudai. January dates open early Nov.", cost:"About ¥4,000 to ¥4,800 ($25 to $30)", time:"2 hours", book:"January dates open in early November; weekend evenings go first.", why:"Walk-through digital art rooms at Azabudai Hills. Very photogenic, very crowded.", link:"https://borderless.teamlab.art/"},
  {id:"pokecafe", name:"Pokémon Cafe", when:"Wherever we get a table (Tokyo or Osaka)", open:true, n:"Every January date was full within minutes of opening on Dec 1. Cancellations are the only way in now.", cost:"About ¥2,500 to ¥3,500 ($16 to $22) for a themed meal", time:"90 minutes", book:"Reservations open Dec 1 at 6 PM Japan time (4 AM for us) and go in minutes. One booking takes at most 6, so all of us fit in one.", why:"Themed cafe in Nihonbashi (Tokyo) or Shinsaibashi (Osaka). It's about the plates and the Pikachu visit, not the food.", link:"https://www.pokemon-cafe.jp/en/cafe/"},
@@ -2982,7 +2987,7 @@ const VOTE_ITEMS = [
  {id:"sumiyoshi", name:"Sumiyoshi Taisha", when:"Needs a free hour in Osaka; Jan 1 morning is now Nara", open:true, n:"Big New Year's shrine crowd. Jan 1 morning is now Nara, so this needs another slot.", cost:"Free", time:"1 hour", book:"No booking. 20 min from Namba.", why:"Osaka's big New Year's shrine, with the arched red bridge. On Jan 1 it's a proper crowd, which is the point.", link:"https://www.google.com/maps/search/?api=1&query=Sumiyoshi+Taisha"},
  {id:"dinner-gyumon", name:"Last dinner: Gyumon Yakiniku Shibuya", when:"Jan 4 dinner", open:true, n:"Halal A5 wagyu, grilled at the table.", cost:"Price to check", time:"1.5 hours", book:"Phone booking. Open noon to 11 PM, 45 seats.", why:"The one Gyumon shop that is halal-certified (Malaysia Halal Corporation), and the latest-open of the three. 5 min walk from Shibuya station.", link:"https://gyumon-group.com/shop/yakiniku-shibuya"},
  {id:"dinner-nirvanam", name:"Last dinner: Nirvanam (South Indian)", when:"Jan 4 dinner", open:true, n:"Halal South Indian, Toranomon or Kamiyacho.", cost:"Price to check", time:"1.5 hours", book:"Dinner bookings taken. 5:30 to 10 PM, last order 9:45.", why:"Curries and dosa at a halal South Indian restaurant, a short subway ride from Tamachi. Something other than wagyu for the last night.", link:"https://www.nirvanam.jp/en"},
- {id:"dinner-diyafa", name:"Last dinner: Diyafa (halal wagyu sukiyaki)", when:"Jan 4 dinner", open:true, n:"The splurge, near the hotel.", cost:"¥10,000 to ¥22,000 ($63 to $139) each at dinner", time:"2 hours", book:"Book on TableCheck. 2F, 2-18-4 Shiba, about 6 min walk from Mita station, next to our Tamachi hotel.", why:"Certified halal A5 wagyu sukiyaki a few minutes from where we sleep on the last night.", link:"https://www.tablecheck.com/en/diyafa"},
+ {id:"dinner-diyafa", name:"Last dinner: Diyafa (halal wagyu sukiyaki)", day:"jan-4", when:"Mon Jan 4, 7:30 PM, booked for all six", n:"The splurge, near the hotel. Everyone's meal picks are in.", cost:"¥10,000 to ¥22,000 ($63 to $139) each at dinner", time:"2 hours", book:"Booked on TableCheck for 7:30 PM, all six. 2F, 2-18-4 Shiba, about 6 min walk from Mita station, next to our Tamachi hotel.", why:"Certified halal A5 wagyu sukiyaki a few minutes from where we sleep on the last night.", link:"https://www.tablecheck.com/en/diyafa"},
  {id:"meiji", name:"Meiji Jingu hatsumode", when:"Only if we were in Tokyo Jan 1 to 3 (we're not)", open:true, n:"", cost:"Free", time:"1 to 2 hours", book:"No booking.", why:"The New Year's shrine visit in Tokyo, millions of people over three days. We're in Osaka and at Fuji those days, so this only works if the whole plan moved.", link:"https://www.japan-guide.com/e/e3002.html"},
  /* added after voting closed Oct 31: open to vote on (the vote server lists these ids in LATE_VOTES) */
  {id:"wanko-soba", late:true, name:"Wanko soba (all you can eat)", day:"jan-4", when:"Mon Jan 4, 3 PM, Shinjuku, booked for all six", n:"The regular broth is bonito (fish) stock with no mirin or sake, by the shop's own page. Halal-friendly, not certified. Take the regular broth, not the vegetarian one, and don't order the alcohol.", cost:"¥4,700 (about $30)", time:"40 minutes", book:"Booked by Amine for all six in two bookings (the site takes 4 at a time), both confirmed. Free to cancel until the day before.", why:"Kuru Kuru Wanko in Kabukicho: bite-size soba off a conveyor belt for 40 minutes; stack your bowls to count your score.", link:""},
@@ -3021,8 +3026,8 @@ const VOTE_ITEMS = [
  {id:"ropeway", name:"Mt Fuji Panoramic Ropeway", day:"jan-2", when:"Jan 2, up by 4:20 PM", cost:"¥1,200 ($8) round trip", time:"45 minutes", book:"No booking. Last ride up 4:20 PM in winter.", why:"Short cable car to the viewpoint over the lake and Fuji.", link:"https://www.mtfujiropeway.jp/en/"},
  {id:"ryokan", name:"Ryokan night with hot spring", day:"jan-2", when:"Jan 2 evening (if we keep the inn)", cost:"About $167 each including dinner and breakfast; private bath ¥2,750 per room split; hot spring tax ¥150", time:"The evening and night", book:"Booked, free cancellation until Dec 27. The group picked it for the lake night.", why:"The one traditional inn night: tatami room, set dinner, hot spring. The shared baths are nude and split by gender; the private bath is for just us.", link:"https://www.mizunosato.jp/"},
  {id:"sunrise", name:"Sunrise over the lake", day:"jan-3", when:"Jan 3, 6:55 AM", cost:"Free", time:"6:55 AM, 30 minutes", book:"Just get up.", why:"Sunrise over the lake with Fuji behind it, from the shore by the inn.", link:""},
- {id:"lawson", name:"Fuji Lawson photo", day:"jan-3", when:"Jan 3 morning", cost:"Free", time:"15 minutes", book:"Nothing to book.", why:"The famous convenience store with Fuji behind it. The low barrier does not block the shot.", link:"https://www.google.com/maps/search/?api=1&query=Lawson+Kawaguchiko+Ekimae"},
- {id:"chureito", name:"Chureito Pagoda", day:"jan-3", when:"Jan 3 morning, 400 steps", cost:"Free", time:"1 hour, 400 steps", book:"No booking. Only if the morning has room.", why:"The five-story pagoda with Fuji behind it, the postcard shot.", link:"https://www.japan-guide.com/e/e6917.html"},
+ {id:"lawson", name:"Fuji Lawson photo", day:"jan-3", when:"Jan 3, about 10:10 to 11:30 AM, by the station", cost:"Free", time:"15 minutes", book:"Nothing to book.", why:"The famous convenience store with Fuji behind it. The low barrier does not block the shot.", link:"https://www.google.com/maps/search/?api=1&query=Lawson+Kawaguchiko+Ekimae"},
+ {id:"chureito", name:"Chureito Pagoda", day:"jan-3", when:"Jan 3 morning, only if we take the 8:30 AM shuttle", cost:"Free", time:"1 hour, 400 steps", book:"No booking. It needs a train from Kawaguchiko Station and back before 11:35, so it only fits with the 8:30 AM shuttle.", why:"The five-story pagoda with Fuji behind it, the postcard shot.", link:"https://www.japan-guide.com/e/e6917.html"},
  {id:"karts", name:"Street karts in costume", day:"jan-3", when:"Sun Jan 3, check in 5:30 PM in Shibuya, leave at 6", cost:"¥19,000 each, insurance included, paid ($121.27 each on Amine's card)", time:"45 to 60 minutes on the road", book:"Booked and paid Oct 23. Free to drop a driver until Dec 27, no refunds after. Needs your original AAA International Driving Permit and your passport.", why:"Go-karts in costume through Shibuya, Harajuku and Omotesando, in real traffic, at night. Non-negotiable per the wants list.", link:"https://streetkart.com/en/"},
  {id:"shibuya-all", name:"Shibuya crossing with all 6", day:"jan-3", when:"Jan 3 night", cost:"Free, dinner extra", time:"1 hour", book:"Nothing to book.", why:"The crossing again, this time with all 6, then dinner in Shibuya.", link:""},
  {id:"planets", name:"teamLab Planets", day:"jan-5", when:"Jan 5, 8 AM", cost:"¥4,800 (about $31)", time:"1.5 to 2 hours", book:"Booked: entry 8:00 to 8:30 AM. Amine shares the QR tickets before the day. No refunds.", why:"The teamLab you wade through: knee-deep water rooms and a floating flower garden. It opens at 8 AM, which fits our last morning, and it's a different show from Borderless.", link:"https://www.teamlab.art/e/planets/"},
@@ -3534,9 +3539,9 @@ function calCells(){
     } else {
       const outs = PEOPLE.filter(x=>x.out===iso), homes = PEOPLE.filter(x=>x.home===iso && iso>GROUP_END), there = iso>GROUP_END ? PEOPLE.filter(x=>inJapanOn(x,iso)) : [];
       if(outs.length){ const you = me && outs.includes(me);
-        h += `<a class="cell fly ${me&&!you?'notme':''}" href="#flights" aria-label="${p.wd} ${p.mon} ${p.d}: ${esc(outs.map(x=>x.name).join(", "))} fly out">${mo}<span class="num">${p.d}</span><span class="ck" style="color:var(--muted)">✈</span><span class="st">${you?"You fly out":esc(outs.map(x=>x.name).join(", "))+(outs.length>1?" fly out":" flies out")}</span></a>`; }
+        h += `<a class="cell fly ${me&&!you?'notme':''}" href="#flights/${iso}" aria-label="${p.wd} ${p.mon} ${p.d}: ${esc(outs.map(x=>x.name).join(", "))} fly out">${mo}<span class="num">${p.d}</span><span class="ck" style="color:var(--muted)">✈</span><span class="st">${you?"You fly out":esc(outs.map(x=>x.name).join(", "))+(outs.length>1?" fly out":" flies out")}</span></a>`; }
       else if(homes.length){ const you = me && homes.includes(me);
-        h += `<a class="cell fly ${me&&!you?'notme':''}" href="#flights" aria-label="${p.wd} ${p.mon} ${p.d}: ${esc(homes.map(x=>x.name).join(", "))} fly home">${mo}<span class="num">${p.d}</span><span class="ck" style="color:var(--muted)">✈</span><span class="st">${you?"You fly home":esc(homes.map(x=>x.name).join(", "))+" fly home"}</span>${you?'<span class="ic"><i class="me">発</i></span>':""}</a>`; }
+        h += `<a class="cell fly ${me&&!you?'notme':''}" href="#flights/${iso}" aria-label="${p.wd} ${p.mon} ${p.d}: ${esc(homes.map(x=>x.name).join(", "))} fly home">${mo}<span class="num">${p.d}</span><span class="ck" style="color:var(--muted)">✈</span><span class="st">${you?"You fly home":esc(homes.map(x=>x.name).join(", "))+" fly home"}</span>${you?'<span class="ic"><i class="me">発</i></span>':""}</a>`; }
       else if(there.length){ const you = me && there.includes(me);
         h += `<div class="cell own ${me&&!you?'notme':''}" aria-label="${p.wd} ${p.mon} ${p.d}: ${esc(there.map(x=>x.name).join(", "))} still in Japan, own plans">${mo}<span class="num">${p.d}</span><span class="ck" style="color:var(--muted)">${there.length}人</span><span class="st">${you?"Your own plans":esc(there.map(x=>x.name).join(", "))+", own plans"}</span></div>`; }
       else h += `<div class="cell off">${mo}<span class="num">${p.d}</span></div>`;
@@ -3575,6 +3580,18 @@ function notesHtml(d){ return d.notes ? fold(`<span class="hanko sm gold" aria-h
 
 function prayHtml(d){ return d.pray ? fold(`<span class="hanko sm ind" aria-hidden="true">祈</span>Prayer`, `<p class="small" style="margin:0">${esc(d.pray)}</p><p class="tiny muted" style="margin:6px 0 0">Prayer times: Muslim Pro or Halal Navi.</p>`, false, "", `data-ctx="pray|${d.id}|Prayer on ${esc(d.short)}"`) : ""; }
 
+/* v147 (Amine's note 51: "Clicking the 24th doesn't let me click to the next day as the rest of the calendar does"):
+   a fly-out or fly-home date on the calendar opens Flights with the same day-to-day buttons a day page has, and the
+   day next to it links back. Buttons only join dates that are one day apart. */
+function calStops(){
+  const m = new Map(DAYS_ISO.map((iso, i) => [iso, "#day/" + DAYS[i].id]));
+  PEOPLE.forEach(p => { if(p.out && !m.has(p.out)) m.set(p.out, "#flights/" + p.out); if(p.home && p.home > GROUP_END && !m.has(p.home)) m.set(p.home, "#flights/" + p.home); });
+  return m;
+}
+function calNav(iso){
+  const m = calStops(), at = k => new Date(Date.parse(iso + "T00:00:00Z") + k * 86400000).toISOString().slice(0, 10), a = at(-1), b = at(1);
+  return `<nav class="daynav" aria-label="Day navigation"><a class="btn ghost" href="#cal">‹ Calendar</a><span class="sp"></span>${m.has(a)?`<a class="btn ghost" href="${m.get(a)}" aria-label="Previous day">‹ ${dparts(a).d}</a>`:""}${m.has(b)?`<a class="btn ghost" href="${m.get(b)}" aria-label="Next day">${dparts(b).d} ›</a>`:""}</nav>`;
+}
 function viewDay(id){
   let i = DAYS.findIndex(d=>d.id===id); if(i<0) i=0;
   const d = DAYS[i], p = dparts(DAYS_ISO[i]);
@@ -3584,8 +3601,7 @@ function viewDay(id){
   const s = stopById(d.stay);
   const stayOpts = s.decide && !staysSet() ? `${esc(pickedOpt(s).short)} <span class="chip c-gold">if picked</span>` : esc(pickedOpt(s).short);
   const isToday = i===tripIndex();
-  return `<nav class="daynav" aria-label="Day navigation"><a class="btn ghost" href="#cal">‹ Calendar</a><span class="sp"></span>
-      ${prev?`<a class="btn ghost" href="#day/${prev.id}" aria-label="Previous day">‹ ${dparts(DAYS_ISO[i-1]).d}</a>`:""}${next?`<a class="btn ghost" href="#day/${next.id}" aria-label="Next day">${dparts(DAYS_ISO[i+1]).d} ›</a>`:""}</nav>
+  return calNav(DAYS_ISO[i]) + `
     <section class="card dayhero city-${d.cc} fade ${d.pic&&PICS[d.pic]?'hasban':''}">${d.pic&&PICS[d.pic]?`<div class="dayban" style="background-image:url(img/${d.pic}.webp)" data-lb="${d.pic}" data-lbset="day:${d.id}" role="button" tabindex="0" aria-label="Open photos for this day"></div>`:""}${isToday?'<span class="today-badge">TODAY</span>':""}<span class="kanv" aria-hidden="true">${d.kan}</span>
       <div class="eyebrow">Day ${i+1} · ${p.wd} ${p.mon} ${p.d} · ${esc(d.city)}</div><h1>${menace(esc(d.title))}</h1>${personalLine(i)}${d.leave ? `<div class="day-leave">${esc(d.leave)}</div>` : ""}${typeof shotDayCount === "function" && shotDayCount(d.id) ? `<a class="day-shots" href="#shots/${d.id}">📸 ${shotDayCount(d.id)} frames to shoot today, and poses</a>` : ""}
       <div class="small" style="color:var(--ink2);margin-top:8px">${ICON.bed} ${d.sleepNote ? "" : "Sleep: "}${d.sleepNote ? (staysSet() ? `Place to stay: <a href="#where">${esc(d.sleepNote)}</a>` : `Place to stay: ${esc(d.sleepNote)} (<a href="#stays/${s.id}">Tokyo options</a>)`) : `<a href="#stays/${s.id}">${stayOpts}</a>`} · ${ICON.ppl} ${inJ.length} of us ${faces(inJ,"xs")}</div>
@@ -3612,11 +3628,11 @@ function viewMap(){
 }
 
 function legHtml(l){return `<div class="leg"><div><div class="ap">${l[0]}</div><div class="tm">${esc(l[1])}</div></div><div class="mid">${esc(l[2])}<span class="ln"></span>${ICON.plane}</div><div class="r"><div class="ap">${l[3]}</div><div class="tm">${esc(l[4])}</div></div></div>`;}
-function viewFlights(){
-  const me = meP();
+function viewFlights(sub){
+  const me = meP(), dayNav = sub && calStops().get(sub) === "#flights/" + sub ? calNav(sub) : "";
   const order = FLIGHTS.map((f,i)=>i).sort((a,b)=>(me&&me.flight===b)-(me&&me.flight===a));
   const homeLine = f => { const ps = PEOPLE.filter(p=>p.flight===FLIGHTS.indexOf(f)); const h = ps[0] && ps[0].home; return h ? `Home ${fmtIso(h)}` : "Home date not booked"; };
-  return secHead("Flights","飛行機") + `<p class="lead">Everyone booked their own. Times are local. HND is Haneda, NRT is Narita, both Tokyo.</p>`
+  return dayNav + secHead("Flights","飛行機") + `<p class="lead">Everyone booked their own. Times are local. HND is Haneda, NRT is Narita, both Tokyo.</p>`
    + order.map(i=>{const f=FLIGHTS[i]; const mine = me && me.flight===i;
      const body = `<p class="small muted" style="margin:0 0 6px">${esc(f.note)}</p>
      ${f.out.length?`<h4 class="tiny muted caps">There</h4>${f.out.map(legHtml).join("")}`:""}
@@ -4850,7 +4866,7 @@ let keepScroll = false;
 function render(){
   if(typeof syncVoid === "function") syncVoid();
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), rezevideo:viewRezeVideo, phrases:viewPhrases, fiqh:viewFiqhAZ, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), rezevideo:viewRezeVideo, phrases:viewPhrases, fiqh:viewFiqhAZ, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   setNav(v); document.body.dataset.view = v;
@@ -8215,10 +8231,10 @@ const EXTRA = {item:"extra-one", closes:Date.parse("2026-12-19T02:00:00Z"), clos
                 ["Where", "Asakusa."]],
           src:[["headout.com", "https://www.headout.com/ja/sumo-wrestling-tokyo-tickets/sumo-show-with-chanko-nabe-dinner-souvenir-photo-ring-challenge-asakusa-e-37250/"]]},
         {s:2, k:"Sword cutting", n:"Samurai sword cutting", when:"HiSUi TOKYO, Ginza · about 45 minutes", cost:"About $118 each",
-          chg:"Real-sword cutting (batto) at HiSUi TOKYO in Ginza, in a hakama, about 45 min, about $118 each. We asked about Mon Jan 4 at noon and are waiting on their answer.",
+          chg:"Real-sword cutting (batto) at HiSUi TOKYO in Ginza, in a hakama, about 45 min, about $118 each. The slot would be Mon Jan 4 at 1 PM. The group is deciding, with answers due Mon Dec 21, 9 PM ET.",
           more:[["What it is", "Batto, cutting with a real sword, taught at HiSUi TOKYO, a Japanese culture school in Ginza. You wear a hakama. About 45 minutes."],
                 ["Cost", "¥18,700 each, about $118."],
-                ["When", "Puran asked for Mon Jan 4 at noon and is waiting on their answer."],
+                ["When", "Mon Jan 4 at 1 PM, if the group says yes. Answers are due Mon Dec 21, 9 PM ET."],
                 ["Where", "5F Koizumi Building, 4-3-13 Ginza, Chuo-ku."],
                 ["Why it changed", "The first shop, Samurai Theater Tokyo, stopped real-sword cutting on Dec 16 because Japan tightened the rules. A dojo Puran asked next (Seiryukan) only had Jan 4 at 4 PM, which clashes with the capybara cafe. If HiSUi can't do it, the fallback is Samurai Theater's Samurai Experience: kimono and hakama, sword practice and a staged fight, ¥9,800 (about $62), no real cutting."]],
           src:[["hisui-tokyo.com", "https://en.hisui-tokyo.com/"], ["gotokyo.org", "https://www.gotokyo.org/en/workshop/sd010/index.html"]]},
@@ -8276,7 +8292,7 @@ function extraCard(compact){
     + (me || !open ? "" : `<p class="small"><button class="btn red sm" data-pickme>Pick who you are to vote</button></p>`)
     + `<div class="xo-grid">${EXTRA.opts.map(opt).join("")}</div>` + standing
     + (notYet.length && vote.all ? `<p class="tiny muted" style="margin:8px 0 0">Not yet: ${notYet.map(esc).join(", ")}</p>` : "")
-    + (open ? "" : `<p class="tiny muted" style="margin:6px 0 0">Closed ${EXTRA.closeTxt}. Puran prices the winner with an exact slot and brings it to Amine.</p>`) + `</div>`;
+    + (open ? "" : `<p class="tiny muted" style="margin:6px 0 0">Closed ${EXTRA.closeTxt}. What came of it: a private kickboxing and MMA basics lesson at Akatsuki Dojo on Mon Jan 4, 10:00 to 11:30 AM. Sword cutting at HiSUi is still being decided. See <a href="#day/jan-4">Jan 4</a>.</p>`) + `</div>`;
 }
 async function extraVote(s){
   const me = meP(); if(!me){ openPicker(); return; }
@@ -9531,5 +9547,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v146-->
+<!--j26-end:v147-->
 </html>
