@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=145,done=0;
+(function(){var V=146,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2109,6 +2109,126 @@ body[data-view="pd"] #app{overflow-x:hidden}
 .tl-ev.void{background:linear-gradient(160deg,#2a0b1e,#08050b)!important;border-color:#5a1838!important;color:#f2d7e2!important;box-shadow:0 0 12px rgba(170,20,70,.4)}
 .tl-ev.void small{color:#a5748f!important}
 @media (prefers-reduced-motion: reduce){.void-card,.void-card::after{animation:none}}
+/* a deck's "app" layout (server v51): a phone-style frame with its own fixed light palette */
+.pa-wrap{--pk:#f0437f;--pkd:#cf2767;--pk2:#ff8fb3;--pks:#ffe9f0;--pkbg:#fff6f9;--ink:#3d2a35;--mut:#8c6f7c;--ln:#ffdbe7;margin:2px -6px 0;padding:14px 6px 20px;border-radius:26px;background:linear-gradient(180deg,#ffd9e6,#fff1f6 55%,#ffe6ee)}
+.pa-phone{position:relative;max-width:400px;margin:0 auto;height:clamp(500px,calc(100dvh - 176px),780px);display:flex;flex-direction:column;overflow:hidden;background:var(--pkbg);color:var(--ink);border:7px solid #fff;border-radius:40px;box-shadow:0 0 0 1.5px #ffcadb,0 18px 44px rgba(240,67,127,.24);font-family:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN","Nunito","Varela Round",system-ui,sans-serif;font-size:15px;line-height:1.4;-webkit-tap-highlight-color:transparent}
+.pa-phone *{box-sizing:border-box}
+.pa-phone b,.pa-phone h4,.pa-phone strong{font-family:inherit}
+.pa-ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em}
+.pa-ic.f{fill:currentColor;stroke:none}
+.pa-status{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:9px 20px 3px;font-size:13px;color:var(--ink)}
+.pa-status b{font-weight:800}
+.pa-notch{width:86px;height:22px;border-radius:999px;background:#2b1d25}
+.pa-status span{display:flex;justify-content:flex-end;gap:6px;align-items:center}
+.pa-status svg{height:10px;fill:currentColor}
+.pa-top{display:flex;align-items:center;justify-content:space-between;padding:8px 16px 10px}
+.pa-logo{display:flex;align-items:baseline;gap:6px;color:var(--pkd)}
+.pa-logo .pa-ic{align-self:center;font-size:20px;color:var(--pk)}
+.pa-logo b{font-size:21px;font-weight:800;letter-spacing:.01em}
+.pa-logo small{font-size:11px;color:var(--mut)}
+.pa-me{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--pk2),var(--pk))}
+.pa-screen{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 12px 16px;outline:0}
+.pa-screen.in{animation:pain .22s ease-out}
+@keyframes pain{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pa-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#fff;border-top:1px solid var(--ln);padding:6px 6px 10px}
+.pa-tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;padding:5px 2px;border:0;background:none;color:#a78b98;font:inherit;font-size:11px;font-weight:700;cursor:pointer;border-radius:14px}
+.pa-tabs button .pa-ic{font-size:21px}
+.pa-tabs button[aria-current="page"]{color:var(--pkd)}
+.pa-tabs button[aria-current="page"] .pa-ic{fill:var(--pks)}
+.pa-tabs button:active{transform:scale(.94)}
+.pa-tabs button i{position:absolute;top:2px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--pk);color:#fff;font-style:normal;font-size:10.5px;line-height:17px;text-align:center}
+.pa-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:4px 4px 12px}
+.pa-head b{display:block;font-size:22px;font-weight:800}
+.pa-head small{display:block;color:var(--mut);font-size:13px}
+.pa-pill{display:inline-flex;align-items:center;gap:5px;flex:none;padding:5px 11px;border-radius:999px;background:#e5f6ea;color:#1f6b3a;font-size:12.5px;font-weight:800;white-space:nowrap}
+.pa-pill.hot{background:var(--pks);color:var(--pkd)}
+.pa-card{position:relative;background:#fff;border-radius:22px;padding:14px;margin:0 0 12px;box-shadow:0 4px 16px rgba(240,67,127,.10)}
+.pa-card h4{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--pkd)}
+.pa-hero{margin:0 0 12px;padding:16px;border-radius:24px;color:#fff;background:linear-gradient(140deg,#f25a8e,#cf2767);box-shadow:0 10px 22px rgba(207,39,103,.28)}
+.pa-hero>b{display:block;font-size:22px;font-weight:800;line-height:1.2}
+.pa-hero p{margin:3px 0 0;font-size:13.5px;color:#fff}
+.pa-kick{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.pa-cdt{display:block;margin:14px 0 6px;font-size:12px;font-weight:700}
+.pa-cd{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.pa-cd span{background:#fff;border-radius:14px;padding:7px 2px 5px;text-align:center}
+.pa-cd b{display:block;font-size:22px;font-weight:800;color:var(--pkd);font-variant-numeric:tabular-nums;line-height:1.1}
+.pa-cd small{font-size:10.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.pa-cd.done{display:block;background:#fff;color:var(--pkd);font-weight:800;border-radius:14px;padding:10px;text-align:center}
+.pa-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;margin-top:12px;padding:10px 14px;border:0;border-radius:999px;background:linear-gradient(135deg,#e63b78,#cf2767);color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 6px 14px rgba(207,39,103,.25);transition:transform .12s}
+.pa-btn.w{background:#fff;color:var(--pkd);box-shadow:none}
+.pa-btn:active{transform:scale(.97)}
+.pa-who{text-align:center;padding-top:18px}
+.pa-who>b{display:block;font-size:20px;font-weight:800;margin-top:8px}
+.pa-who>small{display:block;color:var(--mut);font-size:13px;margin-bottom:8px}
+.pa-who p{margin:10px 0 0;font-size:14px;color:var(--ink);text-align:left}
+.pa-av{width:72px;height:72px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:800;color:#fff;background:linear-gradient(135deg,#ffb3cb,#f0437f);box-shadow:0 0 0 4px #fff,0 0 0 6px var(--ln)}
+.pa-like{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--pks);color:#e7b6c8;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.pa-like[aria-pressed="true"]{color:var(--pk)}
+.pa-like.pop{animation:papop .32s ease-out}
+@keyframes papop{0%{transform:scale(.8)}55%{transform:scale(1.22)}100%{transform:scale(1)}}
+.pa-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.pa-tags span{padding:4px 10px;border-radius:999px;border:1.5px solid var(--ln);font-size:12.5px;font-weight:700;color:var(--mut);background:#fff}
+.pa-steps{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.pa-steps li{position:relative;text-align:center;font-size:12.5px;font-weight:700;color:var(--mut)}
+.pa-steps li::before{content:"";position:absolute;top:14px;left:-50%;width:100%;height:3px;background:var(--ln)}
+.pa-steps li:first-child::before{display:none}
+.pa-steps li.on::before{background:var(--pk2)}
+.pa-steps i{position:relative;z-index:1;display:grid;place-items:center;width:30px;height:30px;margin:0 auto 5px;border-radius:50%;background:var(--pks);color:var(--mut);font-style:normal;font-weight:800}
+.pa-steps li.on i{background:var(--pk);color:#fff}
+.pa-steps li.on{color:var(--ink)}
+.pa-rows,.pa-opts{list-style:none;margin:0;padding:0}
+.pa-rows li{display:flex;align-items:center;gap:11px;padding:9px 0;border-top:1px solid #fff0f5}
+.pa-rows li:first-child{border-top:0;padding-top:0}
+.pa-rows li:last-child{padding-bottom:0}
+.pa-rows i{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--pks);color:var(--pkd);font-size:17px}
+.pa-rows div{flex:1;min-width:0}
+.pa-rows small{display:block;font-size:12px;color:var(--mut)}
+.pa-rows b{display:block;font-size:15px;font-weight:800;overflow-wrap:anywhere}
+.pa-rows em,.pa-plan em,.pa-opts em{display:block;font-style:normal;font-size:13px;color:var(--mut)}
+.pa-mini{flex:none;min-height:36px;display:inline-flex;align-items:center;padding:6px 13px;border-radius:999px;background:var(--pks);color:var(--pkd)!important;font-weight:800;font-size:13px;text-decoration:none}
+.pa-plan{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--ln)}
+.pa-plan li{position:relative;padding:0 0 13px}
+.pa-plan li:last-child{padding-bottom:0}
+.pa-plan li::before{content:"";position:absolute;left:-26.5px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--pk);box-shadow:0 0 0 3px #fff}
+.pa-plan small{display:block;font-size:12px;font-weight:800;color:var(--pkd)}
+.pa-plan b{display:block;font-size:15px;font-weight:800}
+.pa-foot{margin:10px 0 0;font-size:13px;color:var(--mut)}
+.pa-bill{padding-bottom:16px}
+.pa-ref{display:block;margin:-6px 0 8px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.pa-bill dl{margin:0;border-top:2px dashed var(--ln);border-bottom:2px dashed var(--ln);padding:8px 0}
+.pa-bill dl div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:14.5px}
+.pa-bill dt{color:var(--ink)}
+.pa-bill dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pa-bill .tot{margin-top:6px;padding-top:9px;border-top:1px solid var(--ln);font-size:17px}
+.pa-bill .tot dt,.pa-bill .tot dd{font-weight:800}
+.pa-stamp{position:absolute;right:16px;top:14px;padding:2px 10px;border:2.5px solid var(--pkd);border-radius:8px;color:var(--pkd);font-weight:800;font-size:15px;letter-spacing:.14em;transform:rotate(-7deg);opacity:.9}
+.pa-chat{display:flex;gap:9px;align-items:flex-start;margin:0 0 14px}
+.pa-cav{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--pk2),var(--pk));color:#fff;font-size:17px}
+.pa-chat>div{min-width:0}
+.pa-chat small{display:block;margin:0 0 4px 4px;font-size:12px;color:var(--mut)}
+.pa-chat small b{color:var(--ink)}
+.pa-chat p{width:fit-content;max-width:100%;margin:0 0 5px;padding:9px 13px;background:#fff;border-radius:6px 18px 18px 18px;font-size:14.5px;box-shadow:0 3px 10px rgba(240,67,127,.09)}
+.pa-chat p+p{border-radius:18px}
+.pa-compose{display:flex;align-items:center;gap:8px;margin-top:6px;padding:11px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--ln);color:var(--mut);font-size:14px}
+.pa-slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.pa-slots div{text-align:center;padding:12px 6px;border:2px dashed var(--pk2);border-radius:18px;background:var(--pkbg)}
+.pa-slots i{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 6px;border-radius:50%;background:#fff;color:var(--pk);font-size:20px;box-shadow:0 2px 8px rgba(240,67,127,.15)}
+.pa-slots b{display:block;font-weight:800}
+.pa-slots small{color:var(--mut);font-size:12.5px}
+.pa-opts li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #fff0f5}
+.pa-opts li div{min-width:0}
+.pa-opts b{display:block;font-weight:800}
+.pa-opts strong{flex:none;padding:5px 10px;border-radius:999px;background:var(--pks);color:var(--pkd);font-size:13.5px;font-weight:800;white-space:nowrap}
+.pa-note{margin:0 4px 12px;font-size:13px;color:var(--mut)}
+.pa-splash{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;background:linear-gradient(160deg,#ff86ad,#e63b78 70%,#cf2767);transition:opacity .4s}
+.pa-splash.gone{opacity:0;pointer-events:none}
+.pa-splash .pa-ic{font-size:64px;animation:pabeat 1.1s ease-in-out infinite}
+.pa-splash b{font-size:32px;font-weight:800;letter-spacing:.02em}
+.pa-splash small{font-size:14px;letter-spacing:.3em}
+.pa-splash p{margin:8px 0 0;font-size:14px}
+@keyframes pabeat{0%,100%{transform:scale(1)}40%{transform:scale(1.14)}}
+@media (prefers-reduced-motion: reduce){.pa-screen.in,.pa-like.pop,.pa-splash .pa-ic{animation:none}.pa-splash{transition:none}}
+body:has(.pa-phone) .rp-bub{display:none}
 </style>
 </head>
 <body>
@@ -2143,7 +2263,7 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 145;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 146;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 19, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -8412,6 +8532,7 @@ function viewPd(sub){
     return `<div class="card" style="margin-top:20px"><b>${lockSvg} Locked</b><p class="small" style="margin:6px 0 10px">Type the key.</p><form data-pdkey style="display:flex;gap:8px"><input name="k" autocomplete="off" autocapitalize="characters" spellcheck="false" style="flex:1;font:inherit;padding:8px 10px;border:1.5px solid var(--line2);border-radius:10px;background:var(--card);color:var(--ink)" aria-label="Key"><button class="btn red sm">Open</button></form>${pdS.bad ? `<p class="small" style="color:var(--red);margin:8px 0 0">That key didn't open it.</p>` : ""}</div>`;
   }
   if(!pdS.data) return nothing("Loading…");
+  if(pdS.data.app) return pdApp(pdS.data.app);   // server v51: this person gets the deck's read-only layout
   const D = pdS.data, d = D.deck || {}, me = D.me, mineOf = id => ((D.swipes || []).find(w => w.card === id && w.person === me) || {}).v || 0;
   const todo = D.cards.filter(c => !mineOf(c.id)), cur = todo[0];
   const th = /^[a-z0-9]{1,8}$/.test(d.theme || "") ? d.theme : "";   // v126: the deck picks a look; the words and icons come from the deck too
@@ -8439,6 +8560,87 @@ function viewPd(sub){
     + swipeCard + undo + matches + (qs ? `<div class="card">${qs}</div>` : "") + everyone
     + (d.terms ? `<p class="tiny muted" style="margin-top:12px">${esc(d.terms)}</p>` : "") + `</div>`;
 }
+/* ---- a deck's "app" layout (server v51). A small phone-style set of screens drawn from the deck's own data: every word,
+   name and number arrives from the server after the key. This file only knows the block shapes and the icons. ---- */
+const PA_IC = {
+  home:'<path d="M3.500 11 12 3.500l8.500 7.500v8.500a1 1 0 0 1-1 1H15v-6H9v6H4.500a1 1 0 0 1-1-1z"/>',
+  cal:'<rect x="3.500" y="5" width="17" height="15.500" rx="3.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/>',
+  chat:'<path d="M5 4.500h14a1.500 1.500 0 0 1 1.500 1.500v9.500A1.500 1.500 0 0 1 19 17H9.500L5 20.500V17a1.500 1.500 0 0 1-1.500-1.500V6A1.500 1.500 0 0 1 5 4.500z"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.800-3.800 3.700-5.700 7.500-5.700s6.700 1.900 7.500 5.700"/>',
+  pin:'<path d="M12 21.500s6.500-6.200 6.500-11.500a6.500 6.500 0 1 0-13 0c0 5.300 6.500 11.500 6.500 11.500z"/><circle cx="12" cy="10" r="2.300"/>',
+  heart:'<path d="M12 20.500s-7.500-4.900-7.500-10.400A4.300 4.300 0 0 1 12 7.300a4.300 4.300 0 0 1 7.500 2.800c0 5.500-7.500 10.400-7.500 10.400z"/>',
+  check:'<path d="m5.500 12.500 4.200 4.200L18.500 8"/>',
+  clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>',
+  cam:'<path d="M4.500 8h3l1.500-2h6l1.500 2h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.200"/>',
+  plus:'<path d="M12 6v12M6 12h12"/>',
+  lock:'<rect x="5.500" y="10.500" width="13" height="9.500" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/>',
+  tag:'<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.500" cy="8.500" r="1.300"/>'
+};
+const paIc = (k, f) => PA_IC[k] ? `<svg class="pa-ic${f ? " f" : ""}" viewBox="0 0 24 24" aria-hidden="true">${PA_IC[k]}</svg>` : "";
+const paT = s => esc(String(s == null ? "" : s)).replace(/\{me\}/g, esc(ME || ""));
+const paUrl = u => /^https:\/\/[^\s"'<>]+$/.test(String(u || "")) ? String(u) : "";
+function paCd(iso){ const ms = Date.parse(iso) - Date.now(); if(!(ms > 0)) return null; const s = Math.floor(ms / 1000);
+  return [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60]; }
+function paCdHtml(b){ const v = paCd(b.cd), L = b.cdUnits || ["d", "h", "m", "s"];
+  return v ? `<div class="pa-cd" data-pacd="${esc(b.cd)}" role="timer">${v.map((x, i) => `<span><b>${String(x).padStart(2, "0")}</b><small>${paT(L[i])}</small></span>`).join("")}</div>` : `<div class="pa-cd done">${paT(b.after || "")}</div>`; }
+function paBlock(b){
+  if(!b || typeof b !== "object") return "";
+  const card = (inner, cls) => `<section class="pa-card${cls ? " " + cls : ""}">${b.title ? `<h4>${paT(b.title)}</h4>` : ""}${inner}</section>`;
+  switch(b.type){
+    case "head": return `<div class="pa-head"><div><b>${paT(b.title)}</b>${b.sub ? `<small>${paT(b.sub)}</small>` : ""}</div>${b.pill ? `<span class="pa-pill">${paIc("check")}${paT(b.pill)}</span>` : ""}</div>`;
+    case "hero": return `<section class="pa-hero">${b.kicker ? `<small class="pa-kick">${paIc("heart", true)}${paT(b.kicker)}</small>` : ""}<b>${paT(b.title)}</b>${b.sub ? `<p>${paT(b.sub)}</p>` : ""}
+      ${b.cd ? `${b.cdTitle ? `<small class="pa-cdt">${paT(b.cdTitle)}</small>` : ""}${paCdHtml(b)}` : ""}${b.cta ? `<button class="pa-btn w" data-pago="${esc(b.cta.tab || "")}">${paT(b.cta.label)}</button>` : ""}</section>`;
+    case "who": return `<section class="pa-card pa-who"><button class="pa-like" data-palike aria-label="${paT(b.like || "Like")}" aria-pressed="false">${paIc("heart", true)}</button>
+      <div class="pa-av">${paT(String(b.initial || "").slice(0, 2))}</div><b>${paT(b.name)}</b>${b.jp ? `<small lang="ja">${paT(b.jp)}</small>` : ""}
+      ${b.pill ? `<span class="pa-pill hot">${paIc("heart", true)}${paT(b.pill)}</span>` : ""}
+      ${(b.tags || []).length ? `<div class="pa-tags">${b.tags.map(t => `<span>${paT(t)}</span>`).join("")}</div>` : ""}${b.about ? `<p>${paT(b.about)}</p>` : ""}</section>`;
+    case "steps": { const n = Number(b.done) || 0; return card(`<ol class="pa-steps">${(b.steps || []).map((s, i) => `<li class="${i < n ? "on" : ""}"><i>${i < n ? paIc("check") : i + 1}</i><span>${paT(s)}</span></li>`).join("")}</ol>`); }
+    case "rows": return card(`<ul class="pa-rows">${(b.rows || []).map(r => { const u = paUrl(r.href);
+      return `<li>${r.icon ? `<i>${paIc(r.icon)}</i>` : ""}<div><small>${paT(r.k)}</small><b>${paT(r.v)}</b>${r.sub ? `<em${r.ja ? ' lang="ja"' : ""}>${paT(r.sub)}</em>` : ""}</div>${u ? `<a class="pa-mini" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${paT(r.link || "Open")}</a>` : ""}</li>`; }).join("")}</ul>`);
+    case "plan": return card(`<ol class="pa-plan">${(b.items || []).map(it => `<li>${it.t ? `<small>${paT(it.t)}</small>` : ""}<b>${paT(it.b)}</b>${it.n ? `<em>${paT(it.n)}</em>` : ""}</li>`).join("")}</ol>${b.foot ? `<p class="pa-foot">${paT(b.foot)}</p>` : ""}`);
+    case "bill": return `<section class="pa-card pa-bill">${b.title ? `<h4>${paT(b.title)}</h4>` : ""}${b.ref ? `<small class="pa-ref">${paT(b.ref)}</small>` : ""}
+      <dl>${(b.lines || []).map(l => `<div><dt>${paT(l[0])}</dt><dd>${paT(l[1])}</dd></div>`).join("")}${b.total ? `<div class="tot"><dt>${paT(b.total[0])}</dt><dd>${paT(b.total[1])}</dd></div>` : ""}</dl>
+      ${b.stamp ? `<span class="pa-stamp">${paT(b.stamp)}</span>` : ""}${b.foot ? `<p class="pa-foot">${paT(b.foot)}</p>` : ""}</section>`;
+    case "chat": return `<div class="pa-chat"><i class="pa-cav">${paIc(b.icon || "heart", true)}</i><div><small><b>${paT(b.from)}</b>${b.role ? ` · ${paT(b.role)}` : ""}</small>${(b.msgs || []).map(m => `<p>${paT(m)}</p>`).join("")}</div></div>`;
+    case "compose": return `<div class="pa-compose" aria-disabled="true">${paIc("lock")}<span>${paT(b.text)}</span></div>`;
+    case "slots": return card(`<div class="pa-slots">${(b.slots || []).map(s => `<div><i>${paIc("plus")}</i><b>${paT(s.name)}</b><small>${paT(s.state)}</small></div>`).join("")}</div>
+      <ul class="pa-opts">${(b.opts || []).map(o => `<li><div><b>${paT(o.k)}</b>${o.sub ? `<em>${paT(o.sub)}</em>` : ""}</div><strong>${paT(o.v)}</strong></li>`).join("")}</ul>
+      ${b.foot ? `<p class="pa-foot">${paT(b.foot)}</p>` : ""}${b.btn ? `<button class="pa-btn" data-patoast="${paT(b.toast || "")}">${paIc("plus")}${paT(b.btn)}</button>` : ""}`);
+    case "note": return `<p class="pa-note">${paT(b.text)}</p>`;
+  }
+  return "";
+}
+function pdApp(a){
+  const tabs = (a.tabs || []).filter(t => t && a.screens && Array.isArray(a.screens[t.id]));
+  if(!tabs.length) return `<div class="card" style="margin-top:20px"><p class="small" style="margin:0">Nothing here.</p></div>`;
+  if(!tabs.some(t => t.id === pdS.tab)) pdS.tab = tabs[0].id;
+  /* the opening screen stays about 1.5 s from the first draw, even if the page redraws in between */
+  if(a.splash && !pdS.splashAt) pdS.splashAt = Date.now();
+  const left = a.splash ? 1500 - (Date.now() - pdS.splashAt) : 0, sp = left > 0 ? a.splash : null;
+  if(sp){ clearTimeout(pdS.spT); pdS.spT = setTimeout(() => { const s = document.querySelector(".pa-splash"); if(!s) return; s.classList.add("gone"); setTimeout(() => s.remove(), 450); }, left); }
+  const clock = new Date().toLocaleTimeString("en-US", {hour:"numeric", minute:"2-digit"}).replace(/\s?[AP]M/i, "");
+  return `<div class="pa-wrap"><div class="pa-phone">
+    <div class="pa-status" aria-hidden="true"><b>${clock}</b><i class="pa-notch"></i><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.500" width="3" height="6.500" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x=".500" y=".500" width="21" height="11" rx="3.500" fill="none" stroke="currentColor"/><rect x="2.500" y="2.500" width="15" height="7" rx="2"/><rect x="23" y="4" width="2.500" height="4" rx="1"/></svg></span></div>
+    <div class="pa-top"><span class="pa-logo">${paIc("heart", true)}<b>${paT(a.name)}</b>${a.jp ? `<small lang="ja">${paT(a.jp)}</small>` : ""}</span><i class="pa-me" aria-hidden="true">${esc((ME || "").slice(0, 1))}</i></div>
+    <div class="pa-screen" data-pascreen tabindex="0">${a.screens[pdS.tab].map(paBlock).join("")}</div>
+    <nav class="pa-tabs" aria-label="${paT(a.name)}">${tabs.map(t => `<button data-patab="${esc(t.id)}" aria-current="${t.id === pdS.tab ? "page" : "false"}">${paIc(t.icon)}<span>${paT(t.label)}</span>${t.badge ? `<i>${paT(t.badge)}</i>` : ""}</button>`).join("")}</nav>
+    ${sp ? `<div class="pa-splash" aria-hidden="true">${paIc("heart", true)}<b>${paT(sp.name)}</b>${sp.jp ? `<small lang="ja">${paT(sp.jp)}</small>` : ""}${sp.sub ? `<p>${paT(sp.sub)}</p>` : ""}</div>` : ""}
+  </div></div>`;
+}
+function paGo(id){ const a = pdS.data && pdS.data.app; if(!a || !a.screens || !Array.isArray(a.screens[id])) return; pdS.tab = id;
+  const sc = document.querySelector("[data-pascreen]"); if(!sc){ keepScroll = true; render(); return; }
+  sc.innerHTML = a.screens[id].map(paBlock).join(""); sc.scrollTop = 0; sc.classList.remove("in"); void sc.offsetWidth; sc.classList.add("in");
+  document.querySelectorAll("[data-patab]").forEach(x => x.setAttribute("aria-current", x.dataset.patab === id ? "page" : "false")); }
+setInterval(() => { document.querySelectorAll("[data-pacd]").forEach(el => { const v = paCd(el.dataset.pacd);
+  if(!v){ if((location.hash.split("/")[0] || "") === "#pd"){ keepScroll = true; render(); } return; }
+  el.querySelectorAll("b").forEach((x, i) => { const s = String(v[i]).padStart(2, "0"); if(x.textContent !== s) x.textContent = s; }); }); }, 1000);
+document.addEventListener("click", e => { const t = e.target;
+  const tb = t.closest("[data-patab]"); if(tb){ paGo(tb.dataset.patab); return; }
+  const go = t.closest("[data-pago]"); if(go){ paGo(go.dataset.pago); return; }
+  const lk = t.closest("[data-palike]"); if(lk){ const on = lk.getAttribute("aria-pressed") !== "true"; lk.setAttribute("aria-pressed", on); lk.classList.remove("pop"); void lk.offsetWidth; if(on) lk.classList.add("pop"); return; }
+  const ts = t.closest("[data-patoast]"); if(ts){ if(ts.dataset.patoast) toast(ts.dataset.patoast); return; }
+});
+
 async function pdSwipe(card, v, fromStack){
   if(!pdS.data) return;
   const me = pdS.data.me, sw = pdS.data.swipes, prev = sw.find(w => w.card === card && w.person === me), old = prev ? prev.v : 0;
@@ -9329,5 +9531,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v145-->
+<!--j26-end:v146-->
 </html>
