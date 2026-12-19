@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=142,done=0;
+(function(){var V=143,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2097,6 +2097,18 @@ body[data-view="pd"] #app{overflow-x:hidden}
 .fq-ask{background:#e4e9ff;color:#2c3e91}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fq-said{background:#1f3b29;color:#a6e3b9}:root:not([data-theme="light"]) .fq-app{background:#3d2f12;color:#f3cf8c}:root:not([data-theme="light"]) .fq-ask{background:#232c52;color:#b8c4ff}}
 :root[data-theme="dark"] .fq-said{background:#1f3b29;color:#a6e3b9}:root[data-theme="dark"] .fq-app{background:#3d2f12;color:#f3cf8c}:root[data-theme="dark"] .fq-ask{background:#232c52;color:#b8c4ff}
+/* H-0160P: the block on Dec 27 */
+.void-li .t{color:#b0466b}
+.void-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:2px;padding:14px 14px 12px;border-radius:12px;background:radial-gradient(120% 140% at 20% 0%,#2a0b1e 0%,#0b0610 55%,#050307 100%);color:#e9dbe6;border:1px solid #4a1631;box-shadow:0 0 18px rgba(170,20,70,.35),inset 0 0 26px rgba(110,30,160,.25);animation:voidglow 4.5s ease-in-out infinite}
+.void-card b{font-family:Georgia,"Times New Roman",serif;font-size:1.08rem;letter-spacing:.06em;text-transform:uppercase;color:#f2d7e2;text-shadow:0 0 8px rgba(220,40,90,.55)}
+.void-card .void-jp{font-size:.8rem;letter-spacing:.35em;color:#a5748f}
+.void-card small{color:#9c8597;font-style:italic;margin-top:4px}
+.void-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0 1px,transparent 1px 3px);animation:voidstatic .35s steps(2) infinite}
+@keyframes voidglow{0%,100%{box-shadow:0 0 14px rgba(170,20,70,.3),inset 0 0 22px rgba(110,30,160,.22)}50%{box-shadow:0 0 26px rgba(190,25,80,.5),inset 0 0 34px rgba(120,30,170,.35)}92%{opacity:1}94%{opacity:.82}96%{opacity:1}}
+@keyframes voidstatic{0%{transform:translateY(0)}100%{transform:translateY(2px)}}
+.tl-ev.void{background:linear-gradient(160deg,#2a0b1e,#08050b)!important;border-color:#5a1838!important;color:#f2d7e2!important;box-shadow:0 0 12px rgba(170,20,70,.4)}
+.tl-ev.void small{color:#a5748f!important}
+@media (prefers-reduced-motion: reduce){.void-card,.void-card::after{animation:none}}
 </style>
 </head>
 <body>
@@ -2131,7 +2143,7 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 142;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 143;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 18, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -2262,10 +2274,9 @@ const DAYS = [
    travel:"For the Reze walk: Akihabara to Suidobashi is 2 stops on the yellow Chuo-Sobu local. After the walk, Ochanomizu to Nakano is about 15 min on the Chuo rapid.",
    pins:["akiba","reze","nakano"],
    items:[
-    {t:"Morning", b:"Akihabara", pic:"akihabara", n:"Electronics, anime, retro games, arcades. Shops open 10 to 11 AM.", link:"https://www.japan-guide.com/e/e3003.html", key:true},
-    {t:"Lunch", b:"Hangry Joe's", n:"Halal-certified fried chicken in Akihabara, 11 AM to 11 PM."},
-    {t:"12:30 PM", k:"reze-walk", free:true, b:"Chainsaw Man Reze walk (Jinbocho)", n:"In the film's order: take the yellow Chuo-Sobu local from Akihabara 2 stops to Suidobashi, then walk to the phone booth where Denji meets Reze (by the Catholic Kanda Church), the street by the Aoi Building, the alley, Trois Bagues Vert, the cafe most fans use for Reze's cafe (not confirmed by the film's makers; some fans point to Kissa L, 喫茶エル, in the alley by the Onnazaka stairs, which the walk passes anyway), and up the Onnazaka stairs. Finish at Ochanomizu Station and take the Chuo rapid straight to Nakano (about 15 min). About 1.6 km and 23 minutes of walking, an hour with photos. The booth is a working public phone: keep it quick and leave no flowers.", map:"Catholic Kanda Church Tokyo", key:true},
-    {t:"Afternoon", b:"Nakano Broadway", pic:"nakano", n:"Retro anime and manga mall (Mandarake). Shops open around noon.", link:"https://www.japan-guide.com/e/e3069.html", key:true},
+    {t:"10:00 AM", b:"Akihabara", pic:"akihabara", n:"Electronics, anime, retro games, arcades. Shops open 10 to 11 AM.", link:"https://www.japan-guide.com/e/e3003.html", key:true},
+    {t:"2:15 PM", k:"reze-walk", free:true, b:"Chainsaw Man Reze walk (Jinbocho)", n:"Meet in Akihabara by 2 PM, then go in the film's order: take the yellow Chuo-Sobu local from Akihabara 2 stops to Suidobashi, then walk to the phone booth where Denji meets Reze (by the Catholic Kanda Church), the street by the Aoi Building, the alley, Trois Bagues Vert, the cafe most fans use for Reze's cafe (not confirmed by the film's makers; some fans point to Kissa L, 喫茶エル, in the alley by the Onnazaka stairs, which the walk passes anyway), and up the Onnazaka stairs. Finish at Ochanomizu Station and take the Chuo rapid straight to Nakano (about 15 min). About 1.6 km and 23 minutes of walking, an hour with photos. The booth is a working public phone: keep it quick and leave no flowers.", map:"Catholic Kanda Church Tokyo", key:true},
+    {t:"4:30 PM", b:"Nakano Broadway", pic:"nakano", n:"Retro anime and manga mall (Mandarake). Shops open around noon and most close at 8 PM.", link:"https://www.japan-guide.com/e/e3069.html", key:true},
    ],
    food:[
     ["Hangry Joe's","https://www.google.com/maps/search/?api=1&query=Hangry+Joe%27s+Akihabara","halal","Akihabara lunch. Halal-certified fried chicken, 11 AM to 11 PM."],
@@ -2353,7 +2364,7 @@ const DAYS = [
    ],
    food:[
     ["Honolu Premier Kyoto Gion", "https://www.google.com/maps/search/?api=1&query=Honolu+Premier+Kyoto+Gion", "halal", "Lunch option next to Gyumon: halal-certified ramen, 126 Saitocho, Shimogyo-ku, 3 min on foot from Kyoto-Kawaramachi Station. 11:30 AM to 9 PM daily; New Year hours not confirmed yet."],
-    ["Gyumon Kyoto Nishiki","https://www.google.com/maps/search/?api=1&query=Gyumon+Kyoto+Nishiki","halal","Lunch, first pick: halal wagyu by Nishiki Market, with a prayer room for diners. New Year hours not posted yet."],
+    ["Gyumon Kyoto Nishiki","https://www.google.com/maps/search/?api=1&query=Gyumon+Kyoto+Nishiki","halal","Lunch, first pick: halal wagyu by Nishiki Market, with a prayer room for diners. Opens at noon. New Year hours not posted yet."],
     ["Gyumon Kyoto Gion","https://www.google.com/maps/search/?api=1&query=Gyumon+Halal+Wagyu+Kyoto+Gion","halal","Lunch fallback: halal wagyu at 279-4 Gionmachi Kitagawa, from 12 PM, walk-in (no reservations)."],
     ["WAGYUZA Kyoto Flagship","https://www.google.com/maps/search/?api=1&query=WAGYUZA+Kyoto","halal","Lunch option (Mousa's ask): halal A5 wagyu paitan ramen and wagyu gyoza, 3 Higashimaecho, Shimogyo-ku (京都市下京区東前町3), 6 min on foot from Shijo Station and Nishiki Market, with a prayer space. Hours and New Year hours not confirmed yet."],
     ["Yoshiya, Arashiyama","https://www.google.com/maps/search/?api=1&query=Yoshiya+Arashiyama+halal","halal","Halal-certified, from 11 AM, if we're hungry before Nishiki."],
@@ -2362,7 +2373,7 @@ const DAYS = [
    ],
  },
  { id:"jan-1", leave:"Leave the house by 7:25 AM.", pic:"nara", city:"Nara and Kobe", cc:"kob", kan:"神戸", short:"Nara, Jumu'ah Kobe", title:"Deer in Nara, Jumu'ah in Kobe", stay:"osaka", people:6,
-   pray:"Jumu'ah at Kobe Mosque, inside by about 12:15 (adhan 12:30, Dhuhr 12:02). Backups: Hyogo Masjid in Kobe (5-3-15 Kamiwaka-dori, about 15 min on foot from Sannomiya, open 24 hours); if the train runs late, Osaka Masjid near Chibune Station on the Hanshin line (change at Amagasaki for the local toward Osaka-Umeda, 2 stops). Osaka Masjid fills every Friday, and its Jumu'ah time gets confirmed by Dec 20.",
+   pray:"Jumu'ah at Kobe Mosque, inside by about 12:15 (adhan 12:30, Dhuhr 12:02). Backups: Hyogo Masjid in Kobe (5-3-15 Kamiwaka-dori, about 15 min on foot from Sannomiya, open 24 hours); if the train runs late, Osaka Masjid near Chibune Station on the Hanshin line (change at Amagasaki for the local toward Osaka-Umeda, 2 stops). Osaka Masjid fills every Friday. Osaka Masjid's Jumu'ah is 1:30 PM.",
    travel:"Kintetsu line from Namba to Nara, about 40 min, ¥680. Then a through train from Kintetsu-Nara to Kobe-Sannomiya with no change, about 1 hr 20 min, ¥1,100. Back to Namba on the Hanshin line, 41 min, ¥420.",
    pins:["nara","kobe"],
    items:[
@@ -2415,7 +2426,7 @@ const DAYS = [
     {t:"11:00 AM", b:"Leave Lakeland by taxi", n:"The station is 2.3 km away (6 min by car, 33 min on foot), so the front desk calls two taxis for six people with bags. Jan 3 is the return rush, so this leaves plenty of time to be at the bus stop by 11:35.", key:true},
     {t:"11:50 AM", k:"bus-jan3", b:"Keio bus, Kawaguchiko to Shinjuku", n:"Keio bus 11:50 AM from Kawaguchiko Station to Busta Shinjuku (South Exit), arrives 1:35 PM. Booked for all 6, front two rows (1A to 2B). Be at the stop by 11:35. Amine shows the phone ticket.", map:"Kawaguchiko Station bus stop", key:true},
     {t:"~3 PM", b:"Check in at Tamachi", n:"Drop bags, rest and change. Check-in is 3 PM, and the desk holds bags if we're early. Shipped bags should be waiting at the desk."},
-    {t:"Leave Tamachi by ~4 PM", b:"Maghrib at Shibuya PARCO 5F, then the karts", n:"Maghrib is 4:40 PM. Pray at PARCO 5F (open from Jan 2; prayer room 11 AM to 9 PM), then walk about 10 min to Street Kart for the 5:30 PM check-in. Isha after the karts, at dinner. PARCO's Jan 3 hours get checked by Dec 18.", map:"Shibuya PARCO"},
+    {t:"Leave Tamachi by ~4 PM", b:"Maghrib at Shibuya PARCO 5F, then the karts", n:"Maghrib is 4:40 PM. Pray at PARCO 5F (PARCO is closed Jan 1 and 2 and reopens Jan 3; Jan 3 hours not posted yet; prayer room 11 AM to 9 PM), then walk about 10 min to Street Kart for the 5:30 PM check-in. Isha after the karts, at dinner. PARCO's Jan 3 hours get checked by Dec 18.", map:"Shibuya PARCO"},
     {t:"5:30 PM", b:"Street karts in costume, Shibuya", pic:"karts", n:"Bring your paper driving permit (the AAA booklet), your passport and your US license: copies and phone photos are refused, and there's no refund. Booked and paid: Street Kart's Shibuya #1 shop, all 6 of us. Check in at 5:30 PM and we leave at 6, all 6 together in one group with one guide, for 45 to 60 minutes past Shibuya Crossing, Harajuku and Omotesando. ¥19,000 each with full insurance. Bring your original AAA permit (the paper booklet) and your passport, plus your US license. Copies and phone photos are refused, and without them you can't drive and there's no refund. Pick a costume at the shop or bring your own, but no Mario costumes. Wear warm layers: it's open-air and cold at night.", link:"https://streetkart.com/en/", key:true},
     {t:"After", b:"Cab or train back", n:"6 of us fit in 2 taxis, about ¥1,000 to ¥1,500 each to Tamachi, 20% more after 10 PM. Trains run until about midnight."},
     {t:"Night", b:"Shibuya crossing with the full group", pic:"shibuya-all", map:"Shibuya Scramble Crossing"},
@@ -2860,7 +2871,7 @@ const VOTE_ITEMS = [
  {id:"shibuya-night", name:"Shibuya crossing at night", day:"dec-28", when:"Mon Dec 28 evening, and Jan 3 night with all 6", cost:"Free", time:"30 minutes", book:"No booking.", why:"The world's busiest crossing, lit up at night", link:""},
  {id:"gyoen", name:"Shinjuku Gyoen garden", day:"dec-26", when:"Dec 26 morning", cost:"¥500 ($3)", time:"1.5 to 2 hours", book:"No booking. Opens 9 AM, last entry 4 PM. Closed Mondays and Dec 28 to Jan 3, so Dec 26 is the day.", why:"Big botanical garden with a greenhouse, right by Shinjuku. The one calm green stop in Tokyo.", link:"https://fng.or.jp/shinjuku/en/"},
  {id:"harajuku", name:"Harajuku and Omotesando", day:"dec-26", when:"Dec 26 midday", cost:"Free", time:"1.5 hours", book:"Nothing to book. 10 min walk from the garden.", why:"Takeshita Street (crepes, vintage, chaos) and Omotesando (the designer avenue).", link:"https://www.japan-guide.com/e/e3006.html"},
- {id:"reze-walk", late:true, name:"Chainsaw Man Reze walk", day:"dec-27", when:"Sun Dec 27, 12:30 PM, between Akihabara and Nakano", cost:"Free", time:"About an hour", book:"Nothing to book. Akihabara to Ochanomizu is 1 stop.", why:"The phone booth where Denji meets Reze, the Onnazaka stairs, the Aoi Building street and the Café Futamichi stand-in, all within a 10 min walk in Jinbocho.", link:""},
+ {id:"reze-walk", late:true, name:"Chainsaw Man Reze walk", day:"dec-27", when:"Sun Dec 27, about 2:15 PM, between Akihabara and Nakano", cost:"Free", time:"About an hour", book:"Nothing to book. Akihabara to Ochanomizu is 1 stop.", why:"The phone booth where Denji meets Reze, the Onnazaka stairs, the Aoi Building street and the Café Futamichi stand-in, all within a 10 min walk in Jinbocho.", link:""},
  {id:"nakano", name:"Nakano Broadway", day:"dec-27", when:"Dec 27 afternoon", cost:"Free", time:"1.5 to 2 hours", book:"Shops open around noon.", why:"Retro anime and manga mall: Mandarake floors, figures, old games. Where the collectors go instead of Akihabara.", link:"https://www.japan-guide.com/e/e3069.html"},
  {id:"shinjuku-night", name:"Shinjuku at night", day:"dec-26", when:"Dec 26 night", cost:"Free, food extra", time:"2 hours", book:"Nothing to book.", why:"Omoide Yokocho alleys, the Godzilla head, Kabukicho lights. Dinner nearby at Gyumon (halal wagyu ramen) or AIN SOPH (vegan).", link:"https://www.japan-guide.com/e/e3011.html"},
  {id:"akihabara", name:"Akihabara", day:"dec-27", when:"Dec 27 morning", cost:"Free", time:"2 to 3 hours", book:"Shops open 10 to 11 AM.", why:"Electronics, anime, retro games, arcades. Multi-floor shops like Super Potato and the Radio Kaikan.", link:"https://www.japan-guide.com/e/e3003.html"},
@@ -3414,6 +3425,7 @@ function viewCal(sub){
 
 function itemsHtml(d){
   return d.items.map(it=>{
+    if(it.void) return `<li class="void-li" data-ctx="sched|${d.id}:${d.items.indexOf(it)}|${esc(it.b)}"><div class="t">11 AM to 2 PM</div><div class="x"><div class="void-card" role="note"><b>${esc(it.b)}</b><span class="void-jp" aria-hidden="true">空白の100年</span><small>${esc(it.n)}</small></div></div></li>`;
     const tags = (it.tags||[]).map(t=>TAG[t]).join("");
     const link = (it.link ? `<a class="btn ghost sm" href="${it.link}" target="_blank" rel="noopener">${ICON.link}Website</a>` : it.map ? `<a class="btn ghost sm" href="${mapUrl(it.map)}" target="_blank" rel="noopener">${ICON.map}Map</a>` : "")
       + (it.go ? `<a class="btn ghost sm" href="${it.go}">${ICON.link}${esc(it.goLabel||"Open")}</a>` : "");   // go: a page on this site
@@ -4705,6 +4717,7 @@ function openPicker(){
    ===================================================================== */
 let keepScroll = false;
 function render(){
+  if(typeof syncVoid === "function") syncVoid();
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
   const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), rezevideo:viewRezeVideo, phrases:viewPhrases, fiqh:viewFiqhAZ, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:viewFlights, stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
@@ -8342,6 +8355,12 @@ function prnSaveNext(){
 const pdS = {deck: null, data: null, err: "", busy: false, last: [], dev: null, bad: false};
 /* v117 (Amine, Dec 15): a locked entry in More for three names, opened with a key the server checks */
 const PD_MORE = {names: ["Amine", "Eb", "Mousa"], deck: "b3"};
+/* H-0160P: a block on Dec 27 that only those three phones show. Nothing on it explains it. */
+const VOID_ITEM = {t:"11:00 AM to 2:00 PM", void:true, b:"The Void Century", n:"Records of this period have been erased."};
+function syncVoid(){ const d = DAYS.find(x => x.id === "dec-27"); if(!d) return;
+  const me = (typeof meP === "function") ? meP() : null, want = !!(me && PD_MORE.names.includes(me.name)), at = d.items.indexOf(VOID_ITEM);
+  if(want && at < 0){ const k = d.items.findIndex(it => /^2:|^[3-9]:|PM/.test(String(it.t || "")) && !/^1[01]:/.test(String(it.t))); d.items.splice(k < 0 ? d.items.length : k, 0, VOID_ITEM); }
+  else if(!want && at >= 0) d.items.splice(at, 1); }
 const pdMore = () => ME && PD_MORE.names.includes(ME) ? [["pd/" + PD_MORE.deck, "秘", "Locked", "Key needed"]] : [];
 const pdKey = () => store.get("j26-pdk-" + pdS.deck, "");
 /* v126 (Amine, Dec 16: "It's not taking my passkey"): the key form had lost its handler in an earlier rewrite, so Open reloaded
@@ -8513,7 +8532,7 @@ const tlHourTxt = h => (h % 12 || 12) + (h % 24 < 12 ? " AM" : " PM");
 function tlCol(iso, h0, h1, multi){
   const d = DAYS[DAYS_ISO.indexOf(iso)], {evs} = tlPlan(iso), H = TL.H, y = h => (h - h0) * H;
   const blocks = evs.map(v => { const h = Math.max(22, (v.ve - v.s) * H - 2), lines = Math.max(1, Math.floor((h - 19) / 15));
-    return `<button class="tl-ev ${v.booked ? "booked" : v.flex ? "flex" : "set"}${v.key ? " key" : ""}${h < 34 ? " one" : ""}" style="top:${y(v.s).toFixed(1)}px;height:${h.toFixed(1)}px;left:${v.x.toFixed(2)}%;width:calc(${v.w.toFixed(2)}% - 3px);--ln:${lines}" data-tlev="${d.id}|${v.i}" aria-label="${esc(v.it.t)}: ${esc(v.it.b)}${v.booked ? ", booked" : ""}"><b>${esc(v.it.b)}</b><small>${esc(v.it.t)}${v.booked ? " · Booked" : ""}</small></button>`; }).join("");
+    return `<button class="tl-ev ${v.booked ? "booked" : v.flex ? "flex" : "set"}${v.key ? " key" : ""}${v.it.void ? " void" : ""}${h < 34 ? " one" : ""}" style="top:${y(v.s).toFixed(1)}px;height:${h.toFixed(1)}px;left:${v.x.toFixed(2)}%;width:calc(${v.w.toFixed(2)}% - 3px);--ln:${lines}" data-tlev="${d.id}|${v.i}" aria-label="${esc(v.it.t)}: ${esc(v.it.b)}${v.booked ? ", booked" : ""}"><b>${esc(v.it.b)}</b><small>${esc(v.it.t)}${v.booked ? " · Booked" : ""}</small></button>`; }).join("");
   /* the prayer window: Dhuhr starts it, Maghrib (sunset) ends it */
   const sp = spotOf(iso), st = sunTimes(iso, sp[0], sp[1]);
   const marks = [["Dhuhr", st.dhuhr], ["Maghrib", st.maghrib]].map(m => { const h = tlHm(iso, m[1]); return h > h0 && h < h1 ? `<div class="tl-sun" style="top:${y(h).toFixed(1)}px" title="${m[0]} ${jstClk(m[1])}"></div>` : ""; }).join("");
@@ -8706,7 +8725,7 @@ const TN_EXTRA = {
 };
 function tnLines(iso){
   const i = DAYS_ISO.indexOf(iso); if(i < 0) return null;
-  const d = DAYS[i], plan = planOf(iso), L = [];   // [priority, text]: the lowest priority is cut first
+  const d = DAYS[i], plan = planOf(iso).filter(p => !p.it.void), L = [];   // [priority, text]: the lowest priority is cut first
   const isMove = p => PEOPLE.some(x => new RegExp("\\b" + x.name + "\\b").test(p.it.b)) && /\b(lands?|heads?|leaves?)\b/i.test(p.it.b);
   const tm = p => { const t = String(p.it.t || "").replace(/^~/, "about "); return /^\d/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); };
   L.push([9, `Tomorrow, ${fmtIso(iso)}: ${d.short || d.title}`]);
@@ -9296,5 +9315,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v142-->
+<!--j26-end:v143-->
 </html>
