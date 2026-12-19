@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=144,done=0;
+(function(){var V=145,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2143,8 +2143,8 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 144;   // the version, from the cache name in sw.js; shown in the footer
-const BUILT_ON = 'Dec 18, 2026';   // the build day in Eastern time; data.js uses it for Updated
+const SITE_V = 145;   // the version, from the cache name in sw.js; shown in the footer
+const BUILT_ON = 'Dec 19, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -2992,6 +2992,11 @@ const ACTIONS = [
    "**Customs part.** On the same page, fill in the customs declaration: answer the questions (for most of us they're all \"No\"), and register it. The QR code only works once both parts are registered.",
    "**Your QR code.** Tap **Display QR Code**, then **Agree and Display QR Code**. There is just one code now: it used to be two, one for immigration and one for customs, but Japan merged them. If you see one code, that's the right one, as long as both parts show as registered.",
    "**Save it.** Take a screenshot so you have it with no signal, and take a new one if you change anything (an edit makes a new code). At the airport you show the same code twice: at passport control, then at customs after you pick up your bags."]},
+ {id:"eb-plane-meal", t:"Request your plane meal on aa.com", n:"Special meals on your American flights are free, and you pick your own. Done means the meal shows on your trip for the flights you want it on.", who:"Eb", by:"2026-12-23", level:"now", steps:[
+   "Go to [aa.com](https://www.aa.com), tap **Find your trip**, and open your booking.",
+   "Tap **Request meals** and pick a meal for each flight you want one on. American lists a Muslim meal (\"does not contain pork, by-products of pork or ingredients containing alcohol\") and a Kosher meal. It's free.",
+   "Order by **Wed Dec 23, 2:40 PM ET** for AA 175 (Dallas to Tokyo) and by **Mon Jan 4, 6:25 AM ET** for AA 176 (Tokyo to Dallas). You can change it until then.",
+   "If a flight changes, order the meal again: it doesn't carry over. Once you're on board, tell the flight attendant you ordered one."]},
  {id:"smartex-codes", t:"Smart EX pickup codes for the two trains", n:"So you can print all 12 Shinkansen tickets at the stations (Dec 30 at Shinagawa for Nozomi 335, and Dec 30 at Shin-Osaka for the Jan 2 Hikari 640).", who:"Amine", by:"2026-12-29", level:"now", steps:[
    "In the Smart EX app, issue a pickup code (QR or 16 characters) for each reservation: Nozomi 335 on Dec 30 and Hikari 640 on Jan 2. A code is good for 7 days.",
    "When it asks where to send the one-time password, choose **email**, in case a US text doesn't arrive in Japan.",
@@ -6054,7 +6059,10 @@ function tabReceipt(d, p, me, live, net){
     + sec(`${you ? "You" : esc(p)} paid for`, byHim, x=>line(x, "for " + (x.person===me ? "you" : esc(x.person))))
     + sec(`${you ? "You" : esc(p)} paid back`, paid, x=>pay(x, `To ${x.payee===me ? "you" : esc(x.payee)}`))
     + sec(`${you ? "You" : esc(p)} got back`, got, x=>pay(x, `From ${x.person===me ? "you" : esc(x.person)}`))
-    + `<div class="rc-row rc-bal${n ? (n>0 ? " zero" : "") : " zero"}"><span>${n<0 ? `${you ? "You owe" : esc(p) + " owes"} the group` : n>0 ? `The group owes ${P}` : "All square"}</span><b>${cents$(Math.abs(n))}</b></div></div>`;
+    + `<div class="rc-row rc-bal${n ? (n>0 ? " zero" : "") : " zero"}"><span>${n<0 ? `${you ? "You owe" : esc(p) + " owes"} the group` : n>0 ? `The group owes ${P}` : "All square"}</span><b>${cents$(Math.abs(n))}</b></div>`
+    /* Dec 19: money sent ahead for something not on the tab yet (Fawwaz's stays); not counted in the balance */
+    + d.pays.filter(x=>x.status==="held" && (x.person===p || x.payee===p)).map(x=>`<div class="rc-row rc-paid"><span>Held ${x.person===p ? `toward ${you ? "your" : "his"} stays` : "from " + esc(x.person)} · ${tabDay(x.created)}${x.note ? " · " + esc(x.note) : ""}</span><span>${cents$(x.cents)}</span></div>`).join("")
+    + `</div>`;
   return body + (pend ? `<div style="margin-top:6px">${pend}</div>` : "");
 }
 /* a charge or payback that isn't settled yet; buttons only for the side that has to act, on a linked phone */
@@ -9321,5 +9329,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v144-->
+<!--j26-end:v145-->
 </html>
