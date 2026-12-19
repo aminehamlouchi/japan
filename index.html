@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=143,done=0;
+(function(){var V=144,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2143,7 +2143,7 @@ body[data-view="pd"] #app{overflow-x:hidden}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 143;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 144;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 18, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -2331,8 +2331,10 @@ const DAYS = [
    travel:"Nozomi 335 from Shinagawa at 8:49 AM, into Shin-Osaka at 11:09 AM. Then the subway to the Osaka stay.",
    pins:["shinagawa","shinosaka","jojoosaka","dotonbori","denden","shinsekai"],
    items:[
-    {t:"7:05 AM", b:"Leave the apartment together for Shinagawa", n:"Check out and all go together. First the 7-Eleven by Higashi-Nakano (1-36-7, open 24 hours), where Fawwaz, and anyone else with a big suitcase, ships it to the Tamachi hotel for Jan 3 (about $20). Then the train from Higashi-Nakano to Shinagawa, to be on the platform before 8:49. Choice B bags can also go from this 7-Eleven."},
+    {t:"7:05 AM", b:"Leave the apartment together for Shinagawa", n:"Check out and all go together. First the 7-Eleven by Higashi-Nakano (1-36-7, open 24 hours), where Fawwaz, and anyone else with a big suitcase, ships it to the Tamachi hotel for Jan 3 (about $20). Then the train from Higashi-Nakano to Shinagawa, to be at the Shinkansen gates by 8:25 for the tickets. Choice B bags can also go from this 7-Eleven."},
+    {t:"~8:25 AM", b:"Tickets at Shinagawa", n:"Amine prints all 6 Dec 30 tickets at the EX-logo machine by the Shinkansen gates (pickup code + his Smart EX password; one reservation at a time). Everyone takes their own ticket, puts it in the gate, and takes it back. Keep it until you exit at Shin-Osaka. A lost ticket means buying a new one on the spot."},
     {t:"8:49 AM", k:"train-dec30", b:"Nozomi 335, Shinagawa to Shin-Osaka", pic:"shinkansen", n:"Booked for all 6, arriving 11:09 AM. Seats: Car 2, row 13 C, D, E and row 14 C, D, E. D and E face Mt Fuji (E is the window), so swap halfway if you like. We leave the apartment together at 7:05 AM.", key:true},
+    {t:"~11:15 AM", b:"Jan 2 tickets at Shin-Osaka", n:"Machines open for the Jan 2 train today (3 days ahead), so Amine prints all 6 Hikari 640 tickets now, before we leave the station. No ticket errand on Jan 2 morning."},
     {t:"Midday", b:"Drop bags at the Osaka stay", n:"The Kishinosato house takes bags around noon, and the host will try to let us in early."},
     {t:"Afternoon", b:"JoJo World Osaka", pic:"jojo-osaka", n:"LUCUA South 10F at Umeda, villain themed and bigger than Shibuya. Plan 2 hours. Umeda is one stop from Shin-Osaka. The Mugiwara Store (One Piece) and Nintendo OSAKA are in the same building, on 13F. Dec 30 is a normal day (10 AM to 8 PM). The floor closes early on Dec 31 and is shut Jan 1 and 2.", link:"https://bandainamco-am.co.jp/official_shop/jojo/osaka/", key:true},
     {t:"Afternoon", b:"Dotonbori and Den Den Town", pic:"dotonbori", n:"Neon canal and the Glico sign, then Osaka's Akihabara 10 min away.", link:"https://www.japan-guide.com/e/e4001.html"},
@@ -2401,7 +2403,7 @@ const DAYS = [
    pins:["shinosaka","mishima","kawaguchiko","ropeway"],
    items:[
     {t:"6:50 AM", b:"Check out in Osaka", n:"Out the door about 6:50 AM for the 7:36 train. Anyone who shipped their big bag sent it on Jan 1, so today is backpacks only."},
-    {t:"7:36 AM", k:"train-jan2", b:"Hikari 640, Shin-Osaka to Mishima", pic:"shinkansen", n:"Booked for all 6, arriving 9:57 AM. Seats: Car 14, row 5 C, D, E and row 6 C, D, E. D and E face Mt Fuji (E is the window). Leave the Osaka house about 6:50 AM.", key:true},
+    {t:"7:36 AM", k:"train-jan2", b:"Hikari 640, Shin-Osaka to Mishima", pic:"shinkansen", n:"Booked for all 6, arriving 9:57 AM. Seats: Car 14, row 5 C, D, E and row 6 C, D, E. D and E face Mt Fuji (E is the window). Leave the Osaka house about 6:50 AM. Tickets were printed Dec 30; each person has their own.", key:true},
     {t:"10:20 AM", k:"bus-jan2", b:"Fujikyu bus, Mishima to Kawaguchiko", n:"Fujikyu bus 10:20 AM from Mishima Station South Exit (stop 2) to Kawaguchiko Station, arrives 11:50. Booked for all 6, seats together. Be at the stop by 10:05.", map:"Mishima Station South Exit bus stop", key:true},
     {t:"Afternoon", b:"Bikes around the lake", pic:"bikes", n:"Rent at the station and ride the shore with Fuji in view. Last rental is 3 PM in winter, with a 2-hour minimum; Soranoshita, across from the station, takes online reservations.", map:"bicycle rental Kawaguchiko Station", key:true},
     {t:"Afternoon", b:"Mt Fuji Panoramic Ropeway", pic:"ropeway", n:"Last ride up 4:20 PM in winter, last ride down 4:40 PM. ¥1,200 round trip from Nov 1.", link:"https://www.mtfujiropeway.jp/en/"},
@@ -2990,6 +2992,10 @@ const ACTIONS = [
    "**Customs part.** On the same page, fill in the customs declaration: answer the questions (for most of us they're all \"No\"), and register it. The QR code only works once both parts are registered.",
    "**Your QR code.** Tap **Display QR Code**, then **Agree and Display QR Code**. There is just one code now: it used to be two, one for immigration and one for customs, but Japan merged them. If you see one code, that's the right one, as long as both parts show as registered.",
    "**Save it.** Take a screenshot so you have it with no signal, and take a new one if you change anything (an edit makes a new code). At the airport you show the same code twice: at passport control, then at customs after you pick up your bags."]},
+ {id:"smartex-codes", t:"Smart EX pickup codes for the two trains", n:"So you can print all 12 Shinkansen tickets at the stations (Dec 30 at Shinagawa for Nozomi 335, and Dec 30 at Shin-Osaka for the Jan 2 Hikari 640).", who:"Amine", by:"2026-12-29", level:"now", steps:[
+   "In the Smart EX app, issue a pickup code (QR or 16 characters) for each reservation: Nozomi 335 on Dec 30 and Hikari 640 on Jan 2. A code is good for 7 days.",
+   "When it asks where to send the one-time password, choose **email**, in case a US text doesn't arrive in Japan.",
+   "Bring the card on your Smart EX account and know your Smart EX password. Staffed counters may ask for the card, and a refund after printing needs it."]},
  {id:"step", t:"STEP sign-up (optional, recommended)", n:"Free US government sign-up, so the embassy can reach you in an emergency (earthquake, typhoon) and you get alerts.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
    "Go to [step.state.gov](https://step.state.gov) and tap **Enroll**. Create the account (it may send you through Login.gov) and confirm your email.",
    "Tap **Add a trip**. Country: **Japan**. Your own dates in Japan.",
@@ -9315,5 +9321,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v143-->
+<!--j26-end:v144-->
 </html>
