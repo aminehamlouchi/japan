@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=151,done=0;
+(function(){var V=152,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2333,7 +2333,7 @@ body:has(.pa-phone) .rp-bub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 151;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 152;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 19, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -3189,10 +3189,12 @@ const ACTIONS = [
    "Tap **Request meals** and pick a meal for each flight you want one on. American lists a Muslim meal (\"does not contain pork, by-products of pork or ingredients containing alcohol\") and a Kosher meal. It's free.",
    "Order by **Wed Dec 23, 2:40 PM ET** for AA 175 (Dallas to Tokyo) and by **Mon Jan 4, 6:25 AM ET** for AA 176 (Tokyo to Dallas). You can change it until then.",
    "If a flight changes, order the meal again: it doesn't carry over. Once you're on board, tell the flight attendant you ordered one."]},
- {id:"smartex-codes", t:"Smart EX pickup codes for the two trains", n:"So you can print all 12 Shinkansen tickets at the stations (Dec 30 at Shinagawa for Nozomi 335, and Dec 30 at Shin-Osaka for the Jan 2 Hikari 640).", who:"Amine", by:"2026-12-29", level:"now", steps:[
-   "In the Smart EX app, issue a pickup code (QR or 16 characters) for each reservation: Nozomi 335 on Dec 30 and Hikari 640 on Jan 2. A code is good for 7 days.",
-   "When it asks where to send the one-time password, choose **email**, in case a US text doesn't arrive in Japan.",
-   "Bring the card on your Smart EX account and know your Smart EX password. Staffed counters may ask for the card, and a refund after printing needs it."]},
+ {id:"smartex-codes", t:"Smart EX pickup code for the two trains", n:"So you can print all 12 Shinkansen tickets at the stations (Dec 30 at Shinagawa for Nozomi 335, and Dec 30 at Shin-Osaka for the Jan 2 Hikari 640). One pickup code covers both reservations.", who:"Amine", by:"2026-12-29", level:"now", steps:[
+   "Sign in to Smart EX. On the website, open **My Trips** and tap **Issue pickup code**. In the app, tap the account icon, then **Issue Pick-up Code**.",
+   "Tap **Send**. Smart EX emails a one-time password to the address on your account. Type it in and tap **Next**. It is not your login password.",
+   "You get one pickup code, a QR code or 16 characters. Save a screenshot. The one code works for both trains and is good for 31 days.",
+   "Don't issue it a second time: a new code cancels the old one.",
+   "At the machine you need the pickup code and your Smart EX login password. Bring the card on your Smart EX account too: staffed counters may ask for it, and a refund after printing needs it."]},
  {id:"step", t:"STEP sign-up (optional, recommended)", n:"Free US government sign-up, so the embassy can reach you in an emergency (earthquake, typhoon) and you get alerts.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
    "Go to [step.state.gov](https://step.state.gov) and tap **Enroll**. Create the account (it may send you through Login.gov) and confirm your email.",
    "Tap **Add a trip**. Country: **Japan**. Your own dates in Japan.",
@@ -6115,7 +6117,7 @@ function aiLogHtml(){
   if(!ai.msgs.length) return `<div class="ai-hi"><p class="small">Hi ${esc(ME)}. ${aiJp() ? "Ask me what's next, or add a photo of a menu or a sign and I'll read it." : "Ask me anything about the trip. I answer from what's on this site."} Some ideas:</p><div class="ai-st">${(aiJp() ? AI_STARTERS_JP : AI_STARTERS).map(q=>`<button class="chip c-line" data-aiask="${esc(q)}">${esc(q)}</button>`).join("")}</div></div>`;
   const lastBot = ai.busy ? -1 : ai.msgs.map(m => m.role).lastIndexOf("assistant");
   return ai.msgs.map((m, k) => m.role === "user" ? `<div class="ai-m me${m.err?" err":""}">${m.img ? `<img class="ai-ph" src="${m.img}" alt="Your photo">` : ""}<div class="ai-b">${esc(m.content)}</div></div>`
-    : aiBotMsg(m, k === lastBot, `${m.err ? `<p>${esc(m.content)}</p>` : aiMd(m.content)}${(m.notes||[]).map(n=>`<button class="chip c-green ai-sent" data-ainotes>Sent to ${esc(n.agent)} ›</button>`).join("")}`)).join("")
+    : aiBotMsg(m, k === lastBot, `${m.err ? `<p>${esc(m.content)}</p>` : aiMd(m.content)}${(m.notes||[]).map(n=>n.push ? `<span class="chip c-green ai-sent" style="cursor:default">Told Amine</span>` : `<button class="chip c-green ai-sent" data-ainotes>Sent to ${esc(n.agent)} ›</button>`).join("")}`)).join("")
     + (ai.busy ? aiThinking() : "");
 }
 function aiLeftTxt(){ const s = ai.st || {}; return s.paused ? "Resting until next month." : `${s.left ?? "?"} of ${s.daily || 30} questions left today.`; }
@@ -6463,7 +6465,7 @@ function aiLogHtml2(){
   const time = iso => new Date(iso).toLocaleTimeString("en-US", {hour:"numeric", minute:"2-digit", timeZone:"America/New_York"});
   let cur = "", list = "";
   shown.forEach(r=>{ const d = day(r.created); if(d !== cur){ list += `<div class="month">${esc(d)}</div>`; cur = d; }
-    list += `<div class="ailog-row">${face(r.person,"xs")}<div class="ailog-b"><div class="small muted">${esc(r.person)} · ${time(r.created)}${r.kind==="bags" ? ' · <span class="chip c-line">bags chat</span>' : ""}${r.page ? " · " + esc(r.page) : ""}${r.notes && r.notes !== "saved" ? ` · sent to ${esc(r.notes)}` : ""}</div><div class="ailog-q">${esc(r.q)}</div>${r.a ? fold(`<span class="small">Answer</span>`, `<div class="ai-b">${aiMd(r.a)}</div>`, false, "plain mini") : ""}</div></div>`; });
+    list += `<div class="ailog-row">${face(r.person,"xs")}<div class="ailog-b"><div class="small muted">${esc(r.person)} · ${time(r.created)}${r.kind==="bags" ? ' · <span class="chip c-line">bags chat</span>' : ""}${r.page ? " · " + esc(r.page) : ""}${r.notes === "unresolved" ? ' · <span class="chip c-red">not answered, not passed on</span>' : r.notes && r.notes !== "saved" ? ` · sent to ${esc(r.notes)}` : ""}</div><div class="ailog-q">${esc(r.q)}</div>${r.a ? fold(`<span class="small">Answer</span>`, `<div class="ai-b">${aiMd(r.a)}</div>`, false, "plain mini") : ""}</div></div>`; });
   const body = aiLogSt.err ? `<p class="small">${esc(aiLogSt.err)}</p>` : !aiLogSt.rows ? `<p class="small muted">Loading…</p>` : !rows.length ? `<p class="small muted">Nobody has asked anything since chats started being kept (Oct 23).</p>` : list;
   return `<div class="bd-card" role="dialog" aria-modal="true" aria-labelledby="alT"><div class="bd-top"><h2 id="alT">Everyone's chats</h2><button class="theme-btn" data-shclose aria-label="Close">✕</button></div>
     <p class="tiny muted" style="margin:0 0 8px">Only you see this. Questions to Puran-sama's chat (called Amine AI until Dec 3) and its answers since Oct 23, newest first. The chat tells everyone you can read it.</p>
@@ -9649,5 +9651,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v151-->
+<!--j26-end:v152-->
 </html>
