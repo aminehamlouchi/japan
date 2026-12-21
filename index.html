@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=153,done=0;
+(function(){var V=154,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2351,7 +2351,7 @@ body:has(.pa-phone) .rp-bub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 153;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 154;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 20, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -2655,7 +2655,7 @@ const DAYS = [
    travel:"The dojo is 7 min on foot from Waseda station on the Tozai line, or 5 min from the Waseda stop on the Toden tram. Takadanobaba, on the Yamanote line, is 1 stop from Waseda. Shinjuku for the wanko soba and Harajuku for the capybaras are on the Yamanote line too, the same loop as the hotel.",
    pins:["akatsuki","harajuku"],
    items:[
-    {t:"10:00 to 11:30 AM", b:"Akatsuki Dojo: kickboxing and MMA basics", n:"A private lesson for our group, 10:00 to 11:30 AM. Waseda Trust Building B1F, 1-10-4 Nishi-Waseda, Shinjuku-ku: 5 min on foot from the Waseda stop on the Toden tram, or 7 min from Waseda station on the Tozai line. Five of us train: Amine, Eb, Mousa, Sam and Hadey. Fawwaz sits this one out. Booked and paid: ¥25,000 for the five of us, ¥5,000 each (about $32), on your tab. Bring workout clothes, a towel and water. Five pairs of boxing gloves are lent free.", map:"早稲田総合格闘技ジム 暁道場", key:true},
+    {t:"10:00 to 11:30 AM", b:"Akatsuki Dojo: kickboxing and MMA basics", n:"A private lesson for our group, 10:00 to 11:30 AM. Waseda Trust Building B1F, 1-10-4 Nishi-Waseda, Shinjuku-ku: 5 min on foot from the Waseda stop on the Toden tram, or 7 min from Waseda station on the Tozai line. Five of us train: Amine, Eb, Mousa, Sam and Hadey. Fawwaz sits this one out. Booked and paid: ¥25,000 for the five who train, ¥5,000 each (about $31). Amine paid it, so Eb, Mousa, Sam and Hadey each have that share on their tab. Bring workout clothes, a towel and water. Five pairs of boxing gloves are lent free.", map:"早稲田総合格闘技ジム 暁道場", key:true},
     {t:"1:00 PM", free:true, b:"Being decided: sword cutting at HiSUi (Ginza)", n:"Not on the plan yet. The group is deciding whether to add real-sword cutting at HiSUi TOKYO in Ginza at 1 PM, about $118 each. Answers are due Mon Dec 21, 9 PM ET."},
     {t:"3:00 PM", k:"wanko-soba", b:"Wanko soba challenge (Kuru Kuru Wanko, Shinjuku)", n:"All-you-can-eat bite-size soba for 40 minutes off a conveyor belt; stack your bowls to count your score. Standing counter, one soft drink or topping included. Booked for all six. Be there by 2:50 PM; Amine shows the booking on his phone. The regular broth is bonito (fish) stock with no mirin or sake, by the shop's own page. The shop calls itself halal-friendly, not certified, and says its vegetarian broth is not halal-compliant. Alcohol is sold as an extra drink, so just don't order it. J Gold Bldg 5F, 1-22-9 Kabukicho, 4 min from JR Shinjuku east exit.", map:"Kuru Kuru Wanko Kabukicho", key:true},
     {t:"5:00 PM", b:"Capybara cafe, all six", pic:"capybara", n:"Booked: Capybara Cafe moffu, Harajuku (1-6-9 Jingumae, 1F). 30 minutes with the capybaras plus all-you-can-drink, ¥4,000 each, no refunds. Be at the door by 4:55: entry opens 5 minutes before the slot and there is no waiting area. From wanko soba in Shinjuku it is about 10 min on the Yamanote line.", map:"Capybara Cafe moffu Harajuku", key:true},
@@ -9712,5 +9712,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v153-->
+<!--j26-end:v154-->
 </html>
