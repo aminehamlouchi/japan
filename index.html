@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=154,done=0;
+(function(){var V=155,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2351,8 +2351,8 @@ body:has(.pa-phone) .rp-bub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 154;   // the version, from the cache name in sw.js; shown in the footer
-const BUILT_ON = 'Dec 20, 2026';   // the build day in Eastern time; data.js uses it for Updated
+const SITE_V = 155;   // the version, from the cache name in sw.js; shown in the footer
+const BUILT_ON = 'Dec 21, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -2656,7 +2656,6 @@ const DAYS = [
    pins:["akatsuki","harajuku"],
    items:[
     {t:"10:00 to 11:30 AM", b:"Akatsuki Dojo: kickboxing and MMA basics", n:"A private lesson for our group, 10:00 to 11:30 AM. Waseda Trust Building B1F, 1-10-4 Nishi-Waseda, Shinjuku-ku: 5 min on foot from the Waseda stop on the Toden tram, or 7 min from Waseda station on the Tozai line. Five of us train: Amine, Eb, Mousa, Sam and Hadey. Fawwaz sits this one out. Booked and paid: ¥25,000 for the five who train, ¥5,000 each (about $31). Amine paid it, so Eb, Mousa, Sam and Hadey each have that share on their tab. Bring workout clothes, a towel and water. Five pairs of boxing gloves are lent free.", map:"早稲田総合格闘技ジム 暁道場", key:true},
-    {t:"1:00 PM", free:true, b:"Being decided: sword cutting at HiSUi (Ginza)", n:"Not on the plan yet. The group is deciding whether to add real-sword cutting at HiSUi TOKYO in Ginza at 1 PM, about $118 each. Answers are due Mon Dec 21, 9 PM ET."},
     {t:"3:00 PM", k:"wanko-soba", b:"Wanko soba challenge (Kuru Kuru Wanko, Shinjuku)", n:"All-you-can-eat bite-size soba for 40 minutes off a conveyor belt; stack your bowls to count your score. Standing counter, one soft drink or topping included. Booked for all six. Be there by 2:50 PM; Amine shows the booking on his phone. The regular broth is bonito (fish) stock with no mirin or sake, by the shop's own page. The shop calls itself halal-friendly, not certified, and says its vegetarian broth is not halal-compliant. Alcohol is sold as an extra drink, so just don't order it. J Gold Bldg 5F, 1-22-9 Kabukicho, 4 min from JR Shinjuku east exit.", map:"Kuru Kuru Wanko Kabukicho", key:true},
     {t:"5:00 PM", b:"Capybara cafe, all six", pic:"capybara", n:"Booked: Capybara Cafe moffu, Harajuku (1-6-9 Jingumae, 1F). 30 minutes with the capybaras plus all-you-can-drink, ¥4,000 each, no refunds. Be at the door by 4:55: entry opens 5 minutes before the slot and there is no waiting area. From wanko soba in Shinjuku it is about 10 min on the Yamanote line.", map:"Capybara Cafe moffu Harajuku", key:true},
     {t:"7:30 PM", b:"Last dinner together: Diyafa", n:"Booked on TableCheck: Mon Jan 4, 7:30 PM, all 6 of us. Everyone's meal picks are in. Certified halal A5 wagyu sukiyaki, 2F 2-18-4 Shiba, about 6 min on foot from Mita, by our Tamachi hotel. ¥10,000 to ¥22,000 ($63 to $139) each at dinner. Shoes off in the tatami room.", map:"Diyafa 2-18-4 Shiba Minato", key:true},
@@ -2928,21 +2927,21 @@ const STOPS = [
  { id:"lake", title:"Lake Kawaguchiko, at Mt Fuji", kan:"富士", dates:"Sat Jan 2 to Sun Jan 3", nights:1, first:8, decide:true,
    notes:[{on:"2026-10-06", t:"The Resort Hotel was removed on Oct 6. Its meals are a buffet it could not adapt for us, and it has no private bath to reserve. If you had ranked it, the rest of your order still counts."}],
    options:[
-    { key:"lakeland", name:"Lakeland Hotel Mizunosato", short:"Lakeland ryokan", kind:"Ryokan (Japanese inn)", rating:"8.6", yen:184695,
+    { key:"lakeland", name:"Lakeland Hotel Mizunosato", short:"Lakeland ryokan", kind:"Ryokan (Japanese inn)", rating:"8.6", yen:157410,
       hook:"The trip's only ryokan. Hot spring, dinner and breakfast included.", catch:"The priciest night of the trip. Only 2 real beds, so 4 of us sleep on futons.", reviews:1615, scores:[["Staff", 9.4], ["Location", 9.0], ["Clean", 8.9], ["Value", 8.2]], say:{up:"Fuji and lake views, hot spring, meals, lovely staff.", down:"An older building that shows its age in places."},
       bk:"lakeland-mizunosato",
       pics:[["23884193","e4f9b1ec2d0ebe4681fb8c5ab985e1a20a4930415a537b11118933069be96df6","The inn, the lake and Mt Fuji"], ["629179128","aabbf8cebc388b92fdfffe3da2b65ad9e1d2f8c3c5d17d200a2a5d3c67356e31","Tatami room"], ["143624180","517472605607d26fbe869cd61113912dd83b8ada2f43331df23fff6b45f0fad6","Hot spring bath"], ["117436807","ad60aafc99cbbbf97bf96142b13028174f1bcd4f21ee0cef91a785752799da2c","Mt Fuji from a window"]],
       am:{wifi:true, bath:"One per room", tub:true, beds:"!Beds and futons", kitchen:false, lounge:false, desk:"Staffed, check in 3 to 7 PM", bags:"The desk holds them if we arrive before 3 PM", meals:"Dinner and breakfast, made with no meat and no alcohol", onsen:"Shared baths, and a private one to rent", view:"Lake"},
-      sleep:{beds:2, rest:"futons", t:"Only 2 real beds, both in the tatami room for 5. The other 4 sleep on futons in that room and the second room. Room for 7, so nobody shares."},
-      nightly:[184695],
-      rooms:"Lake-view tatami room for 5 (2 twin beds and 3 futons) plus a Japanese-style room for 2 with its own bath and a lake view (2 futons). Dinner and breakfast included.",
+      sleep:{beds:2, rest:"futons", t:"Only 2 real beds, both in the tatami room, where 4 of us sleep. The other 4 sleep on futons: 2 in that room and 2 in the second room."},
+      nightly:[157410],
+      rooms:"Lake-view tatami room, booked for 4 of us (2 twin beds and futons), plus a Japanese-style room for 2 with its own bath and a lake view (2 futons). Dinner and breakfast included.",
       link:"https://www.mizunosato.jp/",
       addrEn:"1070 Kodachi, Fujikawaguchiko, Yamanashi", addrJp:"山梨県南都留郡富士河口湖町小立1070", nameJp:"レイクランドホテル みづのさと", phone:"+81 555-72-1831",
       station:"Free shuttle from Kawaguchiko station 2:45 to 8 PM. Call the hotel when we arrive. Morning shuttle back at 8:30, 9, 9:30 or 10.",
       inout:"Check-in 3 to 7 PM (we're approved for 5 to 6). Check-out 10 AM sharp.",
       cancel:"Dec 27",
       pros:["The only ryokan (traditional inn) on the trip, with a private hot spring bath to rent","Dinner and breakfast served at the inn","Shuttle both ways"],
-      good:["Meals are being made with no meat and no alcohol (they can't source halal meat).","Private hot spring: ¥2,750 per 40 min per room, booked at the desk on arrival. The shared baths are nude and split by gender.","Hot spring tax ¥150 each, cash at the desk.","Only 2 of us get a real bed here. The other 4 sleep on futons on tatami floors."]},
+      good:["Meals are being made with no meat and no alcohol (they can't source halal meat).","Private hot spring: ¥2,750 per 40 min per room, booked at the desk on arrival. The shared baths are nude and split by gender.","Hot spring tax ¥150 each (¥900 for the six of us), cash at the desk. It is not in the total.","Only 2 of us get a real bed here. The other 4 sleep on futons on tatami floors."]},
     { key:"bunny", name:"Bunny Villa (ウサギの郷)", short:"Bunny Villa", kind:"Whole villa", rating:"9.5", yen:63368,
       hook:"Best-reviewed stay of the trip, with a Mt Fuji view.", catch:"No meals or hot spring. One bathroom for all 6.", reviews:639, scores:[["Staff", 9.7], ["Clean", 9.5], ["Value", 9.5], ["Location", 9.4]], say:{up:"Mt Fuji views, roomy villa, host drives you from the station.", down:"A 20 to 25 min walk from the station. Bedrooms upstairs."},
       bk:"dai-bie-zhuang-usaginoxiang",
@@ -3030,7 +3029,8 @@ const DEADLINES = [
  {utc:"2026-12-10T01:00:00Z", t:"Ghibli Museum for Jan 4", n:"Dropped Dec 3. The Jan 4 morning is Akatsuki Dojo now.", who:"Puran", s:"dropped", link:"https://www.ghibli-museum.jp/en/tickets/"},
  {date:"2026-11-03", t:"The stays are picked", n:"Rankings locked Sat Oct 31. Kita-Shinjuku, Kishinosato, Lakeland and Tamachi won, and nobody objected, so it's final since 10 AM ET Tue Nov 3.", who:"Everyone", s:"done", go:"#where", label:"Nov 3"},
  {date:"2026-12-20", t:"Street karts for Jan 3, all 6", n:"Booked and paid Oct 23: Shibuya #1, check in 5:30 PM, ¥19,000 each with full insurance.", who:"Puran", s:"done", link:"https://streetkart.com/en/", label:"By Dec 20"},
- {date:"2026-12-27", t:"Last day to drop a kart driver for free", n:"Anyone who can't drive on Jan 3 (no permit) has to be dropped by Dec 27, Japan time, or the ¥19,000 is lost.", who:"Amine", s:"open", label:"By Dec 27"},
+ {date:"2026-12-21", t:"The lake night now costs less", n:"Lakeland is now booked for the six of us as 4 in the tatami room and 2 in the second room. The night is ¥157,410, ¥26,235 each, which is ¥26,235 less in all than before. Dinner and breakfast are still included for all six. The ¥150 hot spring tax each is paid in cash at the desk.", who:"Chekku", s:"done", go:"#lake", label:"Dec 21"},
+ {date:"2026-12-27", t:"Last day to drop a kart driver for free", n:"Not needed. Street Kart approved all six drivers' permits on Dec 21, so nobody gets dropped.", who:"Amine", s:"done", label:"By Dec 27"},
  {date:"2026-11-25", t:"Bags: pick how yours travels", n:"Oversized-baggage seats for Dec 30 open Nov 30 Japan time (8 PM Nov 29 for us), so Puran needs the count before then.", who:"Everyone", s:"open", label:"By Nov 25", go:"#bags"},
  {date:"2026-11-27", t:"Capybara cafe booking opens", n:"Booked the minute Jan 4 opened, 10 AM our time Dec 4: all 6 together at 5 PM, Mon Jan 4.", who:"Puran", s:"done", label:"Dec 4 (US)"},
  {date:"2026-12-20", t:"Sign up for STEP (free)", n:"The State Department's Smart Traveler Enrollment Program. It tells the US Embassy in Tokyo you're in Japan, so it can send you safety alerts and reach you in an emergency. About 5 minutes, and each person signs up for himself. Add our stays: they are on the Stays tab.", who:"Everyone", s:"open", label:"By Sun Dec 20", link:"https://step.state.gov"},
@@ -3110,11 +3110,11 @@ const VOTE_ITEMS = [
  {id:"nara", name:"Nara deer park and Todai-ji", day:"jan-1", when:"Jan 1 morning", cost:"Deer crackers ¥200, Todai-ji ¥800 ($5)", time:"3 hours including trains", book:"No booking. About 40 min from Namba. Todai-ji opens at 8 AM; we arrive about 9 and leave by 10:45 for Kobe.", why:"The bowing deer in the park and the Great Buddha hall.", link:"https://www.japan-guide.com/e/e4100.html"},
  {id:"bikes", name:"Bike ride around the lake", day:"jan-2", when:"Jan 2 afternoon", cost:"About ¥1,500 to ¥2,500 ($10 to $16) for a few hours", time:"2 hours", book:"Rent at the station by 3 PM, or reserve at Soranoshita across the street. New Year opening isn't posted yet.", why:"Ride the lake shore with Mt Fuji on your left the whole way.", link:"https://www.google.com/maps/search/?api=1&query=bicycle+rental+Kawaguchiko+Station"},
  {id:"ropeway", name:"Mt Fuji Panoramic Ropeway", day:"jan-2", when:"Jan 2, up by 4:20 PM", cost:"¥1,200 ($8) round trip", time:"45 minutes", book:"No booking. Last ride up 4:20 PM in winter.", why:"Short cable car to the viewpoint over the lake and Fuji.", link:"https://www.mtfujiropeway.jp/en/"},
- {id:"ryokan", name:"Ryokan night with hot spring", day:"jan-2", when:"Jan 2 evening (if we keep the inn)", cost:"About $167 each including dinner and breakfast; private bath ¥2,750 per room split; hot spring tax ¥150", time:"The evening and night", book:"Booked, free cancellation until Dec 27. The group picked it for the lake night.", why:"The one traditional inn night: tatami room, set dinner, hot spring. The shared baths are nude and split by gender; the private bath is for just us.", link:"https://www.mizunosato.jp/"},
+ {id:"ryokan", name:"Ryokan night with hot spring", day:"jan-2", when:"Jan 2 evening", cost:"About $166 each (¥26,235) including dinner and breakfast; private bath ¥2,750 per room split; hot spring tax ¥150", time:"The evening and night", book:"Booked, free cancellation until Dec 27. The group picked it for the lake night.", why:"The one traditional inn night: tatami room, set dinner, hot spring. The shared baths are nude and split by gender; the private bath is for just us.", link:"https://www.mizunosato.jp/"},
  {id:"sunrise", name:"Sunrise over the lake", day:"jan-3", when:"Jan 3, 6:55 AM", cost:"Free", time:"6:55 AM, 30 minutes", book:"Just get up.", why:"Sunrise over the lake with Fuji behind it, from the shore by the inn.", link:""},
  {id:"lawson", name:"Fuji Lawson photo", day:"jan-3", when:"Jan 3, about 10:10 to 11:30 AM, by the station", cost:"Free", time:"15 minutes", book:"Nothing to book.", why:"The famous convenience store with Fuji behind it. The low barrier does not block the shot.", link:"https://www.google.com/maps/search/?api=1&query=Lawson+Kawaguchiko+Ekimae"},
  {id:"chureito", name:"Chureito Pagoda", day:"jan-3", when:"Jan 3 morning, only if we take the 8:30 AM shuttle", cost:"Free", time:"1 hour, 400 steps", book:"No booking. It needs a train from Kawaguchiko Station and back before 11:35, so it only fits with the 8:30 AM shuttle.", why:"The five-story pagoda with Fuji behind it, the postcard shot.", link:"https://www.japan-guide.com/e/e6917.html"},
- {id:"karts", name:"Street karts in costume", day:"jan-3", when:"Sun Jan 3, check in 5:30 PM in Shibuya, leave at 6", cost:"¥19,000 each, insurance included, paid ($121.27 each on Amine's card)", time:"45 to 60 minutes on the road", book:"Booked and paid Oct 23. Free to drop a driver until Dec 27, no refunds after. Needs your original AAA International Driving Permit and your passport.", why:"Go-karts in costume through Shibuya, Harajuku and Omotesando, in real traffic, at night. Non-negotiable per the wants list.", link:"https://streetkart.com/en/"},
+ {id:"karts", name:"Street karts in costume", day:"jan-3", when:"Sun Jan 3, check in 5:30 PM in Shibuya, leave at 6", cost:"¥19,000 each, insurance included, paid ($121.27 each on Amine's card)", time:"45 to 60 minutes on the road", book:"Booked and paid Oct 23. Street Kart approved all six drivers on Dec 21. Bring your original AAA International Driving Permit and your original passport, and be there 30 minutes early.", why:"Go-karts in costume through Shibuya, Harajuku and Omotesando, in real traffic, at night. Non-negotiable per the wants list.", link:"https://streetkart.com/en/"},
  {id:"shibuya-all", name:"Shibuya crossing with all 6", day:"jan-3", when:"Jan 3 night", cost:"Free, dinner extra", time:"1 hour", book:"Nothing to book.", why:"The crossing again, this time with all 6, then dinner in Shibuya.", link:""},
  {id:"planets", name:"teamLab Planets", day:"jan-5", when:"Jan 5, 8 AM", cost:"¥4,800 (about $31)", time:"1.5 to 2 hours", book:"Booked: entry 8:00 to 8:30 AM. Amine shares the QR tickets before the day. No refunds.", why:"The teamLab you wade through: knee-deep water rooms and a floating flower garden. It opens at 8 AM, which fits our last morning, and it's a different show from Borderless.", link:"https://www.teamlab.art/e/planets/"},
  {id:"nezu", name:"Nezu Shrine and Yanaka walk", day:"jan-5", when:"Jan 5 afternoon", cost:"Free", time:"1.5 hours", book:"Nothing to book.", why:"A small tunnel of torii gates and the old-town Yanaka walk, a calm last afternoon before the airport.", link:"https://www.google.com/maps/search/?api=1&query=Nezu+Shrine+Tokyo"},
@@ -3233,7 +3233,7 @@ const ACTIONS = [
    "eSIM: download the **Airalo** app, pick **Japan**, and buy an unlimited plan for your days (about $24 for 12 days). Install it at home but leave it **off**.",
    "Check that your phone is unlocked: **Settings > General > About > Carrier Lock** should say **No SIM restrictions**.",
    "When you land: turn on the eSIM and turn on **Data Roaming** for the eSIM only."]},
- {id:"kart-upload", t:"Upload your kart permit", n:"No upload means you can't drive on Jan 3. Mousa: by Sun Dec 20. Sam: right after you get your permit, by Thu Dec 24.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
+ {id:"kart-upload", t:"Upload your kart permit", n:"All six of us are uploaded and approved by Street Kart as of Dec 21. Nothing left to do here.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
    "No permit yet: go to any **AAA** with your US driver's license, 2 passport photos and about $20. It takes about 10 minutes and you get the little gray booklet (the offices are on the permit to-do below).",
    "Open your link. **Mousa and Hadey:** [your upload link](https://streetkart.tick.et/license/#/?accesskey=smwhz4yfxU4Hnv6VQ4Wu8VU1P5VapgsO). **Sam:** [your upload link](https://streetkart.tick.et/license/#/?accesskey=752OjBZYrjXm6Qq7akCvGPG2TkwsZfIu) (your slot says \"Amine Hamlouchi (2)\").",
    "Mousa and Hadey: pick an **empty slot** (not Amine's, not Eb's). Sam: use your slot and change the name.",
@@ -3267,7 +3267,7 @@ const ACTIONS = [
  {id:"read-plan", t:"Read what changed in the plan", n:"Open \"What changed in the plan\" on Today, read the changes, and press Got it. It ticks itself.", who:"Everyone", by:"2026-10-31", level:"now", auto:"seen", go:"#home"},
  {id:"homescreen", t:"Put the site on your Home Screen", n:"On your phone, follow the Home Screen popup or the card on Today, then open Japan once from your Home Screen. It works offline in Japan. It ticks itself the first time you open it from the Home Screen.", who:"Everyone", by:"2026-10-31", level:"now", auto:"seen", go:"#home"},
  {id:"bags", t:"Tell us about your bags", n:"How many bags you're bringing, how big they are, and how your big one gets from Tokyo to Osaka, Fuji and back. About 2 minutes.", who:"Everyone", by:"2026-11-25", level:"soon", nowFrom:"2026-11-15", auto:"bags", go:"#bags"},
- {id:"idp", t:"Get your International Driving Permit", n:"Walk into any AAA office below, $20, same day, no membership needed. Bring your US license and two 2x2 passport photos signed on the back; every office below also takes passport photos. It can't be issued in Japan, and no permit means no street karts. Sam: get yours Mon Dec 21 to Thu Dec 24, before AAA closes for Christmas.", who:"Everyone", by:"2026-12-24", link:"https://www.aaa.com/vacation/idpf.html", level:"now",
+ {id:"idp", t:"Get your International Driving Permit", n:"Walk into any AAA office below, $20, same day, no membership needed. Bring your US license and two 2x2 passport photos signed on the back; every office below also takes passport photos. It can't be issued in Japan, and no permit means no street karts. All six of us have one as of Dec 21. Pack the original.", who:"Everyone", by:"2026-12-24", link:"https://www.aaa.com/vacation/idpf.html", level:"now",
    /* AAA's office locator, checked Oct 10, 2026: each of these lists the International Driving Permit and passport photos. hours: [Sun..Sat], [open, close] in 24 h, null = closed */
    places:[
     {n:"Hurstbourne Office", a:"9421 Viking Center Dr, Louisville, KY 40222", h:[null,[9,17],[9,17],[9,17],[9,17],[9,17],[10,14]]},
@@ -7415,7 +7415,7 @@ const LAKE_ROWS = ["What it is", "Price for 6", "Meals", "Hot spring", "View", "
 const LAKE_TX = {
   lakeland: {
     "What it is": "A ryokan (Japanese inn) with tatami rooms.",
-    "Price for 6": `¥184,695 for the night, about $196 each, meals included.<sup>*</sup> The private bath is extra: ¥2,750 per 40-minute slot.`,
+    "Price for 6": `¥157,410 for the night, ¥26,235 each (about $166), meals included.<sup>*</sup> The private bath is extra: ¥2,750 per 40-minute slot.`,
     "Meals": "Dinner and breakfast are included, made with no meat and no alcohol (confirmed by the hotel Sept 25). Seafood is on the menu (confirmed Dec 5).",
     "Hot spring": "Public baths: nude, split by gender, and shared with strangers.<br>Private bath: fits 3 at a time, 40 minutes for ¥2,750 a slot, booked at the desk when we arrive. We can book 2 slots back to back.<br><b>Baths are naked-only, even the private one (no swimsuits, towels or bath wraps).</b>",
     "View": "The lake, with Mt Fuji from some windows.",
@@ -7423,7 +7423,7 @@ const LAKE_TX = {
     "Getting there": "A free shuttle from Kawaguchiko station, 2:45 to 8 PM. A shuttle takes us back in the morning.",
     "Free cancel until": "Sun Dec 27",
     "Link": `<a href="https://www.mizunosato.jp/" target="_blank" rel="noopener">The hotel's website</a>`,
-    foot: "* The total could drop a little. On Nov 6 we asked the hotel to make its 2-person room a 1-person room, and it hasn't answered yet."
+    foot: "* Final since Dec 21: 4 of us in the tatami room and 2 in the second room. It was ¥183,645 before the change. The ¥150 hot spring tax each is paid in cash at the desk and is not in the total."
   },
   bunny: {
     "What it is": "A whole villa, just for us.",
@@ -8354,7 +8354,7 @@ const EXTRA = {item:"extra-one", closes:Date.parse("2026-12-19T02:00:00Z"), clos
                 ["Where", "Asakusa."]],
           src:[["headout.com", "https://www.headout.com/ja/sumo-wrestling-tokyo-tickets/sumo-show-with-chanko-nabe-dinner-souvenir-photo-ring-challenge-asakusa-e-37250/"]]},
         {s:2, k:"Sword cutting", n:"Samurai sword cutting", when:"HiSUi TOKYO, Ginza · about 45 minutes", cost:"About $118 each",
-          chg:"Real-sword cutting (batto) at HiSUi TOKYO in Ginza, in a hakama, about 45 min, about $118 each. The slot would be Mon Jan 4 at 1 PM. The group is deciding, with answers due Mon Dec 21, 9 PM ET.",
+          chg:"Real-sword cutting (batto) at HiSUi TOKYO in Ginza, in a hakama, about 45 min, about $118 each. The group voted on it on Dec 21 and the answer was no, 4 to 2, so it is off the plan.",
           more:[["What it is", "Batto, cutting with a real sword, taught at HiSUi TOKYO, a Japanese culture school in Ginza. You wear a hakama. About 45 minutes."],
                 ["Cost", "¥18,700 each, about $118."],
                 ["When", "Mon Jan 4 at 1 PM, if the group says yes. Answers are due Mon Dec 21, 9 PM ET."],
@@ -8415,7 +8415,7 @@ function extraCard(compact){
     + (me || !open ? "" : `<p class="small"><button class="btn red sm" data-pickme>Pick who you are to vote</button></p>`)
     + `<div class="xo-grid">${EXTRA.opts.map(opt).join("")}</div>` + standing
     + (notYet.length && vote.all ? `<p class="tiny muted" style="margin:8px 0 0">Not yet: ${notYet.map(esc).join(", ")}</p>` : "")
-    + (open ? "" : `<p class="tiny muted" style="margin:6px 0 0">Closed ${EXTRA.closeTxt}. What came of it: a private kickboxing and MMA basics lesson at Akatsuki Dojo on Mon Jan 4, 10:00 to 11:30 AM. Sword cutting at HiSUi is still being decided. See <a href="#day/jan-4">Jan 4</a>.</p>`) + `</div>`;
+    + (open ? "" : `<p class="tiny muted" style="margin:6px 0 0">Closed ${EXTRA.closeTxt}. What came of it: a private kickboxing and MMA basics lesson at Akatsuki Dojo on Mon Jan 4, 10:00 to 11:30 AM. The group voted no on sword cutting at HiSUi on Dec 21, so it is off. See <a href="#day/jan-4">Jan 4</a>.</p>`) + `</div>`;
 }
 async function extraVote(s){
   const me = meP(); if(!me){ openPicker(); return; }
@@ -9712,5 +9712,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v154-->
+<!--j26-end:v155-->
 </html>
