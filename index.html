@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=164,done=0;
+(function(){var V=165,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2568,6 +2568,12 @@ body:has(#lb.open) .fc-btn,body:has(.who-ov.open) .fc-btn,body:has(#lb.open) .fc
 /* v162: the play mark sits on the pose picture, not under it */
 .po-pic{align-self:start}
 .fx-w.v{background:#7a3fa0}
+
+/* v165: a choice per bag */
+.bag-how{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border:1px solid var(--line2);border-radius:12px}
+.bag-how.on{border-color:var(--red)}
+.bag-how select{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line2);border-radius:10px;background:var(--card);color:var(--ink)}
+.bag-pl{display:block;margin-top:5px}
 </style>
 </head>
 <body>
@@ -2602,7 +2608,7 @@ body:has(#lb.open) .fc-btn,body:has(.who-ov.open) .fc-btn,body:has(#lb.open) .fc
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 164;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 165;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 23, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -2839,7 +2845,7 @@ const DAYS = [
    travel:"Kintetsu line from Namba to Nara, about 40 min, ¥680. Then a through train from Kintetsu-Nara to Kobe-Sannomiya with no change, about 1 hr 20 min, ¥1,100. Back to Namba on the Hanshin line, 41 min, ¥420.",
    pins:["nara","kobe"],
    items:[
-    {t:"7:25 AM", b:"Leave the house for Kishinosato-Tamade", n:"Five minutes on foot, with about ten minutes at a konbini on the way for anyone shipping a big bag to Tamachi (Choice C on the Bags card, delivery date Jan 3; two nights on a backpack, tonight here and Jan 2 at the lake). Then the 7:43 AM Nankai train from platform 4, 3 stops (¥240), to Osaka-Namba by 8:00 for the 8:20 to Nara. The next train, 7:49, is too tight for six.", key:true},
+    {t:"7:25 AM", b:"Leave the house for Kishinosato station", n:"About 8 minutes on foot to Kishinosato (Yotsubashi Line). Anyone shipping a bag to Tamachi stops for ten minutes at FamilyMart Kishinosato-eki-nishi (ファミリーマート 岸里駅西店, 1-2-21 Senbon-naka, open 24 hours), which is on the way. Then the subway straight to Namba (¥240, trains about every 5 minutes, about 6 minutes) and on foot to Osaka-Namba for the 8:20 to Nara. Shipping a bag: delivery date Jan 3, bring cash, and keep out what you need for tonight and Jan 2 at the lake.", key:true},
     {t:"8:20 AM", b:"Kintetsu train to Nara", n:"From Osaka-Namba, about 40 min. Konbini breakfast on the way. Almost every shop in Japan is shut today."},
     {t:"9 AM", b:"Nara deer park and Todai-ji", pic:"nara", n:"The bowing deer and the Great Buddha hall (8 AM to 5 PM, ¥800). Deer crackers ¥200. Leave Todai-ji by 10:15: Kintetsu-Nara is about 20 min on foot.", link:"https://www.japan-guide.com/e/e4100.html", key:true},
     {t:"10:15 AM", b:"Leave Todai-ji for Kintetsu-Nara", n:"About a 20 minute walk to the station, platform 1, for the 10:36 train."},
@@ -3300,9 +3306,9 @@ const STAYS_SET = {on:"2026-11-02", final:"2026-11-03T15:00:00Z",
   tokyo2:{pro:"A real bed for everyone, 8 minutes from Tamachi and Mita stations, and it holds shipped suitcases.", con:""}},
  bring:"Bring your passport to every stay. Every place checks it when we check in.",
  bags:{tokyo1:"Bags can go in from 1 PM only if the host is told the night before. Big bags shipped with choice B leave from here on Dec 30.",
-  osaka:"Bags can come around noon on Dec 30. Choice C bags ship from Osaka to Tamachi on Jan 1.",
+  osaka:"Bags can come around noon on Dec 30. Choice C and E bags ship from Osaka to Tamachi on Jan 1.",
   lake:"The desk holds bags if we arrive before 3 PM. One night here on a backpack if your big bag was shipped.",
-  tokyo2:"The desk holds shipped suitcases (choices B and C) and our bags after check-out on Jan 5."}};
+  tokyo2:"The desk holds shipped bags (choices B, C and E) and our bags after check-out on Jan 5."}};
 const VOTES = [
  {t:"Fuji-Q on the Jan 3 morning", n:"Big coasters and a Naruto area, or a slower Fuji morning. The bus to Tokyo leaves at 11:50 AM, so Fuji-Q only fits if we check out early and take the 8:30 AM shuttle instead of the 10:00 (the park opens at 9).", by:"December"},
 ];
@@ -3503,12 +3509,13 @@ const ACTIONS = [
    "Several common US over-the-counter medicines are illegal in Japan, decongestants most often. The US Embassy keeps no list, so check your exact product.",
    "Carry your prescription and a short doctor's letter saying what the medicine is for.",
    "For a specific medicine, the answer comes from the pharmaceutical inspector for Narita and Haneda (Kanto-Shinetsu): yakkan@mhlw.go.jp."], link:"https://www.mhlw.go.jp/english/policy/health-medical/pharmaceuticals/01.html"},
- {id:"cash", t:"Cash plan: read it, then tick", n:"How to get yen without fees, including enough for Jan 1 to 3, when some places take cash only.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
-   "Bring a **debit card**. Don't exchange money in the US.",
-   "After you land, use a **7-Eleven ATM**: pick English, take out about ¥30,000 to ¥40,000.",
-   "If it asks to convert to dollars, say **No** (take yen).",
-   "**Never use a credit card at an ATM.** That's a cash advance with fees and interest.",
-   "Many places are cash only, so keep some yen on you."]},
+ {id:"cash", t:"Cash plan: read it, then tick", n:"How to pay in Japan: a no-fee card where they take cards, and yen from a 7-Eleven ATM for everywhere else.", who:"Everyone", by:"2026-12-20", level:"now", steps:[
+   "**Card:** bring a credit card with **no foreign transaction fee** if you have one (your bank's app says so under the card's fees) and use it wherever cards are taken. If the machine asks yen or dollars, pick **yen**.",
+   "**Cash:** also bring a **debit card**. Don't exchange dollars in the US, and you don't need to bring dollars.",
+   "After you land, use a **7-Eleven ATM**: pick English, take out about ¥30,000 to ¥40,000 (about $190 to $250). They run every day, New Year included, up to ¥100,000 a go. The machine and your own bank may each add a small fee.",
+   "If the ATM asks to convert to dollars, say **No** (take yen).",
+   "**Never use a credit card at an ATM**, not even the no-fee one. That's a cash advance with fees and interest.",
+   "Some places are cash only, so keep some yen on you, above all Jan 1 to 3."]},
  {id:"checkin", ag:"Bukku", t:"Check in for your own flight", n:"Your own airline, 24 hours before your flight to Japan.", who:"Everyone", by:"2026-12-23", due:"24 hours before your flight", level:"now", steps:[
    "Set a reminder now for 24 hours before your flight to Japan.",
    "Check in in your airline's app. If it won't let you, check in at the airport counter.",
@@ -4958,13 +4965,26 @@ const over160 = b => isBig(b) && bagCm(b) > 160;
 const BAG_CHOICES = {
   A:{t:"Carry-on only", n:"No big bag. Nothing to arrange."},
   B:{t:"Ship it straight to Tamachi", n:"Send the big bag from the first Tokyo stay on Dec 29 or the morning of Dec 30, addressed to the Tamachi hotel for Jan 3. Osaka and Fuji with a backpack only. About ¥3,000 to ¥3,500. The Tamachi hotel says yes and keeps it for free, but it has to arrive on Jan 3, our check-in day. Write Amine Hamlouchi and the check-in date, Jan 3, 2027, on the label."},
-  C:{t:"Ship it twice: to Osaka, then to Tamachi", n:"Send it by the morning of Dec 29 to the Osaka stay, so it's there on Dec 30. Then send it on the morning of Jan 1, before the 8:20 train, to Tamachi for Jan 3. You have it in Osaka. About ¥3,000 to ¥3,500 each time. Only works if our Osaka stay can receive it.",
-     more:"R Hotel can (label: Amine Hamlouchi, delivery on Dec 30). APA can, if the receiver on the label is your own name and the shipping is prepaid. Yume no Yado can, for a ¥3,000 handling fee, if we give the host the delivery hour on Dec 30. At Kishinosato, Tsuruhashi and LUMI HOUSE, one of us has to be there when it comes, so pick an evening time on Dec 30. Crystal Court can't. The second shipment, to Tamachi, has to arrive on Jan 3, with Amine Hamlouchi and the check-in date, Jan 3, 2027, on the label."},
-  D:{t:"Keep it with me", n:"It rides the bullet trains on Dec 30 and Jan 2 and the buses to and from Fuji. A bag over 160 cm (63 in) needs an oversized-baggage seat, which Puran books at the one-month sale."}};
+  C:{t:"Ship it twice: to Osaka, then to Tamachi", n:"Send it by the morning of Dec 29 to the Osaka house, so it's there on Dec 30. One of us has to be there when it comes, so pick an evening time. Then send it again on Jan 1 at about 7:30 AM, from the FamilyMart on the way to the station, to Tamachi for Jan 3. You have it in Osaka. Write Amine Hamlouchi and the check-in date, Jan 3, 2027, on the second label."},
+  D:{t:"Keep it with me", n:"It rides the bullet trains on Dec 30 and Jan 2 and the buses to and from Fuji. A bag over 160 cm (63 in) needs an oversized-baggage seat, which Puran books at the one-month sale."},
+  E:{t:"Keep it to Osaka, then ship it", n:"It rides the bullet train with you on Dec 30. Then send it on Jan 1 at about 7:30 AM, from the FamilyMart on the way to the station, to Tamachi for Jan 3. Fuji with a backpack only. Up to 160 cm and 25 kg. Write Amine Hamlouchi and the check-in date, Jan 3, 2027, on the label."}};
+/* v165 (H-0184): every bag can have its own choice, so one person can send a roller E and a duffel B. A bag's own c wins;
+   a suitcase saved before v165 falls back to the row's one choice; a carry-on with no choice stays with its owner. */
+const BAG_SHIP = ["B","C","E"];
+const bagC = (b, d) => b.c || (isBig(b) ? (d && d.c && d.c !== "A" ? d.c : "") : "");
+const bagName = b => `${BAG_KINDS.find(k => k[0] === b.k)[1].replace("Backpack or carry-on", "Carry-on").replace("Checked suitcase", "Suitcase")}${b.s ? ` (${b.s} ${b.u})` : ""}`;
+/* how a person's bags travel, as short lines: one choice for all of them, or bag by bag when they differ */
+function bagHow(d){
+  if(!d || !d.bags.length) return [];
+  const out = d.bags.map(b => [b, bagC(b, d)]).filter(x => x[1]), list = [...new Set(out.map(x => x[1]))];
+  if(!out.length) return d.bags.some(isBig) ? [] : ["A. " + BAG_CHOICES.A.t];
+  if(list.length === 1 && out.length === 1 && isBig(out[0][0])) return [list[0] + ". " + BAG_CHOICES[list[0]].t];
+  return out.map(x => `${bagName(x[0])}: ${x[1]}. ${BAG_CHOICES[x[1]].t}`);
+}
 /* v158 (H-0183, Pakku; Amine, Dec 22: "I fear someone might not know that they have to pack 4 days worth of clothes
    before shipping their bag if they do option B"). The same four lines for every choice, in plain words, shown
    before anyone picks: nights without the bag, what must come out first, what you carry, cost and drop-off.
-   Dates follow the plan rows (Dec 29 and Dec 30 mornings, Jan 1 at 7:25 AM, Tamachi check-in on Jan 3). */
+   Dates follow the plan rows (Dec 29 and Dec 30 mornings, Jan 1 at 7:25 AM, Tamachi check-in on Jan 3). E is H-0184, Dec 23. */
 const BAG_TRADE = {
   A:{tag:"Always with you",
      w:"None. Your bag is always with you.",
@@ -4980,17 +5000,22 @@ const BAG_TRADE = {
      w:"3 nights, in two parts: Dec 29 in Tokyo, because it leaves that morning, then Jan 1 in Osaka and Jan 2 at the lake. You have it in Osaka on Dec 30 and 31.",
      pack:"On Dec 29, one night's things. On Jan 1, before it ships again: clothes for 2 days (the lake on Jan 2, the morning of Jan 3), warm layers for the lake, toiletries, medicine and chargers.",
      carry:"A backpack only, on all three moving days (Dec 30, Jan 2, Jan 3).",
-     cost:"About ¥3,000 to ¥3,500 each time, so about ¥6,000 to ¥7,000 ($38 to $44). Drop it off in Tokyo by the morning of Dec 29, and at a konbini by the Osaka house on Jan 1 at about 7:25 AM. One of us has to be at the Osaka house when it arrives on the evening of Dec 30."},
+     cost:"About ¥3,000 to ¥3,500 from Tokyo and ¥2,170 to ¥3,160 from Osaka, so about ¥5,200 to ¥6,700 ($33 to $42). Drop it off in Tokyo by the morning of Dec 29, and at FamilyMart Kishinosato-eki-nishi, by the Osaka house, on Jan 1 at about 7:30 AM. One of us has to be at the Osaka house when it arrives on the evening of Dec 30."},
   D:{tag:"Always with you, on every train and bus",
      w:"None. Your bag is always with you.",
      pack:"Nothing to pull out.",
      carry:"The big bag itself, on two bullet trains (Dec 30, Jan 2) and two highway buses (Jan 2, Jan 3), and up the stairs at the first Tokyo stay and the Osaka house, which have no lift. On Jan 2 it also has to be left somewhere while we bike, before check-in at 5 to 6 PM.",
-     cost:"Free. A bag over 160 cm (63 in) needs an oversized-baggage seat on the bullet trains."}};
+     cost:"Free. A bag over 160 cm (63 in) needs an oversized-baggage seat on the bullet trains."},
+  E:{tag:"2 nights without it, Jan 1 and Jan 2",
+     w:"2 nights: Jan 1 in Osaka and Jan 2 at the lake. You get it back at the Tamachi hotel on Jan 3, at about 3 PM.",
+     pack:"On Jan 1, before it ships: clothes for 2 days (the lake on Jan 2, the morning of Jan 3), warm layers for the lake, where it drops below freezing at night, toiletries, medicine and chargers.",
+     carry:"The bag itself on Dec 30, on the bullet train and up the stairs at the Osaka house. A backpack only on Jan 2 and Jan 3.",
+     cost:"Once, in cash, from Osaka: ¥2,170 ($14) up to 120 cm and 15 kg, ¥2,780 ($18) up to 140 cm, ¥3,160 ($20) up to 160 cm. Drop it on Jan 1 at about 7:30 AM at FamilyMart Kishinosato-eki-nishi (ファミリーマート 岸里駅西店, 1-2-21 Senbon-naka, open 24 hours), on the way to the station. Not a Lawson: they don't take Yamato."}};
 const BAG_TRADE_ROWS = [["w","Nights without your bag"],["pack","In your backpack before it ships"],["carry","What you carry on moving days"],["cost","Cost and drop-off"]];
 const BAG_NEVER = "Never ship your passport, medicine, cash or anything with a battery, like a power bank. Those stay in your backpack.";
 function bagTradeHtml(){
-  return `<div class="card bag-tr"><b>What each choice costs you</b><p class="tiny muted" style="margin:2px 0 10px">Read this before you pick. A shipped bag is gone for days, so those days have to fit in your backpack.</p>
-    ${["A","B","C","D"].map(k => `<div class="bag-tr-c"><div class="bag-tr-t"><span class="bag-tr-k">${k}</span><b>${esc(BAG_CHOICES[k].t)}</b></div><dl>${BAG_TRADE_ROWS.map(r => `<dt>${r[1]}</dt><dd>${esc(BAG_TRADE[k][r[0]])}</dd>`).join("")}</dl></div>`).join("")}
+  return `<div class="card bag-tr"><b>What each choice costs you</b><p class="tiny muted" style="margin:2px 0 10px">Read this before you pick. A shipped bag is gone for days, so those days have to fit in your backpack. Two bags can go two different ways.</p>
+    ${["A","B","C","D","E"].map(k => `<div class="bag-tr-c"><div class="bag-tr-t"><span class="bag-tr-k">${k}</span><b>${esc(BAG_CHOICES[k].t)}</b></div><dl>${BAG_TRADE_ROWS.map(r => `<dt>${r[1]}</dt><dd>${esc(BAG_TRADE[k][r[0]])}</dd>`).join("")}</dl></div>`).join("")}
     <p class="small bag-never"><b>${esc(BAG_NEVER)}</b></p></div>`;
 }
 function bagDraft(){
@@ -5006,20 +5031,26 @@ function bagWords(list){
   if(!list.length) return "No bags listed";
   return list.map(b=>`${BAG_KINDS.find(k=>k[0]===b.k)[1].replace("Backpack or carry-on","Carry-on").toLowerCase().replace(/^./, c=>c.toUpperCase())}${b.s?` ${b.u==="in"?b.s+" in":b.s+" cm"}`:""}`).join(", ");
 }
-function bagPlan(d){
-  const bigs = d.bags.filter(isBig), n = bigs.length, over = bigs.some(over160);
-  const per = n===1 ? "" : ` for each of your ${n} big bags`;
-  const c = n ? d.c : "A";
-  if(c==="A") return "Nothing to arrange and nothing extra to pay.";
-  if(c==="B") return `Ship it from the Tokyo stay on Dec 29 or the morning of Dec 30, with Jan 3 as the delivery date, to the Tamachi hotel. About ¥3,000 to ¥3,500 ($19 to $22)${per}${over?", more for a bag over 160 cm":""}. You won't see it for 4 nights (Dec 30 to Jan 2), so before it ships, move clothes for 4 days, warm layers for the lake, toiletries, medicine and chargers into your backpack.`;
-  if(c==="C") return `Ship it by the morning of Dec 29 to the Osaka stay, then again on Jan 1 to Tamachi for Jan 3. About ¥6,000 to ¥7,000 ($38 to $44) for the two shipments${per}${over?", more for a bag over 160 cm":""}. You are without it on the nights of Dec 29, Jan 1 and Jan 2, so those nights' things stay in your backpack.`;
-  if(c==="D") return over ? "It rides with you on Dec 30 and Jan 2. Nothing extra to pay, but your bag is over 160 cm, so it needs an oversized-baggage seat: Puran books it at the one-month sale (Nov 29 at 8 PM our time for Dec 30)." : "It rides with you on Dec 30 and Jan 2. Nothing extra to pay, and no special seat is needed, but a big suitcase may not fit the rack above the seats.";
+function bagPlanFor(c, list){
+  const n = list.length, over = list.some(over160), per = n===1 ? "" : " for each bag";
+  const more = over ? ", more for a bag over 160 cm" : "", it = n===1 ? "it" : "them", It = n===1 ? "It" : "They";
+  if(c==="B") return `Ship ${it} from the Tokyo stay on Dec 29 or the morning of Dec 30, with Jan 3 as the delivery date, to the Tamachi hotel. About ¥3,000 to ¥3,500 ($19 to $22)${per}${more}. You won't see ${it} for 4 nights (Dec 30 to Jan 2), so before shipping, move clothes for 4 days, warm layers for the lake, toiletries, medicine and chargers into a bag that stays with you.`;
+  if(c==="C") return `Ship ${it} by the morning of Dec 29 to the Osaka house, then again on Jan 1 to Tamachi for Jan 3. About ¥5,200 to ¥6,700 ($33 to $42) for the two shipments${per}${more}. You are without ${it} on the nights of Dec 29, Jan 1 and Jan 2, so those nights' things stay in your backpack.`;
+  if(c==="E") return `${It} ride${n===1?"s":""} with you on Dec 30. On Jan 1 at about 7:30 AM, ship ${it} from FamilyMart Kishinosato-eki-nishi, on the way to the station, to the Tamachi hotel for Jan 3. ¥2,170 to ¥3,160 ($14 to $20) in cash${per}. You are without ${it} on the nights of Jan 1 and Jan 2, so move clothes for 2 days, warm layers for the lake, toiletries, medicine and chargers into your backpack first.${over ? " This FamilyMart takes bags up to 160 cm, and yours is over." : ""}`;
+  if(c==="D") return over ? `${It} ride${n===1?"s":""} with you on Dec 30 and Jan 2. Nothing extra to pay, but a bag over 160 cm needs an oversized-baggage seat, which Puran books.` : `${It} ride${n===1?"s":""} with you on Dec 30 and Jan 2. Nothing extra to pay, and no special seat is needed, but a big suitcase may not fit the rack above the seats.`;
   return "";
 }
+/* one block per choice, naming the bags when they go different ways */
+function bagPlans(d){
+  const on = d.bags.map(b => [b, bagC(b, d)]).filter(x => x[1]);
+  if(!on.length) return ["Nothing to arrange and nothing extra to pay."];
+  const keep = d.bags.length - on.length, cs = [...new Set(on.map(x => x[1]))], name = cs.length > 1 || keep > 0;
+  return cs.map(c => { const l = on.filter(x => x[1] === c).map(x => x[0]); return (name ? l.map(bagName).join(" and ") + ": " : "") + bagPlanFor(c, l); });
+}
+const bagPlanHtml = d => bagPlans(d).map(x => `<span class="bag-pl">${esc(x)}</span>`).join("");
 function viewBags(){
   const me = meP(); if(!bagsSt.all && !bagsSt.err) loadBags();
-  const by = dparts("2026-11-25");
-  let html = secHead("Your bags","荷物") + `<p class="lead">From Dec 30 to Jan 3 we take two bullet trains and two highway buses. Tell us what you're bringing and how your big bag gets around. About 2 minutes, by ${by.wd} ${by.mon} ${by.d}.</p>`;
+  let html = secHead("Your bags","荷物") + `<p class="lead">From Dec 30 to Jan 3 we take two bullet trains and two highway buses. Tell us what you're bringing and how each bag gets around. About 2 minutes.</p>`;
   if(!me) html += bagTradeHtml() + `<div class="card"><p style="margin:0 0 10px">Pick who you are to fill this in.</p><button class="btn red" data-pickme>Pick my name</button></div>`;
   else {
     const d = bagDraft(), bigs = d.bags.filter(isBig), row = (bagsSt.all||[]).find(r=>r.person===me.name);
@@ -5028,16 +5059,17 @@ function viewBags(){
         <div class="bag-sz"><input type="number" inputmode="numeric" min="0" max="400" step="1" value="${b.s||""}" placeholder="${b.k==="carry"?"Size (optional)":"Size"}" data-bags="${i}" aria-label="Length plus width plus height of bag ${i+1}"><button class="bag-u" data-bagu="${i}" aria-label="Switch between inches and centimeters">${b.u}</button>
         <span class="tiny muted bag-alt" data-bagalt="${i}">${b.s?`= ${b.u==="in"?bagCm(b)+" cm":bagIn(b)+" in"}`:"L + W + H"}</span>${over160(b)?`<span class="chip c-gold">Over 160 cm</span>`:""}</div>
         <button class="bag-del" data-bagdel="${i}" aria-label="Remove bag ${i+1}">✕</button></div>`).join("");
-    const choice = bigs.length ? `<div class="bag-ch" role="radiogroup" aria-label="How your big bag travels">${["B","C","D"].map(k=>`<label class="bag-opt ${d.c===k?"on":""}"><input type="radio" name="bagc" value="${k}" ${d.c===k?"checked":""}><span><b>${k}. ${esc(BAG_CHOICES[k].t)}</b><span class="small bag-tag">${esc(BAG_TRADE[k].tag)}</span><span class="small">${esc(BAG_CHOICES[k].n)}</span>${BAG_CHOICES[k].more?fold(`<span class="small">Which Osaka stays can take it</span>`, `<p class="small" style="margin:0">${esc(BAG_CHOICES[k].more)}</p>`, false, "plain bag-more"):""}</span></label>`).join("")}</div>`
-      : `<p class="small" style="margin:6px 0 0"><b>Nothing to arrange.</b> With carry-on only, there's no big bag to move.</p>`;
-    const ready = !bigs.length || d.c;
+    /* v165: one line per bag, each with its own choice */
+    const choice = `<div class="bag-ch">${d.bags.map((b,i)=>{ const c = bagC(b, d), opts = isBig(b) ? [["","Pick one"],...["B","C","D","E"].map(k=>[k, `${k}. ${BAG_CHOICES[k].t}`])] : [["","A. Keep it with me"],...BAG_SHIP.map(k=>[k, `${k}. ${BAG_CHOICES[k].t}`])];
+      return `<div class="bag-how ${c?"on":""}"><label for="bagc${i}"><b>${esc(bagName(b))}</b></label><select id="bagc${i}" data-bagc="${i}">${opts.map(o=>`<option value="${o[0]}" ${o[0]===c?"selected":""}>${esc(o[1])}</option>`).join("")}</select>${c?`<span class="small bag-tag">${esc(BAG_TRADE[c].tag)}</span><span class="small">${esc(BAG_CHOICES[c].n)}</span>`:""}</div>`; }).join("")}</div>`;
+    const ready = bigs.every(b => bagC(b, d));
     const form = `<div class="card bag-me">
       <h3 class="bag-h">1. What you're bringing</h3>
       <p class="tiny muted" style="margin:0 0 8px">Size is length + width + height. Measure with the wheels and handles. The usual airline checked-bag limit is 62 in (157 cm).</p>
       ${rows}<button class="btn ghost sm" data-bagadd style="margin-top:6px">+ Add a bag</button>
-      <h3 class="bag-h">2. How your big bag travels</h3>${choice}
-      <h3 class="bag-h">3. Anything Puran should know</h3><textarea data-bagnote maxlength="300" rows="2" placeholder="Optional">${esc(d.note||"")}</textarea>
-      ${ready?`<div class="soft bag-sum"><b>What this means for you.</b> ${esc(bagPlan(d))}</div>`:""}
+      <h3 class="bag-h">2. How each bag travels</h3>${choice}
+      <h3 class="bag-h">3. Anything Puran should know</h3><textarea data-bagnote maxlength="600" rows="2" placeholder="Optional">${esc(d.note||"")}</textarea>
+      ${ready?`<div class="soft bag-sum"><b>What this means for you.</b> ${bagPlanHtml(d)}</div>`:""}
       <div class="bag-save"><button class="btn red" data-bagsave ${bagsSt.saving?"disabled":""}>${bagsSt.saving?"Saving...":row&&!bagsSt.dirty?"Saved":"Save"}</button><span class="small muted" id="bagMsg">${bagsSt.err&&!bagsSt.all?"Offline: can't save right now.":row?`Saved ${new Date(row.updated).toLocaleDateString("en-US",{month:"short",day:"numeric"})}${bagsSt.dirty?". You have changes to save.":"."}`:"Not saved yet."}</span></div>
     </div>`;
     /* v52 (Amine, Oct 21): Amine AI asks about the bags and fills this in; the form stays, folded, for anyone who'd rather type */
@@ -5047,22 +5079,21 @@ function viewBags(){
   /* the group view, for Puran's bookings and for everyone */
   const all = bagsSt.all || [];
   const rowOf = n => all.find(r=>r.person===n);
-  const big = r => r ? r.bags.filter(isBig) : [];
-  const shipT = all.filter(r=>r.c==="B"||r.c==="C").reduce((a,r)=>a+big(r).length,0), shipO = all.filter(r=>r.c==="C").reduce((a,r)=>a+big(r).length,0);
-  const seats = all.filter(r=>r.c==="D" && big(r).some(over160)).length;
-  html += secHead("Everyone","全員") + `<div class="card tight">${bagsSt.all?`<table class="costtbl bag-tbl"><tbody>${PEOPLE.map(p=>{ const r = rowOf(p.name); return `<tr><td>${face(p.name,"xs")} <b>${esc(p.name)}</b></td><td class="small">${r?esc(bagWords(r.bags)):'<span class="muted">Not yet</span>'}</td><td class="small">${(()=>{ const ch = r ? (big(r).length ? r.c : "A") : null; return ch && BAG_CHOICES[ch] ? esc(ch + ". " + BAG_CHOICES[ch].t) : ""; })()}</td></tr>`; }).join("")}</tbody></table>
-    <div class="bag-counts"><div><b>${shipT}</b><span>bag${shipT===1?"":"s"} shipped from Tokyo, Dec 29 to 30 (B and C)</span></div><div><b>${shipO}</b><span>bag${shipO===1?"":"s"} shipped from Osaka, Jan 1 to 2 (C)</span></div><div><b>${seats}</b><span>oversized-baggage seat${seats===1?"":"s"} for Dec 30 and Jan 2 (D, over 160 cm)</span></div></div>`
+  const cnt = f => all.reduce((a, r) => a + r.bags.filter(b => f(bagC(b, r), b)).length, 0);
+  const shipT = cnt(c => c==="B" || c==="C"), shipO = cnt(c => c==="C" || c==="E"), seats = cnt((c, b) => (c==="D" || c==="E") && over160(b));
+  html += secHead("Everyone","全員") + `<div class="card tight">${bagsSt.all?`<table class="costtbl bag-tbl"><tbody>${PEOPLE.map(p=>{ const r = rowOf(p.name); return `<tr><td>${face(p.name,"xs")} <b>${esc(p.name)}</b></td><td class="small">${r?esc(bagWords(r.bags)):'<span class="muted">Not yet</span>'}</td><td class="small">${bagHow(r).map(esc).join("<br>")}</td></tr>`; }).join("")}</tbody></table>
+    <div class="bag-counts"><div><b>${shipT}</b><span>bag${shipT===1?"":"s"} shipped from Tokyo, Dec 29 to 30 (B and C)</span></div><div><b>${shipO}</b><span>bag${shipO===1?"":"s"} shipped from Osaka, Jan 1 (C and E)</span></div><div><b>${seats}</b><span>oversized-baggage seat${seats===1?"":"s"} for the bullet trains (D and E, over 160 cm)</span></div></div>`
     : `<p class="small muted" style="margin:0">${bagsSt.err?"Can't load the answers right now. Check your connection.":"Loading..."}</p>`}</div>
-    <p class="tiny muted">Shipping is Yamato TA-Q-BIN (takkyubin) from a hotel front desk or any konbini: about ¥3,000 to ¥3,500 for a bag up to 160 cm and 25 kg, more for bigger ones. Puran turns the answers into bookings and reminders.</p>`;
+    <p class="tiny muted">Shipping is Yamato TA-Q-BIN (takkyubin) from a 7-Eleven or a FamilyMart, not a Lawson: from Tokyo about ¥3,000 to ¥3,500 for a bag up to 160 cm and 25 kg, more for bigger ones. Puran turns the answers into bookings and reminders.</p>`;
   return html;
 }
 function bagSet(fn, rerender){ const d = bagDraft(); if(!d) return; fn(d); bagsSt.dirty = true; if(rerender){ keepScroll = true; render(); } else { const m = document.getElementById("bagMsg"); if(m) m.textContent = "You have changes to save."; const b = document.querySelector("[data-bagsave]"); if(b) b.textContent = "Save"; } }
 document.addEventListener("change", e=>{
-  const k = e.target.closest("[data-bagk]"); if(k){ bagSet(d=>{ d.bags[+k.dataset.bagk].k = k.value; }, true); return; }
+  const k = e.target.closest("[data-bagk]"); if(k){ bagSet(d=>{ const b = d.bags[+k.dataset.bagk]; b.k = k.value; if(!isBig(b) && b.c === "D") delete b.c; }, true); return; }
   const z = e.target.closest("[data-bags]"); if(z){ const i = +z.dataset.bags; bagSet(d=>{ d.bags[i].s = Math.max(0, Math.min(400, Math.round(+z.value||0))); });
     const b = bagDraft().bags[i], alt = document.querySelector(`[data-bagalt="${i}"]`); if(alt) alt.textContent = b.s ? `= ${b.u==="in"?bagCm(b)+" cm":bagIn(b)+" in"}` : "L + W + H"; return; }
-  const c = e.target.closest("input[name=bagc]"); if(c){ bagSet(d=>{ d.c = c.value; }, true); return; }
-  const n = e.target.closest("[data-bagnote]"); if(n){ bagSet(d=>{ d.note = n.value.slice(0,300); }); return; }
+  const c = e.target.closest("[data-bagc]"); if(c){ bagSet(d=>{ d.bags.forEach(b=>{ if(isBig(b) && !b.c && bagC(b, d)) b.c = d.c; }); d.c = null; const b = d.bags[+c.dataset.bagc]; if(c.value) b.c = c.value; else delete b.c; }, true); return; }
+  const n = e.target.closest("[data-bagnote]"); if(n){ bagSet(d=>{ d.note = n.value.slice(0,600); }); return; }
 });
 document.addEventListener("click", async e=>{
   const u = e.target.closest("[data-bagu]"); if(u){ bagSet(d=>{ const b = d.bags[+u.dataset.bagu]; if(b.s) b.s = Math.min(400, b.u==="in" ? bagCm(b) : bagIn(b)); b.u = b.u==="in" ? "cm" : "in"; }, true); return; }
@@ -5070,12 +5101,13 @@ document.addEventListener("click", async e=>{
   if(e.target.closest("[data-bagadd]")){ bagSet(d=>{ if(d.bags.length < 8) d.bags.push({k:"checked", s:0, u:"in"}); }, true); return; }
   if(e.target.closest("[data-bagsave]")){
     const me = meP(), d = bagDraft(); if(!me || !d) return;
-    const note = document.querySelector("[data-bagnote]"); if(note) d.note = note.value.slice(0,300);
+    const note = document.querySelector("[data-bagnote]"); if(note) d.note = note.value.slice(0,600);
     document.querySelectorAll("[data-bags]").forEach(z=>{ const b = d.bags[+z.dataset.bags]; if(b) b.s = Math.max(0, Math.min(400, Math.round(+z.value||0))); });
     const bigs = d.bags.filter(isBig);
     if(bigs.some(b=>!b.s)){ toast("Add the size of each suitcase or big item."); return; }
-    if(bigs.length && !d.c){ toast("Pick how your big bag travels."); return; }
-    const data = {bags:d.bags.filter(b=>isBig(b) || b.s || d.bags.length===1), c: bigs.length ? d.c : "A", note:d.note||""};
+    if(bigs.some(b=>!bagC(b, d))){ toast("Pick how each big bag travels."); return; }
+    const list = d.bags.map(b=>{ const c = bagC(b, d), x = {k:b.k, s:b.s, u:b.u}; if(c) x.c = c; return x; });
+    const data = {bags:list, c: bigs.length ? bagC(bigs[0], d) : "A", note:d.note||""};
     bagsSt.saving = true; keepScroll = true; render();
     try{ const r = await fetch(BAGS_API, {method:"POST", headers:{"X-Key":VOTE_KEY, "Content-Type":"application/json"}, body:JSON.stringify({person:me.name, data})}); if(!r.ok) throw new Error(r.status);
       const j = await r.json(); bagsSt.all = (bagsSt.all||[]).filter(x=>x.person!==me.name).concat([{person:me.name, updated:j.updated, ...j.data}]);
@@ -6483,14 +6515,14 @@ const bagAi = {msgs:[], busy:false, done:false, saved:false};
 const bagAiOn = () => aiOn() && !(ai.st && ai.st.paused);
 const BAG_OPEN = n => `Hi ${n}! Quick bags check for Japan. What are you bringing? Tell me each bag (backpack or carry-on, checked suitcase, anything big) and roughly how big each one is.`;
 function bagAiCard(me, row){
-  const saved = row ? `<p class="small" style="margin:8px 0 0"><b>Saved:</b> ${esc(bagWords(row.bags))}${row.c && BAG_CHOICES[row.c] ? ` · ${esc(row.c + ". " + BAG_CHOICES[row.c].t)}` : ""}</p>${row.bags.some(isBig) && (row.c === "B" || row.c === "C") ? `<p class="small bag-mine" style="margin:6px 0 0"><b>What this means for you.</b> ${esc(bagPlan(row))}</p>` : ""}` : "";
+  const saved = row ? `<p class="small" style="margin:8px 0 0"><b>Saved:</b> ${esc(bagWords(row.bags))}${bagHow(row).map(x => `<br>${esc(x)}`).join("")}</p>${row.bags.some(b => BAG_SHIP.includes(bagC(b, row))) ? `<p class="small bag-mine" style="margin:6px 0 0"><b>What this means for you.</b> ${bagPlanHtml(row)}</p>` : ""}` : "";
   return `<div class="card bag-ai"><div class="bag-ai-h">${aiFace()}<span><b>${row ? "Change your bags with Puran-sama" : "Tell Puran-sama about your bags"}</b><span class="small muted">${row ? "Tell her what's different and she updates this page." : "Answer a few quick questions and she fills this page in for you. About a minute."}</span></span></div>${saved}
     <button class="btn red" data-bagai style="width:100%;justify-content:center;margin-top:10px">${row ? "Change my bags" : "Start"}</button></div>`;
 }
 function bagAiLogHtml(){
   const lastBot = bagAi.busy ? -1 : bagAi.msgs.map(m => m.role).lastIndexOf("assistant");
   return bagAi.msgs.map((m, k) => m.role === "user" ? `<div class="ai-m me${m.err?" err":""}"><div class="ai-b">${esc(m.content)}</div></div>`
-    : aiBotMsg(m, k === lastBot, `${m.err ? `<p>${esc(m.content)}</p>` : aiMd(m.content)}${m.saved ? `<div class="bag-ai-saved"><b>Saved to the Bags page</b><span>${esc(bagWords(m.saved.bags))}${m.saved.c && BAG_CHOICES[m.saved.c] ? ` · ${esc(m.saved.c + ". " + BAG_CHOICES[m.saved.c].t)}` : ""}</span></div>` : ""}`)).join("")
+    : aiBotMsg(m, k === lastBot, `${m.err ? `<p>${esc(m.content)}</p>` : aiMd(m.content)}${m.saved ? `<div class="bag-ai-saved"><b>Saved to the Bags page</b><span>${esc(bagWords(m.saved.bags))}${bagHow({bags: m.saved.bags || [], c: m.saved.c}).map(x => `<br>${esc(x)}`).join("")}</span></div>` : ""}`)).join("")
     + (bagAi.busy ? aiThinking() : "");
 }
 function bagAiFoot(){
@@ -10828,5 +10860,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v164-->
+<!--j26-end:v165-->
 </html>
