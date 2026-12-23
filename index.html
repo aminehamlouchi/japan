@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=161,done=0;
+(function(){var V=162,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2565,6 +2565,8 @@ body:has(#lb.open) .fc-btn,body:has(.who-ov.open) .fc-btn,body:has(#lb.open) .fc
 .tr-arr{margin-top:14px}
 .tr-pre{margin-top:14px;border:2px solid var(--red)}
 .tr-pvc{margin-top:14px}
+/* v162: the play mark sits on the pose picture, not under it */
+.po-pic{align-self:start}
 </style>
 </head>
 <body>
@@ -2599,7 +2601,7 @@ body:has(#lb.open) .fc-btn,body:has(.who-ov.open) .fc-btn,body:has(#lb.open) .fc
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 161;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 162;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 23, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -9521,7 +9523,10 @@ const SHOT_DAYS = [["dec-26","Sat Dec 26","Shinjuku"],["dec-27","Sun Dec 27","Ak
 const shotDayOf = r => { const k = frDayKey((r.days && r.days[0]) || ""); if(/^Any/.test(k) || !k) return "any";
   const m = k.match(/^(Dec|Jan) (\d+)/); return m ? (m[1] === "Dec" ? "dec-" : "jan-") + m[2] : "any"; };
 
-/* Pose and shot ideas. ref = the reel it came from (its cover is in img/poses). days = where it fits on our trip. */
+/* Pose and shot ideas. ref = the reel it came from. days = where it fits on our trip.
+   v162 (Amine's note 67: "the thumbnails need to actually match the pose on that line"): every pose has its own picture,
+   img/poses/p-<id>.webp, a frame from its reel at the moment that pose is shown. Before, every pose from one reel
+   shared that reel's cover (img/poses/pose-<ref>.webp, kept as the fallback). */
 const POSE_REFS = {
   "shibuya-night": {by:"Hadey", acct:"carragh.m", url:"https://www.instagram.com/reel/Dg_1HSkB6gA/", t:"When in Shibuya"},
   "from-above":    {by:"Hadey", acct:"carragh.m", url:"https://www.instagram.com/reel/DhAwzQqhKR0/", t:"From above, and the hand to the lens"},
@@ -9544,7 +9549,7 @@ const POSES = [
    how:["Stand back to back.", "Both turn your heads over the same shoulder toward the camera.", "Shoot at chest height, close in."]},
   {id:"kick", g:"Anime duo poses", t:"Stair jump kick", ref:"anime-duo", days:["dec-28","dec-27"],
    how:["One of us jumps off a low step mid-kick; the other leans back like they're dodging.", "Use burst mode (hold the shutter) and pick the best frame.", "Low steps only, and only when nobody else is on the stairs."]},
-  {id:"gojo-geto-stairs", g:"Anime duo poses", t:"Gojo and Geto on the stairs", ref:null, days:["dec-28"],
+  {id:"gojo-geto-stairs", g:"Anime duo poses", t:"Gojo and Geto on the stairs", ref:"from-above", days:["dec-28"],
    how:["One arm out to the side; the other crouches low in front.", "Shot from below on the Shibuchika stairs at Shibuya Station.", "Hadey's pick for the JJK walk."]},
   {id:"scramble", g:"The 10/10 shot list", t:"In the middle of the Scramble", ref:"ten-photos", days:["dec-28","jan-3"],
    how:["Stand still in the middle when the lights change; the crowd streams past you.", "The photographer shoots from the corner, 1x, a little zoomed in.", "One try per light; don't stop the crowd."]},
@@ -9580,7 +9585,7 @@ function shotFrame(r){
     <div class="sh-chks">${p ? shotBox(r.id + "|print", "Hold the print up, lined up with the spot") : shotBox(r.id + "|re", "Recreate the shot")}${shotBox(r.id + "|us", "Just us, at the spot")}</div></div></div>`;
 }
 function poseLine(p){ const ref = p.ref && POSE_REFS[p.ref];
-  return `<a class="sh-pose" href="#poses/${esc(p.id)}">${ref ? `<img src="img/poses/pose-${esc(p.ref)}.webp" alt="" loading="lazy">` : `<span class="hanko sm" aria-hidden="true">写</span>`}<span><b>${esc(p.t)}</b><small>${esc(p.g)}</small></span></a>`; }
+  return `<a class="sh-pose" href="#poses/${esc(p.id)}">${ref ? `<img src="img/poses/p-${esc(p.id)}.webp" alt="" loading="lazy" onerror="this.onerror=null;this.src='img/poses/pose-${esc(p.ref)}.webp'">` : `<span class="hanko sm" aria-hidden="true">写</span>`}<span><b>${esc(p.t)}</b><small>${esc(p.g)}</small></span></a>`; }
 function viewShots(sub){
   if(!shotsSt.marks && !shotsSt.err) shotsLoad();
   const kept = shotsKept(), all = kept.length;
@@ -9612,7 +9617,7 @@ function viewPoses(sub){
   groups.forEach(g => {
     html += `<h3 class="arr-h">${esc(g)}</h3><div class="po-list">`;
     POSES.filter(p => p.g === g).forEach(p => { const ref = p.ref && POSE_REFS[p.ref];
-      html += `<div class="card po" id="po-${esc(p.id)}">${ref ? `<a class="po-pic" href="${esc(ref.url)}" target="_blank" rel="noopener" aria-label="Watch the reel"><img src="img/poses/pose-${esc(p.ref)}.webp" alt="" loading="lazy"><span class="po-play" aria-hidden="true">▶</span></a>` : ""}
+      html += `<div class="card po" id="po-${esc(p.id)}">${ref ? `<a class="po-pic" href="${esc(ref.url)}" target="_blank" rel="noopener" aria-label="Watch the reel"><img src="img/poses/p-${esc(p.id)}.webp" alt="" loading="lazy" onerror="this.onerror=null;this.src='img/poses/pose-${esc(p.ref)}.webp'"><span class="po-play" aria-hidden="true">▶</span></a>` : ""}
         <div class="po-b"><b>${esc(p.t)}</b><ol class="po-how">${p.how.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
         <div class="po-days">${p.days.map(d => `<a class="chip" href="#shots/${d}">${esc(dayName(d))}</a>`).join(" ")}</div>
         ${ref ? `<p class="tiny muted" style="margin:6px 0 0">From <a href="${esc(ref.url)}" target="_blank" rel="noopener">@${esc(ref.acct)}</a>, sent by ${esc(ref.by)}</p>` : `<p class="tiny muted" style="margin:6px 0 0">Hadey's idea for the JJK walk</p>`}</div></div>`; });
@@ -10806,5 +10811,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v161-->
+<!--j26-end:v162-->
 </html>
