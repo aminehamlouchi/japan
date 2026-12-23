@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=159,done=0;
+(function(){var V=160,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2397,6 +2397,38 @@ body:has(#lb.open) .fc-btn,body:has(.who-ov.open) .fc-btn,body:has(#lb.open) .fc
 }
 @media (min-width:1180px){body.fc-on[data-view="prints"] #app{margin-right:400px}}
 @media (prefers-reduced-motion: reduce){.fc-wait i{animation:none;opacity:.6}}
+/* My gifts (v160) */
+.gf-priv{margin:-4px 0 12px;padding:8px 11px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.gf-add .inp:first-of-type{margin-top:10px}
+.gf-have{display:inline-flex;align-items:center;gap:7px}
+.gf-have input{accent-color:var(--red);width:18px;height:18px}
+.gf-sum{margin:14px 2px 4px}
+.gf-grp{margin-top:14px}
+.gf-who{display:flex;align-items:baseline;gap:8px;margin:0 2px 6px}
+.gf-it{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:8px}
+.gf-it.editing{display:block}
+.gf-it.editing .inp:first-child{margin-top:0}
+.gf-it.st-got,.gf-it.st-given{border-color:color-mix(in srgb,var(--green) 45%,var(--line))}
+.gf-it.st-given{opacity:.72}
+.gf-chk{flex:none;position:relative;width:26px;height:26px;margin-top:1px;cursor:pointer}
+.gf-chk input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.gf-chk span{display:block;width:26px;height:26px;border-radius:8px;border:2px solid var(--line2);background:var(--paper)}
+.gf-chk input:checked + span{background:var(--green);border-color:var(--green)}
+.gf-chk input:checked + span::after{content:"";position:absolute;left:9px;top:4px;width:6px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.gf-chk input:focus-visible + span{outline:2px solid var(--indigo);outline-offset:2px}
+.gf-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.gf-main b{font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.gf-main small{font-size:.8rem;line-height:1.35;overflow-wrap:anywhere}
+.gf-ask{display:flex;gap:8px;align-items:center;margin-top:6px}
+.gf-ask .inp{margin:0}
+.gf-acts{display:flex;gap:12px;align-items:center;margin-top:5px}
+.gf-pill{font:inherit;font-size:.76rem;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);cursor:pointer}
+.gf-pill.on{background:var(--green);border-color:var(--green);color:#fff}
+.gf-del{color:var(--red)}
+.gf-undo{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));display:flex;gap:12px;justify-content:center;align-items:center;margin:10px auto 0;padding:8px 14px;width:max-content;border-radius:999px;background:var(--ink);color:var(--paper);font-size:.88rem}
+.gf-undo .linkbtn{color:var(--paper);text-decoration:underline}
+@media (min-width:760px){.gf-undo{bottom:20px}}
+.gf-acts .linkbtn{width:auto;margin:0;padding:0;flex:none}
 </style>
 </head>
 <body>
@@ -2431,7 +2463,7 @@ body:has(#lb.open) .fc-btn,body:has(.who-ov.open) .fc-btn,body:has(#lb.open) .fc
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 159;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 160;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 22, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -3391,7 +3423,7 @@ const TABS = [
  {id:"frames", label:"Frames", k:"画"},
  {id:"more", label:"More", k:"他", mobile:true, only:"mobile"},
 ];
-const MORE_IDS = ["shots","poses","rezevideo","search","phrases","fiqh","fiqhan","fiqhdiff","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake"];
+const MORE_IDS = ["shots","poses","rezevideo","search","gifts","phrases","fiqh","fiqhan","fiqhdiff","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pic = (id, cls="thumb", set="one") => (id && typeof PICS!=="undefined" && PICS[id]) ? `<img class="${cls}" src="img/${id}.webp" alt="" loading="lazy" decoding="async" data-lb="${id}" data-lbset="${set}" role="button" tabindex="0">` : "";
@@ -4754,7 +4786,7 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 /* v157: the More list without the private entry, so Search can list the pages too */
-function moreStatic(){ return [["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
+function moreStatic(){ return [["gifts","贈","My gifts","A private list of gifts to bring or buy, with who each one is for. Only you see yours"],["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
 function viewMore(){
   const items = [...pdMore(), ["search","探","Search","Find anything in the plan: a place, a food, a booking, a to-do"], ...moreStatic()];
   return secHead("More","他") + `<div class="morelist">${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>`;
@@ -5082,7 +5114,7 @@ let keepScroll = false;
 function render(){
   if(typeof syncVoid === "function") syncVoid();
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), rezevideo:viewRezeVideo, phrases:viewPhrases, search:viewSearch, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), rezevideo:viewRezeVideo, phrases:viewPhrases, search:viewSearch, gifts:viewGifts, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   setNav(v); document.body.dataset.view = v;
@@ -9868,6 +9900,110 @@ document.addEventListener("input", e => { if(e.target.id === "fcText"){ e.target
 setTimeout(fcSync, 300);
 document.addEventListener("click", e => { if(e.target.closest("[data-pickme], .who-ov")) setTimeout(fcSync, 600); });
 
+/* ---- My gifts (v160). Amine, Dec 22: "I have a lot of gifts that I want to bring for people, but I fear I might lose
+   track of them. So give us a new page where we can make a list of gifts that we want to bring ... what we are
+   planning on getting this specific person, or an idea ... and then when we get it, we can save it and be like, hey,
+   this is what I got for this person, and we can check it off. And they should be private, like each person has their
+   own private list."
+   One private list per person. The server gives a list only to a phone linked to that person (the same link the
+   Money page uses), so choosing someone else's name on another phone shows nothing. The list is not in the notes,
+   the chat, Search or any notification. A copy stays on this phone so it opens offline. ---- */
+const gf = {list: null, person: null, state: "", busy: false, form: {who: "", idea: ""}, edit: null, undo: null};
+const gfKey = () => "j26-gifts";
+async function gfCall(body){
+  const r = await fetch(CREW_API + "/gifts", {method: "POST", headers: {"X-Key": VOTE_KEY, "Content-Type": "application/json"}, body: JSON.stringify({token: tabToken(), ...body})});
+  const j = await r.json().catch(() => ({}));
+  if(r.status === 403 && j.error === "link"){ gf.state = j.device ? (j.device.status === "pending" ? "pending" : "removed") : "nolink"; gf.dev = j.device || null; throw new Error("link"); }
+  if(!r.ok) throw new Error(j.error || String(r.status));
+  gf.list = j.gifts || []; gf.person = j.person; gf.state = "ok"; store.set(gfKey(), {person: j.person, gifts: gf.list});
+  return j;
+}
+function gfRe(){ if(location.hash.split("/")[0] === "#gifts"){ keepScroll = true; render(); } }
+async function gfLoad(){
+  if(gf.busy) return; gf.busy = true;
+  const saved = store.get(gfKey(), null); if(saved && !gf.list){ gf.list = saved.gifts || []; gf.person = saved.person; gf.state = "cached"; }
+  try{ await gfCall({act: "read"}); }catch(e){ if(String(e.message) !== "link" && gf.state !== "cached") gf.state = gf.list ? "cached" : "err"; if(String(e.message) === "link"){ gf.list = null; store.set(gfKey(), null); } }
+  gf.busy = false; gf.loaded = true; gfRe();
+}
+async function gfLink(){
+  const me = meP(); if(!me) return;
+  try{ const r = await fetch(CREW_API + "/tab", {method: "POST", headers: {"X-Key": VOTE_KEY, "Content-Type": "application/json"}, body: JSON.stringify({token: tabToken(), act: "claim", person: me.name, ua: navigator.userAgent})});
+    const j = await r.json(); if(j.device && j.device.status === "active"){ gf.loaded = false; gf.state = ""; await gfLoad(); } else { gf.state = "pending"; gf.dev = j.device || null; gfRe(); } }
+  catch(e){ toast("That didn't work. Check your signal and try again."); }
+}
+async function gfSave(row, quiet){
+  try{ await gfCall({act: "save", ...row}); if(!quiet) gfRe(); return true; }
+  catch(e){ toast(String(e.message) === "full" ? "That's the most one list can hold." : "That didn't save. Check your signal and try again."); gfRe(); return false; }
+}
+const GF_ST = {idea: "Still to get", got: "Got it", given: "Given"};
+function gfCard(g){
+  if(gf.edit === g.id) return `<div class="gf-it editing"><input class="inp" id="gfEwho" maxlength="60" value="${esc(g.who)}" aria-label="Who it is for" placeholder="Who it is for">
+      <input class="inp" id="gfEidea" maxlength="300" value="${esc(g.idea || "")}" aria-label="The idea" placeholder="The idea">
+      <input class="inp" id="gfEgot" maxlength="300" value="${esc(g.got || "")}" aria-label="What you got" placeholder="What you got (when you have it)">
+      <input class="inp" id="gfEnote" maxlength="300" value="${esc(g.note || "")}" aria-label="A note" placeholder="A note: size, price, where it is packed">
+      <div class="row" style="margin-top:10px;justify-content:space-between"><button class="linkbtn small gf-del" data-gfdel="${g.id}">Delete</button><span class="row" style="gap:8px"><button class="btn ghost sm" data-gfcancel>Cancel</button><button class="btn red sm" data-gfesave="${g.id}">Save</button></span></div></div>`;
+  const have = g.status !== "idea";
+  return `<div class="gf-it st-${g.status}"><label class="gf-chk"><input type="checkbox" data-gfgot="${g.id}" ${have ? "checked" : ""} aria-label="Got it"><span></span></label>
+    <div class="gf-main"><b>${esc(have && g.got ? g.got : g.idea || "No idea yet")}</b>
+      ${have && g.got && g.idea && g.got !== g.idea ? `<small class="muted">The idea was: ${esc(g.idea)}</small>` : ""}
+      ${g.note ? `<small class="muted">${esc(g.note)}</small>` : ""}
+      ${gf.ask === g.id ? `<div class="gf-ask"><input class="inp" id="gfGotTxt" maxlength="300" value="${esc(g.got || g.idea || "")}" placeholder="What did you get?" aria-label="What did you get?"><button class="btn red sm" data-gfgotsave="${g.id}">Save</button></div>` : ""}
+      <div class="gf-acts">${have ? `<button class="gf-pill ${g.status === "given" ? "on" : ""}" data-gfgiven="${g.id}" aria-pressed="${g.status === "given"}">${g.status === "given" ? "Given" : "Mark as given"}</button>` : ""}<button class="linkbtn tiny" data-gfedit="${g.id}">Edit</button></div></div></div>`;
+}
+function viewGifts(){
+  const me = meP(), head = secHead("My gifts", "贈");
+  if(!me) return head + `<div class="card"><b>Pick who you are first.</b> <button class="btn red sm" data-pickme>Who's this?</button></div>`;
+  if(!gf.loaded && !gf.busy) gfLoad();
+  const priv = `<p class="small gf-priv"><b>Private.</b> Only you see your list: not the group, not the chat, not Search. Each of us has our own.</p>`;
+  if(gf.state === "nolink" || gf.state === "removed") return head + priv + `<div class="card"><p style="margin:0 0 10px">A private list needs this phone to be linked to your name, the same link the Money page uses. It takes one tap.</p><button class="btn red" data-gflink>Link this phone as ${esc(me.name)}</button><p class="tiny muted" style="margin:10px 0 0">If a phone is already linked to ${esc(me.name)}, this one waits for Kodu's OK.</p></div>`;
+  if(gf.state === "pending") return head + priv + `<div class="card"><b>Waiting for Kodu's OK.</b><p class="small" style="margin:6px 0 0">This phone asked to be linked as ${esc((gf.dev && gf.dev.person) || me.name)}. Another phone already has that name, so Kodu checks it first. Send a note with the Report bubble if it takes long.</p><button class="btn ghost sm" data-gfreload style="margin-top:10px">Check again</button></div>`;
+  if(!gf.list) return head + priv + (gf.state === "err" ? `<div class="card small">Your list didn't load. Check your signal. <button class="linkbtn" data-gfreload>Try again</button></div>` : `<p class="small muted">Loading your list…</p>`);
+  const other = gf.person && gf.person !== me.name ? `<div class="soft small" style="margin-bottom:10px">This phone is linked to <b>${esc(gf.person)}</b>, so this is ${esc(gf.person)}'s list.</div>` : "";
+  const list = gf.list, got = list.filter(g => g.status !== "idea").length, given = list.filter(g => g.status === "given").length;
+  const names = [...new Set(list.map(g => g.who))].sort((a, b) => a.localeCompare(b));
+  const sugg = [...new Set([...names, ...PEOPLE.map(p => p.name).filter(n => n !== gf.person), "Mom", "Dad"])];
+  const add = `<div class="card gf-add"><b>Add a gift</b>
+    <input class="inp" id="gfWho" list="gfNames" maxlength="60" placeholder="Who is it for?" value="${esc(gf.form.who)}" aria-label="Who is it for?" autocomplete="off"><datalist id="gfNames">${sugg.map(n => `<option value="${esc(n)}">`).join("")}</datalist>
+    <input class="inp" id="gfIdea" maxlength="300" placeholder="The idea, or what you already have (optional)" value="${esc(gf.form.idea)}" aria-label="The idea">
+    <div class="row" style="margin-top:10px;justify-content:space-between;gap:8px;flex-wrap:wrap"><label class="small gf-have"><input type="checkbox" id="gfHave" ${gf.form.have ? "checked" : ""}> I already have it</label><button class="btn red sm" data-gfadd>Add</button></div></div>`;
+  const sum = list.length ? `<p class="small gf-sum"><b>${got} of ${list.length} got</b>${given ? ` · ${given} given` : ""}${gf.state === "cached" ? ` · <span class="muted">offline copy</span>` : ""}</p>` : "";
+  const groups = names.map(n => { const rows = list.filter(g => g.who === n), done = rows.filter(g => g.status !== "idea").length; return `<div class="gf-grp"><div class="gf-who"><b>${esc(n)}</b><span class="tiny muted">${done} of ${rows.length}</span></div>${rows.map(gfCard).join("")}</div>`; }).join("");
+  return head + priv + other + add + sum + (list.length ? groups : `<div class="card small muted">Nothing yet. Add the first person above: a name, and an idea if you have one.</div>`)
+    + (gf.undo ? `<div class="gf-undo"><span>Deleted.</span><button class="linkbtn" data-gfundo>Undo</button></div>` : "");
+}
+document.addEventListener("input", e => { if(e.target.id === "gfWho") gf.form.who = e.target.value; else if(e.target.id === "gfIdea") gf.form.idea = e.target.value; });
+document.addEventListener("change", async e => {
+  if(e.target.id === "gfHave"){ gf.form.have = e.target.checked; return; }
+  const c = e.target.closest("[data-gfgot]"); if(!c) return;
+  const g = (gf.list || []).find(x => x.id === +c.dataset.gfgot); if(!g) return;
+  if(c.checked){ gf.ask = g.id; g.status = "got"; gfRe(); const ok = await gfSave({id: g.id, who: g.who, idea: g.idea, got: g.got || "", status: "got", note: g.note}, true); if(ok){ gfRe(); setTimeout(() => { const i = document.getElementById("gfGotTxt"); if(i){ i.focus(); i.select(); } }, 80); } }
+  else { gf.ask = null; await gfSave({id: g.id, who: g.who, idea: g.idea, got: g.got || "", status: "idea", note: g.note}); }
+});
+document.addEventListener("keydown", e => {
+  if(e.key !== "Enter") return;
+  if(e.target.id === "gfWho" || e.target.id === "gfIdea"){ e.preventDefault(); const b = document.querySelector("[data-gfadd]"); if(b) b.click(); }
+  else if(e.target.id === "gfGotTxt"){ e.preventDefault(); const b = document.querySelector("[data-gfgotsave]"); if(b) b.click(); }
+});
+document.addEventListener("click", async e => {
+  const t = e.target;
+  if(t.closest("[data-gflink]")){ gfLink(); return; }
+  if(t.closest("[data-gfreload]")){ gf.loaded = false; gf.state = ""; gfLoad(); return; }
+  if(t.closest("[data-gfadd]")){
+    const who = gf.form.who.trim(), idea = gf.form.idea.trim(); if(!who){ toast("Who is it for?"); const i = document.getElementById("gfWho"); if(i) i.focus(); return; }
+    const ok = await gfSave({who, idea, got: gf.form.have ? idea : "", status: gf.form.have ? "got" : "idea", note: ""}, true);
+    if(ok){ gf.form = {who: "", idea: "", have: false}; gf.undo = null; } gfRe(); return; }
+  const gs = t.closest("[data-gfgotsave]"); if(gs){ const g = gf.list.find(x => x.id === +gs.dataset.gfgotsave), v = (document.getElementById("gfGotTxt") || {}).value || ""; gf.ask = null; if(g) await gfSave({id: g.id, who: g.who, idea: g.idea, got: v.trim(), status: g.status === "given" ? "given" : "got", note: g.note}); return; }
+  const gv = t.closest("[data-gfgiven]"); if(gv){ const g = gf.list.find(x => x.id === +gv.dataset.gfgiven); if(g) await gfSave({id: g.id, who: g.who, idea: g.idea, got: g.got || "", status: g.status === "given" ? "got" : "given", note: g.note}); return; }
+  const ed = t.closest("[data-gfedit]"); if(ed){ gf.edit = +ed.dataset.gfedit; gf.ask = null; gfRe(); return; }
+  if(t.closest("[data-gfcancel]")){ gf.edit = null; gfRe(); return; }
+  const es = t.closest("[data-gfesave]"); if(es){ const g = gf.list.find(x => x.id === +es.dataset.gfesave), val = id => ((document.getElementById(id) || {}).value || "").trim(); if(!g) return;
+    const who = val("gfEwho"); if(!who){ toast("Who is it for?"); return; } const got = val("gfEgot");
+    gf.edit = null; await gfSave({id: g.id, who, idea: val("gfEidea"), got, status: g.status === "idea" && got ? "got" : g.status, note: val("gfEnote")}); return; }
+  const dl = t.closest("[data-gfdel]"); if(dl){ const g = gf.list.find(x => x.id === +dl.dataset.gfdel); if(!g) return; gf.edit = null;
+    try{ await gfCall({act: "del", id: g.id}); gf.undo = {who: g.who, idea: g.idea, got: g.got, status: g.status, note: g.note}; clearTimeout(gf.ut); gf.ut = setTimeout(() => { gf.undo = null; gfRe(); }, 9000); }catch(_){ toast("That didn't delete. Check your signal and try again."); } gfRe(); return; }
+  if(t.closest("[data-gfundo]")){ const u = gf.undo; gf.undo = null; if(u) await gfSave(u); return; }
+});
+
 /* ---- log hunt reward: the sakura garden ---- */
 let skBusy = false;
 function sakuraReward(){
@@ -10189,5 +10325,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v159-->
+<!--j26-end:v160-->
 </html>
