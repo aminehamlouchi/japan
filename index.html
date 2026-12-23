@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=163,done=0;
+(function(){var V=164,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2602,7 +2602,7 @@ body:has(#lb.open) .fc-btn,body:has(.who-ov.open) .fc-btn,body:has(#lb.open) .fc
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 163;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 164;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 23, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -9947,11 +9947,13 @@ function fcViewDesc(){
 const FC_PILE = {p: "Print", k: "Pic only", d: "Dropped", "": "Undecided"};
 /* apply what the helper decided; returns what to show under its message and how to undo it */
 function fcApply(actions){
-  const before = Object.assign({}, prn.marks), beforeF = Object.assign({}, prn.f), did = []; let marked = false, moved = false;
+  /* v164: Undo takes back only the frames this one reply changed. Before, it put back a copy of every mark from before
+     the reply, so undoing an older reply wiped everything marked since, by the helper or by hand. */
+  const prev = {}, set = {}, beforeF = Object.assign({}, prn.f), did = []; let marked = false, moved = false;
   (actions || []).forEach(a => {
     if(a.t === "mark"){
       const ids = (a.n || []).map(n => FRAMES[n - 1] && FRAMES[n - 1].id).filter(Boolean); if(!ids.length) return;
-      ids.forEach(id => { const r = frById(id); let m = a.m; if(m === "p" && !frPic(r)) m = "k"; if(m) prn.marks[id] = m; else delete prn.marks[id]; });
+      ids.forEach(id => { const r = frById(id); let m = a.m; if(m === "p" && !frPic(r)) m = "k"; if(!(id in prev)) prev[id] = prn.marks[id] || ""; set[id] = m || ""; if(m) prn.marks[id] = m; else delete prn.marks[id]; });
       marked = true; did.push(`${FC_PILE[a.m] || "Undecided"}: ${ids.length}`);
     } else if(a.t === "show" && a.f){
       const f = a.f, shows = [...new Set(FRAMES.map(prnSeries))], days = [...new Set(FRAMES.flatMap(r => (r.days || []).map(frDayKey)))], kinds = [...new Set(FRAMES.map(r => r.type || "Other"))];
@@ -9967,7 +9969,7 @@ function fcApply(actions){
   });
   if(marked){ prn.left = null; prnSaveSoon(); }
   if(marked || moved) fcRepaint(moved);
-  return {did, undo: marked || moved ? {marks: before, f: beforeF, marked, moved} : null};
+  return {did, undo: marked || moved ? {prev, set, f: beforeF, marked, moved} : null};
 }
 /* on a phone the chat covers the lower half, so bring the top of the list to just under the header where it can be seen */
 function fcSeeList(){
@@ -9980,9 +9982,12 @@ function fcRepaint(full){
   else { prnPaint(); prnRelist(); }
   setTimeout(fcSeeList, 60);
 }
+const fcLastUndo = () => { for(let i = fc.msgs.length - 1; i >= 0; i--) if(fc.msgs[i].undo) return i; return -1; };   // only the newest change can be undone
 function fcUndo(k){
+  if(k !== fcLastUndo()) return;
   const m = fc.msgs[k]; if(!m || !m.undo) return; const u = m.undo;
-  if(u.marked){ prn.marks = Object.assign({}, u.marks); prn.left = null; prnSaveSoon(); }
+  if(u.marked){ Object.keys(u.prev || {}).forEach(id => { if((prn.marks[id] || "") !== u.set[id]) return;   // changed again since, by hand or by a later reply: leave it
+      if(u.prev[id]) prn.marks[id] = u.prev[id]; else delete prn.marks[id]; }); prn.left = null; prnSaveSoon(); fc.undoNote = true; }
   if(u.moved) Object.assign(prn.f, u.f);
   m.undo = null; m.undone = true; fcRepaint(u.moved); if(!u.moved) fcRepaint(false); fcDraw();
 }
@@ -9990,7 +9995,7 @@ function fcLogHtml(){
   if(!fc.msgs.length) return `<div class="fc-m bot"><div class="fc-b">Tell me what to keep and what to lose, and I mark it while you watch. Shows, days, kinds or single frames all work.</div></div>
     <div class="fc-try">${FC_TRY.map(t => `<button class="fc-chip" data-fctry="${esc(t)}">${esc(t)}</button>`).join("")}</div>`;
   return fc.msgs.map((m, k) => m.role === "user" ? `<div class="fc-m me${m.err ? " err" : ""}"><div class="fc-b">${esc(m.content)}</div></div>`
-    : `<div class="fc-m bot${m.err ? " err" : ""}"><div class="fc-b">${m.err ? esc(m.content) : aiMd(m.content)}</div>${m.did && m.did.length ? `<div class="fc-did"><span>${esc(m.did.join(" · "))}</span>${m.undo ? `<button class="linkbtn tiny" data-fcundo="${k}">Undo</button>` : m.undone ? `<span class="muted">Undone</span>` : ""}</div>` : m.undo ? `<div class="fc-did"><span>Changed what the page shows</span><button class="linkbtn tiny" data-fcundo="${k}">Undo</button></div>` : m.undone ? `<div class="fc-did"><span class="muted">Undone</span></div>` : ""}</div>`).join("")
+    : `<div class="fc-m bot${m.err ? " err" : ""}"><div class="fc-b">${m.err ? esc(m.content) : aiMd(m.content)}</div>${m.did && m.did.length ? `<div class="fc-did"><span>${esc(m.did.join(" · "))}</span>${m.undo && k === fcLastUndo() ? `<button class="linkbtn tiny" data-fcundo="${k}">Undo</button>` : m.undone ? `<span class="muted">Undone</span>` : ""}</div>` : m.undo ? `<div class="fc-did"><span>Changed what the page shows</span><button class="linkbtn tiny" data-fcundo="${k}">Undo</button></div>` : m.undone ? `<div class="fc-did"><span class="muted">Undone</span></div>` : ""}</div>`).join("")
     + (fc.busy ? `<div class="fc-m bot"><div class="fc-b fc-wait"><i></i><i></i><i></i></div></div>` : "");
 }
 function fcDraw(){
@@ -10025,6 +10030,8 @@ async function fcSend(text){
   fc.msgs.push({role: "user", content: text}); fc.busy = true; fcDraw();
   try{
     const msgs = fc.msgs.filter(m => !m.err).map(m => ({role: m.role, content: m.content}));
+    /* tell the helper about an Undo, so it doesn't think its last change never happened */
+    if(fc.undoNote && msgs.length){ const l = msgs[msgs.length - 1]; msgs[msgs.length - 1] = {role: l.role, content: "(I pressed Undo on your last change, so those frames are back as they were.) " + l.content}; fc.undoNote = false; }
     const j = await crewFetch("/ai/frames", {person: ME, messages: msgs, frames: fcCatalog(), marks: fcMarks(), shown: fcShown(), view: {desc: fcViewDesc()}});
     const r = fcApply(j.actions);
     fc.msgs.push({role: "assistant", content: j.reply || "Done.", did: r.did, undo: r.undo});
@@ -10821,5 +10828,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v163-->
+<!--j26-end:v164-->
 </html>
