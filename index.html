@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=160,done=0;
+(function(){var V=161,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2429,6 +2429,142 @@ body:has(#lb.open) .fc-btn,body:has(.who-ov.open) .fc-btn,body:has(#lb.open) .fc
 .gf-undo .linkbtn{color:var(--paper);text-decoration:underline}
 @media (min-width:760px){.gf-undo{bottom:20px}}
 .gf-acts .linkbtn{width:auto;margin:0;padding:0;flex:none}
+
+/* ---- v161: trip mode (trip.js). The look: indigo header with a live red band, cooler paper, indigo tab bar. ---- */
+:root[data-trip="on"]{--paper:#eceff6;--paper2:#e1e6f1;--card:#fcfdff;--line:#d3d9e8;--line2:#bcc6da;--muted:#5b6475;--ink:#151a26;--ink2:#2c3344;--shadow:rgba(21,26,38,.10);--panel:2px 2px 0 rgba(21,26,38,.85);--trh:#1c2848;--trh2:#2a3c66}
+@media (prefers-color-scheme: dark){:root[data-trip="on"]:not([data-theme="light"]){--paper:#090c16;--paper2:#0f1424;--card:#141a2c;--line:#242d46;--line2:#323c5a;--muted:#949cb2;--ink:#eef0f7;--ink2:#cfd5e4;--shadow:rgba(0,0,0,.4);--panel:2px 2px 0 rgba(238,240,247,.18);--trh:#0e1530;--trh2:#18234c}}
+:root[data-theme="dark"][data-trip="on"]{--paper:#090c16;--paper2:#0f1424;--card:#141a2c;--line:#242d46;--line2:#323c5a;--muted:#949cb2;--ink:#eef0f7;--ink2:#cfd5e4;--shadow:rgba(0,0,0,.4);--panel:2px 2px 0 rgba(238,240,247,.18);--trh:#0e1530;--trh2:#18234c}
+:root[data-trip="on"] .top{background:linear-gradient(180deg,var(--trh),var(--trh2));border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-trip="on"] .brand{color:#fff}
+:root[data-trip="on"] .brand small{color:#c5cfea}
+:root[data-trip="on"] .brand .torii path{fill:#ff8068}
+:root[data-trip="on"] .tabs-top a{color:#d3dbf0}
+:root[data-trip="on"] .tabs-top a[aria-current="page"]{background:#fff;color:#1c2848}
+:root[data-trip="on"] .top .mebtn,:root[data-trip="on"] .top .bell-btn,:root[data-trip="on"] .top .theme-btn{border-color:rgba(255,255,255,.28)}
+#tripBand{display:flex;align-items:center;justify-content:center;gap:8px;height:26px;background:#c63f28;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;text-decoration:none;white-space:nowrap;overflow:hidden;padding:0 10px}
+#tripBand span{overflow:hidden;text-overflow:ellipsis}
+#tripBand i{width:7px;height:7px;border-radius:50%;background:#fff;flex:none;animation:trPulse 1.8s ease-in-out infinite}
+@keyframes trPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+@media (prefers-reduced-motion: reduce){#tripBand i,.tr-lab.now i{animation:none}}
+:root[data-trip="on"] .strip,:root[data-trip="on"] .prn-bar{top:84px}
+:root[data-trip="on"] .tabbar{background:color-mix(in srgb,var(--trh) 95%,transparent);border-top:0}
+:root[data-trip="on"] .tabbar a,:root[data-trip="on"] .tabbar a .k{color:#aab6d6}
+:root[data-trip="on"] .tabbar a[aria-current="page"]{color:#fff}
+:root[data-trip="on"] .tabbar a[aria-current="page"] .k{color:#ff8068}
+
+.tr-page{padding-top:14px}
+.tr-hero{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(150deg,#1c2848,#2a3c66 70%,#3a2a4a);color:#fff;min-height:150px;box-shadow:0 6px 18px var(--shadow)}
+.tr-ban{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0}
+.tr-hero.hasban .tr-ban{opacity:1}
+.tr-hero.hasban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,46,.55),rgba(15,22,46,.86))}
+.tr-hero-in{position:relative;z-index:1;padding:18px 18px 16px}
+.tr-eye{font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#ffcfc4}
+.tr-hero h1{font-family:var(--display);font-size:29px;line-height:1.15;margin:8px 0 6px;color:#fff;letter-spacing:.01em}
+.tr-sub{font-size:14.5px;color:#e3e8f6}
+.tr-sub b{color:#fff}
+.tr-pips{display:flex;gap:4px;margin-top:14px}
+.tr-pips i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.26)}
+.tr-pips i.was{background:rgba(255,255,255,.72)}
+.tr-pips i.on{background:#ff6a50}
+.tr-kan{position:absolute;z-index:1;right:12px;top:8px;font-family:var(--display);font-weight:800;font-size:40px;color:rgba(255,255,255,.16);writing-mode:vertical-rl;letter-spacing:4px;pointer-events:none}
+.tr-page>.mine-note{margin-top:10px}
+.tr-k{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+.tr-now{margin-top:14px;border:2px solid var(--ink)}
+.tr-now.is-now{border-color:var(--red)}
+.tr-lab{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--indigo)}
+.tr-lab.now{color:var(--red)}
+.tr-lab.now i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:trPulse 1.8s ease-in-out infinite}
+.tr-main{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-top:8px}
+.tr-mtxt{min-width:0}
+.tr-t{font-size:15px;font-weight:800;color:var(--ink2)}
+.tr-main h2{font-family:var(--display);font-size:23px;line-height:1.2;margin:2px 0 6px}
+.tr-th{width:74px;height:74px;border-radius:12px}
+.tr-n{font-size:14.5px;color:var(--ink2);margin:8px 0 0}
+.tr-more{margin-top:8px;font-size:14.5px;color:var(--ink2)}
+.tr-more summary{list-style:none;cursor:pointer}
+.tr-more summary::-webkit-details-marker{display:none}
+.tr-more summary b{color:var(--red);font-weight:700;text-decoration:underline;white-space:nowrap}
+.tr-more[open] summary b{display:none}
+.tr-more .tr-n{margin-top:4px}
+.tr-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tr-acts .btn{min-height:42px;padding:9px 13px;font-size:14.5px}
+.btn.tr-donebtn{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:none;font-weight:700}
+.tr-go{margin-top:10px;padding:9px 11px;border-radius:9px;background:var(--red-soft);border-left:4px solid var(--red);font-size:14.5px}
+.tr-then{display:flex;gap:10px;align-items:baseline;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2);text-decoration:none;color:var(--ink);font-size:14.5px}
+.tr-then.none{color:var(--muted);font-size:13.5px}
+.tr-then-l{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tr-then-b{flex:1;min-width:0}
+.tr-then-in{flex:none;font-size:13px;color:var(--muted);white-space:nowrap}
+.tr-then.soon{background:var(--red-soft);border-top:0;border-radius:9px;padding:10px 11px}
+.tr-then.soon .tr-then-l,.tr-then.soon .tr-then-in{color:var(--red)}
+.tr-hard{margin-top:10px;font-size:13px;color:var(--ink2)}
+.tr-hard span{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+.tr-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.tr-tool{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:86px;padding:10px 10px 9px;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;text-align:left;font:inherit;cursor:pointer}
+.tr-tool .tr-tk{font-family:var(--display);font-weight:800;font-size:20px;line-height:1.1;color:var(--red)}
+.tr-tool b{font-size:14.5px}
+.tr-tool small{font-size:11.5px;line-height:1.3;color:var(--muted)}
+.tr-tool svg{display:none}
+@media (min-width:760px){.tr-tools{grid-template-columns:repeat(6,1fr)}}
+
+.tr-list{padding:4px 14px}
+.tr-steps{list-style:none;margin:0;padding:0}
+.tr-st{border-bottom:1px solid var(--line)}
+.tr-st:last-child{border-bottom:0}
+.tr-st summary{display:grid;grid-template-columns:22px 78px 1fr;gap:8px;align-items:start;padding:11px 0;list-style:none;cursor:pointer}
+.tr-st summary::-webkit-details-marker{display:none}
+.tr-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line2);display:inline-grid;place-items:center;font-size:11px;font-weight:800;line-height:1;margin-top:1px;color:var(--muted)}
+.tr-st-t{font-size:12.5px;font-weight:700;color:var(--muted);padding-top:2px}
+.tr-st-b{font-size:15px;min-width:0}
+.tr-bk{font-style:normal;font-size:11px;font-weight:800;color:var(--red);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.tr-st-body{padding:0 0 12px 30px}
+.tr-st-body .tr-n{margin-top:0}
+.tr-st.done .tr-dot{background:var(--green);border-color:var(--green);color:var(--card)}
+.tr-st.done .tr-st-b{color:var(--muted)}
+.tr-st.now{background:var(--red-soft);margin:0 -14px;padding:0 14px}
+.tr-st.now .tr-dot{background:var(--red);border-color:var(--red);color:#fff;font-size:8px}
+.tr-st.now .tr-st-b{font-weight:700}
+.tr-st.now .tr-st-t{color:var(--red)}
+.tr-st.next .tr-dot{border-color:var(--indigo);color:var(--indigo);font-size:14px}
+.tr-st.next .tr-st-b{font-weight:600}
+.tr-st.past{opacity:.6}
+.tr-st.also .tr-dot{border-style:dashed}
+.tr-st.also .tr-st-b{color:var(--muted);font-style:italic}
+.tr-leave{margin:10px 0 2px;padding:8px 11px;border-radius:9px;background:var(--gold-soft);color:var(--ink);font-size:13.5px;font-weight:700}
+.tr-who{display:flex;gap:10px;align-items:center;margin-top:12px;padding:9px 12px;border-radius:12px;background:var(--paper2)}
+.tr-stay{margin-top:14px}
+.tr-stay-h{display:flex;gap:10px;align-items:center}
+.tr-stay-h>div{flex:1;min-width:0}
+.tr-stay-h b{display:block;font-family:var(--display);font-size:20px;line-height:1.2}
+.tr-pray{margin-top:14px}
+.tr-pray .nw-pray{margin-top:0;padding-top:0;border-top:0}
+.tr-spare{margin-top:14px}
+.tr-spare ul{list-style:none;margin:6px 0 0;padding:0}
+.tr-spare li{margin:6px 0}
+.tr-spare small{display:block;color:var(--muted);font-size:12.5px}
+.tr-folds{margin-top:14px}
+.tr-logrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-tmr,.tr-promo{display:flex;gap:12px;align-items:center;margin-top:14px;text-decoration:none;color:var(--ink)}
+.tr-tmr>div,.tr-promo>div{flex:1;min-width:0}
+.tr-tmr b,.tr-promo b{display:block}
+.tr-tmr small,.tr-promo small{display:block;color:var(--muted);font-size:13px}
+.tr-promo{border-color:var(--red)}
+.tr-rest{margin-top:16px}
+.tr-pack{margin-top:6px}
+.tr-pk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;cursor:pointer}
+.tr-pk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--red)}
+.tr-legs{list-style:none;margin:12px 0 0;padding:0}
+.tr-leg{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
+.tr-leg-n{width:24px;height:24px;border-radius:50%;background:var(--indigo);color:var(--card);display:grid;place-items:center;font-size:12.5px;font-weight:800;flex:none}
+.tr-leg small{display:block;color:var(--muted);font-size:13px}
+.tr-landing{margin-top:14px}
+.tr-mini{margin:6px 0 0;padding-left:20px;font-size:14px}
+.tr-mini li{margin:4px 0}
+.tr-arr{margin-top:14px}
+.tr-pre{margin-top:14px;border:2px solid var(--red)}
+.tr-pvc{margin-top:14px}
 </style>
 </head>
 <body>
@@ -2463,8 +2599,8 @@ body:has(#lb.open) .fc-btn,body:has(.who-ov.open) .fc-btn,body:has(#lb.open) .fc
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 160;   // the version, from the cache name in sw.js; shown in the footer
-const BUILT_ON = 'Dec 22, 2026';   // the build day in Eastern time; data.js uses it for Updated
+const SITE_V = 161;   // the version, from the cache name in sw.js; shown in the footer
+const BUILT_ON = 'Dec 23, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -3423,7 +3559,7 @@ const TABS = [
  {id:"frames", label:"Frames", k:"画"},
  {id:"more", label:"More", k:"他", mobile:true, only:"mobile"},
 ];
-const MORE_IDS = ["shots","poses","rezevideo","search","gifts","phrases","fiqh","fiqhan","fiqhdiff","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake"];
+const MORE_IDS = ["shots","poses","rezevideo","search","gifts","phrases","fiqh","fiqhan","fiqhdiff","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake","trip"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pic = (id, cls="thumb", set="one") => (id && typeof PICS!=="undefined" && PICS[id]) ? `<img class="${cls}" src="img/${id}.webp" alt="" loading="lazy" decoding="async" data-lb="${id}" data-lbset="${set}" role="button" tabindex="0">` : "";
@@ -3532,7 +3668,7 @@ const CITYCOL = {tok:"#2a3c66",osa:"#c63f28",kyo:"#a87a22",kob:"#47663f",fuj:"#2
 
 function setNav(active){
   const act = MORE_IDS.includes(active) ? "more" : active==="day" ? "cal" : active;
-  const nOpen = myOpenActions().length;
+  const nOpen = (typeof tripPhase === "function" && !["off","pre"].includes(tripPhase())) ? 0 : myOpenActions().length;   // v161: once you have left, the pre-trip count stops nagging on the tab
   $(".tabbar").innerHTML = TABS.filter(t=>t.mobile).map(t=>`<a href="#${t.id}" ${t.id===act?'aria-current="page"':''}><span class="k" aria-hidden="true">${t.k}${t.id==="home"&&nOpen?`<i class="badge">${nOpen}</i>`:""}</span>${t.label}</a>`).join("");
   $(".tabs-top").innerHTML = TABS.filter(t=>t.only!=="mobile").map(t=>`<a href="#${t.id}" ${t.id===active||(active==="day"&&t.id==="cal")?'aria-current="page"':''}>${t.label}</a>`).join("");
   /* v151 (Eb's note 54): on a narrow laptop window the top tabs stay on one line and slide; keep the current one in view */
@@ -3681,6 +3817,8 @@ function personalLine(i){
 }
 
 function viewHome(){
+  /* v161: while the trip is on, Today is the guide (trip.js). Anything going wrong there falls back to this page. */
+  if(typeof tripHome === "function"){ try{ const h = tripHome(); if(h) return h; }catch(e){ try{ console.error("trip guide", e); }catch(_){} } }
   const ti = tripIndex(), now = Date.now(), me = meP();
   const route = `<div class="route"><span class="city">Tokyo</span><i>→</i><span class="city">Osaka</span><i>→</i><span class="city">Mt Fuji</span><i>→</i><span class="city">Tokyo</span><span class="muted">· ${DAYS_ISO.length-1} nights · ${PEOPLE.length} of us</span></div>`;
   let hero;
@@ -3719,7 +3857,7 @@ function viewHome(){
   }
   const upcoming = DEADLINES.filter(d=>Date.parse(dlMoment(d))>=now).sort((a,b)=>(isMine(b)-isMine(a)) || (Date.parse(dlMoment(a))-Date.parse(dlMoment(b)))).slice(0,3);
   const votes = VOTES.map(v=>fold(`<span class="hanko sm" aria-hidden="true">決</span><span style="flex:1">${esc(v.t)}<span class="tiny muted" style="display:block;font-weight:500">Decide by ${esc(v.by)}</span></span>`, `<p class="small" style="margin:0">${esc(v.n)}</p>${v.go?`<div class="daylinks"><a class="btn ghost" href="${v.go}">Go there</a></div>`:""}`, false, "plain")).join("");
-  return hero + homeNowCard() + tonightCard() + (tripOn() && arrivalNow(Date.now()) ? "" : arriveHomeCard()) + pushCard() + notifyHint() + extraCard(true) + pdHomeCard() + alarmToday() + pbTodayCard() + updToday() + wishBox("home") + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + bucketHomeCard() + forYou
+  return hero + (typeof tripPreCard === "function" ? (()=>{ try{ return tripPreCard(); }catch(_){ return ""; } })() : "") + homeNowCard() + tonightCard() + (tripOn() && arrivalNow(Date.now()) ? "" : arriveHomeCard()) + pushCard() + notifyHint() + extraCard(true) + pdHomeCard() + alarmToday() + pbTodayCard() + updToday() + wishBox("home") + (staysSet() ? whereCard() : "") + crewStrip() + actionsHub() + bucketHomeCard() + forYou
    + (ti<0 && upcoming.length ? secHead("Next up","次","<a href='#book'>All deadlines</a>") + `<div class="card tight">${upcoming.map(dlFold).join("")}</div>` : "")
    + secHead("Open decisions","決める") + `<div class="card tight">${votes}</div>`
    + `<div style="margin-top:14px">${fold(`${ICON.ppl} Who's in Japan when`, timeline())}</div>`
@@ -4786,9 +4924,10 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 /* v157: the More list without the private entry, so Search can list the pages too */
-function moreStatic(){ return [["gifts","贈","My gifts","A private list of gifts to bring or buy, with who each one is for. Only you see yours"],["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
+function moreStatic(){ return [["gifts","贈","My gifts","A private list of gifts to bring or buy, with who each one is for. Only you see yours"],["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
 function viewMore(){
-  const items = [...pdMore(), ["search","探","Search","Find anything in the plan: a place, a food, a booking, a to-do"], ...moreStatic()];
+  const trOn = typeof tripLive === "function" && tripLive();
+  const items = [...pdMore(), ["search","探","Search","Find anything in the plan: a place, a food, a booking, a to-do"], ...(trOn ? [["vote","票","Vote","The votes and what the group decided"]] : []), ["trip","旅", trOn ? "Look ahead in the guide" : "Trip mode preview", trOn ? "See what the guide will say at any moment of the trip" : "What the site turns into when the trip starts"], ...moreStatic()];
   return secHead("More","他") + `<div class="morelist">${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>`;
 }
 
@@ -5114,9 +5253,10 @@ let keepScroll = false;
 function render(){
   if(typeof syncVoid === "function") syncVoid();
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), rezevideo:viewRezeVideo, phrases:viewPhrases, search:viewSearch, gifts:viewGifts, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), rezevideo:viewRezeVideo, phrases:viewPhrases, search:viewSearch, gifts:viewGifts, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, trip:viewTrip, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
+  if(typeof tripSync === "function"){ try{ tripSync(v); }catch(_){} }
   setNav(v); document.body.dataset.view = v;
   $("#app").innerHTML = views[v]() + `<div class="foot"><div class="seal" aria-hidden="true">旅</div><a class="btn ghost sm" href="${DOC_URL}" target="_blank" rel="noopener" title="The old Mission Control doc. Only its wants list is still used.">${ICON.link}Wants list (old doc)</a><div style="margin-top:8px">Version ${typeof SITE_V!=="undefined"?SITE_V:"?"} · Updated ${UPDATED} · Private to the ${PEOPLE.length} of us · Plans change, so check the chat</div></div>`;
   placeLog();
@@ -10004,6 +10144,347 @@ document.addEventListener("click", async e => {
   if(t.closest("[data-gfundo]")){ const u = gf.undo; gf.undo = null; if(u) await gfSave(u); return; }
 });
 
+/* ---- Trip mode (v161, Amine, Dec 23: "whenever we start on our trip, the website has to completely switch to a whole
+   nother form. It's not just going to be informing us of our plans, it has to walk us through these things and be like
+   our guide and assistant, to keep right by our side. It needs to even look different, to show we're in a whole
+   different stage now.")
+
+   What switches, and when:
+   - The whole site takes the trip look (indigo header, a live red band under it, cooler paper) from 12 hours before the
+     first flight out until your own last day in Japan. The phone tabs become Now, Calendar, Map, Say, Money, More;
+     Vote moves into More.
+   - Today becomes the guide. It has one phase per person, worked out from the clock and that person's own flights:
+       pre   the trip is on, you haven't left yet    the old Today page, with a card of what the group is doing
+       fly   12 hours before your first flight       your travel day: flights, what to have on you, what happens on landing
+       land  landing until 3.5 hours after           your arrival guide, step by step
+       day   a group day in Japan                    the day as steps: NOW, UP NEXT, the set times left, tonight's stay
+       own   after Jan 5, for whoever stays          your own days: tools, prayer, your flight home
+   - Everything in the guide comes from the plan in data.js, so it works with no signal. "Done" is kept on the phone at
+     once and sent to the journal as a check-in when there is signal (a queue holds it until then).
+   - #trip previews any moment before the trip starts.
+   A void or own item (Dec 27) shows its title only: no check-in, no note to Puran, no map link. ---- */
+const TR = {pv: null, sig: "", open: null};
+const TR_LEAD = 12 * 3600e3;
+const trDep = p => Date.parse(p.dep);
+const TRIP_T0 = Math.min(...PEOPLE.map(trDep)) - TR_LEAD;
+const trEnd = p => jstAt(p ? (p.home || GROUP_END) : GROUP_END, 24);
+function tripPhase(t = Date.now(), p = meP()){
+  if(t < TRIP_T0) return "off";
+  if(!p) return t < trEnd(null) ? (DAYS_ISO.includes(jstIso(t)) ? "day" : "wait") : "off";
+  if(t >= trEnd(p)) return "off";
+  const land = landAt(p);
+  if(t < trDep(p) - TR_LEAD) return "pre";
+  if(land !== null && t < land) return "fly";
+  if(land !== null && t < land + 3.5 * 3600e3) return "land";
+  return DAYS_ISO.includes(jstIso(t)) ? "day" : "own";
+}
+const tripLive = (t = Date.now()) => tripPhase(t) !== "off";
+const trClock = t => { const d = new Date(t + JST), h = d.getUTCHours(), m = d.getUTCMinutes(); return (h % 12 || 12) + ":" + String(m).padStart(2, "0") + (h < 12 ? " AM" : " PM"); };
+const trFirst = s => String(s || "").split(/(?<=[.!?])\s/)[0];
+
+/* ---- the day as steps ---- */
+function trSteps(t, iso, p){
+  const d = DAYS[DAYS_ISO.indexOf(iso)]; if(!d) return null;
+  const names = PEOPLE.map(x => x.name), dn = nowDone()[iso] || [];
+  /* "Sam lands at Narita" is Sam's step, not everyone's (the same test the Right now card used) */
+  const mineIt = it => { const who = names.filter(n => new RegExp("\\b" + n + "\\b").test(it.b)); return !who.length || !/\b(lands?|heads?|leaves?|stays?)\b/i.test(it.b) || !!(p && who.includes(p.name)); };
+  const st = planOf(iso).map(x => Object.assign({}, x, {mine: mineIt(x.it), priv: !!(x.it.void || x.it.own)}));
+  st.forEach((x, k) => {
+    if(x.it.void){ x.s = jstAt(iso, 11); x.e = jstAt(iso, 14); x.lab = "11 AM to 2 PM"; }
+    else if(!x.fixed && !String(x.it.t || "").trim() && k > 0){ x.s = st[k - 1].s; x.e = st[k - 1].e; }   // a row with no time rides with the row above it
+    x.lab = x.lab || String(x.it.t || "").trim();
+    /* "By 12:15 PM" and "Leave Tamachi by ~4 PM" are deadlines: the step opens 45 minutes ahead and counts down to the deadline */
+    x.dl = x.fixed && /^(leave [^~\d]*?)?(by|before) /i.test(x.lab);
+    if(x.dl){ x.at = x.e; x.s = x.e - 45 * 60e3; } else x.at = x.s;
+  });
+  /* a step lasts until the next later one of yours starts, so "9 AM garden" is still NOW at 10:30 */
+  st.forEach((x, k) => { const nx = st.slice(k + 1).find(y => y.mine && y.s > x.s); x.until = nx ? nx.s : Math.max(x.e, x.s + 2 * 3600e3); });
+  st.forEach(x => { x.done = dn.includes(x.i) || (!x.priv && !!ME && ciDone(`${d.id}:${x.i}`, iso)); });
+  const mine = st.filter(x => x.mine);
+  /* NOW is the step that started last and isn't ticked; rows that start together go in the plan's order */
+  const cur = mine.filter(x => !x.done && x.s <= t && t < x.until).sort((a, b) => b.s - a.s || a.i - b.i)[0] || null;
+  const next = mine.find(x => !x.done && x.s > t) || null;
+  const hard = mine.filter(x => x.fixed && x.s > t && !x.done);
+  return {d, iso, st, mine, cur, next, hard, left: mine.filter(x => !x.done && x.until > t).length};
+}
+function trDest(it){
+  if(it.void || it.own) return "";
+  const k = it.pic && (P[it.pic] ? it.pic : Object.keys(PINPIC).find(q => PINPIC[q] === it.pic));
+  return it.map ? it.map : k ? P[k][0] + "," + P[k][1] : "";
+}
+const trDirUrl = dest => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(dest) + "&travelmode=transit";
+function trLinks(x, big){
+  const it = x.it; if(x.priv) return "";
+  const dest = trDest(it);
+  return (dest ? `<a class="btn ${big ? "red" : "ghost"} sm" href="${trDirUrl(dest)}" target="_blank" rel="noopener">${ICON.map}Directions</a>` : "")
+    + (it.link ? `<a class="btn ghost sm" href="${esc(it.link)}" target="_blank" rel="noopener">${ICON.link}Website</a>` : "")
+    + (it.go ? `<a class="btn ghost sm" href="${esc(it.go)}">${ICON.link}${esc(it.goLabel || "Open")}</a>` : "");
+}
+const trDoneBtn = (m, x, pv, big) => pv ? "" : x.done ? `<button class="btn ghost sm" data-trundo="${m.iso}:${x.i}">Not done</button>` : `<button class="btn ${big ? "" : "ghost "}sm tr-donebtn" data-trdone="${m.iso}:${x.i}">Done ✓</button>`;
+function trNote(x){
+  const n = x.priv ? "" : String(x.it.n || ""); if(!n) return "";
+  const first = trFirst(n);
+  return first.length + 8 >= n.length ? `<p class="tr-n">${esc(n)}</p>` : `<details class="tr-more"><summary><span>${esc(first)}</span> <b>More</b></summary><p class="tr-n">${esc(n.slice(first.length).trim())}</p></details>`;
+}
+function trNowCard(m, t, pv){
+  const x = m.cur || m.next;
+  if(!x) return `<section class="card tr-now tr-free"><div class="tr-lab">That's the plan for today</div><p class="small" style="margin:6px 0 0">Nothing else is set. Add an idea to the <a href="#bucket">bucket lists</a>, ask Puran, or rest.</p></section>`;
+  const isNow = x === m.cur, nx = isNow ? m.next : m.mine.find(y => !y.done && y.s > x.s && y !== x) || null;
+  const wait = x.at - t, tight = !isNow && wait < 45 * 60e3;
+  const lab = isNow ? `<div class="tr-lab now"><i></i>Now</div>` : `<div class="tr-lab next">Up next · <span data-trin="${x.at}">in ${inHm(Math.max(0, wait))}</span></div>`;
+  const chip = x.priv ? "" : x.booked ? `<span class="chip c-red">Booked</span>` : x.fixed ? `<span class="chip c-gold">Set time</span>` : "";
+  const th = x.priv ? "" : pic(x.it.pic, "thumb tr-th", "day:" + m.d.id);
+  const soon = isNow && nx && nx.fixed && nx.at - t < 45 * 60e3;
+  const then = nx ? `<a class="tr-then${soon ? " soon" : ""}" href="#day/${m.d.id}"><span class="tr-then-l">${soon ? "Start moving" : "Then"}</span><span class="tr-then-b"><b>${esc(nx.lab || "After")}</b> ${esc(nx.it.b)}${nx.booked ? ` <span class="chip c-red">Booked</span>` : ""}</span><span class="tr-then-in" data-trin="${nx.at}">in ${inHm(Math.max(0, nx.at - t))}</span></a>` : `<div class="tr-then none">Nothing set after this today.</div>`;
+  const hard = m.hard.filter(h => h !== x && h !== nx && h.booked);
+  return `<section class="card tr-now${isNow ? " is-now" : ""}">${lab}
+    <div class="tr-main"><div class="tr-mtxt">${x.lab ? `<div class="tr-t">${esc(x.lab)}</div>` : ""}<h2>${esc(x.it.b)}</h2>${chip}</div>${th}</div>
+    ${tight ? `<div class="tr-go"><b>Head there now.</b> It ${x.dl ? "is due" : "starts"} <span data-trin="${x.at}">in ${inHm(Math.max(0, wait))}</span>.</div>` : isNow && x.dl && wait > 0 ? `<div class="tr-go"><b>Deadline:</b> <span data-trin="${x.at}">in ${inHm(wait)}</span>.</div>` : ""}
+    ${trNote(x)}
+    <div class="tr-acts">${trLinks(x, true)}${trDoneBtn(m, x, pv, true)}${pv || x.priv ? "" : `<button class="btn ghost sm" data-tellpuran="${esc(m.d.id + ":" + x.i)}" data-cititle="${esc(x.it.b)}">Tell Puran</button>`}</div>
+    ${then}
+    ${hard.length ? `<div class="tr-hard"><span>Booked later today</span>${hard.map(h => `<b>${esc(h.lab)}</b> ${esc(h.it.b)}`).join(" · ")}</div>` : ""}
+  </section>`;
+}
+function trStepList(m, t, pv){
+  const rows = m.st.map(x => {
+    const state = !x.mine ? "also" : x.done ? "done" : x === m.cur ? "now" : x === m.next ? "next" : x.until <= t ? "past" : "later";
+    const mark = {done: "✓", now: "●", next: "›", past: "", later: "", also: ""}[state];
+    const key = m.iso + ":" + x.i, open = TR.open === key && !pv;
+    const body = `${x.priv ? `<p class="tr-n">${esc(x.it.void ? x.it.n || "" : "Only on your phone.")}</p>` : x.it.n ? `<p class="tr-n">${esc(x.it.n)}</p>` : ""}${x.mine ? `<div class="tr-acts">${trLinks(x, false)}${trDoneBtn(m, x, pv, false)}</div>` : ""}`;
+    const head = `<span class="tr-dot" aria-hidden="true">${mark}</span><span class="tr-st-t">${esc(x.lab)}</span><span class="tr-st-b">${esc(x.it.b)}${x.booked && !x.priv ? ` <i class="tr-bk">booked</i>` : ""}</span>`;
+    return `<li class="tr-st ${state}"><details data-trstep="${key}" ${open ? "open" : ""}><summary>${head}</summary><div class="tr-st-body">${body || `<p class="tr-n muted">No notes for this one.</p>`}</div></details></li>`;
+  }).join("");
+  const dn = m.mine.filter(x => x.done).length;
+  return `<div class="sec"><h2>Today's steps</h2><span class="jp" aria-hidden="true">順</span><span class="aside">${dn} of ${m.mine.length} done · <a href="#day/${m.d.id}">Full day</a></span></div>
+    <div class="card tr-list">${m.d.leave ? `<div class="tr-leave">${esc(m.d.leave)}</div>` : ""}<ol class="tr-steps">${rows}</ol></div>`;
+}
+
+/* ---- tonight's stay ---- */
+function trStayOf(i){ const d = DAYS[i]; if(!d || !d.stay) return null; const s = stopById(d.stay); return s ? {s, o: whereOpt(s)} : null; }
+function trTaxi(o, cls){ return o && o.addrJp ? `<button class="${cls}" data-show="${esc(o.nameJp ? o.nameJp + "\n" + o.addrJp : o.addrJp)}" data-title="Please take us here" data-sub="${esc(o.addrEn)}">${ICON.taxi}Taxi card</button>` : ""; }
+function trStayCard(ti, first){
+  if(ti >= DAYS.length - 1 && !first) return "";   // Jan 5: everyone checks out, nobody sleeps there
+  const a = trStayOf(ti); if(!a) return ""; const o = a.o, prev = ti > 0 ? trStayOf(ti - 1) : null, nxt = trStayOf(ti + 1);
+  const moved = prev && prev.s.id !== a.s.id, last = !nxt || nxt.s.id !== a.s.id;
+  const tag = first ? "" : ti === 0 ? "First night" : moved ? "New place tonight" : last && ti < DAYS.length - 1 ? "Last night here" : "";
+  return `<section class="card tr-stay"><div class="tr-stay-h"><span class="hanko sm" aria-hidden="true">宿</span><div><span class="tr-k">${first ? "Your first night in Japan" : "Tonight we sleep at"}</span><b>${esc(o.short || o.name)}</b></div>${tag ? `<span class="chip c-gold">${tag}</span>` : ""}</div>
+    <p class="small" style="margin:8px 0 0">${esc(o.addrEn || "")}${o.addrJp ? `<br><span lang="ja" class="muted">${esc(o.addrJp)}</span>` : ""}</p>
+    ${o.station ? `<p class="small muted" style="margin:6px 0 0">${esc(trFirst(o.station))}</p>` : ""}
+    ${(moved || ti === 0) && o.inout ? `<p class="small" style="margin:6px 0 0"><b>Getting in:</b> ${esc(o.inout)}</p>` : ""}
+    ${moved && prev ? `<p class="small muted" style="margin:6px 0 0">We left ${esc(prev.o.short || prev.o.name)} this morning.</p>` : ""}
+    <div class="tr-acts">${trTaxi(o, "btn sm")}<a class="btn ghost sm" href="${trDirUrl(o.addrJp || (o.name + " " + o.addrEn))}" target="_blank" rel="noopener">${ICON.map}Directions</a><a class="btn ghost sm" href="#where">${ICON.bed}Stay details</a></div></section>`;
+}
+
+/* ---- the tool grid: the six things you reach for with one hand ---- */
+function trTools(ti){
+  const a = ti != null && ti >= 0 ? trStayOf(ti) : null, chat = typeof aiOn === "function" && aiOn();
+  const tile = (inner, attrs, tag = "a") => `<${tag} class="tr-tool" ${attrs}>${inner}</${tag}>`;
+  const k = (kan, lab, sub) => `<span class="tr-tk" aria-hidden="true">${kan}</span><b>${lab}</b><small>${sub}</small>`;
+  return `<div class="tr-tools">`
+    + (a && a.o.addrJp ? tile(k("車", "Taxi card", "Tonight's address, in Japanese"), `data-show="${esc(a.o.nameJp ? a.o.nameJp + "\n" + a.o.addrJp : a.o.addrJp)}" data-title="Please take us here" data-sub="${esc(a.o.addrEn)}"`, "button") : tile(k("宿", "Stays", "Every address and how to get in"), `href="#where"`))
+    + tile(k("言", "Phrases", "Show or say it in Japanese"), `href="#phrases"`)
+    + (chat ? tile(k("聞", "Ask Puran", "Live chat, answers now"), `data-aiopen`, "button") : tile(k("聞", "Note to Puran", "He answers when he's on"), `data-tellpuran="" data-cititle=""`, "button"))
+    + tile(k("近", "Near me", "Konbini, halal places, mosques"), `data-trnear`, "button")
+    + tile(k("地", "Map", "Our pins, day by day"), `href="#map"`)
+    + tile(k("急", "Emergency", "Police 110, ambulance 119"), `href="#info"`)
+    + `</div>`;
+}
+
+/* ---- the hero ---- */
+function trHero(eye, title, sub, opt = {}){
+  const ban = opt.pic && typeof PICS !== "undefined" && PICS[opt.pic] ? ` style="background-image:url(img/${opt.pic}.webp)"` : "";
+  const pips = opt.ti != null ? `<div class="tr-pips" role="img" aria-label="Day ${opt.ti + 1} of ${DAYS.length}">${DAYS.map((_, k) => `<i class="${k < opt.ti ? "was" : k === opt.ti ? "on" : ""}"></i>`).join("")}</div>` : "";
+  return `<section class="tr-hero${ban ? " hasban" : ""}"><div class="tr-ban"${ban} aria-hidden="true"></div><div class="tr-hero-in"><div class="tr-eye">${eye}</div><h1>${title}</h1><div class="tr-sub">${sub}</div>${pips}</div>${opt.kan ? `<span class="tr-kan" aria-hidden="true">${opt.kan}</span>` : ""}</section>`;
+}
+function trWho(ti, p){
+  const inJ = here(ti).map(x => x.name), land = PEOPLE.filter(x => x.from === ti && (!p || x.name !== p.name));
+  const lines = land.map(x => { const a = arrFor(x.name); return `${esc(x.name)} lands today, ${esc(x.arrive)}${a ? ` · <a href="#arrive/${a.id}">his guide</a>` : ""}`; });
+  return `<div class="tr-who">${faces(inJ, "xs")}<span class="small">${inJ.length} of us in Japan${lines.length ? `<br>${lines.join("<br>")}` : ""}</span></div>`;
+}
+function trTomorrow(ti){
+  const d = DAYS[ti + 1]; if(!d) return "";
+  const pl = planOf(DAYS_ISO[ti + 1]).filter(x => x.fixed && !x.it.void && !x.it.own)[0];
+  return `<a class="card tr-tmr" href="#day/${d.id}"><span class="hanko sm ind" aria-hidden="true">明</span><div><span class="tr-k">Tomorrow · ${esc(fmtIso(DAYS_ISO[ti + 1]))}</span><b>${esc(d.title)}</b><small>${esc(d.leave || (pl ? `First set time: ${pl.it.t}, ${pl.it.b}` : "No set times"))}</small></div><span aria-hidden="true">›</span></a>`;
+}
+/* the old Today page's cards, kept reachable under the guide */
+function trRest(folded){
+  const safe = f => { try{ return typeof f === "function" ? f() : ""; }catch(_){ return ""; } };
+  const body = safe(() => extraCard(true)) + safe(pdHomeCard) + safe(() => wishBox("home")) + safe(() => (staysSet() ? whereCard() : "")) + safe(crewStrip) + safe(actionsHub) + safe(bucketHomeCard);
+  const n = safe(() => myOpenActions().length) || 0;
+  return folded ? `<details class="fold tr-rest"><summary><span class="hanko sm ind" aria-hidden="true">前</span><span style="flex:1">From before the trip${n ? `<span class="tiny muted" style="display:block;font-weight:500">${n} thing${n > 1 ? "s" : ""} still open on your list</span>` : ""}</span></summary><div class="fold-b">${body}</div></details>` : body;
+}
+const trSys = () => { const safe = f => { try{ return f(); }catch(_){ return ""; } }; return safe(pushCard) + safe(notifyHint) + safe(alarmToday) + safe(pbTodayCard) + safe(updToday); };
+const trLog = (d, pv) => `<div class="tr-logrow">${pv ? "" : `<button class="btn ghost sm" data-tellpuran="" data-cititle="">Tell Puran what we did</button>`}<a class="btn ghost sm" href="#journal">Post photos</a><a class="btn ghost sm" href="#bucket">Bucket lists</a>${d && typeof shotDayCount === "function" && shotDayCount(d.id) ? `<a class="btn ghost sm" href="#shots/${d.id}">Today's frames</a>` : ""}<a class="btn ghost sm" href="#money">Money</a></div>`;
+
+/* ---- phase: a group day ---- */
+function trDay(t, p, pv){
+  const iso = jstIso(t), ti = DAYS_ISO.indexOf(iso), m = trSteps(t, iso, p), d = m.d, dp = dparts(iso);
+  const nm = nowModel(t), spare = nm.sugg.filter(c => c.kind === "bucket").slice(0, 2);
+  const near = fold(`<span class="hanko sm ind" aria-hidden="true">近</span>Near me: food, konbini, mosques`, nearHtml(nm), !!TR.near && !pv, "nw-f", `data-near id="trNear"`);
+  return trHero(`${p ? `Hi ${esc(p.name)} · ` : ""}Day ${ti + 1} of ${DAYS.length} · ${esc(d.city)}`, esc(d.title), `${dp.wd} ${dp.mon} ${dp.d} · <b data-trclk>${trClock(t)}</b> in Japan`, {pic: d.pic, ti, kan: d.kan})
+    + (p ? personalLine(ti) : `<div class="card tight" style="margin-top:12px;display:flex;gap:12px;align-items:center"><div style="flex:1"><b>Tell the site who you are</b><div class="small muted">The guide then follows your own flights and steps.</div></div><button class="btn red sm" data-pickme>Pick your name</button></div>`)
+    + trNowCard(m, t, pv)
+    + (pv ? "" : (() => { try{ return tonightCard(); }catch(_){ return ""; } })())
+    + trTools(ti)
+    + (pv ? "" : trSys())
+    + trStepList(m, t, pv)
+    + trWho(ti, p)
+    + trStayCard(ti)
+    + `<section class="card tight tr-pray">${prayLine(t, iso)}${d.pray ? `<p class="small muted" style="margin:8px 0 0">${esc(d.pray)}</p>` : ""}</section>`
+    + (spare.length ? `<section class="card tight tr-spare"><div class="tr-k">Got a spare hour? From the bucket lists</div><ul>${spare.map(c => `<li><a href="#bucket"><b>${esc(c.title)}</b></a><small>${esc(c.why)}</small></li>`).join("")}</ul></section>` : "")
+    + `<div class="tr-folds">${fold(`<span class="hanko sm ind" aria-hidden="true">移</span>Getting around today`, `<p class="small" style="margin:0">${esc(d.travel || "")}</p>`)}${foodHtml(d)}${notesHtml(d)}${near}</div>`
+    + trLog(d, pv)
+    + trTomorrow(ti)
+    + (pv ? "" : trRest(true));
+}
+
+/* ---- phase: your travel day ---- */
+const TR_PACK = [["pp", "Passport, on you, never in a checked bag"], ["pw", "Phone, charger and power bank in your carry-on. A power bank can't go in a checked bag"], ["qr", "Your Visit Japan Web QR code, saved as a screenshot so it opens with no signal"], ["dl", "If you drive a kart on Jan 3: the paper driving permit and your US license, the originals"], ["app", "Open this app once on Wi-Fi before you board, so every page works in the air"]];
+function trFly(t, p, pv){
+  const f = FLIGHTS[p.flight], legs = f ? f.out : [], dep = trDep(p), land = landAt(p), a = arrFor(p.name), up = t >= dep;
+  const tick = store.get("j26-trpack", {}), ti = Math.max(0, DAYS_ISO.indexOf(jstIso(t)));
+  const legRows = legs.map((l, k) => `<li class="tr-leg"><span class="tr-leg-n">${k + 1}</span><div><b>${esc(l[0])} to ${esc(l[3])}</b> <span class="chip c-line">${esc(l[2])}</span><small>${l[1] ? `Leaves ${esc(l[1])}` : ""}${l[1] && l[4] ? " · " : ""}${l[4] ? `Lands ${esc(l[4])}` : ""}${!l[1] && !l[4] ? "Times on your boarding pass" : ""}</small></div></li>`).join("");
+  const pack = TR_PACK.map(([id, txt]) => `<label class="tr-pk"><input type="checkbox" data-trpack="${id}" ${tick[id] ? "checked" : ""} ${pv ? "disabled" : ""}><span>${esc(txt)}</span></label>`).join("");
+  const grp = DAYS_ISO.includes(jstIso(t)) && here(DAYS_ISO.indexOf(jstIso(t))).length && p.from > DAYS_ISO.indexOf(jstIso(t)) ? (() => { const d = DAYS[DAYS_ISO.indexOf(jstIso(t))]; return `<a class="card tr-tmr" href="#day/${d.id}"><span class="hanko sm ind" aria-hidden="true">今</span><div><span class="tr-k">The group in Japan today</span><b>${esc(d.title)}</b><small>${esc(here(DAYS_ISO.indexOf(jstIso(t))).map(x => x.name).join(", "))}</small></div><span aria-hidden="true">›</span></a>`; })() : "";
+  return trHero(`Hi ${esc(p.name)} · Travel day`, up ? "On your way to Japan" : "You fly to Japan", up ? `You land <b data-trin="${land}">in ${inHm(Math.max(0, land - t))}</b> · ${esc(p.arrive)}, Japan time` : `Your first flight leaves <b data-trin="${dep}">in ${inHm(Math.max(0, dep - t))}</b>`, {pic: "day-haneda", kan: "飛"})
+    + `<section class="card tr-now is-now"><div class="tr-lab now"><i></i>${up ? "In the air or connecting" : "Before you leave home"}</div>
+        ${up ? `<p class="small" style="margin:8px 0 0">It is <b data-trclk>${trClock(t)}</b> in Japan right now, 14 hours ahead of Eastern. Sleep on Japan's clock if you can.</p>` : `<div class="tr-pack">${pack}</div>`}
+        <ol class="tr-legs">${legRows}</ol>
+        <div class="tr-acts"><a class="btn ghost sm" href="#flights">${ICON.plane}Flight details</a>${a ? `<a class="btn ${up ? "red" : "ghost"} sm" href="#arrive/${a.id}">Your arrival guide</a>` : ""}</div></section>`
+    + `<section class="card tight tr-landing"><div class="tr-k">When the plane is down</div><ol class="tr-mini"><li>Passport control, then your bags, then customs. Show the same Visit Japan Web QR code at both.</li>${a ? `<li>Open <a href="#arrive/${a.id}">your arrival guide</a>: ${esc(a.title)}. ${esc(a.sum)}</li>` : ""}<li>Text the group when you sit down on the train.</li></ol></section>`
+    + trTools(p.from) + grp + (pv ? "" : trSys()) + trStayCard(p.from, true) + (pv ? "" : trRest(false));
+}
+/* ---- phase: just landed ---- */
+function trLand(t, p, pv){
+  const a = arrFor(p.name), iso = jstIso(t), ti = DAYS_ISO.indexOf(iso), m = ti >= 0 ? trSteps(t, iso, p) : null;
+  return trHero(`Hi ${esc(p.name)} · Day ${p.from + 1} of ${DAYS.length}`, "You've landed. ようこそ", `<b data-trclk>${trClock(t)}</b> in Japan · ${esc(p.arrive)}`, {pic: "day-haneda", ti: p.from, kan: "着"})
+    + `<section class="card tr-now is-now"><div class="tr-lab now"><i></i>Now</div><div class="tr-main"><div class="tr-mtxt"><h2>${esc(a ? a.title : "Get to the group")}</h2></div></div>
+        <p class="tr-n">One step at a time. Text the group when you sit down on the train, and if anything goes wrong, stay where you are and text.</p></section>`
+    + (a ? `<div class="tr-arr">${arrCard(a, true)}</div>` : "")
+    + trTools(p.from) + (pv ? "" : trSys()) + trStayCard(p.from) + (m ? trStepList(m, t, pv) : "") + (pv ? "" : trRest(true));
+}
+/* ---- phase: your own days after Jan 5 ---- */
+function trOwn(t, p, pv){
+  const iso = jstIso(t), dp = dparts(iso);
+  return trHero(`Hi ${esc(p.name)} · Your own days`, "Still in Japan", `${dp.wd} ${dp.mon} ${dp.d} · <b data-trclk>${trClock(t)}</b> in Japan`, {kan: "旅"})
+    + `<section class="card tr-now"><div class="tr-lab next">Your flight home</div><div class="tr-main"><div class="tr-mtxt"><div class="tr-t">${esc(fmtIso(p.home))}</div><h2>${esc(p.leave || "")}</h2></div></div><p class="tr-n">Nothing is planned for the group after Jan 5. These days are yours.</p><div class="tr-acts"><a class="btn ghost sm" href="#flights">${ICON.plane}Flight details</a></div></section>`
+    + trTools(null) + `<section class="card tight tr-pray">${prayLine(t, iso)}</section>` + trLog(null, pv) + (pv ? "" : trSys() + trRest(true));
+}
+function tripGuide(t, p, pv){
+  const ph = tripPhase(t, p);
+  return ph === "fly" ? trFly(t, p, pv) : ph === "land" ? trLand(t, p, pv) : ph === "day" ? trDay(t, p, pv) : ph === "own" ? trOwn(t, p, pv) : null;
+}
+/* Today, while the trip is on. null hands back to the old page (before the trip, after it, and while you wait to fly). */
+function tripHome(){
+  const t = Date.now(), p = meP(), h = tripGuide(t, p, false);
+  try{ TR.sig = tripSig(t); }catch(_){}
+  if(h){ if(J.bucket === null && !J.bErr) bucketLoad(); if(J.journal === null && !J.jErr) journalLoad(); trFlush(); }
+  return h ? `<div class="tr-page">${h}</div>` : null;
+}
+/* the card on the old page: before the trip, a way to see what is coming; while you wait to fly, what the group is doing */
+function tripPreCard(){
+  const t = Date.now(), p = meP(), ph = tripPhase(t, p);
+  if(ph === "off" && t < TRIP_T0){
+    const at = new Intl.DateTimeFormat("en-US", {timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric", hour: "numeric"}).format(new Date(TRIP_T0));
+    return `<a class="card tr-promo" href="#trip"><span class="hanko" aria-hidden="true">旅</span><div><b>Trip mode turns on ${esc(at)} Eastern</b><small>The site changes its look and Today becomes a step-by-step guide. Tap to see it now.</small></div><span aria-hidden="true">›</span></a>`;
+  }
+  if(ph !== "pre" && ph !== "wait") return "";
+  const iso = jstIso(t), ti = DAYS_ISO.indexOf(iso), away = PEOPLE.filter(x => t >= trDep(x) - TR_LEAD && t < landAt(x));
+  const m = ti >= 0 ? trSteps(t, iso, null) : null, x = m && (m.cur || m.next);
+  const mine = p ? `You fly ${esc(fmtIso(p.out))}. Your guide starts the night before.` : "";
+  return `<section class="card tr-pre"><div class="tr-lab now"><i></i>The trip is on</div>
+    <p class="small" style="margin:8px 0 0">${ti >= 0 ? `<b>Day ${ti + 1}: ${esc(m.d.title)}.</b> ${esc(here(ti).map(q => q.name).join(", "))} ${here(ti).length === 1 ? "is" : "are"} in Japan, where it is <b data-trclk>${trClock(t)}</b>.` : `${esc(listAnd(away.map(q => q.name)))} ${away.length === 1 ? "is" : "are"} on the way to Japan.`}${x ? ` ${x === m.cur ? "Right now" : "Next"}: ${esc(x.lab ? x.lab + ", " : "")}${esc(x.priv ? "their own plans" : x.it.b)}.` : ""}</p>
+    ${mine ? `<p class="small muted" style="margin:6px 0 0">${mine}</p>` : ""}
+    <div class="tr-acts">${ti >= 0 ? `<a class="btn ghost sm" href="#day/${m.d.id}">Today's plan</a>` : ""}<a class="btn ghost sm" href="#journal">Journal</a><a class="btn ghost sm" href="#trip">See the guide</a></div></section>`;
+}
+/* #trip: the guide at any moment, for looking ahead */
+function viewTrip(){
+  const p = meP(), live = tripLive();
+  if(!p) return secHead("Trip mode", "旅") + `<div class="card"><b>Pick your name first</b><p class="small muted" style="margin:4px 0 10px">The guide follows your own flights.</p><button class="btn red" data-pickme>Pick your name</button></div>`;
+  const pv = TR.pv || (TR.pv = {at: live && DAYS_ISO.includes(jstIso(Date.now())) ? jstIso(Date.now()) : DAYS_ISO[Math.max(1, p.from + 1)] || DAYS_ISO[1], h: 10});
+  const land = landAt(p), t = pv.at === "fly0" ? trDep(p) - 3 * 3600e3 : pv.at === "fly1" ? trDep(p) + 4 * 3600e3 : pv.at === "land" ? land + 20 * 60e3 : jstAt(pv.at, pv.h);
+  const days = DAYS_ISO.filter((iso, i) => i >= p.from && iso <= (p.home || GROUP_END));
+  const opt = (v, l) => `<option value="${v}" ${v === pv.at ? "selected" : ""}>${esc(l)}</option>`;
+  const ctl = `<div class="card tight tr-pvc"><b class="small">Preview of trip mode</b><p class="tiny muted" style="margin:2px 0 8px">${live ? "Trip mode is on. This lets you look ahead at any moment." : "This is what Today turns into. Pick a moment to see what it would tell you then."} Nothing you tap here is saved.</p>
+    <div class="row"><select id="trAt" class="inp" aria-label="Moment">${opt("fly0", "Travel day, before your flight")}${opt("fly1", "Travel day, in the air")}${opt("land", "Just landed")}${days.map(iso => opt(iso, fmtIso(iso) + " · " + DAYS[DAYS_ISO.indexOf(iso)].short)).join("")}</select>
+    <select id="trHr" class="inp" aria-label="Time" ${/^fly|^land/.test(pv.at) ? "disabled" : ""}>${[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23].map(h => `<option value="${h}" ${h === pv.h ? "selected" : ""}>${jstClk(jstAt("2026-12-28", h))}</option>`).join("")}</select></div></div>`;
+  if(J.bucket === null && !J.bErr) bucketLoad();
+  return ctl + `<div class="tr-page">${tripGuide(t, p, true) || `<div class="card small muted">You're not on the trip at that moment.</div>`}</div>`;
+}
+
+/* ---- the look, the band and the tabs ---- */
+function trBandText(t, p){
+  const ph = tripPhase(t, p), iso = jstIso(t), ti = DAYS_ISO.indexOf(iso);
+  if(ph === "day" || ph === "land") return `In Japan · Day ${(ti >= 0 ? ti : p.from) + 1} of ${DAYS.length} · ${trClock(t)}`;
+  if(ph === "fly") return t < trDep(p) ? `Travel day · flight in ${inHm(trDep(p) - t)}` : `On the way · land in ${inHm(Math.max(0, landAt(p) - t))}`;
+  if(ph === "own") return `In Japan · your own days · ${trClock(t)}`;
+  if(ph === "pre" || ph === "wait") return ti >= 0 ? `The trip is on · Day ${ti + 1} · ${trClock(t)} in Japan` : "The trip is on";
+  return "";
+}
+function tripSync(view){
+  const t = Date.now(), p = meP(), live = tripPhase(t, p) !== "off", on = live || view === "trip";
+  const root = document.documentElement; if(on) root.dataset.trip = "on"; else delete root.dataset.trip;
+  /* the phone tabs: Vote gives its place to Phrases while the trip is on */
+  const home = TABS.find(x => x.id === "home"), vote = TABS.find(x => x.id === "vote"), at = TABS.findIndex(x => x.id === "phrases");
+  home.label = live ? "Now" : "Today";
+  if(live && at < 0){ TABS.splice(TABS.indexOf(vote) + 1, 0, {id: "phrases", label: "Say", k: "言", mobile: true, only: "mobile"}); vote.mobile = false; const k = MORE_IDS.indexOf("phrases"); if(k >= 0) MORE_IDS.splice(k, 1); if(!MORE_IDS.includes("vote")) MORE_IDS.push("vote"); }
+  if(!live && at >= 0){ TABS.splice(at, 1); vote.mobile = true; if(!MORE_IDS.includes("phrases")) MORE_IDS.push("phrases"); const k = MORE_IDS.indexOf("vote"); if(k >= 0) MORE_IDS.splice(k, 1); }
+  const top = document.querySelector("header.top"); if(!top) return;
+  let band = document.getElementById("tripBand");
+  if(!on){ if(band) band.remove(); try{ document.querySelectorAll('meta[name="theme-color"]').forEach(m => { if(m.dataset.was) m.content = m.dataset.was; }); }catch(_){} return; }
+  if(!band){ band = document.createElement("a"); band.id = "tripBand"; band.href = "#home"; top.appendChild(band); }
+  band.innerHTML = `<i aria-hidden="true"></i><span>${esc(live ? trBandText(t, p) : "Trip mode preview")}</span>`;
+  try{ document.querySelectorAll('meta[name="theme-color"]').forEach(m => { if(!m.dataset.was) m.dataset.was = m.content; m.content = "#1f2c4d"; }); }catch(_){}
+}
+function tripSig(t){ const p = meP(), ph = tripPhase(t, p); if(ph !== "day") return ph + (ph === "fly" ? (t >= trDep(p) ? "u" : "d") : ""); const m = trSteps(t, jstIso(t), p); return ph + jstIso(t) + ":" + (m.cur ? m.cur.i : "-") + ":" + (m.next ? m.next.i : "-") + ":" + (m.next && m.next.at - t < 45 * 60e3 ? "t" : ""); }
+function tripTick(){
+  try{
+    const t = Date.now(), p = meP(), band = document.querySelector("#tripBand span");
+    const a0 = document.activeElement, busy = (a0 && /^(INPUT|TEXTAREA|SELECT)$/.test(a0.tagName)) || document.visibilityState !== "visible" || !!document.querySelector(".sheet.open,.who-ov.open");
+    const want = tripLive(t), have = !!document.documentElement.dataset.trip, view = document.body.dataset.view;
+    if(want !== have && view !== "trip"){ if(!busy){ keepScroll = true; render(); } return; }   // the trip just started or ended: switch the look and the tabs
+    if(!want) return;
+    if(band) band.textContent = trBandText(t, p);
+    if(view !== "home") return;
+    document.querySelectorAll("[data-trclk]").forEach(el => { el.textContent = trClock(t); });
+    document.querySelectorAll("[data-trin]").forEach(el => { el.textContent = "in " + inHm(Math.max(0, +el.dataset.trin - t)); });
+    const sig = tripSig(t);
+    if(sig !== TR.sig && !busy){ keepScroll = true; render(); }
+  }catch(_){}
+}
+setInterval(tripTick, 20000);
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && document.documentElement.dataset.trip && document.body.dataset.view === "home"){ const a = document.activeElement; if(!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))){ keepScroll = true; render(); } trFlush(); } });
+
+/* ---- Done: kept on the phone at once, sent as a check-in when there is signal ---- */
+const trQ = () => store.get("j26-trq", []);
+async function trFlush(){
+  if(TR.flushing || !ME || (typeof navigator !== "undefined" && navigator.onLine === false)) return; const q = trQ(); if(!q.length) return;
+  TR.flushing = true;
+  try{ while(q.length){ const c = q[0]; if(c.person === ME) await crewFetch("/journal", {person: ME, op: "add", kind: "checkin", ref: c.ref, text: c.text, day: c.day, place: c.place, lat: null, lng: null}); q.shift(); store.set("j26-trq", q); } journalLoad(); }catch(_){}
+  TR.flushing = false;
+}
+function trSetDone(key, on){
+  const [iso, n] = key.split(":"), i = +n, all = nowDone(), d = DAYS[DAYS_ISO.indexOf(iso)]; if(!d) return;
+  const set = new Set(all[iso] || []); if(on) set.add(i); else set.delete(i); all[iso] = [...set]; store.set(doneKey, all);
+  const it = d.items[i], ref = `${d.id}:${i}`;
+  if(on && ME && it && !it.void && !it.own && !ciDone(ref, iso) && !trQ().some(c => c.ref === ref && c.day === iso)){ const q = trQ(); q.push({person: ME, ref, text: it.b, day: iso, place: d.city}); store.set("j26-trq", q); trFlush(); }
+  if(!on){ store.set("j26-trq", trQ().filter(c => !(c.ref === ref && c.day === iso))); }
+  TR.open = null; keepScroll = true; render();
+}
+window.addEventListener("online", () => trFlush());
+document.addEventListener("click", e => {
+  const dn = e.target.closest("[data-trdone]"); if(dn){ e.preventDefault(); if(!ME){ openPicker(); return; } trSetDone(dn.dataset.trdone, true); toast("Done. On to the next one."); return; }
+  const un = e.target.closest("[data-trundo]"); if(un){ e.preventDefault(); trSetDone(un.dataset.trundo, false); return; }
+  if(e.target.closest("[data-trnear]")){ const f = document.getElementById("trNear"); if(f){ TR.near = true; f.open = true; f.scrollIntoView({behavior: "smooth", block: "start"}); const b = f.querySelector("[data-nearme]"); if(b && !J.near && !J.nearBusy) b.click(); } else location.hash = "#now"; return; }
+});
+document.addEventListener("toggle", e => { const d = e.target; if(d.matches && d.matches("details[data-trstep]")){ if(d.open){ TR.open = d.dataset.trstep; document.querySelectorAll("details[data-trstep][open]").forEach(o => { if(o !== d) o.open = false; }); } else if(TR.open === d.dataset.trstep) TR.open = null; }
+  if(d.id === "trNear") TR.near = d.open; }, true);
+document.addEventListener("change", e => {
+  const pk = e.target.closest("[data-trpack]"); if(pk){ const s = store.get("j26-trpack", {}); s[pk.dataset.trpack] = pk.checked; store.set("j26-trpack", s); return; }
+  if(e.target.id === "trAt" || e.target.id === "trHr"){ TR.pv = {at: document.getElementById("trAt").value, h: +document.getElementById("trHr").value}; keepScroll = true; render(); }
+});
+
 /* ---- log hunt reward: the sakura garden ---- */
 let skBusy = false;
 function sakuraReward(){
@@ -10325,5 +10806,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v160-->
+<!--j26-end:v161-->
 </html>
