@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=165,done=0;
+(function(){var V=166,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2608,7 +2608,7 @@ body:has(#lb.open) .fc-btn,body:has(.who-ov.open) .fc-btn,body:has(#lb.open) .fc
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 165;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 166;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 23, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -2863,13 +2863,13 @@ const DAYS = [
     ["Daiki-suisan","https://www.google.com/maps?q=Daiki-suisan+kaitenzushi+Dotombori","fish","Dinner back in Dotonbori. Open every day of the year (11 AM to 11 PM). Fallback: a konbini plus the halal snacks."],
    ],
  },
- { id:"jan-2", leave:"Leave the house by 6:50 AM.", pic:"bikes", city:"Lake Kawaguchiko", cc:"fuj", kan:"富士", short:"Up to Mt Fuji", title:"Up to Mt Fuji", stay:"lake", people:6,
+ { id:"jan-2", leave:"Leave the house by 6:35 AM.", pic:"bikes", city:"Lake Kawaguchiko", cc:"fuj", kan:"富士", short:"Up to Mt Fuji", title:"Up to Mt Fuji", stay:"lake", people:6,
    pray:"Fujikawaguchiko Masjid near the station, and IDATEN BETTEI's prayer room for diners.",
    travel:"Hikari 640 from Shin-Osaka at 7:36 AM, into Mishima at 9:57 AM. Then the Fujikyu bus to Kawaguchiko (about 1.5 hours).",
    pins:["shinosaka","mishima","kawaguchiko","ropeway"],
    items:[
-    {t:"6:50 AM", b:"Check out in Osaka", n:"Out the door about 6:50 AM for the 7:36 train. Anyone who shipped their big bag sent it on Jan 1, so today is backpacks only."},
-    {t:"7:36 AM", k:"train-jan2", b:"Hikari 640, Shin-Osaka to Mishima", pic:"shinkansen", n:"Booked for all 6, arriving 9:57 AM. Seats: Car 14, row 5 C, D, E and row 6 C, D, E. D and E face Mt Fuji (E is the window). Leave the Osaka house about 6:50 AM. Tickets were printed Dec 30; each person has their own.", key:true},
+    {t:"6:35 AM", b:"Check out in Osaka", n:"Out the door by 6:35 AM for the 7:36 train. Anyone who shipped their big bag sent it on Jan 1, so today is backpacks only."},
+    {t:"7:36 AM", k:"train-jan2", b:"Hikari 640, Shin-Osaka to Mishima", pic:"shinkansen", n:"Booked for all 6, arriving 9:57 AM. Seats: Car 14, row 5 C, D, E and row 6 C, D, E. D and E face Mt Fuji (E is the window). Leave the Osaka house by 6:35 AM. Tickets were printed Dec 30; each person has their own.", key:true},
     {t:"10:20 AM", k:"bus-jan2", b:"Fujikyu bus, Mishima to Kawaguchiko", n:"Fujikyu bus 10:20 AM from Mishima Station South Exit (stop 2) to Kawaguchiko Station, arrives 11:50. Booked for all 6, seats together. Be at the stop by 10:05.", map:"Mishima Station South Exit bus stop", key:true},
     {t:"Afternoon", b:"Bikes around the lake", pic:"bikes", n:"Rent at the station and ride the shore with Fuji in view. Last rental is 3 PM in winter, with a 2-hour minimum; Soranoshita, across from the station, takes online reservations.", map:"bicycle rental Kawaguchiko Station", key:true},
     {t:"Afternoon", b:"Mt Fuji Panoramic Ropeway", pic:"ropeway", n:"Last ride up 4:20 PM in winter, last ride down 4:40 PM. ¥1,200 round trip from Nov 1.", link:"https://www.mtfujiropeway.jp/en/"},
@@ -10860,5 +10860,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v165-->
+<!--j26-end:v166-->
 </html>
