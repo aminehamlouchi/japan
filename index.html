@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=156,done=0;
+(function(){var V=157,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2327,6 +2327,29 @@ body:has(.pa-phone) .rp-bub{display:none}
 .tl-dfl .tl-pl{width:10px;height:10px;margin:0}
 .tl-d.on .tl-dfl .tl-pl{color:var(--paper)}
 .tl-k.fly{background:var(--fly-bg);border-left:4px solid var(--fly)}
+/* Search (v157, note 62) */
+.sr-bar{display:flex;align-items:center;gap:8px;margin:10px 0 12px;padding:10px 12px;border:1px solid var(--line2);border-radius:12px;background:var(--paper);color:var(--muted);text-decoration:none;font-size:.95rem}
+.sr-bar svg{flex:none}
+.sr-box{position:relative;display:flex;align-items:center}
+.sr-box > svg{position:absolute;left:12px;color:var(--muted);pointer-events:none}
+.sr-box .inp{margin:0;padding-left:38px;padding-right:38px;-webkit-appearance:none;appearance:none}
+.sr-box .inp::-webkit-search-cancel-button{display:none}
+.sr-x{position:absolute;right:6px;width:32px;height:32px;border:0;background:none;color:var(--muted);font-size:1.3rem;line-height:1;cursor:pointer;border-radius:50%}
+.sr-list{display:flex;flex-direction:column;gap:8px}
+.sr-it{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:inherit;text-decoration:none;min-width:0}
+.sr-it b{font-weight:600;line-height:1.3}
+.sr-it .sr-k{font-size:.72rem;letter-spacing:.02em;color:var(--red);font-weight:600}
+.sr-it span{line-height:1.4;overflow-wrap:anywhere}
+.sr-it mark,.sr-box mark{background:rgba(240,190,60,.45);color:inherit;border-radius:3px;padding:0 1px}
+.items > li.sr-hit{animation:srhit 2.6s ease-out}
+@keyframes srhit{0%,60%{background:rgba(240,190,60,.35)}100%{background:transparent}}
+@media (prefers-reduced-motion: reduce){.items > li.sr-hit{animation:none;outline:2px solid rgba(240,190,60,.8);outline-offset:2px}}
+/* Seen online: our own videos and photos (v157, note 60) */
+.fd-med{display:block;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:4/5}
+.fd-med video,.fd-med img{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.fd-med video{object-fit:contain}
+.fd-files{margin-top:8px}
+.fd-gone{opacity:.7}
 </style>
 </head>
 <body>
@@ -2361,7 +2384,7 @@ body:has(.pa-phone) .rp-bub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 156;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 157;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 22, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -3321,7 +3344,7 @@ const TABS = [
  {id:"frames", label:"Frames", k:"画"},
  {id:"more", label:"More", k:"他", mobile:true, only:"mobile"},
 ];
-const MORE_IDS = ["shots","poses","rezevideo","phrases","fiqh","fiqhan","fiqhdiff","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake"];
+const MORE_IDS = ["shots","poses","rezevideo","search","phrases","fiqh","fiqhan","fiqhdiff","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pic = (id, cls="thumb", set="one") => (id && typeof PICS!=="undefined" && PICS[id]) ? `<img class="${cls}" src="img/${id}.webp" alt="" loading="lazy" decoding="async" data-lb="${id}" data-lbset="${set}" role="button" tabindex="0">` : "";
@@ -4683,8 +4706,10 @@ document.addEventListener("change", e=>{ const r=e.target.closest("[data-vote]")
 document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]"); if(!r || !r.parentElement.classList.contains("unset")) return; const v=+r.value; r.parentElement.classList.remove("unset"); r.style.setProperty("--vc", vcol(v)); const lab=document.querySelector(`[data-vlab="${r.dataset.vote}"]`); if(lab){ lab.textContent = `You: ${VLAB[v]}`; lab.classList.remove("muted"); } sendVote(r.dataset.vote, v); });
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
+/* v157: the More list without the private entry, so Search can list the pages too */
+function moreStatic(){ return [["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
 function viewMore(){
-  const items = [...pdMore(), ["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["now","今","Right now","What Today will show in Japan: the next booking and what to do around it"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []);
+  const items = [...pdMore(), ["search","探","Search","Find anything in the plan: a place, a food, a booking, a to-do"], ...moreStatic()];
   return secHead("More","他") + `<div class="morelist">${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>`;
 }
 
@@ -4978,7 +5003,7 @@ let keepScroll = false;
 function render(){
   if(typeof syncVoid === "function") syncVoid();
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), rezevideo:viewRezeVideo, phrases:viewPhrases, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), rezevideo:viewRezeVideo, phrases:viewPhrases, search:viewSearch, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   setNav(v); document.body.dataset.view = v;
@@ -8125,17 +8150,47 @@ function findList(){
     const answered = !!n.reply || rs.some(r => r.is_agent);
     const add = (text, who, at) => { const urls = urlsIn(text).filter(u => !linkOurs(u)); const say = linkRest(text, urls); urls.forEach(u => out.push({u, say, who, at, n, answered, thread: rs.length + (n.reply ? 1 : 0)})); };
     add(n.text, n.person, n.created);
+    /* v157 (note 60, Amine: "I need to be able to put videos there"): photos and videos posted here show as their own cards */
+    const urls0 = urlsIn(n.text).filter(u => !linkOurs(u));
+    (n.media || []).forEach((m, k) => out.push({m, say: k === 0 ? linkRest(n.text, urls0) : "", who: n.person, at: n.created, n, answered, thread: rs.length + (n.reply ? 1 : 0)}));
     rs.filter(r => !r.is_agent).forEach(r => add(r.text, r.author, r.created));
   }
   return out.sort((a, b) => a.at < b.at ? 1 : -1);
 }
-const fd = {url: "", say: "", sending: false};
+const fd = {url: "", say: "", sending: false, files: [], up: ""};
+const FD_MAX = 500 * 1024 * 1024;
+function fdMediaCard(m){
+  const src = `${CREW_API}/media/f/${m.id}`, img = String(m.type).startsWith("image/");
+  if(m.status !== "ready") return `<div class="pv big fd-gone"><span class="pv-ph" aria-hidden="true">${img ? "P" : "V"}</span><span class="pv-t"><b>${img ? "Photo" : "Video"}</b><small>${m.status === "gone" ? "No longer kept" : "Still uploading"}</small></span></div>`;
+  return img ? `<a class="fd-med" href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(m.name || "Photo")}" loading="lazy"></a>`
+    : `<div class="fd-med"><video controls playsinline preload="metadata" src="${src}#t=0.1"></video></div>`;
+}
+function fdFilesHtml(){
+  const list = fd.files.map((f, i) => `<div class="rp-file">${f.file.type.startsWith("image/") ? `<img src="${f.url}" alt="">` : `<span class="rp-fic" aria-hidden="true">▶</span>`}<span class="small rp-fn">${esc(f.file.name || "Video")}</span>${fd.sending ? "" : `<button class="linkbtn tiny" data-fdfdel="${i}">Remove</button>`}</div>`).join("");
+  return `<div class="rp-files fd-files">${list}${fd.up ? `<p class="tiny" style="margin:4px 0 0">${esc(fd.up)}</p>` : ""}${fd.files.length < 4 && !fd.sending ? `<label class="linkbtn small rp-att">+ Add a video or photo<input type="file" accept="image/*,video/*" data-fdfile multiple hidden></label>` : ""}</div>`;
+}
+function fdFilesRefresh(){ const box = document.querySelector(".fd-files"); if(box) box.outerHTML = fdFilesHtml(); }
+async function fdUpload(file, person, i, n){
+  const st = await crewFetch("/media/start", {person, name: file.name || "", type: file.type || "video/mp4", size: file.size});
+  const size = st.part || 20971520, parts = [], total = Math.ceil(file.size / size);
+  for(let k = 0; k < total; k++){
+    fd.up = `Uploading ${n > 1 ? `${i + 1} of ${n}, ` : ""}${Math.round(k / total * 100)}%… keep this open.`; fdFilesRefresh();
+    const blob = file.slice(k * size, Math.min(file.size, (k + 1) * size));
+    let r = null;
+    for(let t = 0; t < 3 && !(r && r.ok); t++) r = await fetch(`${CREW_API}/media/part?id=${st.id}&n=${k + 1}`, {method:"PUT", headers:{"X-Key": VOTE_KEY}, body: blob}).catch(() => null);
+    if(!r || !r.ok) throw new Error("part");
+    parts.push({n: k + 1, etag: (await r.json()).etag});
+  }
+  await crewFetch("/media/done", {person, id: st.id, parts});
+  return st.id;
+}
 function viewFinds(){
   if(!rp.all && !rp.err) loadNotes();
-  const head = secHead("Seen online", "見") + `<p class="small muted" style="margin:-4px 0 12px">TikToks, reels and links we've sent each other for the trip. Each one keeps its picture here, even if the video is taken down later.</p>`;
+  const head = secHead("Seen online", "見") + `<p class="small muted" style="margin:-4px 0 12px">TikToks, reels, links and our own videos and photos for the trip. A link keeps its picture here, even if the video is taken down later.</p>`;
   const add = ME ? `<div class="card fd-add"><b>See something cool online?</b>
-      <input id="fdUrl" class="inp" inputmode="url" autocapitalize="off" autocorrect="off" placeholder="Paste the link here" value="${esc(fd.url)}" aria-label="The link">
+      <input id="fdUrl" class="inp" inputmode="url" autocapitalize="off" autocorrect="off" placeholder="Paste a link, or add a video below" value="${esc(fd.url)}" aria-label="The link">
       <input id="fdSay" class="inp" maxlength="200" placeholder="Why it's cool (optional)" value="${esc(fd.say)}" aria-label="A comment">
+      ${fdFilesHtml()}
       <div class="row" style="justify-content:space-between;margin-top:10px"><span class="tiny muted" style="flex:1;min-width:140px">It goes to Puran-sama as a note, and everyone sees it here.</span><button class="btn red sm" data-fdsend ${fd.sending ? "disabled" : ""}>${fd.sending ? "Sending…" : "Send"}</button></div></div>`
     : `<div class="card small"><button class="btn sm" data-pickme>Tell the site who you are</button> to send a link.</div>`;
   let list;
@@ -8143,11 +8198,11 @@ function viewFinds(){
   else if(!rp.all) list = `<div class="card small muted">Loading the links…</div>`;
   else {
     const items = findList();
-    list = items.length ? `<div class="fd-grid">${items.map(x => `<div class="fd-it">${pvCard(x.u, true)}
+    list = items.length ? `<div class="fd-grid">${items.map(x => `<div class="fd-it">${x.m ? fdMediaCard(x.m) : pvCard(x.u, true)}
         <div class="fd-meta">${face(x.who, "xs")}<span class="tiny"><b>${esc(x.who)}</b> · ${timeAgo(x.at)}</span></div>
         ${x.say ? `<p class="tiny fd-say">${esc(x.say)}</p>` : ""}
         <button class="linkbtn tiny" data-fdthread="${x.n.id}">${x.answered ? `${esc(rpAgent(x.n.agent).name)} answered` : `Sent to ${esc(rpAgent(x.n.agent).name)}`}${x.thread ? ` · thread (${x.thread})` : " · reply"}</button></div>`).join("")}</div>`
-      : `<div class="card small muted">Nothing here yet. Paste the first link above.</div>`;
+      : `<div class="card small muted">Nothing here yet. Paste the first link above, or add a video.</div>`;
   }
   return head + add + list;
 }
@@ -8155,15 +8210,22 @@ function findsRefresh(){ if((location.hash.replace("#", "") || "home").split("/"
 async function findSend(){
   const me = meP(); if(!me || fd.sending) return;
   let url = fd.url.trim(); if(url && !/^https?:\/\//i.test(url) && /^[\w-]+(\.[\w-]+)+\//.test(url)) url = "https://" + url;
-  if(!urlsIn(url).length){ toast("Paste the link first. It should start with https://"); return; }
+  const hasUrl = urlsIn(url).length > 0;
+  if(!hasUrl && !fd.files.length){ toast(url ? "That link should start with https://" : "Paste a link or add a video first."); return; }
+  if(!hasUrl && url){ toast("That link should start with https://"); return; }
   fd.sending = true; findsRefresh();
   try{
-    const r = await crewFetch("/notes", {person: me.name, agent: "Puran", text: url + (fd.say.trim() ? "\n" + fd.say.trim() : ""), media: [], page: "#finds", ctx: {label: "Seen online", item: null, how: "finds"}});
+    const media = [];
+    for(let i = 0; i < fd.files.length; i++){ const f = fd.files[i]; if(!f.id) f.id = await fdUpload(f.file, me.name, i, fd.files.length); media.push(f.id); }
+    fd.up = fd.files.length ? "Almost done…" : ""; fdFilesRefresh();
+    const r = await crewFetch("/notes", {person: me.name, agent: "Puran", text: [hasUrl ? url : "", fd.say.trim()].filter(Boolean).join("\n"), media, page: "#finds", ctx: {label: "Seen online", item: null, how: "finds"}});
     if(r && r.note) rp.all = [r.note].concat(rp.all || []);
-    fd.url = ""; fd.say = ""; toast("Sent. The preview shows up in about a minute.");
+    fd.files.forEach(f => { try{ URL.revokeObjectURL(f.url); }catch(_){} });
+    toast(media.length && !hasUrl ? "Posted to Seen online." : "Sent. The preview shows up in about a minute.");
+    fd.url = ""; fd.say = ""; fd.files = []; fd.up = "";
     setTimeout(() => loadNotes(true), 75000); setTimeout(() => loadNotes(true), 150000);
   }catch(e){ toast(String(e.message) === "429" ? "That's a lot of notes today. Try again tomorrow." : "That didn't send. Check your signal and try again."); }
-  fd.sending = false; const a = document.activeElement; if(a && a.blur) a.blur(); findsRefresh();
+  fd.sending = false; fd.up = ""; const a = document.activeElement; if(a && a.blur) a.blur(); findsRefresh();
 }
 document.addEventListener("input", e => { if(e.target.id === "fdUrl") fd.url = e.target.value; if(e.target.id === "fdSay") fd.say = e.target.value; });
 document.addEventListener("keydown", e => { if(e.key === "Enter" && (e.target.id === "fdUrl" || e.target.id === "fdSay")){ e.preventDefault(); findSend(); } });
@@ -8172,6 +8234,17 @@ document.addEventListener("click", e => {
   const t = e.target.closest("[data-fdthread]"); if(t){ openReport(+t.dataset.fdthread); return; }
   if(e.target.closest("[data-rpall]")){ rp.only = null; rpFeed(); return; }
 });
+
+document.addEventListener("change", e => {
+  const inp = e.target.closest("[data-fdfile]"); if(!inp) return;
+  [...inp.files].slice(0, 4 - fd.files.length).forEach(file => {
+    if(!/^(image|video)\//.test(file.type)) return;
+    if(file.size > FD_MAX){ toast("That file is over 500 MB. Trim the video and try again."); return; }
+    fd.files.push({file, url: URL.createObjectURL(file), id: null});
+  });
+  fdFilesRefresh();
+});
+document.addEventListener("click", e => { const x = e.target.closest("[data-fdfdel]"); if(!x) return; const f = fd.files.splice(+x.dataset.fdfdel, 1)[0]; if(f) try{ URL.revokeObjectURL(f.url); }catch(_){} fdFilesRefresh(); });
 
 /* ===================================================================
    v116 (Dec 15): arrival guides (Puran's H-0133), which notifications (Nihon's H-0139),
@@ -8976,7 +9049,7 @@ function viewTimeline(dayId){
     + `<div class="legend tl-leg"><span><i class="tl-k booked"></i>Booked</span><span><i class="tl-k set"></i>Set time</span><span><i class="tl-k flex"></i>Flexible, about then</span><span><i class="tl-k fly"></i>Landing or flying out</span></div>`
     + `<p class="tiny muted" style="margin:8px 0 0">Tap a block for details. A set time with no end written shows as one hour. Dashed blocks cover a part of the day, like "Afternoon", and can move.</p>`;
 }
-function calSeg(on){ return `<div class="seg tl-seg" role="group" aria-label="Calendar view"><button data-calview="m" aria-pressed="${on === "m"}">Month</button><button data-calview="tl" aria-pressed="${on === "tl"}">Timeline</button></div>`; }
+function calSeg(on){ return `<div class="seg tl-seg" role="group" aria-label="Calendar view"><button data-calview="m" aria-pressed="${on === "m"}">Month</button><button data-calview="tl" aria-pressed="${on === "tl"}">Timeline</button></div>${srBar()}`; }
 function tlSheet(dayId, i){
   const d = DAYS.find(x => x.id === dayId), it = d && d.items[i]; if(!it) return "";
   const iso = DAYS_ISO[DAYS.indexOf(d)], tags = (it.tags || []).map(t => TAG[t]).join("");
@@ -9491,6 +9564,99 @@ function viewFiqhDiff(){
   <h3 class="fq-h">What they agree on</h3><p class="small" style="margin:0">${esc(FIQH_AGREE)}</p>`;
 }
 
+/* ---- Search (v157). Note 62, Amine, Dec 22: "we need a seach feature to find items".
+   One box that looks through the plan: every day and every row in it, the food picks, things to do, the stays,
+   to-dos, dates, flights, costs, phrases, frames and the pages under More. Everything is already on the phone,
+   so it works offline. It never lists the private block or the private page. ---- */
+const sr = {q: "", jump: null};
+const srNorm = s => String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const SR_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`;
+function srBar(){ return `<a class="sr-bar" href="#search">${SR_ICON}<span>Search the plan</span></a>`; }
+function srDayLabel(i){ try{ return new Date(DAYS_ISO[i] + "T12:00:00Z").toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric", timeZone:"UTC"}).replace(",", ""); }catch(e){ return DAYS[i].id; } }
+const srDate = iso => { if(!/^\d{4}-\d\d-\d\d$/.test(String(iso))) return String(iso || ""); try{ return new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", {month:"short", day:"numeric", timeZone:"UTC"}); }catch(e){ return String(iso); } };
+function srIndex(){
+  const out = [], add = (k, t, x, h, o, jump) => { if(t) out.push({k, t: String(t), x: String(x || ""), h, o, jump: jump || "", nt: srNorm(t), nx: srNorm(x), nk: srNorm(k)}); };
+  DAYS.forEach((d, i) => {
+    const lab = srDayLabel(i);
+    add(lab, d.title, [d.city, d.short, d.pray, d.travel, d.sleepNote, (d.notes || []).join(" ")].filter(Boolean).join(" "), "#day/" + d.id, i - 0.5);
+    d.items.forEach((it, n) => { if(it.void || it.own) return; add(lab + (it.t ? " · " + it.t : ""), it.b, it.n, "#day/" + d.id, i + n / 100, `sched|${d.id}:${n}|`); });
+    (d.food || []).forEach(f => { if(Array.isArray(f)) add("Food · " + lab, f[0], [f[3], f[2]].filter(Boolean).join(" "), "#day/" + d.id, 40 + i); });
+  });
+  VOTE_ITEMS.forEach(v => add("Things to do", v.name, [v.when, v.n, v.cost, v.time, v.book, v.why].filter(Boolean).join(" "), DAYS.some(d => d.id === v.day) ? "#day/" + v.day : "#vote", 60));
+  STOPS.forEach(s => { const o = (s.options || []).find(x => x.key === (STAYS_SET.picks || {})[s.id]); if(o) add("Where we stay · " + s.dates, o.name, [s.title, o.short, o.rooms, o.addrEn, o.station, o.inout, o.cancel, o.hook, o.catch, o.sleep && o.sleep.t].filter(Boolean).join(" "), "#stays/" + s.id, 70); });
+  ACTIONS.forEach(a => add("To-do" + (a.by ? " · by " + srDate(a.by) : ""), a.t, [a.n, (a.steps || []).join(" ")].filter(Boolean).join(" "), "#home", 80));
+  DEADLINES.forEach(d => add("Dates · " + (d.label || srDate(d.date)), d.t, d.n, d.go || "#days", 90));
+  FLIGHTS.forEach(f => add("Flights", "Flights: " + f.who, [f.note, [...(f.out || []), ...(f.back || [])].map(l => l.filter(Boolean).join(" ")).join(". "), (f.ground || []).join(" ")].filter(Boolean).join(" "), "#flights", 100));
+  OTHER_COSTS.forEach(c => add("Costs", c[0], c[1], "#money", 110));
+  PHRASES.forEach(p => { if(Array.isArray(p)) add("Phrases", p[0], [p[1], p[2]].filter(Boolean).join(" "), "#phrases", 120); });
+  if(typeof FRAMES !== "undefined") FRAMES.forEach(r => add("Frames", r.shot, [r.work, r.scene, r.loc, r.stn, (r.days || []).join(" ")].filter(Boolean).join(" "), "#frames/f/" + r.id, 130));
+  [["home", "", "Today", "What's next, your to-dos and the latest updates"], ["cal", "", "Calendar", "Every day of the trip, as a month or a timeline"], ["map", "", "Map", "Every stop on a map"], ["vote", "", "Vote", "The votes and how they came out"], ["money", "", "Money", "What each of us owes and what everything costs"], ...moreStatic()]
+    .forEach(m => add("Page", m[2], m[3], "#" + m[0], 140));
+  return out;
+}
+function srFind(q){
+  const words = srNorm(q).split(/\s+/).filter(Boolean); if(!words.length) return [];
+  const hits = [];
+  for(const e of sr.ix || (sr.ix = srIndex())){
+    let score = 0, ok = true;
+    let inLabel = 0;
+    for(const w of words){ const a = e.nt.indexOf(w); if(a >= 0) score += a === 0 || /[^a-z0-9]/.test(e.nt[a - 1]) ? 4 : 3; else if(new RegExp("(^|[^a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z0-9]|$)").test(e.nk)){ score += 3; inLabel++; } else if(e.nx.includes(w)) score += 1; else { ok = false; break; } }
+    if(ok && inLabel === words.length) score += 6;   // the whole search is a date or a kind ("jan 3", "to-do"): that day and its rows come first
+    if(ok) hits.push({e, score});
+  }
+  return hits.sort((a, b) => b.score - a.score || a.e.o - b.e.o).slice(0, 60).map(h => h.e);
+}
+function srMark(text, q){
+  let h = esc(text); const words = srNorm(q).split(/\s+/).filter(w => w.length > 1).sort((a, b) => b.length - a.length);
+  const plain = srNorm(text); if(plain.length !== String(text).length) return h;   // accents changed the length: skip the highlight
+  const spans = []; words.forEach(w => { let a = plain.indexOf(w); while(a >= 0){ if(!spans.some(s => a < s[1] && a + w.length > s[0])) spans.push([a, a + w.length]); a = plain.indexOf(w, a + w.length); } });
+  if(!spans.length) return h;
+  spans.sort((a, b) => a[0] - b[0]); let o = "", at = 0; const t = String(text);
+  spans.forEach(s => { o += esc(t.slice(at, s[0])) + "<mark>" + esc(t.slice(s[0], s[1])) + "</mark>"; at = s[1]; });
+  return o + esc(t.slice(at));
+}
+function srSnip(e, q){
+  if(!e.x) return "";
+  const words = srNorm(q).split(/\s+/).filter(Boolean); let a = -1; for(const w of words){ const k = e.nx.indexOf(w); if(k >= 0 && (a < 0 || k < a)) a = k; }
+  const from = a > 60 ? e.x.lastIndexOf(" ", a - 40) + 1 : 0, cut = e.x.slice(from, from + 150);
+  return (from > 0 ? "… " : "") + cut + (from + 150 < e.x.length ? " …" : "");
+}
+function srResults(){
+  const q = sr.q.trim();
+  if(!q) return `<p class="small muted" style="margin:14px 2px 0">Type a place, a food, a booking, a name or a date. For example: <button class="linkbtn" data-srtry="karaoke">karaoke</button>, <button class="linkbtn" data-srtry="ramen">ramen</button>, <button class="linkbtn" data-srtry="check-in">check-in</button>, <button class="linkbtn" data-srtry="Suica">Suica</button>, <button class="linkbtn" data-srtry="Jan 3">Jan 3</button>.</p>`;
+  const r = srFind(q);
+  if(!r.length) return `<div class="card small" style="margin-top:12px">Nothing in the plan matches "${esc(q)}". Try one word, or ask in the chat.</div>`;
+  return `<p class="tiny muted" style="margin:12px 2px 6px">${r.length === 60 ? "The first 60 matches" : r.length === 1 ? "1 match" : r.length + " matches"}</p><div class="sr-list">${r.map(e => `<a class="sr-it" href="${esc(e.h)}"${e.jump ? ` data-srjump="${esc(e.jump)}"` : ""}><small class="sr-k">${esc(e.k)}</small><b>${srMark(e.t, q)}</b>${e.x ? `<span class="tiny muted">${srMark(srSnip(e, q), q)}</span>` : ""}</a>`).join("")}</div>`;
+}
+function viewSearch(){
+  sr.ix = null;   // the plan can change while the app is open (an update, the private block), so index again on each visit
+  setTimeout(() => { const i = document.getElementById("srQ"); if(i && document.activeElement !== i && !sr.q) i.focus(); }, 60);
+  return secHead("Search", "探") + `<div class="sr-box">${SR_ICON}<input id="srQ" class="inp" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Search the plan" value="${esc(sr.q)}" aria-label="Search the plan">${sr.q ? `<button class="sr-x" data-srclear aria-label="Clear the search">×</button>` : ""}</div><div id="srRes">${srResults()}</div>`;
+}
+function srRefresh(){ const box = document.getElementById("srRes"); if(box) box.innerHTML = srResults(); const b = document.querySelector(".sr-box"); if(b){ const x = b.querySelector(".sr-x"); if(sr.q && !x) b.insertAdjacentHTML("beforeend", `<button class="sr-x" data-srclear aria-label="Clear the search">×</button>`); else if(!sr.q && x) x.remove(); } }
+document.addEventListener("input", e => { if(e.target.id === "srQ"){ sr.q = e.target.value; srRefresh(); } });
+document.addEventListener("keydown", e => {
+  if(e.target.id === "srQ" && e.key === "Enter"){ e.preventDefault(); e.target.blur(); return; }
+  if(e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "") && !(document.activeElement || {}).isContentEditable){ e.preventDefault(); location.hash = "#search"; }
+});
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-srtry]"); if(t){ sr.q = t.dataset.srtry; const i = document.getElementById("srQ"); if(i) i.value = sr.q; srRefresh(); return; }
+  if(e.target.closest("[data-srclear]")){ sr.q = ""; const i = document.getElementById("srQ"); if(i){ i.value = ""; i.focus(); } srRefresh(); return; }
+  const j = e.target.closest("[data-srjump]"); if(j) sr.jump = j.dataset.srjump;
+});
+/* after the day page is drawn, open the row that was picked and bring it into view */
+window.addEventListener("hashchange", () => {
+  if(!sr.jump) return; const want = sr.jump; sr.jump = null;
+  const page = location.hash;
+  const show = () => {
+    if(location.hash !== page || document.querySelector(".items > li.sr-hit")) return;   // the page can be drawn again a moment later, which would undo this
+    const li = [...document.querySelectorAll(".items > li[data-ctx]")].find(x => (x.dataset.ctx || "").startsWith(want)); if(!li) return;
+    const d = li.querySelector("details"); if(d) d.open = true;
+    li.scrollIntoView({block: "center"}); li.classList.add("sr-hit"); setTimeout(() => li.classList.remove("sr-hit"), 2600);
+  };
+  [120, 700, 1600].forEach(ms => setTimeout(show, ms));
+});
+
 /* ---- log hunt reward: the sakura garden ---- */
 let skBusy = false;
 function sakuraReward(){
@@ -9812,5 +9978,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v156-->
+<!--j26-end:v157-->
 </html>
