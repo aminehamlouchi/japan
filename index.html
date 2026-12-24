@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=169,done=0;
+(function(){var V=170,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2619,7 +2619,7 @@ body:has(#lb.open) .fc-btn,body:has(.who-ov.open) .fc-btn,body:has(#lb.open) .fc
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 169;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 170;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 24, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -8045,9 +8045,9 @@ function sunTimes(day, lat, lng){
   // v37: matches the Muslim World League times Puran uses (H-0115): Dhuhr is noon rounded up to the minute (never early),
   // Maghrib is sunset plus 30 seconds, rounded to the minute.
   return {dhuhr: Math.ceil(ms(Jt) / 60e3) * 60e3, maghrib: Math.round((ms(Jt + w / 360) + 30e3) / 60e3) * 60e3,
-    // v64 (Dec 24): Fajr at 18 degrees, rounded to the minute, which is Tokyo Camii's December 2026 timetable to the minute.
+    // v64 (Dec 24): Fajr at 18 degrees, rounded up so it is never early. Against Tokyo Camii's December 2026 timetable it is the same or one minute later.
     // Sunrise is rounded down, so nobody is told he has a minute he doesn't have.
-    fajr: Math.round(ms(Jt - at(18) / 360) / 60e3) * 60e3, sunrise: Math.floor(ms(Jt - w / 360) / 60e3) * 60e3};
+    fajr: Math.ceil(ms(Jt - at(18) / 360) / 60e3) * 60e3, sunrise: Math.floor(ms(Jt - w / 360) / 60e3) * 60e3};
 }
 /* Fajr goes by the city everyone woke up in (same map as the server's reminder) */
 const FAJR_SPOT = {"dec-31": "osa", "jan-1": "osa", "jan-2": "osa", "jan-3": "fuji"};
@@ -10912,5 +10912,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v169-->
+<!--j26-end:v170-->
 </html>
