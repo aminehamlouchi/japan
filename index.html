@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=168,done=0;
+(function(){var V=169,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2619,7 +2619,7 @@ body:has(#lb.open) .fc-btn,body:has(.who-ov.open) .fc-btn,body:has(#lb.open) .fc
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 168;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 169;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 24, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -8035,17 +8035,23 @@ function inHm(ms){ const m = Math.round(ms / 60e3); return m < 60 ? m + " min" :
 /* Dhuhr and Maghrib (Muslim World League style, see sunTimes), the same math as the server's reminders */
 function sunTimes(day, lat, lng){
   const rad = Math.PI / 180, n = Math.round(Date.parse(day + "T12:00:00Z") / 864e5 + 2440587.5 - 2451545);
-  const Jx = n - lng / 360, M = (357.5291 + 0.98560028 * Jx) % 360;
+  const J = n - lng / 360, M = (357.5291 + 0.98560028 * J) % 360;
   const C = 1.9148 * Math.sin(M * rad) + 0.02 * Math.sin(2 * M * rad) + 0.0003 * Math.sin(3 * M * rad);
   const L = (M + C + 180 + 102.9372) % 360;
-  const Jt = 2451545 + Jx + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * L * rad);
+  const Jt = 2451545 + J + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * L * rad);
   const d = Math.asin(Math.sin(L * rad) * Math.sin(23.4397 * rad));
-  const w = Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(d)) / (Math.cos(lat * rad) * Math.cos(d))) / rad;
+  const at = deg => Math.acos((Math.sin(-deg * rad) - Math.sin(lat * rad) * Math.sin(d)) / (Math.cos(lat * rad) * Math.cos(d))) / rad, w = at(0.833);
   const ms = j => (j - 2440587.5) * 864e5;
   // v37: matches the Muslim World League times Puran uses (H-0115): Dhuhr is noon rounded up to the minute (never early),
   // Maghrib is sunset plus 30 seconds, rounded to the minute.
-  return {dhuhr: Math.ceil(ms(Jt) / 60e3) * 60e3, maghrib: Math.round((ms(Jt + w / 360) + 30e3) / 60e3) * 60e3};
+  return {dhuhr: Math.ceil(ms(Jt) / 60e3) * 60e3, maghrib: Math.round((ms(Jt + w / 360) + 30e3) / 60e3) * 60e3,
+    // v64 (Dec 24): Fajr at 18 degrees, rounded to the minute, which is Tokyo Camii's December 2026 timetable to the minute.
+    // Sunrise is rounded down, so nobody is told he has a minute he doesn't have.
+    fajr: Math.round(ms(Jt - at(18) / 360) / 60e3) * 60e3, sunrise: Math.floor(ms(Jt - w / 360) / 60e3) * 60e3};
 }
+/* Fajr goes by the city everyone woke up in (same map as the server's reminder) */
+const FAJR_SPOT = {"dec-31": "osa", "jan-1": "osa", "jan-2": "osa", "jan-3": "fuji"};
+function fajrOf(iso){ const d = DAYS[DAYS_ISO.indexOf(iso)], sp = SPOTS[(d && FAJR_SPOT[d.id]) || "tok"], st = sunTimes(iso, sp[0], sp[1]); return {fajr: st.fajr, sunrise: st.sunrise, spot: sp[2]}; }
 function spotOf(iso){ const d = DAYS[DAYS_ISO.indexOf(iso)]; return SPOTS[(d && DAY_SPOT[d.id]) || "tok"]; }
 const distKm = (a, b) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return Math.sqrt(x * x + y * y) * 6371; };
 const distTxt = km => km < 1 ? Math.round(km * 1000 / 50) * 50 + " m" : km.toFixed(km < 10 ? 1 : 0) + " km";
@@ -8267,11 +8273,15 @@ function prayLine(t, iso){
   const sp = spotOf(iso), st = sunTimes(iso, sp[0], sp[1]), pr = J.pray[iso] || {log: [], off: false};
   if(ME && !J.pray[iso]) prayLoad(iso);
   const btn = w => ME ? (pr.log.includes(w) ? `<span class="chip on">Prayed ✓</span>` : `<button class="chip" data-pray="${w}" data-prayday="${iso}">Prayed</button>`) : "";
-  let txt;
-  if(t < st.dhuhr) txt = `Dhuhr comes in at ${jstClk(st.dhuhr)}. Pray it with Asr before sunset at ${jstClk(st.maghrib)}.`;
+  let txt, spot = sp[2];
+  /* v169: Fajr. Not on the day someone lands, the same as the reminder. */
+  const fj = fajrOf(iso), p0 = meP(), fjOn = iso >= DAYS_ISO[1] && !(p0 && iso <= DAYS_ISO[p0.from]), nx = jstIso(st.maghrib + 12 * 3600e3), fn = fajrOf(nx);
+  if(fjOn && t < fj.fajr){ spot = fj.spot; txt = `<b>Fajr</b> comes in at ${jstClk(fj.fajr)}. Pray before sunrise at ${jstClk(fj.sunrise)}.`; }
+  else if(fjOn && t < fj.sunrise){ spot = fj.spot; txt = `<b>Fajr</b> before sunrise at ${jstClk(fj.sunrise)} (${inHm(fj.sunrise - t)} left). ${btn("fa")}`; }
+  else if(t < st.dhuhr) txt = `${fjOn && ME ? `Fajr ${btn("fa")} ` : ""}Dhuhr comes in at ${jstClk(st.dhuhr)}. Pray it with Asr before sunset at ${jstClk(st.maghrib)}.`;
   else if(t < st.maghrib) txt = `<b>Dhuhr and Asr</b> before sunset at ${jstClk(st.maghrib)}${st.maghrib - t < 60 * 60e3 ? ` (${inHm(st.maghrib - t)} left)` : ""}. ${btn("da")}`;
-  else txt = `<b>Maghrib and Isha</b> before you sleep. ${btn("mi")}`;
-  return `<div class="nw-pray"><span class="hanko sm ind" aria-hidden="true">祈</span><div class="small">${txt}<div class="tiny muted">${sp[2]} times.${ME ? ` Reminders ${pr.off ? "off" : "on"}: <button class="lnk" data-prayoff="${pr.off ? 0 : 1}">${pr.off ? "turn on" : "turn off"}</button>` : ""}</div></div></div>`;
+  else txt = `<b>Maghrib and Isha</b> before you sleep. ${btn("mi")} Fajr tomorrow is at ${jstClk(fn.fajr)}, sunrise ${jstClk(fn.sunrise)}.`;
+  return `<div class="nw-pray"><span class="hanko sm ind" aria-hidden="true">祈</span><div class="small">${txt}<div class="tiny muted">${spot} times. Fajr is at 18 degrees, like Tokyo Camii's timetable.${ME ? ` Reminders ${pr.off ? "off" : "on"}: <button class="lnk" data-prayoff="${pr.off ? 0 : 1}">${pr.off ? "turn on" : "turn off"}</button>` : ""}</div></div></div>`;
 }
 function nowCard(t, preview){
   const m = nowModel(t);
@@ -8717,7 +8727,7 @@ const NP_LOCKED = [["Things only you have to do", "To-do reminders with a deadli
 const NP_KINDS = [["notes", "Replies to your notes", "When Puran-sama or Kodu-senpai answers you."],
                   ["votes", "Votes and group decisions", "A new vote, or one closing soon. If you haven't voted, the 2-hour warning still comes."],
                   ["money", "Money", "Something new on your tab, pay-back reminders, a payback to confirm."],
-                  ["pray", "Prayer reminders in Japan", "Dhuhr and Asr, 30 minutes before sunset, and Maghrib and Isha at night. Same switch as on the Today card."],
+                  ["pray", "Prayer reminders in Japan", "Fajr when it comes in, Dhuhr and Asr, 30 minutes before sunset, and Maghrib and Isha at night. Same switch as on the Today card."],
                   ["fun", "Fun extras", "New food finds, new frames, Seen online posts."],
                   ["trip", "Before booked times", "On the trip: a heads-up 30 minutes before each booked time, and 15 minutes before each time we have to leave."]];   // v163, server v60
 const np = {on: null, for: null, err: false, busy: false};
@@ -10442,6 +10452,8 @@ function trFly(t, p, pv){
   const pack = TR_PACK.map(([id, txt]) => `<label class="tr-pk"><input type="checkbox" data-trpack="${id}" ${tick[id] ? "checked" : ""} ${pv ? "disabled" : ""}><span>${esc(txt)}</span></label>`).join("");
   const grp = DAYS_ISO.includes(jstIso(t)) && here(DAYS_ISO.indexOf(jstIso(t))).length && p.from > DAYS_ISO.indexOf(jstIso(t)) ? (() => { const d = DAYS[DAYS_ISO.indexOf(jstIso(t))]; return `<a class="card tr-tmr" href="#day/${d.id}"><span class="hanko sm ind" aria-hidden="true">今</span><div><span class="tr-k">The group in Japan today</span><b>${esc(d.title)}</b><small>${esc(here(DAYS_ISO.indexOf(jstIso(t))).map(x => x.name).join(", "))}</small></div><span aria-hidden="true">›</span></a>`; })() : "";
   return trHero(`Hi ${esc(p.name)} · Travel day`, up ? "On your way to Japan" : "You fly to Japan", up ? `You land <b data-trin="${land}">in ${inHm(Math.max(0, land - t))}</b> · ${esc(p.arrive)}, Japan time` : `Your first flight leaves <b data-trin="${dep}">in ${inHm(Math.max(0, dep - t))}</b>`, {pic: "day-haneda", kan: "飛"})
+    /* v169: live prayer times for AA 175, on a page of its own (GPS), for the three on that flight */
+    + (p.flight === 0 ? `<section class="card tr-now is-now"><div class="tr-lab now"><i></i>Prayer times on this flight</div><p class="small" style="margin:8px 0">Which prayer is in and what's next, following the plane with your phone's GPS. Open it once on Wi-Fi and it works with no signal.</p><a class="btn red" href="https://votes.aminehamlouchi.com/flight/" target="_blank" rel="noopener">Open the flight prayer times</a></section>` : "")
     + `<section class="card tr-now is-now"><div class="tr-lab now"><i></i>${up ? "In the air or connecting" : "Before you leave home"}</div>
         ${up ? `<p class="small" style="margin:8px 0 0">It is <b data-trclk>${trClock(t)}</b> in Japan right now, 14 hours ahead of Eastern. Sleep on Japan's clock if you can.</p>` : `<div class="tr-pack">${pack}</div>`}
         <ol class="tr-legs">${legRows}</ol>
@@ -10900,5 +10912,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v168-->
+<!--j26-end:v169-->
 </html>
