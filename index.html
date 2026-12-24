@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=166,done=0;
+(function(){var V=167,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2608,8 +2608,8 @@ body:has(#lb.open) .fc-btn,body:has(.who-ov.open) .fc-btn,body:has(#lb.open) .fc
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 166;   // the version, from the cache name in sw.js; shown in the footer
-const BUILT_ON = 'Dec 23, 2026';   // the build day in Eastern time; data.js uses it for Updated
+const SITE_V = 167;   // the version, from the cache name in sw.js; shown in the footer
+const BUILT_ON = 'Dec 24, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -2826,7 +2826,7 @@ const DAYS = [
     {t:"Morning", b:"Arashiyama", pic:"arashiyama", n:"Bamboo grove, Togetsukyo bridge, and the Iwatayama Monkey Park (a 20 min hike up to monkeys and a city view; opens 9 AM, and its Dec 31 hours get checked that week).", link:"https://www.japan-guide.com/e/e3912.html", key:true},
     {t:"Lunch", b:"Nishiki Market", pic:"nishiki", n:"Packed with New Year shoppers, busiest 10 AM to 3 PM, and most shops close around 5 PM today. Eating while walking isn't allowed, so eat at the stall. Halal lunch at Gyumon Kyoto Nishiki.", link:"https://www.japan-guide.com/e/e3931.html"},
     {t:"Afternoon", b:"Kiyomizu-dera and the Higashiyama lanes", pic:"kiyomizu", n:"For photos.", link:"https://www.japan-guide.com/e/e3901.html"},
-    {t:"On the way down", b:"Mochi Mochi (optional)", n:"Live mochi-pounding show on the slope below Kiyomizu-dera, from Hadey's reel. About ¥1,000 to ¥2,000 a piece. Not confirmed open on Dec 31 yet; Puran checks the week of Dec 21.", map:"Mochi Mochi Kiyomizu Kyoto"},
+    {t:"On the way down", b:"Mochi Mochi (optional)", n:"Live mochi-pounding show on the slope below Kiyomizu-dera, from Hadey's reel. About ¥1,000 to ¥2,000 a piece. Not confirmed open on Dec 31, so treat it as a maybe.", map:"Mochi Mochi Kiyomizu Kyoto"},
     {t:"Dusk", b:"Fushimi Inari torii tunnel", pic:"inari", n:"Open all night. Walk past the first fork and the crowd thins. Crowd control may start tonight, as it did last year.", link:"https://www.japan-guide.com/e/e3915.html", key:true},
     {t:"Night", b:"Karaoke through midnight", pic:"karaoke", n:"Jankara Dotonbori (the main store, not the small Daruma branch; its big rooms book in the Jankara app) or Round1 Sennichimae (karaoke, bowling, arcade). Both 24 hours. Bring ID late at night. The subway did not run all night last New Year's Eve, so we take 2 taxis back to the house (about 15 min). Walking is about an hour.", map:"Round1 Sennichimae Osaka", key:true},
    ],
@@ -2944,9 +2944,9 @@ const DAYS = [
 /* Flights. Flight numbers and times only, never booking references. */
 const FLIGHTS = [
  { who:"Amine, Eb, Mousa", note:"Three separate bookings on the same flights. 1 free checked bag each way.",
-   out:[["SDF","8:00 AM Thu Dec 24","AA 3700","DFW",""],["DFW","","AA 175","HND","6:25 PM Fri Dec 25"]],
+   out:[["SDF","8:00 AM Thu Dec 24","AA 3700","DFW","9:43 AM"],["DFW","1:40 PM","AA 175","HND","6:25 PM Fri Dec 25"]],
    back:[["HND","8:25 PM Tue Jan 5","AA 176","DFW","5:25 PM Jan 5"],["DFW","7:57 PM","AA 3666","SDF","11:05 PM Jan 5"]],
-   ground:["Arrive: Haneda Terminal 3, then Keikyu and the Toei Oedo line to Higashi-Nakano. The Kita-Shinjuku apartment is about 10 minutes on foot from Higashi-Nakano or Okubo station (15 from Shin-Okubo).","Leave: Amine, Eb and Mousa leave Tamachi at 3:45 PM on Jan 5, to be at the Haneda counter by about 4:25 PM (the Dallas connection is tight). Mita station, by the Tamachi hotel, has a direct train, about 35 min."]},
+   ground:["Dallas on the way out: 3 hr 57 min between flights if both run on time. Boarding for AA 175 starts about 12:50 PM and ends 15 minutes before departure. Gates change, so check the American app or the airport board.","Arrive: Haneda Terminal 3, then Keikyu and the Toei Oedo line to Higashi-Nakano. The Kita-Shinjuku apartment is about 10 minutes on foot from Higashi-Nakano or Okubo station (15 from Shin-Okubo).","Leave: Amine, Eb and Mousa leave Tamachi at 3:45 PM on Jan 5, to be at the Haneda counter by about 4:25 PM (the Dallas connection is tight). Mita station, by the Tamachi hotel, has a direct train, about 35 min."]},
  { who:"Sam", note:"Flies Narita both ways.",
    out:[["SDF","7:00 AM Sun Dec 27","UA 3422","ORD","7:49 AM"],["ORD","10:40 AM","UA 867","NRT","3:15 PM Mon Dec 28"]],
    back:[["NRT","6:00 PM Tue Jan 5","UA 868","ORD","2:50 PM Jan 5"],["ORD","5:50 PM","UA 3598","SDF","8:29 PM Jan 5"]],
@@ -3259,7 +3259,7 @@ const OTHER_COSTS = [
  ["Kyoto and back, Dec 31","Subway and Hankyu out, about ¥650; Keihan and subway back, about ¥700; plus Kyoto buses.",1500,null],
  ["Nara and Kobe, Jan 1","Kintetsu to Nara ¥680, the through train to Kobe ¥1,100, Hanshin back ¥420.",2200,null],
  ["Street karts, Jan 3","Booked: ¥19,000 each with full insurance. Amine paid for everyone, so it's on your tab above.",19000,null],
- ["Shibuya Sky, Dec 28","¥2,700 to ¥3,400 online, depending on the slot. We go in the evening, about 6:20 PM; Puran confirms the price when he pins the time.",2700,3400],
+ ["Shibuya Sky, Dec 28","¥2,700 to ¥3,400 online, depending on the slot. Booked: entry 6:20 to 6:39 PM. Each person's share is on the Money page.",2700,3400],
  ["teamLab Planets, Jan 5","Booked: ¥4,800 each. Amine paid for everyone, so it's on your tab above.",4800,null],
  ["Lake extras","A share of the private hot spring at Lakeland (¥2,750 per room for 40 minutes), if we book it at the desk. The ¥150 hot spring tax is paid in cash at the desk.",0,400],
 ];
@@ -3280,7 +3280,7 @@ const DEADLINES = [
  {utc:"2026-12-01T09:00:00Z", t:"Pokémon Cafe, all of January", n:"Sold out in about a minute on Dec 1, so it is not booked. Sells out in minutes. One booking takes at most 6, so all of us fit in one.", who:"Puran", s:"dropped", link:"https://reserve.pokemon-cafe.jp/"},
  {date:"2026-11-07", t:"Bullet train Jan 2, Shin-Osaka to Mishima", n:"Booked Nov 7: Hikari 640 at 7:36 AM, all 6 in one booking. Seats moved to the Fuji side on Dec 1: Car 14, 5 C to E and 6 C to E.", who:"Amine and Puran", s:"done"},
  {date:"2026-12-01", t:"Bus Jan 2, Mishima to Kawaguchiko", n:"Booked Dec 1: 10:20 AM from Mishima South Exit, arrives Kawaguchiko 11:50, 6 seats together.", who:"Puran", s:"done"},
- {date:"2026-12-06", t:"Pick the lake stay", n:"Decided Dec 7: A, Lakeland Hotel Mizunosato. Amine, Eb, Mousa and Fawwaz picked A. B and C are being cancelled.", who:"Everyone", s:"done", go:"#lake"},
+ {date:"2026-12-06", t:"Pick the lake stay", n:"Decided Dec 7: A, Lakeland Hotel Mizunosato. Amine, Eb, Mousa and Fawwaz picked A. B and C were not picked.", who:"Everyone", s:"done", go:"#lake"},
  {date:"2026-12-03", t:"Bus Jan 3, Kawaguchiko to Shinjuku", n:"Booked Dec 2 on highwaybus.com: Keio bus 11:50 AM from Kawaguchiko Station, arrives Busta Shinjuku 1:35 PM, 6 seats in the front two rows.", who:"Puran", s:"done"},
  {date:"2026-11-15", t:"Panga dinner for 6 on Dec 29", n:"Booked Nov 15: table for 6 at 8:00 PM.", who:"Puran", s:"done"},
  {utc:"2026-12-10T01:00:00Z", t:"Ghibli Museum for Jan 4", n:"Dropped Dec 3. The Jan 4 morning is Akatsuki Dojo now.", who:"Puran", s:"dropped", link:"https://www.ghibli-museum.jp/en/tickets/"},
@@ -10860,5 +10860,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v166-->
+<!--j26-end:v167-->
 </html>
