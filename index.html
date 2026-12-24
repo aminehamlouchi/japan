@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=170,done=0;
+(function(){var V=171,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2585,6 +2585,20 @@ body:has(#lb.open) .fc-btn,body:has(.who-ov.open) .fc-btn,body:has(#lb.open) .fc
 .sp-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line2)}
 .sp-n{flex:1;min-width:0}.sp-n span{display:block}
 .sp-s{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right}
+
+/* v171: another gift for the same person */
+.gf-more{width:100%;margin:0;border-style:dashed}
+/* v171: photos on gifts */
+.gf-pics{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.gf-pic{position:relative;width:72px;height:72px;padding:0;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--paper);cursor:pointer}
+.gf-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.gf-pic i{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font:600 15px/19px sans-serif}
+.gf-file{position:relative;cursor:pointer;width:auto;margin:0;padding:0;overflow:hidden}
+.gf-file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.gf-acts .gf-file{font-size:.76rem}
+.gf-view{position:fixed;inset:0;z-index:9999;background:rgba(8,10,20,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 14px calc(20px + env(safe-area-inset-bottom));color:#fff}
+.gf-view img{max-width:100%;max-height:78vh;border-radius:10px;object-fit:contain}
+.gf-view .btn.ghost{color:#fff;border-color:#fff;background:transparent}
 </style>
 </head>
 <body>
@@ -2619,7 +2633,7 @@ body:has(#lb.open) .fc-btn,body:has(.who-ov.open) .fc-btn,body:has(#lb.open) .fc
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 170;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 171;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 24, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -10153,20 +10167,72 @@ document.addEventListener("click", e => { if(e.target.closest("[data-pickme], .w
    Money page uses), so choosing someone else's name on another phone shows nothing. The list is not in the notes,
    the chat, Search or any notification. A copy stays on this phone so it opens offline. ---- */
 const gf = {list: null, person: null, state: "", busy: false, form: {who: "", idea: ""}, edit: null, undo: null};
+/* v171 (Amine, Dec 24): several gifts for one person. Names match whatever the capitals or spaces, and "Add another gift"
+   sits under each person. gf.more = {k, txt, have} is the open box. */
+const gfK = n => String(n || "").trim().replace(/\s+/g, " ").toLowerCase();
+/* v171 photos: made small here, sent to the server, and handed back only to a phone linked to this person. A copy of each
+   stays on this phone (cache "j26-giftpics"), so they open with no signal. */
+const GF_PICS = 6, gfUrl = {}, gfWait = {};
+async function gfShrink(file){
+  let img; try{ img = await createImageBitmap(file, {imageOrientation: "from-image"}); }
+  catch(_){ img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(file); }); }
+  let side = 1400, q = 0.8, data = "";
+  do{ const k = Math.min(1, side / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); data = c.toDataURL("image/jpeg", q); if(q > 0.55) q -= 0.12; else side = Math.round(side * 0.75); }while(data.length > 700000 && side > 300);
+  return data;
+}
+async function gfPick(files, have){
+  const out = []; for(const f of [...files].slice(0, Math.max(0, GF_PICS - have))){ try{ out.push(await gfShrink(f)); }catch(_){ toast("Couldn't read that photo. Try another one."); } }
+  if(files.length > GF_PICS - have) toast(`A gift can have up to ${GF_PICS} photos.`);
+  return out;
+}
+const gfReq = u => new Request("./gift-pic/" + u);
+async function gfKeep(id, blob){ gfUrl[id] = URL.createObjectURL(blob); try{ await (await caches.open("j26-giftpics")).put(gfReq(id), new Response(blob, {headers: {"Content-Type": "image/jpeg"}})); }catch(_){} }
+async function gfSend(giftId, pics){
+  let bad = 0;
+  for(const d of pics){ try{ const j = await gfCall({act: "addpic", gift: giftId, data: d.split(",")[1]}); await gfKeep(j.pic, await (await fetch(d)).blob()); }catch(_){ bad++; } }
+  if(bad) toast(bad === 1 ? "A photo didn't upload. The gift is saved; add the photo again when the signal is better." : `${bad} photos didn't upload. The gift is saved; add them again when the signal is better.`);
+}
+async function gfGet(id){
+  if(gfUrl[id] || gfWait[id]) return; gfWait[id] = true;
+  try{ let c = null; try{ c = await (await caches.open("j26-giftpics")).match(gfReq(id)); }catch(_){}
+    if(c) gfUrl[id] = URL.createObjectURL(await c.blob());
+    else { const r = await fetch(CREW_API + "/gifts", {method: "POST", headers: {"X-Key": VOTE_KEY, "Content-Type": "application/json"}, body: JSON.stringify({token: tabToken(), act: "pic", id})}); if(r.ok) await gfKeep(id, await r.blob()); }
+  }catch(_){}
+  if(gfUrl[id]){ delete gfWait[id]; document.querySelectorAll(`[data-gfpic="${id}"]`).forEach(b => { b.innerHTML = `<img src="${gfUrl[id]}" alt="Gift photo">`; }); } else setTimeout(() => { delete gfWait[id]; }, 15000);
+}
+async function gfTidy(keep){ try{ const c = await caches.open("j26-giftpics"); for(const r of await c.keys()){ if(!keep.includes(r.url.split("/").pop())) await c.delete(r); } }catch(_){} }
+const gfThumbs = g => { const ids = g.pics || []; ids.forEach(id => { if(!gfUrl[id]) setTimeout(() => gfGet(id), 0); }); return ids.length ? `<div class="gf-pics">${ids.map(id => `<button class="gf-pic" data-gfpic="${id}" aria-label="Open the photo">${gfUrl[id] ? `<img src="${gfUrl[id]}" alt="Gift photo">` : ""}</button>`).join("")}</div>` : ""; };
+const gfDraft = (pics, w) => (pics || []).length ? `<div class="gf-pics">${pics.map((d, i) => `<button class="gf-pic" data-gfdrop="${w}:${i}" aria-label="Take this photo off"><img src="${d}" alt="Photo to add"><i>×</i></button>`).join("")}</div>` : "";
+const gfFile = (w, txt) => `<label class="linkbtn small gf-file">${txt}<input type="file" accept="image/*" multiple data-gffile="${w}"></label>`;
+function gfView(id){
+  gfShut(); const o = document.createElement("div"); o.className = "gf-view"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Gift photo");
+  o.innerHTML = `${gfUrl[id] ? `<img src="${gfUrl[id]}" alt="Gift photo">` : `<p>This photo hasn't loaded yet.</p>`}<div class="row"><button class="btn ghost sm" data-gfvdel="${id}">Delete photo</button><button class="btn red sm" data-gfvx>Close</button></div>`;
+  document.body.appendChild(o); o.querySelector("[data-gfvx]").focus();
+}
+function gfShut(){ document.querySelectorAll(".gf-view").forEach(x => x.remove()); }
+async function gfAdd(who, idea, have, pics){
+  const same = (gf.list || []).filter(g => gfK(g.who) === gfK(who)), name = same.length ? same[0].who : who.trim().replace(/\s+/g, " ");
+  const blank = idea && same.find(g => g.status === "idea" && !g.idea && !g.got && !g.note && !(g.pics || []).length);   // "No idea yet" becomes the first gift
+  const ok = await gfSave({...(blank ? {id: blank.id} : {}), who: name, idea, got: have ? idea : "", status: have ? "got" : "idea", note: ""}, true);
+  if(ok && (pics || []).length && gf.saved != null) await gfSend(gf.saved, pics);
+  return ok;
+}
+function gfOpenMore(k){ gf.more = {k, txt: "", have: false, pics: []}; gf.edit = null; gf.ask = null; gfRe(); setTimeout(() => { const i = document.getElementById("gfMoreTxt"); if(i) i.focus(); }, 60); }
 const gfKey = () => "j26-gifts";
 async function gfCall(body){
   const r = await fetch(CREW_API + "/gifts", {method: "POST", headers: {"X-Key": VOTE_KEY, "Content-Type": "application/json"}, body: JSON.stringify({token: tabToken(), ...body})});
   const j = await r.json().catch(() => ({}));
   if(r.status === 403 && j.error === "link"){ gf.state = j.device ? (j.device.status === "pending" ? "pending" : "removed") : "nolink"; gf.dev = j.device || null; throw new Error("link"); }
   if(!r.ok) throw new Error(j.error || String(r.status));
-  gf.list = j.gifts || []; gf.person = j.person; gf.state = "ok"; store.set(gfKey(), {person: j.person, gifts: gf.list});
+  gf.list = j.gifts || []; gf.person = j.person; gf.state = "ok"; if(j.saved != null) gf.saved = j.saved; if(body.act === "read") gfTidy(gf.list.flatMap(g => g.pics || [])); store.set(gfKey(), {person: j.person, gifts: gf.list});
   return j;
 }
 function gfRe(){ if(location.hash.split("/")[0] === "#gifts"){ keepScroll = true; render(); } }
 async function gfLoad(){
   if(gf.busy) return; gf.busy = true;
   const saved = store.get(gfKey(), null); if(saved && !gf.list){ gf.list = saved.gifts || []; gf.person = saved.person; gf.state = "cached"; }
-  try{ await gfCall({act: "read"}); }catch(e){ if(String(e.message) !== "link" && gf.state !== "cached") gf.state = gf.list ? "cached" : "err"; if(String(e.message) === "link"){ gf.list = null; store.set(gfKey(), null); } }
+  try{ await gfCall({act: "read"}); }catch(e){ if(String(e.message) !== "link" && gf.state !== "cached") gf.state = gf.list ? "cached" : "err"; if(String(e.message) === "link"){ gf.list = null; store.set(gfKey(), null); gfTidy([]); } }
   gf.busy = false; gf.loaded = true; gfRe();
 }
 async function gfLink(){
@@ -10188,11 +10254,12 @@ function gfCard(g){
       <div class="row" style="margin-top:10px;justify-content:space-between"><button class="linkbtn small gf-del" data-gfdel="${g.id}">Delete</button><span class="row" style="gap:8px"><button class="btn ghost sm" data-gfcancel>Cancel</button><button class="btn red sm" data-gfesave="${g.id}">Save</button></span></div></div>`;
   const have = g.status !== "idea";
   return `<div class="gf-it st-${g.status}"><label class="gf-chk"><input type="checkbox" data-gfgot="${g.id}" ${have ? "checked" : ""} aria-label="Got it"><span></span></label>
-    <div class="gf-main"><b>${esc(have && g.got ? g.got : g.idea || "No idea yet")}</b>
+    <div class="gf-main"><b>${esc(have && g.got ? g.got : g.idea || ((g.pics || []).length ? "Photo" : "No idea yet"))}</b>
       ${have && g.got && g.idea && g.got !== g.idea ? `<small class="muted">The idea was: ${esc(g.idea)}</small>` : ""}
       ${g.note ? `<small class="muted">${esc(g.note)}</small>` : ""}
+      ${gfThumbs(g)}
       ${gf.ask === g.id ? `<div class="gf-ask"><input class="inp" id="gfGotTxt" maxlength="300" value="${esc(g.got || g.idea || "")}" placeholder="What did you get?" aria-label="What did you get?"><button class="btn red sm" data-gfgotsave="${g.id}">Save</button></div>` : ""}
-      <div class="gf-acts">${have ? `<button class="gf-pill ${g.status === "given" ? "on" : ""}" data-gfgiven="${g.id}" aria-pressed="${g.status === "given"}">${g.status === "given" ? "Given" : "Mark as given"}</button>` : ""}<button class="linkbtn tiny" data-gfedit="${g.id}">Edit</button></div></div></div>`;
+      <div class="gf-acts">${have ? `<button class="gf-pill ${g.status === "given" ? "on" : ""}" data-gfgiven="${g.id}" aria-pressed="${g.status === "given"}">${g.status === "given" ? "Given" : "Mark as given"}</button>` : ""}${(g.pics || []).length < GF_PICS ? gfFile(g.id, gf.up === g.id ? "Sending…" : "Add photo") : ""}<button class="linkbtn tiny" data-gfedit="${g.id}">Edit</button></div></div></div>`;
 }
 function viewGifts(){
   const me = meP(), head = secHead("My gifts", "贈");
@@ -10204,20 +10271,31 @@ function viewGifts(){
   if(!gf.list) return head + priv + (gf.state === "err" ? `<div class="card small">Your list didn't load. Check your signal. <button class="linkbtn" data-gfreload>Try again</button></div>` : `<p class="small muted">Loading your list…</p>`);
   const other = gf.person && gf.person !== me.name ? `<div class="soft small" style="margin-bottom:10px">This phone is linked to <b>${esc(gf.person)}</b>, so this is ${esc(gf.person)}'s list.</div>` : "";
   const list = gf.list, got = list.filter(g => g.status !== "idea").length, given = list.filter(g => g.status === "given").length;
-  const names = [...new Set(list.map(g => g.who))].sort((a, b) => a.localeCompare(b));
+  const byK = {}; list.forEach(g => { const k = gfK(g.who); (byK[k] = byK[k] || {n: g.who, k, rows: []}).rows.push(g); });
+  const people = Object.values(byK).sort((a, b) => a.n.localeCompare(b.n)), names = people.map(x => x.n);
   const sugg = [...new Set([...names, ...PEOPLE.map(p => p.name).filter(n => n !== gf.person), "Mom", "Dad"])];
   const add = `<div class="card gf-add"><b>Add a gift</b>
     <input class="inp" id="gfWho" list="gfNames" maxlength="60" placeholder="Who is it for?" value="${esc(gf.form.who)}" aria-label="Who is it for?" autocomplete="off"><datalist id="gfNames">${sugg.map(n => `<option value="${esc(n)}">`).join("")}</datalist>
     <input class="inp" id="gfIdea" maxlength="300" placeholder="The idea, or what you already have (optional)" value="${esc(gf.form.idea)}" aria-label="The idea">
-    <div class="row" style="margin-top:10px;justify-content:space-between;gap:8px;flex-wrap:wrap"><label class="small gf-have"><input type="checkbox" id="gfHave" ${gf.form.have ? "checked" : ""}> I already have it</label><button class="btn red sm" data-gfadd>Add</button></div></div>`;
+    ${gfDraft(gf.form.pics, "form")}
+    <div class="row" style="margin-top:10px;justify-content:space-between;gap:8px;flex-wrap:wrap"><label class="small gf-have"><input type="checkbox" id="gfHave" ${gf.form.have ? "checked" : ""}> I already have it</label>${gfFile("form", "Add photo")}<button class="btn red sm" data-gfadd>Add</button></div></div>`;
   const sum = list.length ? `<p class="small gf-sum"><b>${got} of ${list.length} got</b>${given ? ` · ${given} given` : ""}${gf.state === "cached" ? ` · <span class="muted">offline copy</span>` : ""}</p>` : "";
-  const groups = names.map(n => { const rows = list.filter(g => g.who === n), done = rows.filter(g => g.status !== "idea").length; return `<div class="gf-grp"><div class="gf-who"><b>${esc(n)}</b><span class="tiny muted">${done} of ${rows.length}</span></div>${rows.map(gfCard).join("")}</div>`; }).join("");
+  const groups = people.map(({n, k, rows}) => { const done = rows.filter(g => g.status !== "idea").length, m = gf.more && gf.more.k === k ? gf.more : null;
+    return `<div class="gf-grp"><div class="gf-who"><b>${esc(n)}</b><span class="tiny muted">${done} of ${rows.length} got</span></div>${rows.map(gfCard).join("")}${m
+      ? `<div class="gf-it editing"><input class="inp" id="gfMoreTxt" maxlength="300" placeholder="Another gift for ${esc(n)}" value="${esc(m.txt)}" aria-label="Another gift for ${esc(n)}" enterkeyhint="done">${gfDraft(m.pics, "more")}<div class="row" style="margin-top:10px;justify-content:space-between;gap:8px;flex-wrap:wrap"><label class="small gf-have"><input type="checkbox" id="gfMoreHave" ${m.have ? "checked" : ""}> I already have it</label>${gfFile("more", "Add photo")}<span class="row" style="gap:8px"><button class="btn ghost sm" data-gfmorex>Done</button><button class="btn red sm" data-gfmoreadd>Add</button></span></div></div>`
+      : `<button class="btn ghost sm gf-more" data-gfmore="${esc(k)}">+ Add another gift</button>`}</div>`; }).join("");
   return head + priv + other + add + sum + (list.length ? groups : `<div class="card small muted">Nothing yet. Add the first person above: a name, and an idea if you have one.</div>`)
     + (gf.undo ? `<div class="gf-undo"><span>Deleted.</span><button class="linkbtn" data-gfundo>Undo</button></div>` : "");
 }
-document.addEventListener("input", e => { if(e.target.id === "gfWho") gf.form.who = e.target.value; else if(e.target.id === "gfIdea") gf.form.idea = e.target.value; });
+document.addEventListener("input", e => { if(e.target.id === "gfWho") gf.form.who = e.target.value; else if(e.target.id === "gfIdea") gf.form.idea = e.target.value; else if(e.target.id === "gfMoreTxt" && gf.more) gf.more.txt = e.target.value; });
 document.addEventListener("change", async e => {
+  const fi = e.target.closest("[data-gffile]"); if(fi){
+    const w = fi.dataset.gffile, files = [...fi.files]; fi.value = ""; if(!files.length) return;
+    if(w === "form" || w === "more"){ const f = w === "form" ? gf.form : gf.more; if(!f) return; f.pics = (f.pics || []).concat(await gfPick(files, (f.pics || []).length)); gfRe(); return; }
+    const g = (gf.list || []).find(x => x.id === +w); if(!g || gf.up) return; gf.up = g.id; gfRe();
+    try{ await gfSend(g.id, await gfPick(files, (g.pics || []).length)); }finally{ gf.up = null; gfRe(); } return; }
   if(e.target.id === "gfHave"){ gf.form.have = e.target.checked; return; }
+  if(e.target.id === "gfMoreHave"){ if(gf.more) gf.more.have = e.target.checked; return; }
   const c = e.target.closest("[data-gfgot]"); if(!c) return;
   const g = (gf.list || []).find(x => x.id === +c.dataset.gfgot); if(!g) return;
   if(c.checked){ gf.ask = g.id; g.status = "got"; gfRe(); const ok = await gfSave({id: g.id, who: g.who, idea: g.idea, got: g.got || "", status: "got", note: g.note}, true); if(ok){ gfRe(); setTimeout(() => { const i = document.getElementById("gfGotTxt"); if(i){ i.focus(); i.select(); } }, 80); } }
@@ -10226,25 +10304,35 @@ document.addEventListener("change", async e => {
 document.addEventListener("keydown", e => {
   if(e.key !== "Enter") return;
   if(e.target.id === "gfWho" || e.target.id === "gfIdea"){ e.preventDefault(); const b = document.querySelector("[data-gfadd]"); if(b) b.click(); }
+  else if(e.target.id === "gfMoreTxt"){ e.preventDefault(); const b = document.querySelector("[data-gfmoreadd]"); if(b) b.click(); }
   else if(e.target.id === "gfGotTxt"){ e.preventDefault(); const b = document.querySelector("[data-gfgotsave]"); if(b) b.click(); }
 });
 document.addEventListener("click", async e => {
   const t = e.target;
+  const dr = t.closest("[data-gfdrop]"); if(dr){ const [w, i] = dr.dataset.gfdrop.split(":"), f = w === "form" ? gf.form : gf.more; if(f && f.pics) f.pics.splice(+i, 1); gfRe(); return; }
+  const pv = t.closest("[data-gfpic]"); if(pv){ gfView(pv.dataset.gfpic); return; }
+  if(t.closest("[data-gfvx]") || (t.classList && t.classList.contains("gf-view"))){ gfShut(); return; }
+  const vd = t.closest("[data-gfvdel]"); if(vd){ if(!vd.dataset.sure){ vd.dataset.sure = "1"; vd.textContent = "Tap again to delete"; return; }
+    try{ await gfCall({act: "delpic", id: vd.dataset.gfvdel}); gfShut(); gfRe(); }catch(_){ toast("That didn't delete. Check your signal and try again."); } return; }
   if(t.closest("[data-gflink]")){ gfLink(); return; }
   if(t.closest("[data-gfreload]")){ gf.loaded = false; gf.state = ""; gfLoad(); return; }
   if(t.closest("[data-gfadd]")){
     const who = gf.form.who.trim(), idea = gf.form.idea.trim(); if(!who){ toast("Who is it for?"); const i = document.getElementById("gfWho"); if(i) i.focus(); return; }
-    const ok = await gfSave({who, idea, got: gf.form.have ? idea : "", status: gf.form.have ? "got" : "idea", note: ""}, true);
-    if(ok){ gf.form = {who: "", idea: "", have: false}; gf.undo = null; } gfRe(); return; }
+    const ok = await gfAdd(who, idea, gf.form.have, gf.form.pics);
+    if(ok){ gf.form = {who: "", idea: "", have: false, pics: []}; gf.undo = null; } gfRe(); return; }
+  const mo = t.closest("[data-gfmore]"); if(mo){ gfOpenMore(mo.dataset.gfmore); return; }
+  if(t.closest("[data-gfmorex]")){ gf.more = null; gfRe(); return; }
+  if(t.closest("[data-gfmoreadd]")){ const m = gf.more; if(!m || m.busy) return; const txt = m.txt.trim(); if(!txt && !(m.pics || []).length){ toast("What's the gift?"); const i = document.getElementById("gfMoreTxt"); if(i) i.focus(); return; }
+    const one = (gf.list || []).find(g => gfK(g.who) === m.k); if(!one) return; m.busy = true; const ok = await gfAdd(one.who, txt, m.have, m.pics); m.busy = false; if(ok) gfOpenMore(m.k); return; }
   const gs = t.closest("[data-gfgotsave]"); if(gs){ const g = gf.list.find(x => x.id === +gs.dataset.gfgotsave), v = (document.getElementById("gfGotTxt") || {}).value || ""; gf.ask = null; if(g) await gfSave({id: g.id, who: g.who, idea: g.idea, got: v.trim(), status: g.status === "given" ? "given" : "got", note: g.note}); return; }
   const gv = t.closest("[data-gfgiven]"); if(gv){ const g = gf.list.find(x => x.id === +gv.dataset.gfgiven); if(g) await gfSave({id: g.id, who: g.who, idea: g.idea, got: g.got || "", status: g.status === "given" ? "got" : "given", note: g.note}); return; }
-  const ed = t.closest("[data-gfedit]"); if(ed){ gf.edit = +ed.dataset.gfedit; gf.ask = null; gfRe(); return; }
+  const ed = t.closest("[data-gfedit]"); if(ed){ gf.edit = +ed.dataset.gfedit; gf.ask = null; gf.more = null; gfRe(); return; }
   if(t.closest("[data-gfcancel]")){ gf.edit = null; gfRe(); return; }
   const es = t.closest("[data-gfesave]"); if(es){ const g = gf.list.find(x => x.id === +es.dataset.gfesave), val = id => ((document.getElementById(id) || {}).value || "").trim(); if(!g) return;
     const who = val("gfEwho"); if(!who){ toast("Who is it for?"); return; } const got = val("gfEgot");
     gf.edit = null; await gfSave({id: g.id, who, idea: val("gfEidea"), got, status: g.status === "idea" && got ? "got" : g.status, note: val("gfEnote")}); return; }
   const dl = t.closest("[data-gfdel]"); if(dl){ const g = gf.list.find(x => x.id === +dl.dataset.gfdel); if(!g) return; gf.edit = null;
-    try{ await gfCall({act: "del", id: g.id}); gf.undo = {who: g.who, idea: g.idea, got: g.got, status: g.status, note: g.note}; clearTimeout(gf.ut); gf.ut = setTimeout(() => { gf.undo = null; gfRe(); }, 9000); }catch(_){ toast("That didn't delete. Check your signal and try again."); } gfRe(); return; }
+    try{ await gfCall({act: "del", id: g.id}); gf.undo = {who: g.who, idea: g.idea, got: g.got, status: g.status, note: g.note, pics: g.pics || []}; clearTimeout(gf.ut); gf.ut = setTimeout(() => { gf.undo = null; gfRe(); }, 9000); }catch(_){ toast("That didn't delete. Check your signal and try again."); } gfRe(); return; }
   if(t.closest("[data-gfundo]")){ const u = gf.undo; gf.undo = null; if(u) await gfSave(u); return; }
 });
 
@@ -10912,5 +11000,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v170-->
+<!--j26-end:v171-->
 </html>
