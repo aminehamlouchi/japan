@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=172,done=0;
+(function(){var V=173,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2599,6 +2599,54 @@ body:has(#lb.open) .fc-btn,body:has(.who-ov.open) .fc-btn,body:has(#lb.open) .fc
 .gf-view{position:fixed;inset:0;z-index:9999;background:rgba(8,10,20,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 14px calc(20px + env(safe-area-inset-bottom));color:#fff}
 .gf-view img{max-width:100%;max-height:78vh;border-radius:10px;object-fit:contain}
 .gf-view .btn.ghost{color:#fff;border-color:#fff;background:transparent}
+
+/* v173: plan with everyone */
+.gcp-open{text-decoration:none;color:inherit;margin-top:12px}
+.gcp-n{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;line-height:20px;text-align:center}
+.gcp-n[hidden]{display:none}
+.gcp-here{display:flex;align-items:center;gap:8px;min-height:26px;margin:-4px 0 10px}
+.gcp-now summary{display:flex;gap:12px;align-items:center;cursor:pointer;list-style:none}
+.gcp-now summary::-webkit-details-marker{display:none}
+.gcp-log{display:flex;flex-direction:column;gap:8px;padding:14px 0 16px;min-height:calc(100dvh - 540px);justify-content:flex-end}
+.gcp-m{display:flex;gap:8px;max-width:92%;align-self:flex-start}
+.gcp-m.me{align-self:flex-end;justify-content:flex-end;max-width:84%}
+.gcp-m.bot{max-width:100%;align-self:stretch}
+.gcp-f{flex:none;width:32px}.gcp-f img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.gcp-c{min-width:0}.gcp-m.bot .gcp-c{flex:1}
+.gcp-nm{display:block;font-size:12.5px;font-weight:700;margin:0 0 2px 2px}
+.gcp-nm time,.gcp-nm i{font-weight:400;font-style:normal;color:var(--muted)}
+.gcp-m .ai-b{background:var(--card);border:1px solid var(--line2);border-bottom-left-radius:6px;display:inline-block;max-width:100%;font-size:15.5px;white-space:pre-wrap}
+.gcp-m.me .ai-b{background:var(--indigo);border-color:var(--indigo);color:var(--paper);border-bottom-left-radius:16px;border-bottom-right-radius:6px}
+.gcp-m.bot .ai-b{background:var(--paper2);border-left:3px solid var(--lv);white-space:normal}
+.gcp-m.err .ai-b{opacity:.65}
+.gcp-sys{align-self:center;text-align:center;font-size:13px;color:var(--muted);padding:2px 10px}
+.gcp-sys.lock{color:var(--ink);font-weight:700;background:var(--green-soft);border-radius:12px;padding:8px 14px}
+.gcp-card{margin-top:8px;padding:12px;border:1.5px solid var(--ink);border-radius:14px;background:var(--card)}
+.gcp-ch{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gcp-leave{margin:6px 0 0}
+.gcp-rows{list-style:none;margin:8px 0 0;padding:0}
+.gcp-rows li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}
+.gcp-rows li.ch{background:linear-gradient(90deg,var(--gold-soft),transparent)}
+.gcp-rows li.gone{color:var(--muted)}
+.gcp-t{flex:none;width:78px;font-weight:700;font-size:13.5px}
+.gcp-t s{display:block;font-weight:400;color:var(--muted)}
+.gcp-b{min-width:0;overflow-wrap:anywhere}.gcp-b small{display:block;color:var(--ink2);font-size:13px;margin-top:2px}
+.gcp-tag{font-style:normal;font-size:11.5px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--gold-soft);color:var(--gold);white-space:nowrap}
+.gcp-tag.new{background:var(--green-soft);color:var(--green)}.gcp-tag.bk{background:var(--red-soft);color:var(--red);white-space:normal}
+.gcp-yes{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0 0}
+.gcp-who{display:flex;align-items:center;gap:6px;opacity:.6}.gcp-who.in{opacity:1}.gcp-who.in small{color:var(--green);font-weight:700}
+.gcp-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.gcp-card .gcp-acts .btn{flex:1;justify-content:center;min-height:46px}
+.gcp-oldd{margin:4px 0 0 2px}
+.gcp-bar{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));background:var(--paper);padding:6px 0 8px;z-index:5}
+.gcp-bar .ai-in{border-top:0;padding-top:4px}
+.gcp-strip{display:flex;justify-content:space-between;width:100%;gap:10px;padding:9px 12px;border:0;border-radius:10px;background:var(--gold-soft);font-size:14px;text-align:left;cursor:pointer}
+.gcp-dots i{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--lv);animation:plDot 1s infinite alternate}
+.gcp-dots i:nth-child(2){animation-delay:.2s}.gcp-dots i:nth-child(3){animation-delay:.4s}
+@keyframes plDot{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.gcp-dots i{animation:none}}
+body[data-view="plan"] .foot,body[data-view="plan"] #rpBub{display:none}
+@media (min-width:760px){.gcp-bar{bottom:0}}
 </style>
 </head>
 <body>
@@ -2633,8 +2681,8 @@ body:has(#lb.open) .fc-btn,body:has(.who-ov.open) .fc-btn,body:has(#lb.open) .fc
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 172;   // the version, from the cache name in sw.js; shown in the footer
-const BUILT_ON = 'Dec 24, 2026';   // the build day in Eastern time; data.js uses it for Updated
+const SITE_V = 173;   // the version, from the cache name in sw.js; shown in the footer
+const BUILT_ON = 'Dec 25, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -3594,7 +3642,7 @@ const TABS = [
  {id:"frames", label:"Frames", k:"画"},
  {id:"more", label:"More", k:"他", mobile:true, only:"mobile"},
 ];
-const MORE_IDS = ["shots","poses","rezevideo","search","gifts","phrases","fiqh","fiqhan","fiqhdiff","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake","trip"];
+const MORE_IDS = ["plan","shots","poses","rezevideo","search","gifts","phrases","fiqh","fiqhan","fiqhdiff","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake","trip"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pic = (id, cls="thumb", set="one") => (id && typeof PICS!=="undefined" && PICS[id]) ? `<img class="${cls}" src="img/${id}.webp" alt="" loading="lazy" decoding="async" data-lb="${id}" data-lbset="${set}" role="button" tabindex="0">` : "";
@@ -4960,7 +5008,7 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 /* v157: the More list without the private entry, so Search can list the pages too */
-function moreStatic(){ return [["gifts","贈","My gifts","A private list of gifts to bring or buy, with who each one is for. Only you see yours"],["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
+function moreStatic(){ return [["plan","相","Plan with everyone","One live chat with all of us and Puran. Change a day and lock it in"],["gifts","贈","My gifts","A private list of gifts to bring or buy, with who each one is for. Only you see yours"],["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
 function viewMore(){
   const trOn = typeof tripLive === "function" && tripLive();
   const items = [...pdMore(), ["search","探","Search","Find anything in the plan: a place, a food, a booking, a to-do"], ...(trOn ? [["vote","票","Vote","The votes and what the group decided"]] : []), ["trip","旅", trOn ? "Look ahead in the guide" : "Trip mode preview", trOn ? "See what the guide will say at any moment of the trip" : "What the site turns into when the trip starts"], ...moreStatic()];
@@ -5314,11 +5362,13 @@ let keepScroll = false;
 function render(){
   if(typeof syncVoid === "function") syncVoid();
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), rezevideo:viewRezeVideo, phrases:viewPhrases, search:viewSearch, gifts:viewGifts, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, trip:viewTrip, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), rezevideo:viewRezeVideo, phrases:viewPhrases, search:viewSearch, gifts:viewGifts, plan:viewPlan, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, trip:viewTrip, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   if(typeof tripSync === "function"){ try{ tripSync(v); }catch(_){} }
-  setNav(v); document.body.dataset.view = v;
+  setNav(v);
+  if(v==="plan" && document.body.dataset.view==="plan" && document.getElementById("plLog") && meP()){ keepScroll = false; plDraw(); return; }   // v173: a redraw never closes the keyboard in the group chat
+  document.body.dataset.view = v;
   $("#app").innerHTML = views[v]() + `<div class="foot"><div class="seal" aria-hidden="true">旅</div><a class="btn ghost sm" href="${DOC_URL}" target="_blank" rel="noopener" title="The old Mission Control doc. Only its wants list is still used.">${ICON.link}Wants list (old doc)</a><div style="margin-top:8px">Version ${typeof SITE_V!=="undefined"?SITE_V:"?"} · Updated ${UPDATED} · Private to the ${PEOPLE.length} of us · Plans change, so check the chat</div></div>`;
   placeLog();
   if(keepScroll) window.scrollTo(0,y);
@@ -6902,7 +6952,7 @@ function whereDetails(me){
 }
 function viewWhere(sub){
   const me = meP(), details = sub === "details";
-  return secHead("Where we're staying","宿") + (details ? whereDetails(me) : `<p class="lead">The votes are in. Here are our four stays, with the best and the worst of each.</p>` + whereShort(me));
+  return secHead("Where we're staying","宿") + (tripLive() && me ? `<p style="margin:0 0 12px">${doorBtn("btn red sm")}</p>` : "") + (details ? whereDetails(me) : `<p class="lead">The votes are in. Here are our four stays, with the best and the worst of each.</p>` + whereShort(me));
 }
 /* a small card on Today */
 function whereCard(){
@@ -8380,7 +8430,9 @@ function viewNow(sub){
    "Doing it" logs a check-in in the journal (time, place, and what it was), so the trip has a record of what we actually
    did; Puran reads the journal and the notes on his rounds and writes the day's log. "Tell Puran" opens the message
    sheet to Puran-sama with that stop attached, photos included. */
-const ciDone = (ref, iso) => jArr(J.journal).some(p => p.kind === "checkin" && p.ref === ref && p.person === ME && (p.day || jstIso(Date.parse(p.created))) === iso);
+const ciRow = ref => { const [id, k] = String(ref).split(":"), d = DAYS.find(x => x.id === id); return d ? {id, d, it: d.items[+k]} : null; };
+const ciHit = (p, ref) => { const r = ciRow(ref); if(!r || !r.it || !p.text || !String(p.ref).startsWith(r.id + ":")) return p.ref === ref; return p.text === r.it.b || (p.ref === ref && !r.d.items.some(x => x.b === p.text) && !r.d.planId); };   // v173: a tick follows its row when a day is re-planned
+const ciDone = (ref, iso) => jArr(J.journal).some(p => p.kind === "checkin" && ciHit(p, ref) && p.person === ME && (p.day || jstIso(Date.parse(p.created))) === iso);
 async function checkIn(ref, title, iso){
   if(!ME){ openPicker(); return; }
   const d = DAYS[DAYS_ISO.indexOf(iso)];
@@ -10467,7 +10519,7 @@ function trStayCard(ti, first){
     ${o.station ? `<p class="small muted" style="margin:6px 0 0">${esc(trFirst(o.station))}</p>` : ""}
     ${(moved || ti === 0) && o.inout ? `<p class="small" style="margin:6px 0 0"><b>Getting in:</b> ${esc(o.inout)}</p>` : ""}
     ${moved && prev ? `<p class="small muted" style="margin:6px 0 0">We left ${esc(prev.o.short || prev.o.name)} this morning.</p>` : ""}
-    <div class="tr-acts">${trTaxi(o, "btn sm")}<a class="btn ghost sm" href="${trDirUrl(o.addrJp || (o.name + " " + o.addrEn))}" target="_blank" rel="noopener">${ICON.map}Directions</a><a class="btn ghost sm" href="#where">${ICON.bed}Stay details</a></div></section>`;
+    <div class="tr-acts">${doorBtn("btn red sm")}${trTaxi(o, "btn sm")}<a class="btn ghost sm" href="${trDirUrl(o.addrJp || (o.name + " " + o.addrEn))}" target="_blank" rel="noopener">${ICON.map}Directions</a><a class="btn ghost sm" href="#where">${ICON.bed}Stay details</a></div></section>`;
 }
 
 /* ---- the tool grid: the six things you reach for with one hand ---- */
@@ -10499,7 +10551,7 @@ function trWho(ti, p){
 function trTomorrow(ti){
   const d = DAYS[ti + 1]; if(!d) return "";
   const pl = planOf(DAYS_ISO[ti + 1]).filter(x => x.fixed && !x.it.void && !x.it.own)[0];
-  return `<a class="card tr-tmr" href="#day/${d.id}"><span class="hanko sm ind" aria-hidden="true">明</span><div><span class="tr-k">Tomorrow · ${esc(fmtIso(DAYS_ISO[ti + 1]))}</span><b>${esc(d.title)}</b><small>${esc(d.leave || (pl ? `First set time: ${pl.it.t}, ${pl.it.b}` : "No set times"))}</small></div><span aria-hidden="true">›</span></a>`;
+  return `<a class="card tr-tmr" href="#day/${d.id}"><span class="hanko sm ind" aria-hidden="true">明</span><div><span class="tr-k">Tomorrow · ${esc(fmtIso(DAYS_ISO[ti + 1]))}</span><b>${esc(d.title)}</b> ${plChip(DAYS_ISO[ti + 1])}<small>${esc(d.leave || (pl ? `First set time: ${pl.it.t}, ${pl.it.b}` : "No set times"))}</small></div><span aria-hidden="true">›</span></a>`;
 }
 /* the old Today page's cards, kept reachable under the guide */
 function trRest(folded){
@@ -10520,6 +10572,7 @@ function trDay(t, p, pv){
     + (p ? personalLine(ti) : `<div class="card tight" style="margin-top:12px;display:flex;gap:12px;align-items:center"><div style="flex:1"><b>Tell the site who you are</b><div class="small muted">The guide then follows your own flights and steps.</div></div><button class="btn red sm" data-pickme>Pick your name</button></div>`)
     + trNowCard(m, t, pv)
     + (pv ? "" : (() => { try{ return tonightCard(); }catch(_){ return ""; } })())
+    + (pv ? "" : planCard())
     + trTools(ti)
     + (pv ? "" : trSys())
     + trStepList(m, t, pv)
@@ -10680,6 +10733,173 @@ document.addEventListener("change", e => {
   const pk = e.target.closest("[data-trpack]"); if(pk){ const s = store.get("j26-trpack", {}); s[pk.dataset.trpack] = pk.checked; store.set("j26-trpack", s); return; }
   if(e.target.id === "trAt" || e.target.id === "trHr"){ TR.pv = {at: document.getElementById("trAt").value, h: +document.getElementById("trHr").value}; keepScroll = true; render(); }
 });
+
+/* ---- v173 (Amine, Dec 25: "We need a way to talk to puran in a gc with everyone in the chat live and modify and lock in
+   plans for tmr", "not just ask for info but try to plan out what we're gonna do"). #plan is one chat for all of us with
+   Puran in it. He turns what we decide into a draft; when everyone in Japan is in, or Amine locks it, the day changes on
+   every phone: Now, the calendar and tonight's message all read the locked plan through plApply. ---- */
+const PL = {msgs: [], draft: [], here: [], need: [], day: "", busy: false, ok: false, err: false, last: 0, sending: false, text: "", timer: 0, act: false};
+const PL_BASE = new Map(DAYS.map((d, i) => [DAYS_ISO[i], {items: d.items.filter(it => !it.void && !it.own), title: d.title, short: d.short, leave: d.leave}]));
+const plLocked = () => { const a = store.get("j26-planlock", []); return Array.isArray(a) ? a : []; };
+const plOf = iso => plLocked().find(p => p.day === iso) || null;
+const plIdx = iso => DAYS_ISO.indexOf(iso);
+function plApply(list){
+  let changed = false;
+  DAYS.forEach((d, i) => {
+    const iso = DAYS_ISO[i], base = PL_BASE.get(iso), l = list.find(p => p.day === iso), sig = l ? l.id : 0;
+    if((d.planId || 0) === sig) return;
+    const done = nowDone(), was = (done[iso] || []).map(k => d.items[k] && d.items[k].b);
+    d.planId = sig; changed = true;
+    d.items = l ? l.items.map(r => { const o = r.src && base.items.find(x => x.b === r.src); return o ? Object.assign({}, o, {t: r.t}, r.note ? {n: r.n} : {}) : {t: r.t, b: r.b, n: r.n || "", map: r.map || r.b + " " + d.city}; }) : base.items.slice();
+    d.title = (l && l.title) || base.title; d.short = (l && l.title) || base.short; d.leave = (l && l.leave) || base.leave;
+    if(was.length){ done[iso] = d.items.map((it, k) => was.includes(it.b) ? k : -1).filter(k => k >= 0); store.set(doneKey, done); }   // ticks follow the row, not its place in the list
+  });
+  return changed;
+}
+try{ plApply(plLocked()); }catch(_){}
+const plChip = iso => plOf(iso) ? `<span class="chip c-green">Locked in</span>` : "";
+const plOn = () => location.hash.split("/")[0] === "#plan";
+const plClock = at => trClock(Date.parse(at));
+const plNames = a => a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+const plDate = iso => fmtIso(iso);
+
+function plTake(j, all){
+  if(!j || !Array.isArray(j.msgs)) return;
+  const have = new Set(PL.msgs.map(m => m.id)), add = j.msgs.filter(m => !have.has(m.id));
+  PL.msgs = PL.msgs.filter(m => !m.tmp || !add.some(a => a.person === m.person && a.text === m.text)).concat(add).sort((a, b) => a.id - b.id).slice(-150);
+  if(add.length){ const real = PL.msgs.filter(m => !m.tmp); PL.last = real.length ? real[real.length - 1].id : 0; store.set("j26-planmsgs", real.slice(-60)); }
+  PL.draft = j.draft || []; PL.here = j.here || []; PL.need = j.need || []; PL.day = j.day || PL.day; PL.busy = !!j.busy; PL.ok = true; PL.err = false;
+  store.set("j26-planlock", j.locked || []);
+  if(plOn()) store.set("j26-planseen", PL.last);
+  const ch = plApply(j.locked || []);
+  if(ch && !plOn() && !document.querySelector(".bd-ov.open,.who-ov.open") && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "")){ keepScroll = true; render(); }
+  else if(!plOn()) plBadge();
+}
+async function plPoll(){
+  if(!meP() || document.hidden || PL.act) return;
+  PL.act = true;
+  try{ plTake(await crewFetch("/gc", {act: "poll", token: tabToken(), person: ME, here: plOn(), since: PL.last})); }
+  catch(e){ PL.err = true; }
+  PL.act = false; if(plOn()) plDraw();
+}
+function plTick(){ clearTimeout(PL.timer); PL.timer = setTimeout(async () => { await plPoll(); plTick(); }, plOn() ? (PL.busy ? 1500 : 2500) : 45000); }
+const plUnread = () => PL.msgs.filter(m => !m.tmp && m.person !== ME && m.id > store.get("j26-planseen", 0)).length;
+function plBadge(){ const el = document.getElementById("plCount"); if(el){ const n = plUnread(); el.hidden = !n; el.textContent = n > 9 ? "9+" : n; } }
+
+/* the card on Now that opens it */
+function planCard(){
+  if(!meP()) return "";
+  const n = plUnread(), dr = PL.draft[0];
+  return `<a class="pn-open ai-card lv-card gcp-open" href="#plan"><span class="lv-av">${aiFace()}</span><span><b>Plan with everyone <span class="gcp-n" id="plCount"${n ? "" : " hidden"}>${n > 9 ? "9+" : n}</span></b><span class="small muted">${dr ? `A draft for ${esc(plDate(dr.day))} is waiting. ${dr.yes.length} of ${PL.need.length} are in.` : "One live chat with all of us and Puran. Decide tomorrow and lock it in."}</span></span><span aria-hidden="true">›</span></a>`;
+}
+
+/* one plan as rows, with what changed marked */
+function plRows(p){
+  const df = p.diff || {}, add = df.add || [], mv = df.move || [], ed = df.edit || [];
+  const row = r => { const m = mv.find(x => x.b === r.b), tag = add.includes(r.b) ? `<i class="gcp-tag new">New</i>` : m ? `<i class="gcp-tag mv">Moved</i>` : ed.includes(r.b) ? `<i class="gcp-tag mv">Updated</i>` : "";
+    const n = add.includes(r.b) || ed.includes(r.b) ? r.n : "";
+    return `<li class="${tag ? "ch" : ""}"><span class="gcp-t">${esc(r.t || "")}${m && m.from ? `<s>${esc(m.from)}</s>` : ""}</span><span class="gcp-b">${esc(r.b)} ${tag}${r.bk ? ` <i class="gcp-tag bk">Booked</i>` : ""}${n ? `<small>${esc(n)}</small>` : ""}</span></li>`; };
+  const drop = (df.drop || []).map(x => `<li class="gone"><span class="gcp-t">Off</span><span class="gcp-b"><s>${esc(x.b)}</s>${x.bk ? ` <i class="gcp-tag bk">Was booked. Cancel it yourselves</i>` : ""}</span></li>`).join("");
+  return `<ol class="gcp-rows">${p.items.map(row).join("")}${drop}</ol>`;
+}
+function plDraftCard(p){
+  const need = PL.need, inn = p.yes.includes(ME), mine = need.includes(ME), left = need.filter(x => !p.yes.includes(x));
+  return `<section class="gcp-card" id="plDraft"><div class="gcp-ch"><b>Draft for ${esc(plDate(p.day))}</b><span class="chip c-gold">Not locked</span></div>
+    ${p.leave ? `<p class="small gcp-leave">${esc(p.leave)}</p>` : ""}${plRows(p)}
+    <div class="gcp-yes">${need.map(n => `<span class="gcp-who${p.yes.includes(n) ? " in" : ""}">${face(n, "xs")}<small>${p.yes.includes(n) ? "In" : "Not yet"}</small></span>`).join("")}</div>
+    <div class="gcp-acts">${mine ? `<button class="btn ${inn ? "ghost" : "red"}" data-plyes="${p.id}" data-on="${inn ? 0 : 1}">${inn ? "You're in. Undo" : "I'm in"}</button>` : ""}${ME === "Amine" ? `<button class="btn ghost" data-pllock="${p.id}">Lock it in now</button>` : ""}</div>
+    <p class="tiny muted" style="margin:6px 0 0">${left.length ? `It locks when ${esc(plNames(left))} ${left.length > 1 ? "are" : "is"} in${ME === "Amine" ? ", or when you lock it" : ", or when Amine locks it"}.` : "Locking it now."} Want something different? Just say it below.</p></section>`;
+}
+function plTop(){
+  const iso = PL.day || DAYS_ISO[Math.max(0, Math.min(DAYS.length - 1, plIdx(jstIso(Date.now())) + 1))], d = DAYS[plIdx(iso)], l = plOf(iso); if(!d) return "";
+  const items = d.items.filter(it => !it.void && !it.own);
+  return `<details class="card tight gcp-now"><summary><span class="hanko sm ind" aria-hidden="true">明</span><span style="flex:1"><b>${esc(plDate(iso))}</b> ${plChip(iso)}<span class="small muted" style="display:block">${esc(d.title)}. Tap to see the plan as it is now.</span></span></summary>
+    <ol class="gcp-rows">${items.map(r => `<li><span class="gcp-t">${esc(r.t || "")}</span><span class="gcp-b">${esc(r.b)}</span></li>`).join("")}</ol>
+    <div class="gcp-acts"><a class="btn ghost sm" href="#day/${d.id}">Open the full day</a>${l && ME === "Amine" ? `<button class="btn ghost sm" data-plundo="${iso}">Go back to the original plan</button>` : ""}</div></details>`;
+}
+const PL_START = ["Puran, plan our day for tomorrow", "What time do we start tomorrow?", "Find us hibachi for tomorrow night", "Make tomorrow more chill"];
+function plLog(){
+  if(!PL.msgs.length) return PL.ok || PL.err ? `<div class="ai-hi"><p class="small">${PL.err && !PL.ok ? "The chat didn't load. It keeps trying, so check your signal." : "Say what you feel like doing. Puran turns it into a plan, and all of you can change it here. Some ways to start:"}</p>${PL.ok ? `<div class="ai-st">${PL_START.map(q => `<button class="chip c-line" data-plstart="${esc(q)}">${esc(q)}</button>`).join("")}</div>` : ""}</div>` : `<p class="small muted">Loading the chat…</p>`;
+  const lastPlan = {}; PL.msgs.forEach(m => { if(m.kind === "plan") lastPlan[m.plan] = m.id; });
+  let prev = null;
+  const out = PL.msgs.map(m => {
+    const mine = m.person === ME, same = prev && prev.person === m.person && prev.kind !== "sys" && m.at && Date.parse(m.at) - Date.parse(prev.at) < 4 * 60e3; prev = m;
+    if(m.kind === "sys" || m.kind === "lock") return `<div class="gcp-sys${m.kind === "lock" ? " lock" : ""}">${m.kind === "lock" ? "🔒 " : ""}${esc(m.text)}</div>`;
+    const card = m.kind === "plan" ? PL.draft.find(p => p.id === m.plan) : null;
+    if(m.person === "Puran") return `<div class="gcp-m bot"><span class="gcp-f">${aiFace()}</span><div class="gcp-c"><span class="gcp-nm">Puran <i>bot</i> <time>${plClock(m.at)}</time></span><div class="ai-b">${aiMd(m.text)}</div>${m.kind === "plan" ? card ? plDraftCard(card) : `<p class="tiny muted gcp-oldd">A draft for ${esc(plDate(m.day))}. It has been replaced or locked since.</p>` : ""}</div></div>`;
+    return `<div class="gcp-m${mine ? " me" : ""}${m.err ? " err" : ""}">${mine ? "" : `<span class="gcp-f">${same ? "" : face(m.person, "sm")}</span>`}<div class="gcp-c">${same || mine ? "" : `<span class="gcp-nm">${esc(m.person)} <time>${plClock(m.at)}</time></span>`}<div class="ai-b">${esc(m.text)}</div>${m.err ? `<button class="linkbtn tiny" data-plagain="${m.id}">Not sent. Tap to try again</button>` : ""}</div></div>`;
+  }).join("");
+  return out + (PL.busy ? `<div class="gcp-m bot"><span class="gcp-f">${aiFace()}</span><div class="gcp-c"><div class="ai-b gcp-dots" aria-label="Puran is working on it"><i></i><i></i><i></i> <span class="tiny muted">Puran is on it</span></div></div></div>` : "");
+}
+const plHereTxt = () => { const o = PL.here.filter(x => x !== ME); return PL.err ? "No signal. It keeps trying." : o.length ? `${faces(o, "xs")}<span>${esc(plNames(o))} ${o.length > 1 ? "are" : "is"} here now</span>` : "<span>Nobody else has this open right now</span>"; };
+function plStrip(){ const p = PL.draft[0]; return p ? `<button class="gcp-strip" data-plgo>Draft for ${esc(plDate(p.day))}: ${p.yes.length} of ${PL.need.length} in <b>See it ↑</b></button>` : ""; }
+let plSig = "";
+function plDraw(force){
+  const log = document.getElementById("plLog"); if(!log) return;
+  const near = document.documentElement.scrollHeight - innerHeight - scrollY < 220, html = plLog(), sig = html + JSON.stringify(plLocked().map(p => p.id));
+  const he = document.getElementById("plHere"); if(he) he.innerHTML = plHereTxt();
+  if(sig === plSig && !force) return;
+  plSig = sig; log.innerHTML = html;
+  const st = document.getElementById("plStrip"); if(st) st.innerHTML = plStrip();
+  const tp = document.getElementById("plTop"); if(tp){ const open = tp.querySelector("details[open]"); tp.innerHTML = plTop(); if(open){ const d = tp.querySelector("details"); if(d) d.open = true; } }
+  if(near || force) window.scrollTo(0, document.documentElement.scrollHeight);
+}
+function viewPlan(){
+  if(!meP()) return secHead("Plan with everyone", "相談") + `<div class="card"><p style="margin:0 0 10px">Tell the site who you are and you're in the chat.</p><button class="btn red" data-pickme>Pick your name</button></div>`;
+  if(!PL.msgs.length) PL.msgs = store.get("j26-planmsgs", []).slice(); if(!PL.last && PL.msgs.length) PL.last = PL.msgs[PL.msgs.length - 1].id;
+  setTimeout(() => { plSig = ""; plDraw(true); store.set("j26-planseen", PL.last); plPoll().then(plTick); }, 0);
+  return `<div class="gcp-page">${secHead("Plan with everyone", "相談", aiLivePill())}<div class="gcp-here small muted" id="plHere">${plHereTxt()}</div><div id="plTop">${plTop()}</div><div class="gcp-log" id="plLog" aria-live="polite">${plLog()}</div>
+    <div class="gcp-bar"><div id="plStrip">${plStrip()}</div><div class="ai-in"><textarea id="plText" rows="1" maxlength="800" placeholder="Say what you want to do…" aria-label="Message to everyone and Puran">${esc(PL.text)}</textarea><button class="btn red" id="plSend">Send</button></div></div></div>`;
+}
+let plTmp = 1e12;
+async function plSay(text, again){
+  text = String(text || "").trim(); if(!text || !meP()) return;
+  const m = again || {id: ++plTmp, tmp: true, person: ME, kind: "msg", text, at: new Date().toISOString()};
+  m.err = false; if(!again) PL.msgs.push(m); plDraw(true);
+  try{
+    const j = await crewFetch("/gc", {act: "say", token: tabToken(), person: ME, text});
+    m.id = j.id; m.tmp = false; PL.msgs = PL.msgs.filter((x, k, a) => a.findIndex(y => y.id === x.id) === k);
+    if(j.ask){ PL.busy = true; plDraw(true); crewFetch("/gc", {act: "think", token: tabToken(), person: ME}).then(r => { const e = r && r.error; if(e) toast(e === "paused" ? "Puran is resting until next month. The chat still works for all of you." : e === "limit" ? "Puran is out of answers for today. The chat still works for all of you." : "Puran couldn't answer that one. Send it again."); }).catch(() => {}).then(plPoll); }
+    plTick();
+  }catch(e){ m.err = true; plDraw(true); if(String(e.message) === "429") toast("Slow down a little, then try again."); }
+}
+async function plAct(body){
+  try{ const j = await crewFetch("/gc", Object.assign({token: tabToken(), person: ME, since: PL.last}, body)); plTake(j); plDraw(true); return true; }
+  catch(e){ const s = String(e.message); toast(s === "403" ? "Use the phone that's linked to your name for this. You can link one on the Money page." : s === "409" ? "The draft just changed. Look at the new one." : "That didn't go through. Check your signal and try again."); plPoll(); return false; }
+}
+document.addEventListener("click", e => {
+  const t = e.target;
+  if(t.id === "plSend"){ const x = document.getElementById("plText"), v = x.value; x.value = ""; PL.text = ""; x.style.height = ""; plSay(v); x.focus({preventScroll: true}); return; }
+  let b;
+  if((b = t.closest("[data-plstart]"))){ plSay(b.dataset.plstart); return; }
+  if((b = t.closest("[data-plagain]"))){ const m = PL.msgs.find(x => x.id === +b.dataset.plagain); if(m) plSay(m.text, m); return; }
+  if((b = t.closest("[data-plyes]"))){ b.disabled = true; plAct({act: "yes", plan: +b.dataset.plyes, on: b.dataset.on === "1"}); return; }
+  if((b = t.closest("[data-pllock]"))){ b.disabled = true; plAct({act: "lock", plan: +b.dataset.pllock}).then(ok => { if(ok) toast("Locked in. It's on everyone's Now page."); }); return; }
+  if((b = t.closest("[data-plundo]"))){ if(b.dataset.sure){ plAct({act: "undo", day: b.dataset.plundo}); } else { b.dataset.sure = 1; b.textContent = "Tap again to go back to the original"; } return; }
+  if(t.closest("[data-plgo]")){ const d = document.getElementById("plDraft"); if(d) d.scrollIntoView({behavior: "smooth", block: "center"}); return; }
+  if(t.closest("[data-door]")){ doorOpen(); return; }
+});
+document.addEventListener("input", e => { if(e.target.id === "plText"){ PL.text = e.target.value; e.target.style.height = "auto"; e.target.style.height = Math.min(130, e.target.scrollHeight + 2) + "px"; } });
+document.addEventListener("keydown", e => { if(e.target.id === "plText" && e.key === "Enter" && !e.shiftKey && innerWidth >= 760){ e.preventDefault(); document.getElementById("plSend").click(); } });
+document.addEventListener("visibilitychange", () => { if(!document.hidden) plPoll().then(plTick); });
+window.addEventListener("hashchange", () => { if(plOn()) plTick(); });
+setTimeout(() => { if(typeof gateOn === "function" && gateOn()) return; plPoll().then(plTick); }, 1200);
+
+/* ---- the door code (Amine, Dec 25: "put the pin for the apt on the site for anyone here"). It isn't in this page: the server
+   gives it only to a phone linked to one of us who is in Japan. The phone keeps a copy so it opens at the door with no signal. ---- */
+const doorBtn = cls => `<button class="${cls}" data-door>Door code</button>`;
+function doorShow(c){
+  $("#sheetTitle").textContent = c.place + (c.room ? ", room " + c.room : ""); const big = $("#sheetBig"); big.textContent = c.code; big.classList.remove("long", "xlong");
+  $("#sheetSub").textContent = c.how || ""; $("#sheet").classList.add("open"); $("#sheetClose").focus({preventScroll: true});
+}
+async function doorOpen(){
+  if(!meP()){ openPicker(); return; }
+  const today = jstIso(Date.now()), kept = store.get("j26-door", null), keep = kept && kept.who === ME && kept.c && kept.c.to_day >= today ? kept.c : null;
+  if(keep) doorShow(keep);
+  try{ const j = await crewFetch("/door", {token: tabToken()}), c = (j.codes || [])[0];
+    if(c){ store.set("j26-door", {who: ME, c}); doorShow(c); } else if(!keep) toast("There's no door code saved for tonight's stay yet.");
+  }catch(e){ if(String(e.message) === "403"){ try{ localStorage.removeItem("j26-door"); }catch(_){} if(keep) $("#sheet").classList.remove("open"); toast("The code only shows on a phone that's linked to one of us in Japan. Link yours on the Money page."); } else if(!keep) toast("Couldn't get the code. Check your signal and try again."); }
+}
 
 /* ---- log hunt reward: the sakura garden ---- */
 let skBusy = false;
@@ -11002,5 +11222,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v172-->
+<!--j26-end:v173-->
 </html>
