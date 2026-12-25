@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=171,done=0;
+(function(){var V=172,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2633,7 +2633,7 @@ body:has(#lb.open) .fc-btn,body:has(.who-ov.open) .fc-btn,body:has(#lb.open) .fc
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 171;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 172;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 24, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -8061,10 +8061,12 @@ function sunTimes(day, lat, lng){
   return {dhuhr: Math.ceil(ms(Jt) / 60e3) * 60e3, maghrib: Math.round((ms(Jt + w / 360) + 30e3) / 60e3) * 60e3,
     // v64 (Dec 24): Fajr at 18 degrees, rounded up so it is never early. Against Tokyo Camii's December 2026 timetable it is the same or one minute later.
     // Sunrise is rounded down, so nobody is told he has a minute he doesn't have.
-    fajr: Math.ceil(ms(Jt - at(18) / 360) / 60e3) * 60e3, sunrise: Math.floor(ms(Jt - w / 360) / 60e3) * 60e3};
+    fajr: Math.ceil(ms(Jt - at(18) / 360) / 60e3) * 60e3, sunrise: Math.floor(ms(Jt - w / 360) / 60e3) * 60e3, set0: ms(Jt + w / 360), fajr0: ms(Jt - at(18) / 360)};
 }
 /* Fajr goes by the city everyone woke up in (same map as the server's reminder) */
 const FAJR_SPOT = {"dec-31": "osa", "jan-1": "osa", "jan-2": "osa", "jan-3": "fuji"};
+/* v172: when the Maghrib and Isha window ends: true midnight, halfway from sunset to the next Fajr, where we sleep that night (same as the server) */
+function nightEnd(iso){ const nx = jstIso(Date.parse(iso + "T03:00:00Z") + 864e5), d = DAYS[DAYS_ISO.indexOf(nx)], sp = SPOTS[(d && FAJR_SPOT[d.id]) || "tok"]; return Math.floor((sunTimes(iso, sp[0], sp[1]).set0 + sunTimes(nx, sp[0], sp[1]).fajr0) / 2 / 60e3) * 60e3; }
 function fajrOf(iso){ const d = DAYS[DAYS_ISO.indexOf(iso)], sp = SPOTS[(d && FAJR_SPOT[d.id]) || "tok"], st = sunTimes(iso, sp[0], sp[1]); return {fajr: st.fajr, sunrise: st.sunrise, spot: sp[2]}; }
 function spotOf(iso){ const d = DAYS[DAYS_ISO.indexOf(iso)]; return SPOTS[(d && DAY_SPOT[d.id]) || "tok"]; }
 const distKm = (a, b) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return Math.sqrt(x * x + y * y) * 6371; };
@@ -8294,7 +8296,7 @@ function prayLine(t, iso){
   else if(fjOn && t < fj.sunrise){ spot = fj.spot; txt = `<b>Fajr</b> before sunrise at ${jstClk(fj.sunrise)} (${inHm(fj.sunrise - t)} left). ${btn("fa")}`; }
   else if(t < st.dhuhr) txt = `${fjOn && ME ? `Fajr ${btn("fa")} ` : ""}Dhuhr comes in at ${jstClk(st.dhuhr)}. Pray it with Asr before sunset at ${jstClk(st.maghrib)}.`;
   else if(t < st.maghrib) txt = `<b>Dhuhr and Asr</b> before sunset at ${jstClk(st.maghrib)}${st.maghrib - t < 60 * 60e3 ? ` (${inHm(st.maghrib - t)} left)` : ""}. ${btn("da")}`;
-  else txt = `<b>Maghrib and Isha</b> before you sleep. ${btn("mi")} Fajr tomorrow is at ${jstClk(fn.fajr)}, sunrise ${jstClk(fn.sunrise)}.`;
+  else { const ne = nightEnd(iso); txt = `<b>Maghrib and Isha</b> ${t < ne ? `before ${jstClk(ne)}, true midnight (${inHm(ne - t)} left).` : `ended at ${jstClk(ne)}, true midnight.`} ${btn("mi")} Fajr tomorrow is at ${jstClk(fn.fajr)}, sunrise ${jstClk(fn.sunrise)}.`; }
   return `<div class="nw-pray"><span class="hanko sm ind" aria-hidden="true">祈</span><div class="small">${txt}<div class="tiny muted">${spot} times. Fajr is at 18 degrees, like Tokyo Camii's timetable.${ME ? ` Reminders ${pr.off ? "off" : "on"}: <button class="lnk" data-prayoff="${pr.off ? 0 : 1}">${pr.off ? "turn on" : "turn off"}</button>` : ""}</div></div></div>`;
 }
 function nowCard(t, preview){
@@ -11000,5 +11002,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v171-->
+<!--j26-end:v172-->
 </html>
