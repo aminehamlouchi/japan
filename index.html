@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=174,done=0;
+(function(){var V=175,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2666,6 +2666,46 @@ body[data-view="plan"] .foot,body[data-view="plan"] #rpBub{display:none}
 .shp-m .linkbtn{width:auto;margin:0;padding:8px 4px;font-size:14px}
 .shp-it.got .shp-m b{text-decoration:line-through;color:var(--muted)}
 .shp-got{margin-top:18px}
+
+/* v175: receipts */
+.tabbar.has-cam{grid-template-columns:repeat(7,1fr)}
+.rcp-cam{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:0 0 9px;border:0;background:none;color:#fff;font-size:10.5px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rcp-cam-c{position:relative;display:flex;align-items:center;justify-content:center;width:50px;height:50px;margin-top:-20px;border-radius:50%;background:var(--red);color:#fff;border:3px solid var(--paper);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.rcp-cam:active .rcp-cam-c{transform:scale(.94)}
+.rcp-cam-c i{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--gold);color:#fff;font:700 12px/20px sans-serif}
+.rcp-cam-c i[hidden]{display:none}
+.rcp-new{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.rcp-new .btn{flex:1;justify-content:center;min-height:50px;gap:8px;white-space:nowrap}
+.rcp-h{font-size:15px;margin:18px 2px 8px}
+.rcp-hist{list-style:none;margin:0;padding:0;border:1px solid var(--line2);border-radius:12px;background:var(--card);overflow:hidden}
+.rcp-hist li+li{border-top:1px solid var(--line)}
+.rcp-hist a{display:flex;gap:10px;align-items:center;padding:11px 12px;text-decoration:none;color:inherit}
+.rcp-n{flex:1;min-width:0}.rcp-n b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rcp-n small{color:var(--muted);font-size:13px}
+.rcp-r{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
+.rcp-doubt{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:var(--gold-soft);font-size:14px;line-height:1.4}
+.rcp-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.rcp-top h2{margin:0;font-size:21px;line-height:1.25}.rcp-top p{margin:3px 0 0}
+.rcp-th{flex:none;width:58px;height:74px;padding:0;border:1px solid var(--line2);border-radius:8px;background:var(--paper2);overflow:hidden;font-size:12px;cursor:pointer}
+.rcp-th img{width:100%;height:100%;object-fit:cover;display:block}
+.rcp-q{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.rcp-q .small{flex:1 1 100%}
+.rcp-ls{list-style:none;margin:10px 0 0;padding:0}.rcp-ls li{padding:11px 0;border-top:1px dashed var(--line2)}
+.rcp-l{display:flex;justify-content:space-between;gap:12px;font-size:16px;line-height:1.35}.rcp-l span{min-width:0;overflow-wrap:anywhere}.rcp-l small{display:block;color:var(--muted);font-size:12.5px}.rcp-l i{font-style:normal;color:var(--muted)}
+.rcp-l b,.rcp-sum b,.rcp-owe b,.rcp-r b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rcp-fs{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.rcp-f{display:flex;flex-direction:column;align-items:center;gap:2px;width:50px;padding:4px 0;border:0;border-radius:10px;background:none;color:var(--muted);cursor:pointer;opacity:.38;filter:grayscale(1)}
+.rcp-f small{font-size:11.5px;line-height:1.2}.rcp-f.on{opacity:1;filter:none;color:var(--ink);font-weight:700;background:var(--green-soft)}.rcp-f:disabled{cursor:default}
+.rcp-none{margin:4px 0 0;font-size:13.5px;color:var(--red);font-weight:600}
+.rcp-sum{border-top:1.5px solid var(--ink);padding-top:9px;margin-top:2px}.rcp-sum>div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:15px}.rcp-sum .tot{font-size:18px;font-weight:700}.rcp-sum p{margin:5px 0 0}.rcp-sum small,.rcp-owe small{font-weight:400;font-size:13px;color:var(--muted)}
+.rcp-gap{color:var(--red)}
+.rcp-pay{margin-top:12px}.rcp-owe{list-style:none;margin:12px 0 0;padding:0}.rcp-owe li{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px solid var(--line)}.rcp-owe span:nth-child(2){flex:1}
+.rcp-save{width:100%;justify-content:center;min-height:50px;margin-top:12px}.rcp-ok{margin:12px 0 0;color:var(--green);font-weight:600}
+.rcp-vis{display:flex;gap:9px;align-items:center;font-size:15px;padding:4px 0 10px}.rcp-vis input{width:20px;height:20px;accent-color:var(--red)}
+.rcp-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.rcp-foot .linkbtn{width:auto;margin:0}
+.rcp-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.rcp-acts .btn{flex:1;justify-content:center}
+.rcp-big{display:block;width:100%;padding:0;border:1px solid var(--line2);border-radius:10px;background:var(--paper2);overflow:hidden;min-height:60px;cursor:pointer}.rcp-big img{display:block;width:100%;max-height:340px;object-fit:contain}
+.rcp-fx{display:flex;gap:8px;align-items:center;margin-top:8px}.rcp-fx .inp{margin:0;min-width:0;flex:1}.rcp-fx .inp:nth-child(2){flex:0 0 92px}.rcp-fx .linkbtn{width:32px;margin:0;font-size:22px;text-decoration:none}
+.rcp-vs{overflow:auto;max-height:80vh;width:100%;-webkit-overflow-scrolling:touch}.rcp-vs img{display:block;width:100%;max-width:640px;max-height:none!important;margin:0 auto 6px;color:#fff}
+:root[data-trip="on"] #rpBub{bottom:calc(98px + env(safe-area-inset-bottom))}
+body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
+@media (min-width:760px){:root[data-trip="on"] #rpBub{bottom:20px}}
 </style>
 </head>
 <body>
@@ -2700,7 +2740,7 @@ body[data-view="plan"] .foot,body[data-view="plan"] #rpBub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 174;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 175;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 25, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -3661,7 +3701,7 @@ const TABS = [
  {id:"frames", label:"Frames", k:"画"},
  {id:"more", label:"More", k:"他", mobile:true, only:"mobile"},
 ];
-const MORE_IDS = ["shop","plan","shots","poses","rezevideo","search","gifts","phrases","fiqh","fiqhan","fiqhdiff","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake","trip"];
+const MORE_IDS = ["receipts","shop","plan","shots","poses","rezevideo","search","gifts","phrases","fiqh","fiqhan","fiqhdiff","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake","trip"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pic = (id, cls="thumb", set="one") => (id && typeof PICS!=="undefined" && PICS[id]) ? `<img class="${cls}" src="img/${id}.webp" alt="" loading="lazy" decoding="async" data-lb="${id}" data-lbset="${set}" role="button" tabindex="0">` : "";
@@ -3772,6 +3812,7 @@ function setNav(active){
   const act = MORE_IDS.includes(active) ? "more" : active==="day" ? "cal" : active;
   const nOpen = (typeof tripPhase === "function" && !["off","pre"].includes(tripPhase())) ? 0 : myOpenActions().length;   // v161: once you have left, the pre-trip count stops nagging on the tab
   $(".tabbar").innerHTML = TABS.filter(t=>t.mobile).map(t=>`<a href="#${t.id}" ${t.id===act?'aria-current="page"':''}><span class="k" aria-hidden="true">${t.k}${t.id==="home"&&nOpen?`<i class="badge">${nOpen}</i>`:""}</span>${t.label}</a>`).join("");
+  if(typeof rcpTab === "function") rcpTab();
   $(".tabs-top").innerHTML = TABS.filter(t=>t.only!=="mobile").map(t=>`<a href="#${t.id}" ${t.id===active||(active==="day"&&t.id==="cal")?'aria-current="page"':''}>${t.label}</a>`).join("");
   /* v151 (Eb's note 54): on a narrow laptop window the top tabs stay on one line and slide; keep the current one in view */
   { const tt = $(".tabs-top"), cur = tt.querySelector('[aria-current="page"]'); if(cur && tt.scrollWidth > tt.clientWidth + 1) tt.scrollLeft = Math.max(0, cur.offsetLeft - (tt.clientWidth - cur.offsetWidth) / 2); }
@@ -4166,6 +4207,7 @@ function viewMoney(){
     : `<div class="card moneytop"><div><span class="small muted">Whole group, all stays</span><b class="big">${usd(gt)}</b><span class="small muted">${yen(gt)}</span></div><button class="btn red" data-pickme>Show my share</button></div>`;
   return secHead("Money","お金") + `<p class="lead">We split stays by the nights you're there: each night's cost is shared by whoever sleeps there that night. Stays are booked under Amine, so each person pays Amine back. Flights and food are on each person.</p>`
    + top
+   + (tripLive() ? receiptCard() : "")
    + stayPayCard()
    + tabCard()
    + (staysSet() ? `<a class="card bdlink" href="#where" style="margin-top:10px"><span class="hanko sm ind" aria-hidden="true">宿</span><span style="flex:1;text-align:left"><b>Where we're staying</b><span class="small muted" style="display:block">The four stays are set. Your share above uses them.</span></span><span aria-hidden="true">›</span></a>` : `<div class="card"><b>Try the stay options</b><p class="small muted" style="margin:2px 0 4px">Tap to see how each choice changes the cost. This only changes your phone; the group vote decides.</p>${picks}</div>`)
@@ -5027,7 +5069,7 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 /* v157: the More list without the private entry, so Search can list the pages too */
-function moreStatic(){ return [["shop","買","Shopping list","Things to buy here. Each one is private or public"],["plan","相","Plan with everyone","One live chat with all of us and Puran. Change a day and lock it in"],["gifts","贈","My gifts","A private list of gifts to bring or buy, with who each one is for. Only you see yours"],["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
+function moreStatic(){ return [["receipts","領","Receipts","Every receipt in English, and who had what"],["shop","買","Shopping list","Things to buy here. Each one is private or public"],["plan","相","Plan with everyone","One live chat with all of us and Puran. Change a day and lock it in"],["gifts","贈","My gifts","A private list of gifts to bring or buy, with who each one is for. Only you see yours"],["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
 function viewMore(){
   const trOn = typeof tripLive === "function" && tripLive();
   const items = [...pdMore(), ["search","探","Search","Find anything in the plan: a place, a food, a booking, a to-do"], ...(trOn ? [["vote","票","Vote","The votes and what the group decided"]] : []), ["trip","旅", trOn ? "Look ahead in the guide" : "Trip mode preview", trOn ? "See what the guide will say at any moment of the trip" : "What the site turns into when the trip starts"], ...moreStatic()];
@@ -5381,12 +5423,13 @@ let keepScroll = false;
 function render(){
   if(typeof syncVoid === "function") syncVoid();
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), rezevideo:viewRezeVideo, phrases:viewPhrases, search:viewSearch, gifts:viewGifts, plan:viewPlan, shop:viewShop, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, trip:viewTrip, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), rezevideo:viewRezeVideo, phrases:viewPhrases, search:viewSearch, gifts:viewGifts, plan:viewPlan, shop:viewShop, receipts:viewReceipts, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, trip:viewTrip, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   if(typeof tripSync === "function"){ try{ tripSync(v); }catch(_){} }
   setNav(v);
   if(v==="plan" && document.body.dataset.view==="plan" && document.getElementById("plLog") && meP()){ keepScroll = false; plDraw(); return; }   // v173: a redraw never closes the keyboard in the group chat
+  { const pg = document.getElementById("rcpPage"); if(v==="receipts" && document.body.dataset.view==="receipts" && pg && pg.dataset.sub===(sub||"") && meP()){ keepScroll = false; rcpDraw(); return; } }
   if(v==="shop" && document.body.dataset.view==="shop" && document.getElementById("spPage") && meP()){ keepScroll = false; spDraw(); return; }   // v174: same for the shopping list
   document.body.dataset.view = v;
   $("#app").innerHTML = views[v]() + `<div class="foot"><div class="seal" aria-hidden="true">旅</div><a class="btn ghost sm" href="${DOC_URL}" target="_blank" rel="noopener" title="The old Mission Control doc. Only its wants list is still used.">${ICON.link}Wants list (old doc)</a><div style="margin-top:8px">Version ${typeof SITE_V!=="undefined"?SITE_V:"?"} · Updated ${UPDATED} · Private to the ${PEOPLE.length} of us · Plans change, so check the chat</div></div>`;
@@ -6722,7 +6765,7 @@ function tabReceipt(d, p, me, live, net){
   const line = (x, who) => `<div class="rc-item"><div class="rc-row"><span>${esc(x.label)} <span class="muted">· ${who}</span></span><b>${cents$(x.cents)}</b></div>`
     + `<div class="rc-sub">${[x.paid_on ? tabDate(x.paid_on) : "", x.yen != null ? yen(x.yen) : ""].filter(Boolean).join(" · ")}</div>`
     + (x.creditor === "Amine" ? `<div class="rc-sub">${pbChip(d, x)}</div>` : "")
-    + String(x.detail || "").split("\n").filter(Boolean).map(l=>`<div class="rc-sub">${esc(l)}</div>`).join("") + `</div>`;
+    + String(x.detail || "").split("\n").filter(Boolean).map(l=>`<div class="rc-sub">${esc(l)}</div>`).join("") + (x.receipt ? `<div class="rc-sub"><a href="#receipts/${esc(x.receipt)}">See the receipt</a></div>` : "") + `</div>`;
   const sum = a => a.reduce((t,x)=>t+x.cents,0);
   const sec = (h, list, f) => list.length ? `<div class="rc-sec">${h}<span>${cents$(sum(list))}</span></div>${list.map(f).join("")}` : "";
   const pay = (x, txt) => `<div class="rc-row rc-paid"><span>${txt} ${tabDay(x.created)}${x.note ? " · " + esc(x.note) : ""}</span><span>${cents$(x.cents)}</span></div>`;
@@ -7687,7 +7730,7 @@ function tlNew(x, seen){ const c = x.created || ""; return seen ? c > seen : Dat
 function tlRow(x, seen){
   const part = x.left > 0 && x.left < x.cents ? `<span class="tiny muted">${cents$(x.left)} left of ${cents$(x.cents)}</span>` : "";
   const meta = [x.paid_on ? "bought " + tabDate(x.paid_on) : "", x.yen != null ? yen(x.yen) : ""].filter(Boolean).join(" · ");
-  const det = String(x.detail || "").split("\n").filter(Boolean).map(l => `<div class="rc-sub">${esc(l)}</div>`).join("");
+  const det = String(x.detail || "").split("\n").filter(Boolean).map(l => `<div class="rc-sub">${esc(l)}</div>`).join("") + (x.receipt ? `<div class="rc-sub"><a href="#receipts/${esc(x.receipt)}">See the receipt</a></div>` : "");
   return `<details class="tl"><summary><span class="tl-n"><b>${esc(x.label)}</b>${tlNew(x, seen) ? ` <span class="chip c-red tl-tag">New</span>` : ""}<span class="tiny muted">${meta}</span>${part}</span><span class="tl-a"><b>${cents$(x.left > 0 ? x.left : x.cents)}</b>${tlEst(x)}</span></summary>${det || `<div class="rc-sub">No more detail.</div>`}</details>`;
 }
 function tlNext(gs){
@@ -10594,7 +10637,7 @@ function trDay(t, p, pv){
     + (pv ? "" : (() => { try{ return tonightCard(); }catch(_){ return ""; } })())
     + (pv ? "" : planCard())
     + trTools(ti)
-    + (pv ? "" : shopCard())
+    + (pv ? "" : receiptCard() + shopCard())
     + (pv ? "" : trSys())
     + trStepList(m, t, pv)
     + trWho(ti, p)
@@ -11010,6 +11053,234 @@ document.addEventListener("click", async e => {
 setInterval(() => { if(spOn() && !document.hidden) spLoad(); }, 12000);
 document.addEventListener("visibilitychange", () => { if(!document.hidden && spOn()) spLoad(); });
 
+/* ---- v175 (Amine, Dec 26: "just click a button, take a picture, forget about it, instead of like looking for a page hidden in
+   a menu"). The camera button sits in the middle of the tab bar on every page. The photo is kept on this phone until it is
+   sent, so it also works with no signal. The server reads it into English; #receipts is the history and the split. ---- */
+/* the receipt math, the same text on the phones (receipts.js) and the server (index.js). Amounts are whole yen.
+   Each line starts at its printed price. Tax, service, discounts and rounding are shared over the lines they belong to, in
+   proportion to price (tax at 8% only over the 8% lines). What is left between the lines and the printed total is shared the
+   same way, so the shares always add up to exactly what was paid. */
+function rcpCosts(d){
+  const L = d.lines, c = L.map(x => x.yen), all = L.map((_, i) => i);
+  const over = (amt, idx) => { const s = idx.reduce((t, i) => t + Math.abs(L[i].yen), 0); idx.forEach(i => { c[i] += s ? amt * Math.abs(L[i].yen) / s : amt / idx.length; }); };
+  (d.adj || []).forEach(a => { const idx = a.rate ? all.filter(i => L[i].rate === a.rate) : all; over(a.yen, idx.length ? idx : all); });
+  const off = d.total - c.reduce((t, x) => t + x, 0); if(Math.abs(off) > 1e-6) over(off, all);
+  return c;
+}
+function rcpShares(d, who){
+  const raw = {}, costs = rcpCosts(d); who.forEach((w, i) => w.forEach(p => { raw[p] = (raw[p] || 0) + costs[i] / w.length; }));
+  const names = Object.keys(raw).sort(), out = {}; names.forEach(p => { out[p] = Math.floor(raw[p] + 1e-6); });
+  let left = d.total - names.reduce((t, p) => t + out[p], 0);
+  names.slice().sort((a, b) => (raw[b] - out[b]) - (raw[a] - out[a]) || (a < b ? -1 : 1)).forEach(p => { if(left > 0){ out[p]++; left--; } });
+  return out;
+}
+const rcpGap = d => d.total - d.lines.reduce((t, x) => t + x.yen, 0) - (d.adj || []).reduce((t, x) => t + x.yen, 0);
+const rcp = {list: null, person: null, link: "", state: "", at: 0, busy: false, wait: [], ed: {}, fix: null, sig: "", url: {}, sending: false};
+const rcpOn = () => location.hash.split("/")[0] === "#receipts";
+const rcpSub = () => rcpOn() ? location.hash.split("/")[1] || "" : "";
+const rcpGet = id => (rcp.list || []).find(r => r.id === id);
+const rcpUsd = (y, rate) => "$" + (y / (rate || 162)).toFixed(2);
+const rcpTm = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(t || ""); return m ? `${+m[1] % 12 || 12}:${m[2]} ${+m[1] < 12 ? "AM" : "PM"}` : ""; };
+const rcpDayTxt = d => fmtIso(d);
+const RCP_CAM = `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.2 4h5.6l1.6 2.2H20A2 2 0 0 1 22 8.2v9.6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.2a2 2 0 0 1 2-2h3.6zM12 8.6a4.4 4.4 0 1 0 0 8.8 4.4 4.4 0 0 0 0-8.8m0 2a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8"/></svg>`;
+
+/* --- the photos waiting on this phone (IndexedDB, so they survive closing the app) --- */
+const rcpDb = () => new Promise((ok, no) => { const q = indexedDB.open("j26-receipts", 1); q.onupgradeneeded = () => q.result.createObjectStore("wait", {keyPath: "id"}); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+async function rcpStore(mode, fn){ const db = await rcpDb(); try{ return await new Promise((ok, no) => { const t = db.transaction("wait", mode), q = fn(t.objectStore("wait")); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(t.error); }); }finally{ db.close(); } }
+async function rcpWaitLoad(){ try{ rcp.wait = await rcpStore("readonly", s => s.getAll()) || []; }catch(_){ } }
+/* a long receipt is cut into overlapping pieces, so the small print stays readable */
+async function rcpPics(file){
+  let img; try{ img = await createImageBitmap(file, {imageOrientation: "from-image"}); }catch(_){ img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(file); }); }
+  const W = img.width, H = img.height, n = Math.min(5, Math.max(1, Math.ceil(H / W / 1.7))), h = n === 1 ? H : H / (n - (n - 1) * 0.1), out = [];
+  for(let k = 0; k < n; k++){
+    const y = n === 1 ? 0 : Math.min(H - h, k * h * 0.9); let side = 1900, q = 0.82, data;
+    do{ const z = Math.min(1, side / Math.max(W, h)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(W * z)); c.height = Math.max(1, Math.round(h * z));
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, y, W, h, 0, 0, c.width, c.height); data = c.toDataURL("image/jpeg", q).split(",")[1]; if(q > 0.6) q -= 0.1; else side *= 0.8; }while(data.length > 1500000 && side > 500);
+    out.push(data);
+  }
+  return out;
+}
+async function rcpSnap(files){
+  if(!meP()){ openPicker(); return; }
+  let n = 0;
+  for(const f of [...files].slice(0, 30)){
+    try{
+      const id = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, "0")).join(""), row = {id, person: ME, pics: await rcpPics(f), at: new Date(files.length > 1 && f.lastModified ? f.lastModified : Date.now()).toISOString()};
+      rcp.wait.push(row); n++; try{ await rcpStore("readwrite", s => s.put(row)); }catch(_){ }
+    }catch(_){ toast("Couldn't open that picture. Try it again."); }
+  }
+  if(n){ toast(navigator.onLine === false ? "Saved on your phone. It sends when you have signal." : n > 1 ? `${n} receipts saved. That's all you have to do.` : "Receipt saved. That's all you have to do."); rcpBadge(); rcpDraw(); rcpSend(); }
+}
+async function rcpSend(){
+  if(rcp.sending || !rcp.wait.length || navigator.onLine === false) return; rcp.sending = true;
+  for(const w of rcp.wait.slice()){
+    try{ await rcpCall({act: "add", id: w.id, pics: w.pics, at: w.at, person: w.person}); }
+    catch(e){ const m = String(e.message); if(m !== "bad image" && m !== "bad receipt") break; toast("One receipt photo couldn't be used. Take it again."); }
+    rcp.wait = rcp.wait.filter(x => x.id !== w.id); try{ await rcpStore("readwrite", s => s.delete(w.id)); }catch(_){ }
+  }
+  rcp.sending = false; rcpBadge(); rcpDraw();
+}
+async function rcpCall(body){
+  const r = await fetch(CREW_API + "/receipts", {method: "POST", headers: {"X-Key": VOTE_KEY, "Content-Type": "application/json"}, body: JSON.stringify({token: tabToken(), person: ME, ...body})});
+  const j = await r.json().catch(() => ({})); if(!r.ok) throw new Error(j.error || String(r.status));
+  rcp.list = j.receipts || []; rcp.person = j.person; rcp.link = j.link; rcp.state = "ok"; rcp.at = Date.now(); store.set("j26-receipts", {who: ME, person: j.person, link: j.link, list: rcp.list.slice(0, 120)});
+  return j;
+}
+async function rcpLoad(){
+  if(rcp.busy || !meP()) return; rcp.busy = true;
+  if(!rcp.list){ const c = store.get("j26-receipts", null); if(c && c.who === ME){ rcp.list = c.list || []; rcp.person = c.person; rcp.link = c.link; rcp.state = "cached"; } }
+  try{ await rcpCall({act: "read"}); }catch(_){ rcp.state = rcp.list ? "cached" : "err"; rcp.at = Date.now(); }
+  rcp.busy = false; rcpBadge(); rcpDraw(); const h = document.getElementById("rcpHome"); if(h) h.outerHTML = receiptCard();
+}
+async function rcpDo(body, ok){
+  try{ await rcpCall(body); if(ok) ok(); rcpBadge(); rcpDraw(true); return true; }
+  catch(e){ const m = String(e.message); toast(m === "changed" ? "Someone just changed this one. Here's the newest version." : m === "link" ? "Link this phone to your name first." : m === "split" ? "This one is split with others, so they have to see it." : m === "nope" ? "Only the person who took it, who paid, or Amine can do that." : "That didn't save. Check your signal and try again."); if(m === "changed"){ delete rcp.ed[body.id]; rcp.fix = null; } await rcpLoad(); rcpDraw(true); return false; }
+}
+
+/* --- the button, on every page --- */
+function rcpMount(){
+  if(document.getElementById("rcpCam")) return;
+  for(const [id, cam] of [["rcpCam", true], ["rcpPick", false]]){ const i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.id = id; i.hidden = true; if(cam) i.setAttribute("capture", "environment"); else i.multiple = true;
+    i.addEventListener("change", () => { const f = [...i.files]; i.value = ""; if(f.length) rcpSnap(f); }); document.body.appendChild(i); }
+}
+function rcpTab(){   // called by setNav after it draws the tab bar
+  const bar = $(".tabbar"); if(!bar || !(typeof tripLive === "function" && tripLive())){ if(bar) bar.classList.remove("has-cam"); return; }
+  bar.classList.add("has-cam"); const b = document.createElement("button"); b.type = "button"; b.className = "rcp-cam"; b.setAttribute("data-rcpsnap", ""); b.setAttribute("aria-label", "Take a picture of a receipt");
+  b.innerHTML = `<span class="rcp-cam-c">${RCP_CAM}<i id="rcpN" hidden></i></span>Receipt`; bar.insertBefore(b, bar.children[Math.floor(bar.children.length / 2)]); rcpBadge();
+}
+function rcpBadge(){ const e = document.getElementById("rcpN"); if(e){ const n = rcp.wait.length; e.hidden = !n; e.textContent = n; } }
+const rcpTodo = () => (rcp.list || []).filter(r => !r.split && r.vis !== "private" && r.status !== "queued" && r.status !== "reading");
+function receiptCard(){
+  if(!meP()) return ""; if(!rcp.at) setTimeout(rcpLoad, 0);
+  const n = rcpTodo().length, w = rcp.wait.length;
+  return `<a class="card tight shp-home" id="rcpHome" href="#receipts"><span class="hanko sm ind" aria-hidden="true">領</span><span><b>Receipts</b><span class="small muted">${w ? `${w} waiting for signal. ` : ""}${n ? `${n} to split when you have a minute` : rcp.list && rcp.list.length ? "All split" : "Tap the red camera below whenever you get one"}</span></span><span aria-hidden="true">›</span></a>`;
+}
+
+/* --- who had what --- */
+/* whoever had landed when the picture was taken; before that, the three who fly first */
+const rcpThere = r => { const t = Date.parse(r.created), h = PEOPLE.filter(p => { const l = landAt(p); return l != null && l <= t && t < trEnd(p); }).map(p => p.name); return h.length ? h : PEOPLE.filter(p => p.from === 0).map(p => p.name); };
+function rcpEd(r){
+  const e = rcp.ed[r.id]; if(e && e.rev === r.rev && e.who.length === r.data.lines.length) return e;
+  const all = [...new Set([...rcpThere(r), r.payer])];
+  return rcp.ed[r.id] = {rev: r.rev, payer: r.payer, who: r.split ? r.split.who.map(w => w.slice()) : r.data.lines.map(() => all.slice()), dirty: false};
+}
+const rcpNames = r => { const e = rcp.ed[r.id]; return PEOPLE.map(p => p.name).filter(n => rcpThere(r).includes(n) || n === r.payer || (e && (e.more || e.payer === n || e.who.some(w => w.includes(n))))); };
+const rcpFace = (n, on, attr) => `<button class="rcp-f${on ? " on" : ""}" ${attr} aria-pressed="${on}" aria-label="${esc(n)}">${face(n, "sm")}<small>${esc(n)}</small></button>`;
+function rcpOwes(r, e, shares){
+  const rows = Object.entries(shares).filter(([, y]) => y > 0).sort((a, b) => b[1] - a[1]);
+  return `<ul class="rcp-owe">${rows.map(([p, y]) => `<li>${face(p, "xs")}<span>${p === e.payer ? `${esc(p === ME ? "You" : p)} had` : `${esc(p === ME ? "You" : p)} ${p === ME ? "owe" : "owes"} ${esc(e.payer === ME ? "you" : e.payer)}`}</span><b>${yen(y)} <small>${rcpUsd(y, r.rate)}</small></b></li>`).join("")}</ul>`;
+}
+function rcpPaper(r, e){
+  const d = r.data, ns = rcpNames(r), can = !!rcp.person;
+  const line = (x, i) => `<li><div class="rcp-l"><span>${esc(x.en)}${x.qty > 1 ? ` <i>×${x.qty}</i>` : ""}${x.jp ? `<small lang="ja">${esc(x.jp)}</small>` : ""}</span><b>${yen(x.yen)}</b></div><div class="rcp-fs">${ns.map(n => rcpFace(n, e.who[i].includes(n), `data-rcpwho="${i}:${esc(n)}"${can ? "" : " disabled"}`)).join("")}</div>${e.who[i].length ? "" : `<p class="rcp-none">Pick who this was for.</p>`}</li>`;
+  return `<section class="card rcp-paper"><div class="rcp-top"><div><h2>${esc(d.shop)}</h2><p class="small muted">${[d.kind, rcpDayTxt(r.day), rcpTm(d.time)].filter(Boolean).map(esc).join(" · ")}</p></div><button class="rcp-th" data-rcppic="${r.id}:0" aria-label="See the photo">${rcp.url[r.id + ":0"] ? `<img src="${rcp.url[r.id + ":0"]}" alt="">` : "Photo"}</button></div>
+    ${d.doubt ? `<p class="rcp-doubt">Check this one: ${esc(d.doubt)}</p>` : ""}
+    ${can ? `<div class="rcp-q"><span class="small">Who was it for? Tap faces, or:</span><button class="btn ghost sm" data-rcpall="all">Everyone</button><button class="btn ghost sm" data-rcpall="me">Only me</button></div>` : ""}
+    <ul class="rcp-ls">${d.lines.map(line).join("")}</ul>
+    <div class="rcp-sum">${(d.adj || []).map(a => `<div><span>${esc(a.en)}</span><b>${a.yen < 0 ? "-" : ""}${yen(Math.abs(a.yen))}</b></div>`).join("")}${rcpGap(d) ? `<div class="rcp-gap"><span>Not explained on the receipt</span><b>${rcpGap(d) < 0 ? "-" : ""}${yen(Math.abs(rcpGap(d)))}</b></div>` : ""}<div class="tot"><span>Total</span><b>${yen(d.total)} <small>${rcpUsd(d.total, r.rate)}</small></b></div>${d.tax_in ? `<p class="tiny muted">${yen(d.tax_in)} of tax is already inside these prices.</p>` : ""}${(d.adj || []).length || rcpGap(d) ? `<p class="tiny muted">Tax and fees are shared by how much each person's things cost.</p>` : ""}</div></section>`;
+}
+function rcpDetail(r){
+  const back = `<p style="margin:0 0 10px"><a href="#receipts">‹ All receipts</a></p>`;
+  if(!r) return back + `<div class="card small">${rcp.list ? "This receipt isn't here any more." : "Loading…"}</div>`;
+  if(!rcp.url[r.id + ":0"]) setTimeout(() => rcpImg(r.id, 0), 0);
+  const own = [r.person, r.payer, "Amine"].includes(rcp.person), del = own ? `<button class="linkbtn small gf-del" data-rcpdel="${r.id}">Delete receipt</button>` : "";
+  const photo = `<button class="rcp-big" data-rcppic="${r.id}:0">${rcp.url[r.id + ":0"] ? `<img src="${rcp.url[r.id + ":0"]}" alt="The receipt">` : "See the photo"}</button>`;
+  if(r.status === "queued" || r.status === "reading") return back + `<div class="card"><b>Reading it now</b><p class="small" style="margin:6px 0 10px">${r.note === "budget" ? "The reader is resting: this month's budget is used up. The photo is safe." : "It takes a minute or so. You don't have to wait here."}</p>${photo}</div>${del}`;
+  const link = rcp.person ? "" : `<div class="card"><p style="margin:0 0 10px">To split it, link this phone to your name. It takes one tap.</p><button class="btn red" data-rcplink>Link this phone as ${esc(ME)}</button></div>`;
+  if(rcp.fix && rcp.fix.id === r.id) return back + rcpFixHtml(r);
+  if(r.status === "bad" || !r.data || !r.data.lines.length) return back + `<div class="card"><b>I couldn't read this one</b><p class="small" style="margin:6px 0 10px">${esc((r.data && r.data.doubt) || "The photo wasn't clear enough.")}</p>${photo}<div class="rcp-acts">${rcp.person ? `<button class="btn ghost" data-rcpagain="${r.id}">Read it again</button><button class="btn ghost" data-rcpfix="${r.id}">Type it in</button>` : ""}</div></div>${link}${del}`;
+  const e = rcpEd(r), full = e.who.every(w => w.length), sh = full ? rcpShares(r.data, e.who) : null, saved = r.split && !e.dirty;
+  const pay = `<div class="card rcp-pay"><b>Who paid?</b><div class="rcp-fs">${rcpNames(r).map(n => rcpFace(n, e.payer === n, `data-rcppayer="${esc(n)}"${rcp.person ? "" : " disabled"}`)).join("")}</div>${!e.more && rcpNames(r).length < PEOPLE.length && rcp.person ? `<button class="linkbtn small" data-rcpmore>Someone else was there</button>` : ""}
+    ${sh ? rcpOwes(r, e, sh) : `<p class="small">Pick someone for every line to see the split.</p>`}
+    ${rcp.person ? saved ? `<p class="small rcp-ok">Saved. It's on the Money page. Split by ${esc(r.split_by === ME ? "you" : r.split_by)}. Tap any face to change it.</p>` : `<button class="btn red rcp-save" data-rcpsave="${r.id}" ${sh ? "" : "disabled"}>${r.split ? "Save the change" : Object.keys(sh || {}).length === 1 && sh[e.payer] != null ? "Save, nobody owes anything" : "Save the split"}</button>` : ""}
+    <p class="tiny muted" style="margin:8px 0 0">At ¥${r.rate || 162} to $1, that day's rate. A card can come out a little different.</p></div>`;
+  const vis = r.person === rcp.person && (r.vis === "private" || !r.split || (Object.keys(r.split.shares).length === 1 && r.split.shares[r.person] != null)) ? `<label class="rcp-vis"><input type="checkbox" data-rcpvis="${r.id}" ${r.vis === "private" ? "checked" : ""}> <span>Only I can see this receipt</span></label>` : "";
+  return back + rcpPaper(r, e) + link + pay + `<div class="card tight">${vis}<div class="rcp-foot">${rcp.person ? `<button class="linkbtn small" data-rcpfix="${r.id}">Something's wrong, fix it</button>` : "<span></span>"}${del}</div></div>`;
+}
+/* --- typing in a correction --- */
+function rcpFixHtml(r){
+  const f = rcp.fix, row = (x, i, k) => `<div class="rcp-fx"><input class="inp" data-rcpfx="${k}:${i}:en" maxlength="120" value="${esc(x.en)}" placeholder="${k === "lines" ? "What it was" : "Tax, fee or discount"}" aria-label="Name"><input class="inp" data-rcpfx="${k}:${i}:yen" inputmode="${k === "adj" ? "text" : "numeric"}" value="${esc(x.yen)}" placeholder="¥" aria-label="Yen"><button class="linkbtn" data-rcpfxdel="${k}:${i}" aria-label="Remove">×</button></div>`;
+  const gap = rcpGap(rcpFixData());
+  return `<div class="card"><b>Fix this receipt</b><input class="inp" data-rcpfx="shop:0:shop" maxlength="80" value="${esc(f.shop)}" placeholder="Shop" aria-label="Shop"><p class="small" style="margin:12px 0 0">Things bought</p>${f.lines.map((x, i) => row(x, i, "lines")).join("")}<button class="linkbtn small" data-rcpfxadd="lines">+ Add a line</button>
+    <p class="small" style="margin:12px 0 0">Tax, fees and discounts added to the bill (a discount is a minus number)</p>${f.adj.map((x, i) => row(x, i, "adj")).join("")}<button class="linkbtn small" data-rcpfxadd="adj">+ Add a tax, fee or discount</button>
+    <p class="small" style="margin:12px 0 0">Total paid</p><input class="inp" data-rcpfx="total:0:total" inputmode="numeric" value="${esc(f.total)}" aria-label="Total paid in yen"><p class="small" id="rcpFxGap">${rcpGapTxt(gap)}</p>
+    ${r.split ? `<p class="small">Saving takes the old split back, so pick who had what again after.</p>` : ""}<div class="rcp-acts"><button class="btn ghost" data-rcpfxno>Cancel</button><button class="btn red" data-rcpfxok="${r.id}">Save</button></div></div>`;
+}
+const rcpGapTxt = g => g ? `The lines are ${yen(Math.abs(g))} ${g > 0 ? "short of" : "over"} the total.` : "The lines add up to the total.";
+const rcpNum = v => { const n = Math.round(Number(String(v).replace(/[^\d.-]/g, ""))); return Number.isFinite(n) ? n : 0; };
+const rcpFixData = () => { const f = rcp.fix; return {shop: f.shop, lines: f.lines.map(x => ({...x, yen: rcpNum(x.yen)})).filter(x => x.en.trim() || x.yen), adj: f.adj.map(x => ({...x, yen: rcpNum(x.yen)})).filter(x => x.yen), total: rcpNum(f.total), tax_in: f.tax_in, time: f.time, kind: f.kind, shop_jp: f.shop_jp}; };
+
+/* --- the history --- */
+function rcpItem(r){
+  const d = r.data, read = r.status === "queued" || r.status === "reading", mine = r.split && Object.keys(r.split.shares).length === 1;
+  const chip = r.vis === "private" ? `<span class="chip c-line">Only you</span>` : read ? `<span class="chip c-line">Reading</span>` : r.status === "bad" ? `<span class="chip c-red">Needs a look</span>` : r.split ? `<span class="chip c-green">${mine ? "Just " + esc(Object.keys(r.split.shares)[0]) : "Split"}</span>` : `<span class="chip c-gold">To split</span>`;
+  const my = r.split && r.split.shares[ME] != null && !mine ? `Your part ${yen(r.split.shares[ME])}` : "";
+  return `<li><a href="#receipts/${r.id}">${face(r.payer, "sm")}<span class="rcp-n"><b>${esc(d && d.shop ? d.shop : "Receipt")}</b><small>${esc([`${r.payer === ME ? "You" : r.payer} paid`, my].filter(Boolean).join(". "))}</small></span><span class="rcp-r"><b>${d && d.total ? yen(d.total) : ""}</b>${chip}</span></a></li>`;
+}
+function rcpListHtml(){
+  if(!rcp.list) return rcp.state === "err" ? `<div class="card small">The receipts didn't load. Check your signal.</div>` : `<p class="small muted">Loading…</p>`;
+  const todo = rcpTodo(), rest = rcp.list.filter(r => !todo.includes(r)); let last = "";
+  return (rcp.wait.length ? `<p class="rcp-doubt">${rcp.wait.length} saved on this phone, waiting to send. ${rcp.wait.length > 1 ? "They go" : "It goes"} by ${rcp.wait.length > 1 ? "themselves" : "itself"} once you have signal.</p>` : "")
+    + (rcp.state === "cached" ? `<p class="tiny muted">No signal. This is the copy saved on this phone.</p>` : "")
+    + (todo.length ? `<h3 class="rcp-h">To split</h3><ul class="rcp-hist">${todo.map(rcpItem).join("")}</ul>` : "")
+    + rest.slice().sort((a, b) => a.day < b.day ? 1 : a.day > b.day ? -1 : a.created < b.created ? 1 : -1).map(r => { const h = r.day !== last ? `${last ? "</ul>" : ""}<h3 class="rcp-h">${esc(rcpDayTxt(r.day))}</h3><ul class="rcp-hist">` : ""; last = r.day; return h + rcpItem(r); }).join("") + (rest.length ? "</ul>" : "")
+    + (!rcp.list.length && !rcp.wait.length ? `<div class="card small">Nothing here yet. Tap the red camera at the bottom of any page when you get a receipt.</div>` : "");
+}
+function rcpBody(){
+  const sub = rcpSub();
+  if(sub) return secHead("Receipt", "領収書") + rcpDetail(rcpGet(sub));
+  return secHead("Receipts", "領収書") + `<div class="rcp-new"><button class="btn red" data-rcpsnap>${RCP_CAM}Take a picture</button><button class="btn ghost" data-rcppick>Add from your photos</button></div>` + rcpListHtml();
+}
+function viewReceipts(){
+  if(!meP()) return secHead("Receipts", "領収書") + `<div class="card"><b>Pick who you are first.</b> <button class="btn red sm" data-pickme>Who's this?</button></div>`;
+  if(Date.now() - rcp.at > 3000) setTimeout(rcpLoad, 0);
+  rcp.sig = rcpBody(); return `<div id="rcpPage" data-sub="${esc(rcpSub())}">${rcp.sig}</div>`;
+}
+function rcpDraw(force){
+  const el = document.getElementById("rcpPage"); if(!el || !rcpOn()) return;
+  if(!force && rcp.fix && el.contains(document.activeElement)) return;
+  const h = rcpBody(); if(h === rcp.sig && !force) return; rcp.sig = h; el.innerHTML = h;
+}
+async function rcpImg(id, part){
+  const k = id + ":" + part; if(rcp.url[k]) return rcp.url[k];
+  try{ const c = await caches.open("j26-rcppics").catch(() => null), key = "./rcp-pic/" + k.replace(":", "-"); let r = c && await c.match(key);
+    if(!r){ r = await fetch(CREW_API + "/receipts", {method: "POST", headers: {"X-Key": VOTE_KEY, "Content-Type": "application/json"}, body: JSON.stringify({token: tabToken(), person: ME, act: "pic", id, part})}); if(!r.ok) return ""; const b = await r.blob(); if(c) await c.put(key, new Response(b, {headers: {"Content-Type": "image/jpeg"}})); rcp.url[k] = URL.createObjectURL(b); }
+    else rcp.url[k] = URL.createObjectURL(await r.blob());
+    rcpDraw(); return rcp.url[k];
+  }catch(_){ return ""; }
+}
+async function rcpView(id){
+  const r = rcpGet(id); if(!r) return; const o = document.createElement("div"); o.className = "gf-view rcp-view"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Receipt photo");
+  o.innerHTML = `<div class="rcp-vs">${Array.from({length: Math.max(1, r.parts)}, (_, k) => `<img data-k="${k}" alt="Receipt photo">`).join("")}</div><div class="row"><button class="btn red sm" data-gfvx>Close</button></div>`; document.body.appendChild(o);
+  o.querySelectorAll("img").forEach(async i => { const u = await rcpImg(id, +i.dataset.k); if(u) i.src = u; else i.alt = "This photo didn't load. Check your signal."; });
+}
+document.addEventListener("input", e => { const t = e.target.closest && e.target.closest("[data-rcpfx]"); if(!t || !rcp.fix) return; const [k, i, f] = t.dataset.rcpfx.split(":"); if(k === "shop" || k === "total") rcp.fix[k] = t.value; else rcp.fix[k][+i][f] = t.value; const g = document.getElementById("rcpFxGap"); if(g) g.textContent = rcpGapTxt(rcpGap(rcpFixData())); });
+document.addEventListener("change", e => { const v = e.target.closest("[data-rcpvis]"); if(v) rcpDo({act: "vis", id: v.dataset.rcpvis, vis: v.checked ? "private" : "public"}, () => toast(v.checked ? "Only you can see it now." : "Everyone can see it now.")); });
+document.addEventListener("click", async e => {
+  const t = e.target; let b;
+  if(t.closest("[data-rcpsnap]")){ if(!meP()){ openPicker(); return; } document.getElementById("rcpCam").click(); return; }
+  if(t.closest("[data-rcppick]")){ document.getElementById("rcpPick").click(); return; }
+  if((b = t.closest("[data-rcppic]"))){ rcpView(b.dataset.rcppic.split(":")[0]); return; }
+  if(t.closest("[data-rcplink]")){ try{ await tabCall({act: "claim", person: ME, ua: navigator.userAgent}); await rcpLoad(); if(rcp.link === "pending") toast("Another phone already has your name, so Kodu checks this one first."); rcpDraw(true); }catch(_){ toast("That didn't work. Check your signal and try again."); } return; }
+  const r = rcpGet(rcpSub()); if(!r) return; const ed = r.data && r.data.lines.length ? rcpEd(r) : null;
+  if((b = t.closest("[data-rcpwho]"))){ const k = b.dataset.rcpwho.indexOf(":"), i = +b.dataset.rcpwho.slice(0, k), n = b.dataset.rcpwho.slice(k + 1), w = ed.who[i]; if(w.includes(n)) w.splice(w.indexOf(n), 1); else w.push(n); ed.dirty = true; rcpDraw(); return; }
+  if((b = t.closest("[data-rcpall]"))){ const all = b.dataset.rcpall === "me" ? [ME] : rcpNames(r); ed.who = ed.who.map(() => all.slice()); ed.dirty = true; rcpDraw(); return; }
+  if((b = t.closest("[data-rcppayer]"))){ ed.payer = b.dataset.rcppayer; ed.dirty = true; rcpDraw(); return; }
+  if(t.closest("[data-rcpmore]")){ ed.more = true; rcpDraw(); return; }
+  if((b = t.closest("[data-rcpsave]"))){ b.disabled = true; const ok = await rcpDo({act: "split", id: r.id, rev: r.rev, payer: ed.payer, who: ed.who}, () => { delete rcp.ed[r.id]; toast("Saved. It's on the Money page."); }); if(ok && typeof tabLoad === "function") tabLoad(true); return; }
+  if((b = t.closest("[data-rcpagain]"))){ rcpDo({act: "again", id: r.id}); return; }
+  if((b = t.closest("[data-rcpfix]"))){ const d = r.data || {}; rcp.fix = {id: r.id, shop: d.shop || "", lines: (d.lines && d.lines.length ? d.lines : [{en: "", yen: "", rate: 0, qty: 1}]).map(x => ({...x})), adj: (d.adj || []).map(x => ({...x})), total: d.total || "", tax_in: d.tax_in, time: d.time, kind: d.kind, shop_jp: d.shop_jp}; rcpDraw(true); return; }
+  if((b = t.closest("[data-rcpfxadd]"))){ rcp.fix[b.dataset.rcpfxadd].push({en: "", yen: "", rate: 0, qty: 1}); rcpDraw(true); return; }
+  if((b = t.closest("[data-rcpfxdel]"))){ const [k, i] = b.dataset.rcpfxdel.split(":"); rcp.fix[k].splice(+i, 1); rcpDraw(true); return; }
+  if(t.closest("[data-rcpfxno]")){ rcp.fix = null; rcpDraw(true); return; }
+  if((b = t.closest("[data-rcpfxok]"))){ const d = rcpFixData(); if(!(d.total > 0) || !d.lines.length){ toast("It needs at least one line and the total."); return; } rcpDo({act: "fix", id: r.id, rev: r.rev, data: d}, () => { rcp.fix = null; delete rcp.ed[r.id]; if(typeof tabLoad === "function") tabLoad(true); }); return; }
+  if((b = t.closest("[data-rcpdel]"))){ if(!b.dataset.sure){ b.dataset.sure = 1; b.textContent = r.split ? "Tap again: this also takes back the split" : "Tap again to delete"; return; } if(await rcpDo({act: "del", id: r.id})){ if(typeof tabLoad === "function") tabLoad(true); location.hash = "receipts"; } return; }
+});
+rcpMount(); rcpWaitLoad().then(() => { rcpBadge(); rcpSend(); });
+window.addEventListener("online", rcpSend);
+document.addEventListener("visibilitychange", () => { if(!document.hidden){ rcpSend(); if(rcpOn()) rcpLoad(); } });
+setInterval(() => { if(document.hidden) return; rcpSend(); if(rcpOn() && ((rcp.list || []).some(r => r.status === "queued" || r.status === "reading") || Date.now() - rcp.at > 20000)) rcpLoad(); }, 5000);
+
 /* ---- log hunt reward: the sakura garden ---- */
 let skBusy = false;
 function sakuraReward(){
@@ -11331,5 +11602,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v174-->
+<!--j26-end:v175-->
 </html>
