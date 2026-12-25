@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=173,done=0;
+(function(){var V=174,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2647,6 +2647,25 @@ body:has(#lb.open) .fc-btn,body:has(.who-ov.open) .fc-btn,body:has(#lb.open) .fc
 @media (prefers-reduced-motion:reduce){.gcp-dots i{animation:none}}
 body[data-view="plan"] .foot,body[data-view="plan"] #rpBub{display:none}
 @media (min-width:760px){.gcp-bar{bottom:0}}
+
+/* v174: the shopping list */
+.shp-home{display:flex;gap:12px;align-items:center;margin-top:12px;text-decoration:none;color:inherit}
+.shp-home>span:nth-child(2){flex:1;min-width:0}.shp-home .small{display:block}
+.shp-add .inp:first-child{margin-top:0}
+.shp-r{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.shp-seg{display:inline-flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden;background:var(--paper)}
+.shp-seg button{border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--muted);padding:8px 14px;min-height:38px;cursor:pointer}
+.shp-seg button[aria-pressed="true"]{background:var(--indigo);color:var(--paper)}
+.shp-h{display:flex;align-items:baseline;gap:8px;margin:20px 2px 8px}.shp-h b{font-size:17px}
+.shp-e{margin:0 2px}
+.shp-l{list-style:none;margin:0;padding:0}
+.shp-it{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line2);border-radius:12px;background:var(--card);margin-bottom:8px}
+.shp-it.editing{display:block}.shp-it.editing .inp:first-child{margin-top:0}
+.shp-m{flex:1;min-width:0}.shp-m b{display:block;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.shp-m small{display:block;font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}
+.shp-m .linkbtn{width:auto;margin:0;padding:8px 4px;font-size:14px}
+.shp-it.got .shp-m b{text-decoration:line-through;color:var(--muted)}
+.shp-got{margin-top:18px}
 </style>
 </head>
 <body>
@@ -2681,7 +2700,7 @@ body[data-view="plan"] .foot,body[data-view="plan"] #rpBub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 173;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 174;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 25, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -3642,7 +3661,7 @@ const TABS = [
  {id:"frames", label:"Frames", k:"画"},
  {id:"more", label:"More", k:"他", mobile:true, only:"mobile"},
 ];
-const MORE_IDS = ["plan","shots","poses","rezevideo","search","gifts","phrases","fiqh","fiqhan","fiqhdiff","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake","trip"];
+const MORE_IDS = ["shop","plan","shots","poses","rezevideo","search","gifts","phrases","fiqh","fiqhan","fiqhdiff","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake","trip"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pic = (id, cls="thumb", set="one") => (id && typeof PICS!=="undefined" && PICS[id]) ? `<img class="${cls}" src="img/${id}.webp" alt="" loading="lazy" decoding="async" data-lb="${id}" data-lbset="${set}" role="button" tabindex="0">` : "";
@@ -5008,7 +5027,7 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 /* v157: the More list without the private entry, so Search can list the pages too */
-function moreStatic(){ return [["plan","相","Plan with everyone","One live chat with all of us and Puran. Change a day and lock it in"],["gifts","贈","My gifts","A private list of gifts to bring or buy, with who each one is for. Only you see yours"],["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
+function moreStatic(){ return [["shop","買","Shopping list","Things to buy here. Each one is private or public"],["plan","相","Plan with everyone","One live chat with all of us and Puran. Change a day and lock it in"],["gifts","贈","My gifts","A private list of gifts to bring or buy, with who each one is for. Only you see yours"],["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
 function viewMore(){
   const trOn = typeof tripLive === "function" && tripLive();
   const items = [...pdMore(), ["search","探","Search","Find anything in the plan: a place, a food, a booking, a to-do"], ...(trOn ? [["vote","票","Vote","The votes and what the group decided"]] : []), ["trip","旅", trOn ? "Look ahead in the guide" : "Trip mode preview", trOn ? "See what the guide will say at any moment of the trip" : "What the site turns into when the trip starts"], ...moreStatic()];
@@ -5362,12 +5381,13 @@ let keepScroll = false;
 function render(){
   if(typeof syncVoid === "function") syncVoid();
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), rezevideo:viewRezeVideo, phrases:viewPhrases, search:viewSearch, gifts:viewGifts, plan:viewPlan, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, trip:viewTrip, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), rezevideo:viewRezeVideo, phrases:viewPhrases, search:viewSearch, gifts:viewGifts, plan:viewPlan, shop:viewShop, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, trip:viewTrip, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   if(typeof tripSync === "function"){ try{ tripSync(v); }catch(_){} }
   setNav(v);
   if(v==="plan" && document.body.dataset.view==="plan" && document.getElementById("plLog") && meP()){ keepScroll = false; plDraw(); return; }   // v173: a redraw never closes the keyboard in the group chat
+  if(v==="shop" && document.body.dataset.view==="shop" && document.getElementById("spPage") && meP()){ keepScroll = false; spDraw(); return; }   // v174: same for the shopping list
   document.body.dataset.view = v;
   $("#app").innerHTML = views[v]() + `<div class="foot"><div class="seal" aria-hidden="true">旅</div><a class="btn ghost sm" href="${DOC_URL}" target="_blank" rel="noopener" title="The old Mission Control doc. Only its wants list is still used.">${ICON.link}Wants list (old doc)</a><div style="margin-top:8px">Version ${typeof SITE_V!=="undefined"?SITE_V:"?"} · Updated ${UPDATED} · Private to the ${PEOPLE.length} of us · Plans change, so check the chat</div></div>`;
   placeLog();
@@ -10574,6 +10594,7 @@ function trDay(t, p, pv){
     + (pv ? "" : (() => { try{ return tonightCard(); }catch(_){ return ""; } })())
     + (pv ? "" : planCard())
     + trTools(ti)
+    + (pv ? "" : shopCard())
     + (pv ? "" : trSys())
     + trStepList(m, t, pv)
     + trWho(ti, p)
@@ -10901,6 +10922,94 @@ async function doorOpen(){
   }catch(e){ if(String(e.message) === "403"){ try{ localStorage.removeItem("j26-door"); }catch(_){} if(keep) $("#sheet").classList.remove("open"); toast("The code only shows on a phone that's linked to one of us in Japan. Link yours on the Money page."); } else if(!keep) toast("Couldn't get the code. Check your signal and try again."); }
 }
 
+/* ---- v174 (Amine, Dec 26: "Make a shopping list feature for things we need to buy here and let us make each thing either
+   private or public"). #shop. Every thing has its own switch. Private: the server sends it only to a phone linked to the
+   person who added it. Public: the six of us see it and any of us can tick it. ---- */
+const sp = {items: null, person: null, link: "", state: "", at: 0, busy: false, form: {item: "", note: "", vis: "private"}, edit: null, undo: null, sig: ""};
+const spOn = () => location.hash.split("/")[0] === "#shop";
+const spMine = x => !!sp.person && x.person === sp.person;
+function spTake(j){ sp.items = j.items || []; sp.person = j.person; sp.link = j.link; sp.state = "ok"; sp.at = Date.now(); store.set("j26-shop", {who: ME, person: j.person, link: j.link, items: sp.items}); }
+async function spCall(body){
+  const r = await fetch(CREW_API + "/shop", {method: "POST", headers: {"X-Key": VOTE_KEY, "Content-Type": "application/json"}, body: JSON.stringify({token: tabToken(), person: ME, ...body})});
+  const j = await r.json().catch(() => ({})); if(!r.ok) throw new Error(j.error || String(r.status));
+  spTake(j); return j;
+}
+async function spLoad(){
+  if(sp.busy || !meP()) return; sp.busy = true; const was = sp.link;
+  if(!sp.items){ const c = store.get("j26-shop", null); if(c && c.who === ME){ sp.items = c.items || []; sp.person = c.person; sp.link = c.link; sp.state = "cached"; } }
+  try{ await spCall({act: "read"}); }catch(_){ sp.state = sp.items ? "cached" : "err"; sp.at = Date.now(); }
+  sp.busy = false;
+  if(spOn()){ if(was !== sp.link) spFull(); else spDraw(); } else { const el = document.getElementById("spHome"); if(el) el.textContent = spHomeTxt(); }
+}
+async function spDo(body, ok){
+  try{ await spCall(body); if(ok) ok(); spDraw(); return true; }
+  catch(e){ const m = String(e.message); toast(m === "full" ? "That's the most one list can hold." : m === "none" ? "That one was changed or removed just now." : m === "link" ? "Link this phone to your name first." : "That didn't save. Check your signal and try again."); spDraw(true); if(m === "none") spLoad(); return false; }
+}
+function spFull(){ if(!spOn()) return; document.body.dataset.view = ""; keepScroll = true; render(); }
+const spHomeTxt = () => { const l = (sp.items || []).filter(x => !x.got_at), pub = l.filter(x => x.vis === "public").length, mine = l.length - pub; return !sp.items || !l.length ? "Things to buy here. Keep each one to yourself or share it." : [pub ? `${pub} shared` : "", mine ? `${mine} private` : ""].filter(Boolean).join(" and ") + " still to buy"; };
+function shopCard(){ if(!meP()) return ""; if(!sp.at) setTimeout(spLoad, 0); return `<a class="card tight shp-home" href="#shop"><span class="hanko sm ind" aria-hidden="true">買</span><span><b>Shopping list</b><span class="small muted" id="spHome">${esc(spHomeTxt())}</span></span><span aria-hidden="true">›</span></a>`; }
+const spSeg = (vis, attr) => `<span class="shp-seg" role="group" aria-label="Who can see it">${[["private", "Private"], ["public", "Public"]].map(([k, t]) => `<button type="button" ${attr}="${k}" aria-pressed="${vis === k}">${t}</button>`).join("")}</span>`;
+const spHint = v => v === "public" ? "All six of us see it, and anyone can tick it." : "Only you see it.";
+function spRow(x){
+  const mine = spMine(x);
+  if(sp.edit === x.id && mine) return `<li class="shp-it editing"><input class="inp" id="spEitem" maxlength="120" value="${esc(x.item)}" aria-label="What to buy"><input class="inp" id="spEnote" maxlength="200" value="${esc(x.note)}" placeholder="Where, size or price (optional)" aria-label="Where, size or price">
+    <div class="shp-r"><button class="linkbtn small gf-del" data-spdel="${x.id}">Delete</button><span><button class="btn ghost sm" data-spcancel>Cancel</button> <button class="btn red sm" data-spesave="${x.id}">Save</button></span></div></li>`;
+  const by = x.vis === "public" ? (mine ? "" : `Added by ${x.person}`) : "", got = x.got_at ? (x.vis === "public" ? `Bought by ${x.got_by === ME ? "you" : x.got_by}` : "Bought") : "";
+  return `<li class="shp-it${x.got_at ? " got" : ""}"><label class="gf-chk"><input type="checkbox" data-spgot="${x.id}" ${x.got_at ? "checked" : ""} aria-label="Bought: ${esc(x.item)}"><span></span></label>
+    <div class="shp-m"><b>${esc(x.item)}</b>${x.note ? `<small>${esc(x.note)}</small>` : ""}${by || got ? `<small class="muted">${esc([by, got].filter(Boolean).join(". "))}</small>` : ""}
+    ${mine ? `<div class="shp-r">${spSeg(x.vis, `data-spid="${x.id}" data-spvis`)}<button class="linkbtn tiny" data-spedit="${x.id}">Edit</button></div>` : ""}</div></li>`;
+}
+function spList(){
+  if(!sp.items) return sp.state === "err" ? `<div class="card small">The list didn't load. Check your signal. <button class="linkbtn" data-spreload>Try again</button></div>` : `<p class="small muted">Loading the list…</p>`;
+  const todo = sp.items.filter(x => !x.got_at), pub = todo.filter(x => x.vis === "public"), prv = todo.filter(x => x.vis !== "public"), got = sp.items.filter(x => x.got_at).sort((a, b) => b.got_at < a.got_at ? -1 : 1);
+  const sec = (t, n, l, empty) => `<div class="shp-h"><b>${t}</b><span class="small muted">${n}</span></div>${l.length ? `<ul class="shp-l">${l.map(spRow).join("")}</ul>` : `<p class="small muted shp-e">${empty}</p>`}`;
+  return (sp.state === "cached" ? `<p class="tiny muted">No signal. This is the copy saved on this phone.</p>` : "")
+    + sec("Public", "All six of us see these", pub, "Nothing shared yet.")
+    + (sp.person ? sec("Private", "Only you see these", prv, "Nothing private yet.") : "")
+    + (got.length ? `<details class="fold shp-got"${sp.gotOpen ? " open" : ""}><summary><span style="flex:1">Bought (${got.length})</span></summary><div class="fold-b"><ul class="shp-l">${got.map(spRow).join("")}</ul></div></details>` : "")
+    + (sp.undo ? `<div class="gf-undo"><span>Deleted.</span><button class="linkbtn" data-spundo>Undo</button></div>` : "");
+}
+function spDraw(force){
+  const el = document.getElementById("spList"); if(!el) return;
+  if(!force && sp.edit && el.contains(document.activeElement)) return;   // someone is typing in a row
+  const h = spList(); if(h === sp.sig && !force) return; sp.sig = h; el.innerHTML = h;
+}
+function viewShop(){
+  const me = meP(), head = secHead("Shopping list", "買い物");
+  if(!me) return head + `<div class="card"><b>Pick who you are first.</b> <button class="btn red sm" data-pickme>Who's this?</button></div>`;
+  if(Date.now() - sp.at > 4000) setTimeout(spLoad, 0);
+  const f = sp.form, other = sp.person && sp.person !== me.name ? `<div class="soft small" style="margin-bottom:10px">This phone is linked to <b>${esc(sp.person)}</b>, so what you add goes on ${esc(sp.person)}'s list.</div>` : "";
+  const add = sp.link === "none" || sp.link === "removed" ? `<div class="card"><p style="margin:0 0 10px">To add things, link this phone to your name. That's what keeps your private ones private. It takes one tap.</p><button class="btn red" data-splink>Link this phone as ${esc(me.name)}</button></div>`
+    : sp.link === "pending" ? `<div class="card small"><b>Waiting for Kodu's OK.</b> Another phone already has your name, so this one gets checked first. You can still see and tick the public things.</div>`
+    : `<div class="card shp-add"><input class="inp" id="spItem" maxlength="120" placeholder="What do you need to buy?" value="${esc(f.item)}" aria-label="What do you need to buy?" enterkeyhint="done" autocomplete="off"><input class="inp" id="spNote" maxlength="200" placeholder="Where, size or price (optional)" value="${esc(f.note)}" aria-label="Where, size or price" enterkeyhint="done" autocomplete="off">
+      <div class="shp-r">${spSeg(f.vis, "data-spfvis")}<button class="btn red" data-spadd>Add</button></div><p class="tiny muted" id="spHint" style="margin:8px 0 0">${spHint(f.vis)}</p></div>`;
+  sp.sig = spList();
+  return `<div id="spPage" data-link="${sp.link}">${head}${other}${add}<div id="spList">${sp.sig}</div></div>`;
+}
+document.addEventListener("input", e => { if(e.target.id === "spItem") sp.form.item = e.target.value; else if(e.target.id === "spNote") sp.form.note = e.target.value; });
+document.addEventListener("toggle", e => { if(e.target.classList && e.target.classList.contains("shp-got")) sp.gotOpen = e.target.open; }, true);
+document.addEventListener("change", e => { const c = e.target.closest("[data-spgot]"); if(c){ const x = (sp.items || []).find(i => i.id === c.dataset.spgot); if(x) spDo({act: "got", id: x.id, on: c.checked}, () => { if(c.checked) toast("Bought. It moved to the bottom."); }); } });
+document.addEventListener("keydown", e => { if(e.key !== "Enter") return; const b = e.target.id === "spItem" || e.target.id === "spNote" ? "[data-spadd]" : e.target.id === "spEitem" || e.target.id === "spEnote" ? "[data-spesave]" : ""; if(b){ e.preventDefault(); const x = document.querySelector(b); if(x) x.click(); } });
+document.addEventListener("click", async e => {
+  const t = e.target; let b;
+  if((b = t.closest("[data-spfvis]"))){ sp.form.vis = b.dataset.spfvis; b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); document.getElementById("spHint").textContent = spHint(sp.form.vis); return; }
+  if((b = t.closest("[data-spadd]"))){
+    const f = sp.form, i = document.getElementById("spItem"); if(!f.item.trim()){ toast("What do you need to buy?"); i.focus(); return; }
+    b.disabled = true; const ok = await spDo({act: "add", item: f.item, note: f.note, vis: f.vis}); b.disabled = false;
+    if(ok){ f.item = f.note = ""; i.value = document.getElementById("spNote").value = ""; i.focus({preventScroll: true}); } return; }
+  if((b = t.closest("[data-spvis]"))){ const v = b.dataset.spvis, x = (sp.items || []).find(i => i.id === b.dataset.spid); if(x && x.vis !== v) spDo({act: "vis", id: x.id, vis: v}, () => toast(v === "public" ? "Public now. All six of us can see it." : "Private now. Only you can see it.")); return; }
+  if((b = t.closest("[data-spedit]"))){ sp.edit = b.dataset.spedit; spDraw(true); const i = document.getElementById("spEitem"); if(i) i.focus(); return; }
+  if(t.closest("[data-spcancel]")){ sp.edit = null; spDraw(true); return; }
+  if((b = t.closest("[data-spesave]"))){ const item = document.getElementById("spEitem").value.trim(), note = document.getElementById("spEnote").value.trim(); if(!item){ toast("What do you need to buy?"); return; }
+    try{ await spCall({act: "edit", id: b.dataset.spesave, item, note}); sp.edit = null; spDraw(true); }catch(_){ toast("That didn't save. Check your signal and try again."); } return; }
+  if((b = t.closest("[data-spdel]"))){ const id = b.dataset.spdel; spDo({act: "del", id}, () => { sp.edit = null; sp.undo = id; clearTimeout(sp.ut); sp.ut = setTimeout(() => { sp.undo = null; spDraw(true); }, 9000); }).then(() => spDraw(true)); return; }
+  if(t.closest("[data-spundo]")){ const id = sp.undo; sp.undo = null; spDo({act: "undel", id}); return; }
+  if(t.closest("[data-spreload]")){ spLoad(); return; }
+  if(t.closest("[data-splink]")){ try{ await tabCall({act: "claim", person: ME, ua: navigator.userAgent}); await spLoad(); }catch(_){ toast("That didn't work. Check your signal and try again."); } return; }
+});
+setInterval(() => { if(spOn() && !document.hidden) spLoad(); }, 12000);
+document.addEventListener("visibilitychange", () => { if(!document.hidden && spOn()) spLoad(); });
+
 /* ---- log hunt reward: the sakura garden ---- */
 let skBusy = false;
 function sakuraReward(){
@@ -11222,5 +11331,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v173-->
+<!--j26-end:v174-->
 </html>
