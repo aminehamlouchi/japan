@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=179,done=0;
+(function(){var V=180,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2753,6 +2753,10 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 .items>.lg-li{position:relative;z-index:1;background:var(--card)}
 .lg-st i{white-space:nowrap}
 .lg-l::before{border-left-color:var(--muted)}
+
+/* v180: borrowed cash */
+.tab-chip.cx-cur{padding-left:10px}
+.cx-open{margin-top:10px}
 </style>
 </head>
 <body>
@@ -2787,7 +2791,7 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 179;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 180;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 26, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -6962,11 +6966,11 @@ function tabReceipt(d, p, me, live, net){
   const paid = d.pays.filter(x=>payCounts(x) && x.person===p), got = d.pays.filter(x=>payCounts(x) && x.payee===p);
   const line = (x, who) => `<div class="rc-item"><div class="rc-row"><span>${esc(x.label)} <span class="muted">· ${who}</span></span><b>${cents$(x.cents)}</b></div>`
     + `<div class="rc-sub">${[x.paid_on ? tabDate(x.paid_on) : "", x.yen != null ? yen(x.yen) : ""].filter(Boolean).join(" · ")}</div>`
-    + (x.creditor === "Amine" ? `<div class="rc-sub">${pbChip(d, x)}</div>` : "")
+    + (x.loan ? `<div class="rc-sub">${cxChip(d, x)}</div>` : x.creditor === "Amine" ? `<div class="rc-sub">${pbChip(d, x)}</div>` : "")
     + String(x.detail || "").split("\n").filter(Boolean).map(l=>`<div class="rc-sub">${esc(l)}</div>`).join("") + (x.receipt ? `<div class="rc-sub"><a href="#receipts/${esc(x.receipt)}">See the receipt</a></div>` : "") + `</div>`;
   const sum = a => a.reduce((t,x)=>t+x.cents,0);
   const sec = (h, list, f) => list.length ? `<div class="rc-sec">${h}<span>${cents$(sum(list))}</span></div>${list.map(f).join("")}` : "";
-  const pay = (x, txt) => `<div class="rc-row rc-paid"><span>${txt} ${tabDay(x.created)}${x.note ? " · " + esc(x.note) : ""}</span><span>${cents$(x.cents)}</span></div>`;
+  const pay = (x, txt) => `<div class="rc-row rc-paid"><span>${txt} ${tabDay(x.created)}${x.yen ? " · " + cxYen(x.yen) : ""}${x.note ? " · " + esc(x.note) : ""}</span><span>${cents$(x.cents)}</span></div>`;
   const n = net[p] || 0;
   const pend = d.items.filter(x=>x.status==="waiting"||x.status==="disputed").filter(x=>x.person===p||x.creditor===p).map(x=>tabPendRow("item", x, me, live))
     .concat(d.pays.filter(x=>x.status==="waiting"||x.status==="disputed").filter(x=>x.person===p||x.payee===p).map(x=>tabPendRow("pay", x, me, live))).join("");
@@ -6990,15 +6994,15 @@ function tabPendRow(kind, x, me, live){
   let chip = "", btns = "", what = "";
   const nm = n => n===me ? "you" : esc(n), Nm = n => n===me ? "You" : esc(n);
   if(kind === "item"){
-    what = `<b>${cents$(x.cents)}</b> <span class="small">${esc(x.label)}: ${Nm(x.creditor)} paid for ${nm(x.person)}</span> <span class="small muted">${x.paid_on ? tabDate(x.paid_on) : ""}</span>`;
+    what = `<b>${x.loan ? cxAmt(x) : cents$(x.cents)}</b> <span class="small">${esc(x.label)}: ${Nm(x.creditor)} ${x.loan ? "lent" : "paid for"} ${nm(x.person)}</span> <span class="small muted">${x.paid_on ? tabDate(x.paid_on) : ""}</span>`;
     if(x.receipt) what += ` <a class="small" href="#receipts/${esc(x.receipt)}">See the receipt</a>`;
     if(x.receipt) chip = x.person === me ? `<span class="chip c-ind">Were these yours? Answer on the receipt</span>` : `<span class="chip c-gold">Waiting for ${esc(x.person)} to say yes</span>`;
     else if(x.status === "disputed") chip = `<span class="chip c-red">Disputed</span><div class="tiny muted" style="margin-top:3px">Kodu will sort it out.</div>`;
-    else if(x.person === me){ chip = `<span class="chip c-ind">${esc(x.creditor)} says he paid this for you</span>`; btns = `<button class="btn red sm" data-tabitem="${x.id}:1">OK</button> <button class="btn ghost sm" data-tabitem="${x.id}:0">That's not right</button>`; }
+    else if(x.person === me){ chip = `<span class="chip c-ind">${esc(x.creditor)} says he ${x.loan ? "lent you this" : "paid this for you"}</span>`; btns = `<button class="btn red sm" data-tabitem="${x.id}:1">OK</button> <button class="btn ghost sm" data-tabitem="${x.id}:0">That's not right</button>`; }
     else if(x.creditor === me){ chip = `<span class="chip c-gold">Waiting for ${esc(x.person)} to OK</span>`; btns = `<button class="linkbtn" data-tabitemwd="${x.id}">Take it back</button>`; }
     else chip = `<span class="chip c-gold">Waiting for ${esc(x.person)} to OK</span>`;
   } else {
-    what = `<b>${cents$(x.cents)}</b> <span class="small">${Nm(x.person)} paid ${nm(x.payee)}</span> <span class="small muted">${tabDay(x.created)}${x.note ? " · " + esc(x.note) : ""}${x.resolve_note ? " · " + esc(x.resolve_note) : ""}</span>`;
+    what = `<b>${cxAmt(x)}</b> <span class="small">${Nm(x.person)} paid ${nm(x.payee)}</span> <span class="small muted">${tabDay(x.created)}${x.note ? " · " + esc(x.note) : ""}${x.resolve_note ? " · " + esc(x.resolve_note) : ""}</span>`;
     const waitingOn = x.payer_ok ? x.payee : x.person;
     if(x.status === "disputed") chip = `<span class="chip c-red">Disputed</span><div class="tiny muted" style="margin-top:3px">Kodu will sort it out.</div>`;
     else if(waitingOn === me){ const iPaid = x.person === me; chip = `<span class="chip c-ind">${iPaid ? `${esc(x.payee)} says you paid him${x.payee_ok ? ". It already counts" : ""}` : `${esc(x.person)} says he paid you`}</span>`; btns = `<button class="btn red sm" data-tabans="${x.id}:1">${iPaid ? "Yes, I paid" : "Got it"}</button> <button class="btn ghost sm" data-tabans="${x.id}:0">${iPaid ? "That's not right" : "Didn't get it"}</button>`; }
@@ -7018,11 +7022,13 @@ function tabPendRow(kind, x, me, live){
 /* record a payment, any amount, with anyone */
 function tabPayForm(me){
   const others = PEOPLE.map(p=>p.name).filter(n=>n!==me);
-  const f = tabSt.pay || (tabSt.pay = {who:null, amt:"", note:""});
+  const f = tabSt.pay || (tabSt.pay = {who:null, amt:"", note:""}), yn = f.cur === "yen"; if(!f.key) f.key = cxKey();
   return `<div class="tab-form" style="margin-top:0;padding-top:0;border-top:0">
     <div style="flex-basis:100%"><span class="small">With</span><div class="tab-who">${others.map(p=>`<button class="tab-chip ${f.who===p?"on":""}" data-tabpaywho="${esc(p)}" aria-pressed="${f.who===p}">${face(p,"xs")}${esc(p)}</button>`).join("")}</div></div>
-    <label class="small"><span>Amount ($)</span><input type="number" inputmode="decimal" step="0.01" min="0.01" data-tabpayf="amt" value="${esc(f.amt)}"></label>
+    <div style="flex-basis:100%"><span class="small">Paid in</span><div class="tab-who"><button class="tab-chip cx-cur ${yn?"":"on"}" data-cxcur="usd" aria-pressed="${!yn}">$ dollars</button><button class="tab-chip cx-cur ${yn?"on":""}" data-cxcur="yen" aria-pressed="${yn}">¥ yen</button></div></div>
+    <label class="small"><span>Amount (${yn?"¥":"$"})</span>${yn ? `<input type="text" inputmode="numeric" maxlength="9" data-tabpayf="amt" value="${esc(f.amt)}">` : `<input type="number" inputmode="decimal" step="0.01" min="0.01" data-tabpayf="amt" value="${esc(f.amt)}">`}</label>
     <label class="small"><span>Note (optional)</span><input type="text" maxlength="120" data-tabpayf="note" placeholder="Zelle, cash…" value="${esc(f.note)}"></label>
+    ${yn ? `<div class="small muted" style="flex-basis:100%" id="cxPayTxt">${cxPayTxt()}</div>` : ""}
     ${proofField()}
     <div class="tab-form-b" style="flex-basis:100%"><button class="btn red sm" data-tabpaygo="sent" ${tabSt.busy||!f.who?"disabled":""}>I paid ${f.who ? esc(f.who) : "him"}</button><button class="btn ghost sm" data-tabpaygo="got" ${tabSt.busy||!f.who?"disabled":""}>${f.who ? esc(f.who) : "He"} paid me</button></div></div>`;
 }
@@ -7081,11 +7087,12 @@ function tabCard(){
     ${todoRows ? `<div class="tab-todo"><b class="small">Needs your OK</b>${todoRows}</div>` : ""}
     ${(() => { const w = d.pays.filter(x=>x.status==="waiting" && (x.person===M || x.payee===M) && (x.payer_ok ? x.payee!==M : x.person!==M));
       return w.length ? `<div class="tab-todo tab-wait"><b class="small">Waiting on the other person (${w.length})</b>${w.map(x=>tabPendRow("pay", x, M, live)).join("")}</div>` : ""; })()}
+    ${cxOpen(d, M, live)}
     <div class="tight" style="margin-top:10px">
     ${fold(`<span class="hanko sm ind" aria-hidden="true">算</span>Settle up (the whole group)`, settle, !!foldOpen.tabSettle, "plain", 'data-keep="tabSettle"')}
     ${M === "Amine" ? pbAmine(d) : ""}
     ${payHistory(d, M, live ? M : null)}
-    ${live ? fold(`<span class="hanko sm ind" aria-hidden="true">払</span>Record a payment`, tabPayForm(M), !!foldOpen.tabpay, "plain", 'data-keep="tabpay"') + fold(`<span class="hanko sm ind" aria-hidden="true">割</span>I paid for something`, tabExpenseForm(M), !!foldOpen.tabexp, "plain", 'data-keep="tabexp"') : ""}
+    ${live ? fold(`<span class="hanko sm ind" aria-hidden="true">払</span>Record a payment`, tabPayForm(M), !!foldOpen.tabpay, "plain", 'data-keep="tabpay"') + fold(`<span class="hanko sm ind" aria-hidden="true">借</span>Cash: borrowed or lent`, cxForm(M), !!foldOpen.tabcash, "plain", 'data-keep="tabcash"') + fold(`<span class="hanko sm ind" aria-hidden="true">割</span>I paid for something`, tabExpenseForm(M), !!foldOpen.tabexp, "plain", 'data-keep="tabexp"') : ""}
     ${fold(`<span class="hanko sm ind" aria-hidden="true">領</span>Everyone's receipts`, `<p class="small muted" style="margin:0 0 6px">Every charge and payment on the trip, person by person.</p><div class="tight">${receipts}</div>`, foldOpen.tabrc !== false, "plain", 'data-keep="tabrc"')}
     </div>${live ? "" : tabLinkLine(me, dev)}</div>`;
 }
@@ -7094,7 +7101,7 @@ document.addEventListener("input", e=>{
   if(x && tabSt.exp){ tabSt.exp[x.dataset.tabexp] = x.value; const el = document.getElementById("tabExpEach"); if(el) el.innerHTML = tabEachTxt(tabSt.exp); }
   if(y && tabSt.pay){ tabSt.pay[y.dataset.tabpayf] = y.value; }
 });
-const TAB_ERR = {image:"That picture is too big or not a photo. Try a screenshot.", link:"Link this phone first.", amount:"Enter an amount from $0.01 to $5,000 a person.", "too many":"Too many are waiting. Wait for the other side to confirm.", gone:"That one already changed. Refreshed.", nope:"You can't do that one.", label:"Say what it was for.", people:"Pick who it's for."};
+const TAB_ERR = {yen:"Enter a whole amount in yen, from ¥1 to ¥500,000.", paid:"Some of it is already marked as paid back. Take that back first.", image:"That picture is too big or not a photo. Try a screenshot.", link:"Link this phone first.", amount:"Enter an amount from $0.01 to $5,000 a person.", "too many":"Too many are waiting. Wait for the other side to confirm.", gone:"That one already changed. Refreshed.", nope:"You can't do that one.", label:"Say what it was for.", people:"Pick who it's for."};
 async function tabDo(body, ok, after){
   if(tabSt.busy) return; tabSt.busy = true;
   try{ const j = await tabCall(body); if(after) after(); if(tabShape(j)){ tabSt.data = j; tabSt.for = (meP()||{}).name; } else { tabSt.busy = false; await tabLoad(true); } toast(ok); }
@@ -7112,10 +7119,11 @@ document.addEventListener("click", async e=>{
   const pl = e.target.closest("[data-tabplan]"); if(pl){ const [o, c, dir] = pl.dataset.tabplan.split(":"); tabSt.pay = {who:o, amt:(+c/100).toFixed(2), note:"", dir}; foldOpen.tabpay = true; keepScroll = true; render();
     const el = document.querySelector('[data-keep="tabpay"]'); if(el) el.scrollIntoView({behavior:"smooth", block:"center"}); toast(`Check the amount, then tap "${dir==="sent" ? "I paid " + o : o + " paid me"}".`); return; }
   const pg = e.target.closest("[data-tabpaygo]"); if(pg && tabSt.pay){ const f = tabSt.pay, dir = pg.dataset.tabpaygo;
-    const cents = Math.round(parseFloat(f.amt) * 100);
+    const yn = f.cur === "yen", y = yn ? cxNum(f.amt) : 0, cents = yn ? 1 : Math.round(parseFloat(f.amt) * 100);
     if(!f.who){ toast("Pick who it was with."); return; }
+    if(yn && !y){ toast(TAB_ERR.yen); return; }
     if(!(cents >= 1 && cents <= 500000)){ toast(TAB_ERR.amount); return; }
-    tabDo({act:"pay", other:f.who, dir, cents, note:f.note, proof:f.proof || undefined}, dir === "got" ? `Marked. It's taken off what ${f.who} owes, and shows as confirmed once he OKs it too.` : `Marked. It counts once ${f.who} OKs it.`, ()=>{ tabSt.pay = null; foldOpen.tabpay = false; });
+    tabDo({act:"pay", other:f.who, dir, ...(yn ? {yen:y} : {cents}), key:f.key, note:f.note, proof:f.proof || undefined}, dir === "got" ? `Marked. It's taken off what ${f.who} owes, and shows as confirmed once he OKs it too.` : `Marked. It counts once ${f.who} OKs it.`, ()=>{ tabSt.pay = null; foldOpen.tabpay = false; });
     return; }
   const an = e.target.closest("[data-tabans]"); if(an){ const [id, ok] = an.dataset.tabans.split(":"); tabDo({act:"answer", id:+id, ok: ok==="1"}, ok==="1" ? "Confirmed." : "Marked as disputed. Kodu will sort it out."); return; }
   const wd = e.target.closest("[data-tabwd]"); if(wd){ tabDo({act:"withdraw", id:+wd.dataset.tabwd}, "Taken back."); return; }
@@ -7839,7 +7847,9 @@ function pbLines(d, p){
   let credit = d.pays.filter(x => payCounts(x) && x.person === p && x.payee === "Amine").reduce((t, x) => t + x.cents, 0)
     - d.pays.filter(x => payCounts(x) && x.person === "Amine" && x.payee === p).reduce((t, x) => t + x.cents, 0)
     + d.items.filter(x => x.status === "ok" && x.person === "Amine" && x.creditor === p).reduce((t, x) => t + x.cents, 0);
-  return lines.map(x => { const paid = Math.max(0, Math.min(x.cents, credit)); credit -= paid; return Object.assign({}, x, {left: x.cents - paid}); });
+  /* v180: what was paid back on a cash loan belongs to that loan, not to the earliest-dated line (same as the server) */
+  const own = {}; d.pays.filter(x => payCounts(x) && x.person === p && x.payee === "Amine").flatMap(cxPaid).forEach(a => { if(lines.some(x => x.id === a.id)){ own[a.id] = (own[a.id] || 0) + a.c; credit -= a.c; } });
+  return lines.map(x => { const rem = Math.max(0, x.cents - (own[x.id] || 0)), paid = Math.max(0, Math.min(rem, credit)); credit -= paid; return Object.assign({}, x, {left: rem - paid}); });
 }
 let pbCache = {d: null, left: {}};
 function pbLeft(d){
@@ -7850,14 +7860,14 @@ function pbLeft(d){
 /* one person's unpaid lines owed to Amine, grouped by date, earliest first (lines with no date yet go last) */
 function pbGroups(d, p){
   const by = {};
-  pbLines(d, p).filter(x => x.left > 0).forEach(x => { const k = x.payback_by || ""; const g = by[k] = by[k] || {date: x.payback_by || null, c: 0, labels: []}; g.c += x.left; g.labels.push(x.label); });
+  pbLines(d, p).filter(x => x.left > 0).forEach(x => { const k = x.payback_by || (x.loan ? "~" : ""); const g = by[k] = by[k] || {date: x.payback_by || null, loan: k === "~", c: 0, labels: []}; g.c += x.left; g.labels.push(x.label); });
   return Object.values(by).sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
 }
 /* "$121.87 overdue since Sun Nov 22, $174.42 due by Mon Dec 7, $30.45 by Tue Dec 22" */
 function pbSummary(gs){
   let first = true;
   return gs.map(g => {
-    if(!g.date) return `${cents$(g.c)}, date coming`;
+    if(!g.date) return g.loan ? `${cents$(g.c)} of borrowed cash` : `${cents$(g.c)}, date coming`;
     const n = pbDays(g.date);
     if(n < 0) return `<span class="pb-over">${cents$(g.c)} overdue since ${pbDay(g.date)}</span>`;
     if(n === 0) return `<span class="pb-over">${cents$(g.c)} due today</span>`;
@@ -7888,10 +7898,10 @@ function pbMine(d, me){
 /* Money, for Amine: who owes what by which date, overdue first, one block per date */
 function pbAmine(d){
   const by = {};
-  PEOPLE.filter(p => p.name !== "Amine").forEach(p => pbGroups(d, p.name).forEach(g => { const k = g.date || ""; const b = by[k] = by[k] || {date: g.date, c: 0, who: [], labels: []}; b.c += g.c; b.who.push([p.name, g.c]); b.labels.push(...g.labels); }));
+  PEOPLE.filter(p => p.name !== "Amine").forEach(p => pbGroups(d, p.name).forEach(g => { const k = g.date || (g.loan ? "~" : ""); const b = by[k] = by[k] || {date: g.date, loan: g.loan, c: 0, who: [], labels: []}; b.c += g.c; b.who.push([p.name, g.c]); b.labels.push(...g.labels); }));
   const ks = Object.keys(by).sort((a, b) => (a || "9999").localeCompare(b || "9999"));
   const body = ks.length ? ks.map(k => { const b = by[k];
-    return `<div class="pb-block"><div class="pb-bh">${pbDateChip(b.date, b.c, b.c)}<b>${cents$(b.c)}</b></div><div class="tiny muted">${esc(pbWhat(b.labels))}</div>`
+    return `<div class="pb-block"><div class="pb-bh">${b.loan ? `<span class="chip c-line">Borrowed cash, no date</span>` : pbDateChip(b.date, b.c, b.c)}<b>${cents$(b.c)}</b></div><div class="tiny muted">${esc(pbWhat(b.labels))}</div>`
       + `<div class="pb-who-list">${b.who.map(([n, c]) => `<span>${face(n, "xs")}${esc(n)} <b>${cents$(c)}</b></span>`).join("")}</div></div>`; }).join("")
     : `<p class="small muted" style="margin:0">Nobody owes you anything right now.</p>`;
   return fold(`<span class="hanko sm ind" aria-hidden="true">期</span>Who owes you, by date`, body, foldOpen.pbAmine !== false, "plain", 'data-keep="pbAmine"');
@@ -7929,7 +7939,7 @@ function tlSeen(M){
 function tlNew(x, seen){ const c = x.created || ""; return seen ? c > seen : Date.now() - Date.parse(c) < 3 * 864e5; }
 function tlRow(x, seen){
   const part = x.left > 0 && x.left < x.cents ? `<span class="tiny muted">${cents$(x.left)} left of ${cents$(x.cents)}</span>` : "";
-  const meta = [x.paid_on ? "bought " + tabDate(x.paid_on) : "", x.yen != null ? yen(x.yen) : ""].filter(Boolean).join(" · ");
+  const meta = [x.paid_on ? (x.loan ? "borrowed " : "bought ") + tabDate(x.paid_on) : "", x.yen != null ? yen(x.yen) : ""].filter(Boolean).join(" · ");
   const det = String(x.detail || "").split("\n").filter(Boolean).map(l => `<div class="rc-sub">${esc(l)}</div>`).join("") + (x.receipt ? `<div class="rc-sub"><a href="#receipts/${esc(x.receipt)}">See the receipt</a></div>` : "");
   return `<details class="tl"><summary><span class="tl-n"><b>${esc(x.label)}</b>${tlNew(x, seen) ? ` <span class="chip c-red tl-tag">New</span>` : ""}<span class="tiny muted">${meta}</span>${part}</span><span class="tl-a"><b>${cents$(x.left > 0 ? x.left : x.cents)}</b>${tlEst(x)}</span></summary>${det || `<div class="rc-sub">No more detail.</div>`}</details>`;
 }
@@ -7938,7 +7948,7 @@ function tlNext(gs){
   const parts = [];
   if(over.length) parts.push(`<span class="pb-over">Overdue: ${cents$(over.reduce((t, g) => t + g.c, 0))} since ${pbDay(over[0].date)}</span>`);
   if(up.length) parts.push(`${over.length ? "Then" : "Next payment:"} <b>${cents$(up[0].c)}</b> ${pbDays(up[0].date) === 0 ? "due today" : "by " + pbDay(up[0].date)}`);
-  if(!over.length && !up.length && none.length) parts.push(`Pay-back date coming`);
+  if(!over.length && !up.length && none.length) parts.push(none.every(g => g.loan) ? "Borrowed cash, no date" : "Pay-back date coming");
   return parts.join(". ");
 }
 /* the top of Money for someone who owes Amine */
@@ -7953,10 +7963,10 @@ function tabTop(d, M, live){
 function tabMyLines(d, M){
   const lines = pbLines(d, M); if(!lines.length) return "";
   const seen = tlSeen(M), open = lines.filter(x => x.left > 0), paid = lines.filter(x => x.left === 0);
-  const by = {}; open.forEach(x => (by[x.payback_by || ""] = by[x.payback_by || ""] || []).push(x));
+  const by = {}; open.forEach(x => { const k = x.payback_by || (x.loan ? "~" : ""); (by[k] = by[k] || []).push(x); });
   const ks = Object.keys(by).sort((a, b) => (a || "9999").localeCompare(b || "9999"));
-  const grp = ks.map(k => { const ls = by[k], c = ls.reduce((t, x) => t + x.left, 0), n = k ? pbDays(k) : null;
-    const h = !k ? "Date coming" : n < 0 ? `<span class="pb-over">Overdue since ${pbDay(k)}</span>` : n === 0 ? `<span class="pb-over">Due today</span>` : `Due ${pbDay(k)}`;
+  const grp = ks.map(k => { const ls = by[k], c = ls.reduce((t, x) => t + x.left, 0), n = k && k !== "~" ? pbDays(k) : null;
+    const h = k === "~" ? "Borrowed cash, no date" : !k ? "Date coming" : n < 0 ? `<span class="pb-over">Overdue since ${pbDay(k)}</span>` : n === 0 ? `<span class="pb-over">Due today</span>` : `Due ${pbDay(k)}`;
     return `<div class="tl-g"><div class="tl-gh"><span>${h}</span><span>${ls.length > 1 ? ls.map(x => esc(x.label.replace(",", ""))).join(" + ") + " = " : ""}<b>${cents$(c)}</b></span></div>${ls.map(x => tlRow(x, seen)).join("")}</div>`; }).join("");
   const pd = paid.length ? fold(`<span class="small">Paid (${paid.length}) · ${cents$(paid.reduce((t, x) => t + x.cents, 0))}</span>`, paid.map(x => tlRow(x, seen)).join(""), !!foldOpen.tlPaid, "plain mini", 'data-keep="tlPaid"') : "";
   return `<div class="tl-wrap"><b class="small">What you owe Amine, by due date</b>${grp || `<p class="small muted" style="margin:4px 0 0">Nothing left to pay.</p>`}${pd}<p class="tiny muted" style="margin:6px 0 0">Tap a line for the details. <b>Estimate</b> means the card charge hasn't posted yet, so the dollars may move a little.</p></div>`;
@@ -7997,6 +8007,73 @@ function stayPayCard(){
   const three = `<div class="sp-three"><div class="${late ? "over" : ""}"><span>Overdue now</span><b>${cents$(late)}</b></div><div><span>Due later</span><b>${cents$(later)}</b></div><div><span>Not on your tab yet</span><b>about ${usd(off)}</b></div></div>`;
   return `<div class="card sp-card"><b>What you owe, and what isn't due yet</b>${three}<p class="small" style="margin:8px 0">${why}${held ? ` You've already sent ${cents$(held)} toward it.` : ""}</p>${rows}<p class="tiny muted" style="margin:8px 0 0">Paid by Amine means his charge for that stay went through. Amounts are rounded to the dollar, so they can be off by $1.</p></div>`;
 }
+
+/* v180 (Amine, Dec 26): cash one of us borrowed from another, and paybacks in yen. The server turns yen into dollars. A yen payment
+   goes to the oldest open loan between the two first, at that loan's own rate, so a loan paid back in full ends at zero. */
+const cxYen = y => "¥" + Math.round(y).toLocaleString("en-US");
+const cxKey = () => { const a = new Uint8Array(12); crypto.getRandomValues(a); return [...a].map(x => x.toString(16).padStart(2, "0")).join(""); };
+const cxPaid = p => { try{ const a = JSON.parse(p.loans || "[]"); return Array.isArray(a) ? a : []; }catch(_){ return []; } };
+const cxAmt = p => p.yen ? `${cxYen(p.yen)} (${cents$(p.cents)})` : cents$(p.cents);
+/* what is left on a loan: {y, c} counted, wait: yen marked as paid back and still waiting for the other side */
+function cxLeft(d, x){
+  let y = x.yen, c = x.cents, wait = 0;
+  d.pays.forEach(p => { if(p.status !== "waiting" && p.status !== "confirmed") return; cxPaid(p).filter(a => a.id === x.id).forEach(a => { if(payCounts(p)){ y -= a.y; c -= a.c; } else wait += a.y; }); });
+  /* dollars paid beyond everything else he owes this person pay off loans too, oldest first */
+  const pair = q => q.person === x.person, un = d.pays.filter(p => payCounts(p) && pair(p) && p.payee === x.creditor).reduce((t, p) => t + p.cents - cxPaid(p).reduce((s, a) => s + a.c, 0), 0);
+  let extra = un - d.items.filter(i => i.status === "ok" && pair(i) && i.creditor === x.creditor && !i.loan).reduce((t, i) => t + i.cents, 0);
+  if(extra > 0 && c > 0){
+    d.items.filter(i => i.loan && i.status === "ok" && pair(i) && i.creditor === x.creditor && i.id < x.id).forEach(i => { extra -= Math.max(0, i.cents - d.pays.filter(payCounts).flatMap(cxPaid).filter(a => a.id === i.id).reduce((t, a) => t + a.c, 0)); });
+    if(extra >= c){ y = 0; c = 0; } else if(extra > 0){ y = Math.max(1, y - Math.round(y * extra / c)); c -= extra; }
+  }
+  return {y: Math.max(0, y), c: Math.max(0, c), wait};
+}
+const cxChip = (d, x) => { const l = cxLeft(d, x); return l.y <= 0 ? `<span class="chip c-green">Paid back</span>` : `<span class="chip c-line">${l.y < x.yen ? `${cxYen(l.y)} left of ${cxYen(x.yen)}` : `${cxYen(x.yen)} to pay back`}</span>`; };
+/* your open loans, both ways, each with its one next step */
+function cxOpen(d, M, live){
+  const rows = d.items.filter(x => x.loan && x.status === "ok" && (x.person === M || x.creditor === M)).map(x => ({x, l: cxLeft(d, x)})).filter(r => r.l.y > 0);
+  if(!rows.length) return "";
+  return `<div class="tab-todo cx-open"><b class="small">Borrowed cash</b>${rows.map(({x, l}) => {
+    const mine = x.person === M, o = mine ? x.creditor : x.person, touched = d.pays.some(p => (p.status === "waiting" || p.status === "confirmed") && cxPaid(p).some(a => a.id === x.id));
+    const slip = mine && x.by === M && Date.now() - Date.parse(x.created) < 10 * 60e3, all = l.wait >= l.y;
+    return `<div class="tab-pay"><div class="tab-pay-l"><b>${cxYen(l.y)}</b> <span class="small">${mine ? `you owe ${esc(o)}` : `${esc(o)} owes you`}</span> <span class="small muted">${l.y < x.yen ? `left of ${cxYen(x.yen)} · ` : ""}${cents$(l.c)}${x.rate ? ` at ¥${x.rate}` : ""} · ${tabDate(x.paid_on)}</span>${l.wait ? `<div class="tiny muted">${cxYen(l.wait)} marked as paid back, waiting for ${mine ? esc(o) : "you"} to confirm.</div>` : ""}</div>`
+      + (live ? `<div class="tab-pay-b">${all ? "" : `<button class="btn red sm" data-cxback="${esc(o)}:${l.y - l.wait}:${mine ? "sent" : "got"}">${mine ? "I paid it back" : "He paid me back"}</button>`}${touched ? "" : slip ? `<button class="linkbtn" data-cxwrong="${x.id}:1">Take it back</button>` : !mine ? `<button class="linkbtn" data-cxwrong="${x.id}:0">That's not right</button>` : ""}</div>` : "") + `</div>`; }).join("")}</div>`;
+}
+const cxNum = v => { const n = Number(String(v).replace(/[,\s¥]/g, "")); return Number.isInteger(n) && n >= 1 && n <= 500000 ? n : 0; };
+const cxRate = y => { const r = tabSt.data && tabSt.data.rate; return y && r ? `${cxYen(y)} is about ${cents$(Math.round(y / r * 100))} at today's rate (¥${r} to the dollar).` : ""; };
+function cxForm(me){
+  const others = PEOPLE.map(p => p.name).filter(n => n !== me), f = tabSt.cash || (tabSt.cash = {who: null, yen: "", note: "", key: cxKey()}), n = f.who ? esc(f.who) : "him", no = tabSt.busy || !f.who ? "disabled" : "";
+  return `<p class="small muted" style="margin:0 0 8px">Cash one of you handed the other. If you borrowed it, it counts right away. If you lent it, it counts once he OKs it.</p>
+    <div class="tab-form" style="margin-top:0;padding-top:0;border-top:0">
+    <div style="flex-basis:100%"><span class="small">With</span><div class="tab-who">${others.map(p => `<button class="tab-chip ${f.who === p ? "on" : ""}" data-cxwho="${esc(p)}" aria-pressed="${f.who === p}">${face(p, "xs")}${esc(p)}</button>`).join("")}</div></div>
+    <label class="small"><span>Amount (¥)</span><input type="text" inputmode="numeric" maxlength="9" data-cxf="yen" placeholder="2000" value="${esc(f.yen)}"></label>
+    <label class="small"><span>Note (optional)</span><input type="text" maxlength="120" data-cxf="note" placeholder="For the lockers" value="${esc(f.note)}"></label>
+    <div class="small muted" style="flex-basis:100%" id="cxEach">${cxRate(cxNum(f.yen))}</div>
+    <div class="tab-form-b" style="flex-basis:100%"><button class="btn red sm" data-cxgo="borrowed" ${no}>I borrowed this from ${n}</button><button class="btn ghost sm" data-cxgo="lent" ${no}>I lent ${n} this</button></div></div>`;
+}
+/* the line under the amount in "Record a payment" when it's in yen */
+function cxPayTxt(){
+  const f = tabSt.pay, y = f && f.cur === "yen" ? cxNum(f.amt) : 0, d = tabSt.data, M = (meP() || {}).name; if(!y || !d) return "";
+  const open = (a, b) => d.items.filter(x => x.loan && x.status === "ok" && x.person === a && x.creditor === b).reduce((t, x) => { const l = cxLeft(d, x); return t + Math.max(0, l.y - l.wait); }, 0);
+  const i = f.who ? open(M, f.who) : 0, he = f.who ? open(f.who, M) : 0;
+  const say = (left, who) => left ? ` ${who} still ${who === "You" ? "owe" : "owes"} ${cxYen(left)} of borrowed cash, and this pays that first.` : "";
+  return cxRate(y) + esc(say(i, "You") + say(he, f.who));
+}
+document.addEventListener("input", e => {
+  const x = e.target.closest("[data-cxf]"); if(x && tabSt.cash){ tabSt.cash[x.dataset.cxf] = x.value; const el = document.getElementById("cxEach"); if(el) el.textContent = cxRate(cxNum(tabSt.cash.yen)); }
+  if(e.target.closest("[data-tabpayf]")){ const el = document.getElementById("cxPayTxt"); if(el) el.innerHTML = cxPayTxt(); }
+});
+document.addEventListener("click", e => {
+  const w = e.target.closest("[data-cxwho]"); if(w && tabSt.cash){ tabSt.cash.who = w.dataset.cxwho; keepScroll = true; render(); return; }
+  const c = e.target.closest("[data-cxcur]"); if(c && tabSt.pay){ if((tabSt.pay.cur || "usd") !== c.dataset.cxcur){ tabSt.pay.cur = c.dataset.cxcur; tabSt.pay.amt = ""; } keepScroll = true; render(); return; }
+  const g = e.target.closest("[data-cxgo]"); if(g && tabSt.cash){ const f = tabSt.cash, y = cxNum(f.yen), dir = g.dataset.cxgo;
+    if(!f.who){ toast("Pick who it was with."); return; } if(!y){ toast(TAB_ERR.yen); return; }
+    tabDo({act: "cash", other: f.who, dir, yen: y, note: f.note, key: f.key}, dir === "borrowed" ? `Added. You owe ${f.who} ${cxYen(y)}.` : `Added. It counts once ${f.who} OKs it.`, () => { tabSt.cash = null; foldOpen.tabcash = false; }); return; }
+  const b = e.target.closest("[data-cxback]"); if(b){ const [who, y, dir] = b.dataset.cxback.split(":");
+    tabSt.pay = {who, amt: y, note: "", cur: "yen", dir}; foldOpen.tabpay = true; keepScroll = true; render();
+    const el = document.querySelector('[data-keep="tabpay"]'); if(el) el.scrollIntoView({behavior: "smooth", block: "center"});
+    toast(`Change the amount if it was only part, then tap "${dir === "sent" ? "I paid " + who : who + " paid me"}".`); return; }
+  const r = e.target.closest("[data-cxwrong]"); if(r){ const [id, slip] = r.dataset.cxwrong.split(":"); tabDo({act: "loan-wrong", id: +id}, slip === "1" ? "Taken back." : "Marked as wrong. Kodu will sort it out."); }
+});
 
 /* ---- Guide (v80): every activity, food stop and option in one place, to look through and read what each one is.
    No voting here. Built from VOTE_ITEMS (its "why" line is what the thing is) plus each item's update trail (H-0077). ---- */
@@ -8327,7 +8404,7 @@ function payHistory(d, me, live){
     const rc = p.has_proof ? `<button class="linkbtn tiny" data-proofview="${p.id}">See receipt</button>`
       : mine ? `<label class="linkbtn tiny proof-pick">Add receipt<input type="file" accept="image/*" data-proofpick data-proofpay="${p.id}" hidden></label>` : "";
     return `<div class="ph-row">${face(p.person, "xs")}<span class="ph-main"><span><b>${esc(p.person === me ? "You" : p.person)}</b> paid <b>${esc(p.payee === me ? "you" : p.payee)}</b></span>`
-      + `<span class="tiny muted">${esc(new Date(p.created).toLocaleDateString("en-US", {timeZone: "America/New_York", month: "short", day: "numeric"}))}${p.note ? " · " + esc(p.note) : ""}</span>${rc ? `<span>${rc}</span>` : ""}</span>`
+      + `<span class="tiny muted">${esc(new Date(p.created).toLocaleDateString("en-US", {timeZone: "America/New_York", month: "short", day: "numeric"}))}${p.yen ? " · " + cxYen(p.yen) : ""}${p.note ? " · " + esc(p.note) : ""}</span>${rc ? `<span>${rc}</span>` : ""}</span>`
       + `<span class="ph-amt"><b>${cents$(p.cents)}</b><span class="chip ${st[0]}">${st[1]}</span></span></div>`; }).join("")
     : `<p class="small muted" style="margin:0">No payments yet.</p>`;
   return fold(`<span class="hanko sm ind" aria-hidden="true">歴</span>Payment history <span class="chip c-line" style="margin-left:6px">${pays.length}</span>`, body, !!foldOpen.payHist, "plain", 'data-keep="payHist"');
@@ -11921,5 +11998,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v179-->
+<!--j26-end:v180-->
 </html>
