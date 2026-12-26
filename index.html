@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=178,done=0;
+(function(){var V=179,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2723,6 +2723,36 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 .rcp-al{list-style:none;margin:6px 0 0;padding:0}.rcp-al li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.rcp-al small{display:block;color:var(--muted);font-size:13px}
 .rcp-yn{display:flex;gap:8px;flex:none}.rcp-yn .btn{min-width:54px;justify-content:center;min-height:42px}
 .rcp-q0{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px dashed var(--line2);text-align:center;line-height:24px;color:var(--muted);font-weight:700}
+
+/* v179: how to get from each stop to the next */
+.items>.lg-li,.gcp-rows>.lg-li,.tr-steps>.lg-li,.lg-ol>.lg-li{display:block;list-style:none;border:0;padding:6px 0;margin:0;background:none}
+.items>.lg-li::before,.items>.lg-li::after{content:none}
+.lg-ol{list-style:none;margin:0;padding:0}
+.lg-stop{padding:4px 0}
+.lg-stop small{display:block;color:var(--muted)}
+.lg-day{margin-top:14px}.lg-day h3{margin:0 0 6px;font-size:17px}
+.lg-p{display:grid;grid-template-columns:30px 1fr;gap:10px;min-width:0;color:var(--ink)}
+.lg-l{position:relative;display:flex;justify-content:center;padding-top:6px;color:var(--ink2)}
+.lg-l::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:3px dashed var(--line);transform:translateX(-50%)}
+.lg-ic{position:relative;box-sizing:content-box;background:var(--card);border-radius:50%;padding:3px;height:18px}
+.lg-p.train .lg-l::before{border-left:7px solid var(--lc,var(--ink2))}
+.lg-p.train .lg-ic{color:var(--ink);box-shadow:0 0 0 2px var(--lc,var(--ink2))}
+.lg-p.taxi .lg-l::before,.lg-p.bus .lg-l::before{border-left:5px solid var(--ink2)}
+.lg-b{padding:7px 0;min-width:0;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.lg-b small{display:block;font-size:13px;color:var(--ink2)}
+.lg-card{border:1px solid var(--line);border-left:5px solid var(--lc,var(--ink2));border-radius:10px;padding:8px 10px;background:var(--card)}
+.lg-card span{display:block}
+.lg-st{font-size:14.5px}.lg-st em{font-style:normal;color:var(--ink2)}.lg-st i{font-style:normal;font-size:12px;color:var(--ink2)}
+.lg-tw{font-weight:600}.lg-n{color:var(--ink2);font-variant-numeric:tabular-nums}
+.lg-lv{font-weight:700;font-size:14px;margin:2px 0 2px 40px}
+.lg-late{font-size:13px;color:var(--ink2);margin:2px 0 4px 40px}
+.lg-now{margin:12px 0;padding:12px 0 0;border-top:1px solid var(--line)}
+.lg-now .lg-b{font-size:17px}.lg-now .lg-st{font-size:18px;font-weight:600}.lg-now .lg-b>b{font-size:22px}.lg-now .lg-tw{font-size:17px}.lg-now .lg-n{font-size:16px}
+.lg-pre{margin:6px 0;color:var(--ink2)}
+.lg-go{width:100%;justify-content:center;margin-top:8px}
+.items>.lg-li{position:relative;z-index:1;background:var(--card)}
+.lg-st i{white-space:nowrap}
+.lg-l::before{border-left-color:var(--muted)}
 </style>
 </head>
 <body>
@@ -2757,8 +2787,8 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 178;   // the version, from the cache name in sw.js; shown in the footer
-const BUILT_ON = 'Dec 25, 2026';   // the build day in Eastern time; data.js uses it for Updated
+const SITE_V = 179;   // the version, from the cache name in sw.js; shown in the footer
+const BUILT_ON = 'Dec 26, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -2868,12 +2898,12 @@ const DAYS = [
  },
  { id:"dec-26", pic:"gyoen", city:"Tokyo", cc:"tok", kan:"東京", short:"Gyoen, Harajuku, Shinjuku", title:"Garden, Harajuku, Shinjuku at night", stay:"tokyo1", people:3,
    pray:"Masjid Shin-Okubo is closest to Shinjuku. The Kabukicho mosque closed in Sept 2025.",
-   travel:"All by train on Suica. Shinjuku Gyoen to the KFC by Shinjuku Station is about 15 min on foot. Shinjuku to Harajuku is 1 stop on the Yamanote line, 4 min, and the same back at night.",
+   travel:"All by train on Suica. Shinjuku Gyoen to the KFC by Shinjuku Station is about 15 min on foot. Shinjuku to Harajuku is 2 stops on the Yamanote line, 4 min, and the same back at night.",
    pins:["gyoen","harajuku","shinjuku"],
    items:[
     {t:"9 AM", b:"Shinjuku Gyoen", pic:"gyoen", n:"Botanical garden with a greenhouse. ¥500. Winter hours 9 AM to 4:30 PM, last entry 4 PM (the greenhouse's is 3:30 PM). It's closed Mondays and from Dec 28 to Jan 3, so today is the day.", link:"https://fng.or.jp/shinjuku/en/", key:true},
-    {t:"~11:30 AM", b:"The Jujutsu Kaisen breakup KFC", n:"KFC Shinjuku Nishiguchi, next to Omoide Yokocho, where Gojo and Geto part ways in season 2. In daylight, like the scene (midday sun; the alley gets shady well before the 4:30 PM sunset). About 15 min on foot from the garden past Shinjuku Station; then Harajuku is 1 stop on the Yamanote line. A photo stop, not a meal.", map:"KFC Shinjuku Nishiguchi"},
-    {t:"Midday", b:"Harajuku: Takeshita Street and Omotesando", pic:"harajuku", n:"1 stop on the Yamanote line from Shinjuku, right after the KFC photo.", link:"https://www.japan-guide.com/e/e3006.html"},
+    {t:"~11:30 AM", b:"The Jujutsu Kaisen breakup KFC", n:"KFC Shinjuku Nishiguchi, next to Omoide Yokocho, where Gojo and Geto part ways in season 2. In daylight, like the scene (midday sun; the alley gets shady well before the 4:30 PM sunset). About 15 min on foot from the garden past Shinjuku Station; then Harajuku is 2 stops on the Yamanote line toward Shibuya (Yoyogi, then Harajuku). A photo stop, not a meal.", map:"KFC Shinjuku Nishiguchi"},
+    {t:"Midday", b:"Harajuku: Takeshita Street and Omotesando", pic:"harajuku", n:"2 stops on the Yamanote line from Shinjuku (Yoyogi, then Harajuku), right after the KFC photo.", link:"https://www.japan-guide.com/e/e3006.html"},
     {t:"", b:"Mugiwara Store Harajuku (One Piece)", n:"The official Straw Hat Pirates shop, on the ground floor of Harakado at the Jingumae crossing. 11 AM to 9 PM.", map:"Mugiwara Store Harajuku Harakado"},
     {t:"Night", b:"Shinjuku", pic:"shinjuku-night", n:"Omoide Yokocho alleys, the Godzilla head, Kabukicho lights.", link:"https://www.japan-guide.com/e/e3011.html"},
     {t:"Late night", b:"Karaoke, the three of us", n:"Walk-in at Big Echo Shinjuku East Exit (Shinjuku 3-26-2, Shinjuku Daini Building; 10 AM to 5 AM daily), a couple of minutes from the Godzilla head and Kabukicho. Backup: Karaoke Pasela Shinjuku Yasukuni-dori (Kabukicho 1-16-2; open to 6 AM; takes online bookings, but a booking has cancellation fees, so we walk in). Roughly $13 to $22 each with drinks (soft drinks count), from Gurunavi's average prices; bring ID late at night. Holiday hours aren't posted.", map:"Big Echo Shinjuku East Exit"},
@@ -2886,12 +2916,12 @@ const DAYS = [
  },
  { id:"dec-27", pic:"akihabara", city:"Tokyo", cc:"tok", kan:"東京", short:"Akihabara, Nakano", title:"Akihabara and Nakano Broadway", stay:"tokyo1", people:4,
    pray:"No mosque on today's route. Pray at the stay before heading out, or ask a quiet corner at a hotel lobby.",
-   travel:"Akihabara to Nakano is about 15 min on the Chuo rapid.",
+   travel:"Akihabara to Nakano is about 26 min on the JR Chuo-Sobu line (yellow, toward Nakano), 12 stops with no changes. The orange Chuo rapid doesn't stop at Akihabara.",
    pins:["akiba","nakano"],
    items:[
     {t:"10:00 AM", b:"Akihabara", pic:"akihabara", n:"Electronics, anime, retro games, arcades. Shops open 10 to 11 AM.", link:"https://www.japan-guide.com/e/e3003.html", key:true},
     {t:"~2:00 PM", b:"Akihabara, round two", n:"Arcades, retro games and figure shops (Super Potato, GiGO, Radio Kaikan)."},
-    {t:"~5:30 PM", b:"Nakano Broadway", pic:"nakano", n:"Retro anime and manga mall (Mandarake). Shops open around noon and most close at 8 PM. 15 min from Akihabara on the Chuo rapid.", link:"https://www.japan-guide.com/e/e3069.html", key:true},
+    {t:"~5:30 PM", b:"Nakano Broadway", pic:"nakano", n:"Retro anime and manga mall (Mandarake). Shops open around noon and most close at 8 PM. About 26 min from Akihabara on the yellow JR Chuo-Sobu line, no changes.", link:"https://www.japan-guide.com/e/e3069.html", key:true},
     {t:"5:55 PM", b:"Hadey lands at Narita", n:"He rides the Narita Express to Shinjuku, where one of us meets him on the platform, and is home about 9:15 to 10 PM. His step-by-step guide is in More > Arrival guides."},
    ],
    food:[
@@ -3251,7 +3281,7 @@ const STOPS = [
       rooms:"4 bedrooms, 7 sleeping spots: 1 queen bed, 1 full bed and 5 futons. 1 bathroom, kitchen.",
       link:"",
       addrEn:"1-8-1 Senbon-kita, Nishinari-ku, Osaka", addrJp:"大阪府大阪市西成区千本北1丁目8-1", nameJp:"", phone:"+81 70-8559-8188",
-      station:"5 min from Kishinosato station, 2 stops from Namba. About 20 min door to door to Dotonbori.",
+      station:"5 min from Kishinosato station, 3 stops from Namba. About 20 min door to door to Dotonbori.",
       inout:"Check-in 3 PM; bags can come around noon on Dec 30, and the host will try to let us in early. Check-out 10 AM. The host sends a check-in guide before arrival.",
       cancel:"Dec 28",
       pros:["Saves about $1,160 for the group","A whole traditional house to ourselves","Kitchen"],
@@ -3704,6 +3734,155 @@ const PHRASES = [
 Object.assign(PICS, {"dattebayo": {"f": "DATTEBAYO! rich chicken ramen, ¥1,100", "a": "a frame from the TikTok Amine shared", "l": "shown for our trip planning", "u": "https://www.google.com/maps/search/?api=1&query=Dattebayo+ramen+Hanakawado"},
   "dattebayo-2": {"f": "DATTEBAYO! spicy wagyu ramen, ¥2,400", "a": "a frame from the TikTok Amine shared", "l": "shown for our trip planning", "u": "https://www.google.com/maps/search/?api=1&query=Dattebayo+ramen+Hanakawado"}});
 
+/* v179: the train lines we may ride, with every station in order. Built by mkrail.py from open rail data; stop counts, directions
+   and Japanese names on the travel pieces are worked out from this and never typed by hand. m: minutes per stop, about. */
+const RAIL = [{"n":"JR Yamanote line","jp":"山手線","c":"#80C342","w":"green","m":2.2,"loop":1,"st":[["Osaki","大崎"],["Gotanda","五反田"],["Meguro","目黒"],["Ebisu","恵比寿"],["Shibuya","渋谷"],["Harajuku","原宿"],["Yoyogi","代々木"],["Shinjuku","新宿"],["Shin-Okubo","新大久保"],["Takadanobaba","高田馬場"],["Mejiro","目白"],["Ikebukuro","池袋"],["Otsuka","大塚"],["Sugamo","巣鴨"],["Komagome","駒込"],["Tabata","田端"],["Nishi-Nippori","西日暮里"],["Nippori","日暮里"],["Uguisudani","鶯谷"],["Ueno","上野"],["Okachimachi","御徒町"],["Akihabara","秋葉原"],["Kanda","神田"],["Tokyo","東京"],["Yurakucho","有楽町"],["Shimbashi","新橋"],["Hamamatsucho","浜松町"],["Tamachi","田町"],["Takanawa Gateway","高輪ゲートウェイ"],["Shinagawa","品川"]]},{"n":"JR Chuo-Sobu line","jp":"中央・総武各駅停車","c":"#FFD400","w":"yellow","m":2.2,"loop":0,"st":[["Chiba","千葉"],["Nishi-Chiba","西千葉"],["Inage","稲毛"],["Shin-Kemigawa","新検見川"],["Makuhari","幕張"],["Makuharihongo","幕張本郷"],["Tsudanuma","津田沼"],["Higashi-Funabashi","東船橋"],["Funabashi","船橋"],["Nishi-Funabashi","西船橋"],["Shimosa-Nakayama","下総中山"],["Moto-Yawata","本八幡"],["Ichikawa","市川"],["Koiwa","小岩"],["Shin-Koiwa","新小岩"],["Hirai","平井"],["Kameido","亀戸"],["Kinshicho","錦糸町"],["Ryogoku","両国"],["Asakusabashi","浅草橋"],["Akihabara","秋葉原"],["Ochanomizu","御茶ノ水"],["Suidobashi","水道橋"],["Iidabashi","飯田橋"],["Ichigaya","市ケ谷"],["Yotsuya","四ツ谷"],["Shinanomachi","信濃町"],["Sendagaya","千駄ケ谷"],["Yoyogi","代々木"],["Shinjuku","新宿"],["Okubo","大久保"],["Higashi-Nakano","東中野"],["Nakano","中野"],["Koenji","高円寺"],["Asagaya","阿佐ケ谷"],["Ogikubo","荻窪"],["Nishi-Ogikubo","西荻窪"],["Kichijoji","吉祥寺"],["Mitaka","三鷹"]]},{"n":"JR Chuo rapid line","jp":"中央線快速","c":"#F15A22","w":"orange","m":4,"loop":0,"st":[["Tokyo","東京"],["Kanda","神田"],["Ochanomizu","御茶ノ水"],["Yotsuya","四ツ谷"],["Shinjuku","新宿"],["Nakano","中野"],["Koenji","高円寺"],["Asagaya","阿佐ケ谷"],["Ogikubo","荻窪"],["Nishi-Ogikubo","西荻窪"],["Kichijoji","吉祥寺"],["Mitaka","三鷹"],["Musashi-Sakai","武蔵境"],["Higashi-Koganei","東小金井"],["Musashi-Koganei","武蔵小金井"],["Kokubunji","国分寺"],["Nishi-Kokubunji","西国分寺"],["Kunitachi","国立"],["Tachikawa","立川"],["Hino","日野"],["Toyoda","豊田"],["Hachioji","八王子"],["Nishi-Hachioji","西八王子"],["Takao","高尾"]]},{"n":"JR Keihin-Tohoku line","jp":"京浜東北線・根岸線","c":"#00B2E5","w":"light blue","m":2.4,"loop":0,"st":[["Omiya","大宮"],["Saitama-Shintoshin","さいたま新都心"],["Yono","与野"],["Kita-Urawa","北浦和"],["Urawa","浦和"],["Minami-Urawa","南浦和"],["Warabi","蕨"],["Nishi-Kawaguchi","西川口"],["Kawaguchi","川口"],["Akabane","赤羽"],["Higashi-Jujo","東十条"],["Oji","王子"],["Kami-Nakazato","上中里"],["Tabata","田端"],["Nishi-Nippori","西日暮里"],["Nippori","日暮里"],["Uguisudani","鶯谷"],["Ueno","上野"],["Okachimachi","御徒町"],["Akihabara","秋葉原"],["Kanda","神田"],["Tokyo","東京"],["Yurakucho","有楽町"],["Shimbashi","新橋"],["Hamamatsucho","浜松町"],["Tamachi","田町"],["Takanawa Gateway","高輪ゲートウェイ"],["Shinagawa","品川"],["Oimachi","大井町"],["Omori","大森"],["Kamata","蒲田"],["Kawasaki","川崎"],["Tsurumi","鶴見"],["Shin-Koyasu","新子安"],["Higashi-Kanagawa","東神奈川"],["Yokohama","横浜"],["Sakuragicho","桜木町"],["Kannai","関内"],["Ishikawacho","石川町"],["Yamate","山手"],["Negishi","根岸"],["Isogo","磯子"],["Shin-Sugita","新杉田"],["Yokodai","洋光台"],["Konandai","港南台"],["Hongodai","本郷台"],["Ofuna","大船"]]},{"n":"JR Saikyo line","jp":"埼京線・川越線","c":"#00B48D","w":"dark green","m":4,"loop":0,"st":[["Osaki","大崎"],["Ebisu","恵比寿"],["Shibuya","渋谷"],["Shinjuku","新宿"],["Ikebukuro","池袋"],["Itabashi","板橋"],["Jujo","十条"],["Akabane","赤羽"],["Kita-Akabane","北赤羽"],["Ukimafunado","浮間舟渡"],["Toda-Koen","戸田公園"],["Toda","戸田"],["Kita-Toda","北戸田"],["Musashi-Urawa","武蔵浦和"],["Naka-Urawa","中浦和"],["Minami-Yono","南与野"],["Yono-Hommachi","与野本町"],["Kita-Yono","北与野"],["Omiya","大宮"],["Nisshin","日進"],["Nishi-Omiya","西大宮"],["Sashiogi","指扇"],["Minami-Furuya","南古谷"],["Kawagoe","川越"]]},{"n":"Ginza line","jp":"銀座線","c":"#FF9500","w":"orange","m":1.9,"loop":0,"st":[["Shibuya","渋谷"],["Omote-sando","表参道"],["Gaiemmae","外苑前"],["Aoyama-itchome","青山一丁目"],["Akasaka-mitsuke","赤坂見附"],["Tameike-sanno","溜池山王"],["Toranomon","虎ノ門"],["Shimbashi","新橋"],["Ginza","銀座"],["Kyobashi","京橋"],["Nihombashi","日本橋"],["Mitsukoshimae","三越前"],["Kanda","神田"],["Suehirocho","末広町"],["Ueno-hirokoji","上野広小路"],["Ueno","上野"],["Inaricho","稲荷町"],["Tawaramachi","田原町"],["Asakusa","浅草"]]},{"n":"Marunouchi line","jp":"丸ノ内線","c":"#F62E36","w":"red","m":2,"loop":0,"st":[["Ogikubo","荻窪"],["Minami-asagaya","南阿佐ケ谷"],["Shin-koenji","新高円寺"],["Higashi-koenji","東高円寺"],["Shin-nakano","新中野"],["Nakano-sakaue","中野坂上"],["Nishi-shinjuku","西新宿"],["Shinjuku","新宿"],["Shinjuku-sanchome","新宿三丁目"],["Shinjuku-gyoemmae","新宿御苑前"],["Yotsuya-sanchome","四谷三丁目"],["Yotsuya","四ツ谷"],["Akasaka-mitsuke","赤坂見附"],["Kokkai-gijidomae","国会議事堂前"],["Kasumigaseki","霞ケ関"],["Ginza","銀座"],["Tokyo","東京"],["Otemachi","大手町"],["Awajicho","淡路町"],["Ochanomizu","御茶ノ水"],["Hongo-sanchome","本郷三丁目"],["Korakuen","後楽園"],["Myogadani","茗荷谷"],["Shin-otsuka","新大塚"],["Ikebukuro","池袋"]]},{"n":"Hibiya line","jp":"日比谷線","c":"#B5B5AC","w":"silver","m":2,"loop":0,"st":[["Naka-meguro","中目黒"],["Ebisu","恵比寿"],["Hiro-o","広尾"],["Roppongi","六本木"],["Kamiyacho","神谷町"],["Toranomon-hills","虎ノ門ヒルズ"],["Kasumigaseki","霞ケ関"],["Hibiya","日比谷"],["Ginza","銀座"],["Higashi-ginza","東銀座"],["Tsukiji","築地"],["Hatchobori","八丁堀"],["Kayabacho","茅場町"],["Ningyocho","人形町"],["Kodemmacho","小伝馬町"],["Akihabara","秋葉原"],["Naka-okachimachi","仲御徒町"],["Ueno","上野"],["Iriya","入谷"],["Minowa","三ノ輪"],["Minami-senju","南千住"],["Kita-senju","北千住"],["Shin-koshigaya","新越谷"]]},{"n":"Tozai line","jp":"東西線","c":"#009BBF","w":"sky blue","m":2.2,"loop":0,"st":[["Nakano","中野"],["Ochiai","落合"],["Takadanobaba","高田馬場"],["Waseda","早稲田"],["Kagurazaka","神楽坂"],["Iidabashi","飯田橋"],["Kudanshita","九段下"],["Takebashi","竹橋"],["Otemachi","大手町"],["Nihombashi","日本橋"],["Kayabacho","茅場町"],["Monzen-nakacho","門前仲町"],["Kiba","木場"],["Toyocho","東陽町"],["Minami-sunamachi","南砂町"],["Nishi-kasai","西葛西"],["Kasai","葛西"],["Urayasu","浦安"],["Minami-gyotoku","南行徳"],["Gyotoku","行徳"],["Myoden","妙典"],["Baraki-nakayama","原木中山"],["Nishi-funabashi","西船橋"]]},{"n":"Chiyoda line","jp":"千代田線","c":"#00BB85","w":"green","m":2,"loop":0,"st":[["Machida","町田"],["Seijogakuen-Mae","成城学園前"],["Yoyogi-uehara","代々木上原"],["Yoyogi-koen","代々木公園"],["Meiji-jingumae","明治神宮前〈原宿〉"],["Omote-sando","表参道"],["Nogizaka","乃木坂"],["Akasaka","赤坂"],["Kokkai-gijidomae","国会議事堂前"],["Kasumigaseki","霞ケ関"],["Hibiya","日比谷"],["Nijubashimae","二重橋前〈丸の内〉"],["Otemachi","大手町"],["Shin-ochanomizu","新御茶ノ水"],["Yushima","湯島"],["Nezu","根津"],["Sendagi","千駄木"],["Nishi-nippori","西日暮里"],["Machiya","町屋"],["Kita-senju","北千住"],["Ayase","綾瀬"],["Kita-ayase","北綾瀬"]]},{"n":"Yurakucho line","jp":"有楽町線","c":"#C1A470","w":"gold","m":2.1,"loop":0,"st":[["Wakoshi","和光市"],["Chikatetsu-narimasu","地下鉄成増"],["Chikatetsu-akatsuka","地下鉄赤塚"],["Heiwadai","平和台"],["Hikawadai","氷川台"],["Kotake-mukaihara","小竹向原"],["Senkawa","千川"],["Kanamecho","要町"],["Ikebukuro","池袋"],["Higashi-ikebukuro","東池袋"],["Gokokuji","護国寺"],["Edogawabashi","江戸川橋"],["Iidabashi","飯田橋"],["Ichigaya","市ケ谷"],["Kojimachi","麴町"],["Nagatacho","永田町"],["Sakuradamon","桜田門"],["Yurakucho","有楽町"],["Ginza-itchome","銀座一丁目"],["Shintomicho","新富町"],["Tsukishima","月島"],["Toyosu","豊洲"],["Tatsumi","辰巳"],["Shin-kiba","新木場"]]},{"n":"Hanzomon line","jp":"半蔵門線","c":"#8F76D6","w":"purple","m":2.2,"loop":0,"st":[["Shibuya","渋谷"],["Omote-sando","表参道"],["Aoyama-itchome","青山一丁目"],["Nagatacho","永田町"],["Hanzomon","半蔵門"],["Kudanshita","九段下"],["Jimbocho","神保町"],["Otemachi","大手町"],["Mitsukoshimae","三越前"],["Suitengumae","水天宮前"],["Kiyosumi-shirakawa","清澄白河"],["Sumiyoshi","住吉"],["Kinshicho","錦糸町"],["Oshiage","押上〈スカイツリー前〉"]]},{"n":"Namboku line","jp":"南北線","c":"#00AC9B","w":"teal","m":2,"loop":0,"st":[["Meguro","目黒"],["Shirokanedai","白金台"],["Shirokane-takanawa","白金高輪"],["Azabu-juban","麻布十番"],["Roppongi-itchome","六本木一丁目"],["Tameike-sanno","溜池山王"],["Nagatacho","永田町"],["Yotsuya","四ツ谷"],["Ichigaya","市ケ谷"],["Iidabashi","飯田橋"],["Korakuen","後楽園"],["Todaimae","東大前"],["Hon-komagome","本駒込"],["Komagome","駒込"],["Nishigahara","西ケ原"],["Oji","王子"],["Oji-kamiya","王子神谷"],["Shimo","志茂"],["Akabane-iwabuchi","赤羽岩淵"]]},{"n":"Fukutoshin line","jp":"副都心線","c":"#9C5E31","w":"brown","m":2.2,"loop":0,"st":[["Wakoshi","和光市"],["Chikatetsu-narimasu","地下鉄成増"],["Chikatetsu-akatsuka","地下鉄赤塚"],["Heiwadai","平和台"],["Hikawadai","氷川台"],["Kotake-mukaihara","小竹向原"],["Senkawa","千川"],["Kanamecho","要町"],["Ikebukuro","池袋"],["Zoshigaya","雑司が谷"],["Nishi-waseda","西早稲田"],["Higashi-shinjuku","東新宿"],["Shinjuku-sanchome","新宿三丁目"],["Kita-sando","北参道"],["Meiji-jingumae","明治神宮前〈原宿〉"],["Shibuya","渋谷"]]},{"n":"Toei Asakusa line","jp":"浅草線","c":"#DC435F","w":"rose","m":2,"loop":0,"st":[["Nishi-magome","西馬込"],["Magome","馬込"],["Nakanobu","中延"],["Togoshi","戸越"],["Gotanda","五反田"],["Takanawadai","高輪台"],["Sengakuji","泉岳寺"],["Mita","三田"],["Daimon","大門"],["Shimbashi","新橋"],["Higashi-ginza","東銀座"],["Takaracho","宝町"],["Nihombashi","日本橋"],["Ningyocho","人形町"],["Higashi-nihombashi","東日本橋"],["Asakusabashi","浅草橋"],["Kuramae","蔵前"],["Asakusa","浅草"],["Honjo-azumabashi","本所吾妻橋"],["Oshiage","押上"]]},{"n":"Toei Mita line","jp":"三田線","c":"#006AB8","w":"blue","m":2,"loop":0,"st":[["Meguro","目黒"],["Shirokanedai","白金台"],["Shirokane-takanawa","白金高輪"],["Mita","三田"],["Shibakoen","芝公園"],["Onarimon","御成門"],["Uchisaiwaicho","内幸町"],["Hibiya","日比谷"],["Otemachi","大手町"],["Jimbocho","神保町"],["Suidobashi","水道橋"],["Kasuga","春日"],["Hakusan","白山"],["Sengoku","千石"],["Sugamo","巣鴨"],["Nishi-sugamo","西巣鴨"],["Shin-itabashi","新板橋"],["Itabashi-kuyakushomae","板橋区役所前"],["Itabashihoncho","板橋本町"],["Motohasunuma","本蓮沼"],["Shimura-sakaue","志村坂上"],["Shimura-sanchome","志村三丁目"],["Hasune","蓮根"],["Nishidai","西台"],["Takashimadaira","高島平"],["Shin-takashimadaira","新高島平"],["Nishi-takashimadaira","西高島平"]]},{"n":"Toei Shinjuku line","jp":"新宿線","c":"#B0BF1E","w":"leaf green","m":2,"loop":0,"st":[["Shinjuku","新宿"],["Shinjuku-sanchome","新宿三丁目"],["Akebonobashi","曙橋"],["Ichigaya","市ヶ谷"],["Kudanshita","九段下"],["Jimbocho","神保町"],["Ogawamachi","小川町"],["Iwamotocho","岩本町"],["Bakuro-yokoyama","馬喰横山"],["Hamacho","浜町"],["Morishita","森下"],["Kikukawa","菊川"],["Sumiyoshi","住吉"],["Nishi-ojima","西大島"],["Ojima","大島"],["Higashi-ojima","東大島"],["Funabori","船堀"],["Ichinoe","一之江"],["Mizue","瑞江"],["Shinozaki","篠崎"],["Motoyawata","本八幡"]]},{"n":"Toei Oedo line","jp":"大江戸線","c":"#CE045B","w":"magenta","m":2,"loop":0,"st":[["Tochomae","都庁前"],["Shinjuku-nishiguchi","新宿西口"],["Higashi-shinjuku","東新宿"],["Wakamatsu-kawada","若松河田"],["Ushigome-yanagicho","牛込柳町"],["Ushigome-kagurazaka","牛込神楽坂"],["Iidabashi","飯田橋"],["Kasuga","春日"],["Hongo-sanchome","本郷三丁目"],["Ueno-okachimachi","上野御徒町"],["Shin-okachimachi","新御徒町"],["Kuramae","蔵前"],["Ryogoku","両国"],["Morishita","森下"],["Kiyosumi-shirakawa","清澄白河"],["Monzen-nakacho","門前仲町"],["Tsukishima","月島"],["Kachidoki","勝どき"],["Tsukijishijo","築地市場"],["Shiodome","汐留"],["Daimon","大門"],["Akabanebashi","赤羽橋"],["Azabu-juban","麻布十番"],["Roppongi","六本木"],["Aoyama-itchome","青山一丁目"],["Kokuritsu-kyogijo","国立競技場"],["Yoyogi","代々木"],["Shinjuku","新宿"],["Tochomae","都庁前"],["Nishi-shinjuku-gochome","西新宿五丁目"],["Nakano-sakaue","中野坂上"],["Higashi-nakano","東中野"],["Nakai","中井"],["Ochiai-minami-nagasaki","落合南長崎"],["Shin-egota","新江古田"],["Nerima","練馬"],["Toshimaen","豊島園"],["Nerima-kasugacho","練馬春日町"],["Hikarigaoka","光が丘"]]},{"n":"Odakyu line","jp":"小田原線","c":"#2288CC","w":"blue","m":2,"loop":0,"st":[["Shinjuku","新宿"],["Minami-Shinjuku","南新宿"],["Sangubashi","参宮橋"],["Yoyogi-Hachiman","代々木八幡"],["Yoyogi-Uehara","代々木上原"],["Higashi-Kitazawa","東北沢"],["Shimo-Kitazawa","下北沢"],["Setagaya-Daita","世田谷代田"],["Umegaoka","梅ヶ丘"],["Gotokuji","豪徳寺"],["Kyodo","経堂"],["Chitose-Funabashi","千歳船橋"]]},{"n":"Yurikamome line","jp":"ゆりかもめ","c":"#27404E","w":"dark blue","m":2,"loop":0,"st":[["Shimbashi","新橋"],["Shiodome","汐留"],["Takeshiba","竹芝"],["Hinode","日の出"],["Shibaura-futo","芝浦ふ頭"],["Odaiba-kaihinkoen","お台場海浜公園"],["Daiba","台場"],["Tokyo International Cruise Terminal","東京国際クルーズターミナル"],["Telecom Center","テレコムセンター"],["Aomi","青海"],["Tokyo Big Sight","東京ビッグサイト"],["Ariake","有明"],["Ariake-tennis-no-mori","有明テニスの森"],["Shijo-mae","市場前"],["Shin-Toyosu","新豊洲"],["Toyosu","豊洲"]]},{"n":"Midosuji line","jp":"御堂筋線","c":"#e5171f","w":"red","m":2.1,"loop":0,"st":[["Shin-Osaka","新大阪"],["Nishinakajima-Minamigata","西中島南方"],["Nakatsu","中津"],["Umeda","梅田"],["Yodoyabashi","淀屋橋"],["Hommachi","本町"],["Shinsaibashi","心斎橋"],["Namba","なんば"],["Daikokucho","大国町"],["Dobutsuen-mae","動物園前"],["Tennoji","天王寺"]]},{"n":"Yotsubashi line","jp":"四つ橋線","c":"#0078ba","w":"blue","m":2,"loop":0,"st":[["Nishi-Umeda","西梅田"],["Higobashi","肥後橋"],["Hommachi","本町"],["Yotsubashi","四ツ橋"],["Namba","なんば"],["Daikokucho","大国町"],["Hanazonocho","花園町"],["Kishinosato","岸里"],["Tamade","玉出"],["Kitakagaya","北加賀屋"],["Suminoekoen","住之江公園"]]},{"n":"Sakaisuji line","jp":"堺筋線","c":"#814721","w":"brown","m":2,"loop":0,"st":[["Tenjimbashisuji Rokuchome","天神橋筋六丁目"],["Ogimachi","扇町"],["Minami-Morimachi","南森町"],["Kitahama","北浜"],["Sakaisuji-Hommachi","堺筋本町"],["Nagahoribashi","長堀橋"],["Nippombashi","日本橋"],["Ebisucho","恵美須町"],["Dobutsuen-mae","動物園前"],["Tengachaya","天下茶屋"]]}];
+const railKey = s => String(s || "").toLowerCase().replace(/\(.*?\)|\bstation\b|\bjr\b|\bline\b|\bsta\b|\btoei\b|\bmetro\b|\btokyo metro\b|\bosaka metro\b|\blocal\b|\brapid\b/g, "").replace(/gyoen-?mae/, "gyoemmae").replace(/[^a-z]/g, "");
+const railLine = name => { const k = railKey(name); if(!k) return null; const rapid = /rapid/i.test(name), chuo = /chuo/i.test(name);
+  if(chuo) return RAIL.find(l => l.n === (rapid && !/sobu/i.test(name) ? "JR Chuo rapid line" : "JR Chuo-Sobu line"));
+  if(k === "shinjuku" || k === "sobu") return RAIL.find(l => railKey(l.n) === (k === "sobu" ? "chuosobu" : "shinjuku"));
+  return RAIL.find(l => railKey(l.n) === k) || RAIL.find(l => k.length > 4 && (railKey(l.n).includes(k) || k.includes(railKey(l.n)))) || null; };
+/* signs name the next big station in that direction */
+const RAIL_BIG = {"JR Yamanote line": ["Tokyo", "Ueno", "Ikebukuro", "Shinjuku", "Shibuya", "Shinagawa"]};
+const RAIL_ENDS = {"Odakyu line": ["Shinjuku", "Shimokitazawa and Odawara"], "JR Chuo-Sobu line": ["Akihabara and Chiba", "Nakano"], "JR Chuo rapid line": ["Tokyo", "Nakano and Takao"], "Tozai line": ["Nakano", "Otemachi and Nishi-Funabashi"], "Midosuji line": ["Umeda and Shin-Osaka", "Namba and Tennoji"], "Yotsubashi line": ["Nishi-Umeda", "Suminoekoen"]};
+/* line and two stations in, the ride out: {line, jp, color, word, from, fromJp, to, toJp, toward, stops, min, via}; null when they aren't both on it */
+function railRide(line, from, to){
+  const l = railLine(line); if(!l) return null;
+  const at = s => { const k = railKey(s); let r = l.st.map((x, i) => railKey(x[0]) === k ? i : -1).filter(i => i >= 0); return r; }, A = at(from), B = at(to); if(!A.length || !B.length) return null;
+  const N = l.st.length; let best = null;
+  A.forEach(a => B.forEach(b => { if(a === b) return; const o = l.loop ? [[1, (b - a + N) % N], [-1, (a - b + N) % N]] : [[b > a ? 1 : -1, Math.abs(b - a)]]; o.forEach(([d, n]) => { if(!best || n < best.n) best = {a, b, d, n}; }); }));
+  if(!best || best.n > 20) return null; const {a, b, d, n} = best, path = Array.from({length: n}, (_, k) => l.st[(a + d * (k + 1) + N) % N][0]);
+  const big = RAIL_BIG[l.n], ends = RAIL_ENDS[l.n]; let toward = "";
+  if(big){ for(let k = 1; k < N && !toward; k++){ const s = l.st[((a + d * k) % N + N) % N][0]; if(big.includes(s)) toward = s; } } else if(/Oedo/.test(l.n)) toward = d > 0 ? "Hikarigaoka" : a > 27 ? "Roppongi and Daimon" : "Ryogoku and Tochomae"; else if(ends) toward = ends[d > 0 ? 1 : 0]; else toward = l.st[d > 0 ? N - 1 : 0][0];
+  return {line: l.n, jp: l.jp, color: l.c, word: l.w, from: l.st[a][0], fromJp: l.st[a][1], to: l.st[b][0], toJp: l.st[b][1], toward, stops: n, min: Math.max(2, Math.round(n * l.m)), via: path.slice(0, -1)};
+}
+
+/* a leg is a list of pieces, one per walk or ride. legFix turns what was written (line, from, to) into the full piece, with the
+   counts from the table above. A ride that is neither on a line we know nor looked up says so and shows no guess. */
+const RAIL_X = [[/nozomi|hikari|kodama|shinkansen/i, "#0072BA", "blue and white"], [/hankyu/i, "#7B1F2B", "maroon"], [/keihan/i, "#00734C", "green"], [/kintetsu/i, "#D7282F", "red"], [/hanshin/i, "#E08A00", "orange"], [/narita express|n.ex/i, "#D9291C", "red"], [/keisei|skyliner/i, "#005BAC", "blue"], [/keikyu/i, "#00A5DB", "light blue"]];
+function legFix(p){
+  if(!p || typeof p !== "object") return null;
+  const T = (s, n) => s == null || s === "" ? undefined : String(s).replace(/[\u2013\u2014]/g, ", ").slice(0, n), N = (v, lo, hi) => Number.isFinite(+v) && +v >= lo && +v <= hi && v !== null && v !== "" ? Math.round(+v) : undefined;
+  const mode = ["walk", "train", "bus", "taxi", "check"].includes(p.mode) ? p.mode : "check", o = {mode, min: N(p.min, 1, 300), to: T(p.to, 50), say: T(p.say, 140), exit: T(p.exit, 50), cost: T(p.cost, 40)};
+  if(mode === "check") return {mode, to: o.to, checked: 0};
+  if(mode === "walk"){ o.checked = o.min || o.say ? 1 : 0; return clean0(o); }
+  o.from = T(p.from, 50);
+  if(mode === "train"){
+    const r = p.line && p.from && p.to ? railRide(p.line, p.from, p.to) : null;
+    if(r){ const {via, ...x} = r; Object.assign(o, x, {checked: 1}); return clean0(o); }
+    const known = p.line && railLine(p.line), x = RAIL_X.find(q => q[0].test(p.line || ""));
+    o.line = T(p.line, 60); o.fromJp = T(p.fromJp, 30); o.toJp = T(p.toJp, 30);
+    /* both stations named on a line we have, but not both on it: whatever was said about it is wrong */
+    if((known && !p.through) || !p.checked || !o.line) return clean0({mode, line: known ? undefined : o.line, from: o.from, to: o.to, checked: 0});
+    o.color = x ? x[1] : "#6b6b6b"; o.word = x ? x[2] : undefined; o.toward = T(p.toward, 50); o.stops = N(p.stops, 1, 60); o.checked = 1; return clean0(o);
+  }
+  o.checked = p.checked || (mode === "taxi" && o.min) ? 1 : 0; if(!o.checked){ delete o.min; delete o.cost; }
+  return clean0(o);
+}
+function clean0(o){ Object.keys(o).forEach(k => o[k] === undefined && delete o[k]); return o; }
+const legsFix = a => (Array.isArray(a) ? a : []).slice(0, 8).map(legFix).filter(Boolean);
+/* whole trip in minutes, with 4 for each change of train; null when a piece isn't checked */
+const legsMin = a => { if(!a || !a.length || a.some(p => !p.checked || !p.min && p.mode !== "walk")) return null; const rides = a.filter(p => p.mode === "train" || p.mode === "bus").length; return a.reduce((n, p) => n + (p.min || 5), 0) + rides * 4; };
+const legName = p => p.line ? p.line + (p.word ? ` (${p.word})` : "") : "";
+const legTxt = p => p.mode === "check" || !p.checked ? `${p.mode === "check" ? "way there" : p.mode}${p.to ? " to " + p.to : ""} not checked, use Google Maps` : p.mode === "walk" ? (p.min ? `walk ${p.min} min${p.to ? " to " + p.to : ""}` : "on foot") + (p.say ? ` (${p.say})` : "")
+  : p.mode === "train" ? `${legName(p)} from ${p.from} to ${p.to}${p.toward ? ", toward " + p.toward : ""}${p.stops ? `, ${p.stops} stop${p.stops > 1 ? "s" : ""}` : ""}${p.min ? `, ${p.min} min` : ""}${p.exit ? ", " + p.exit : ""}${p.say ? ` (${p.say})` : ""}`
+  : `${p.mode}${p.to ? " to " + p.to : ""}${p.min ? `, ${p.min} min` : ""}${p.cost ? ", " + p.cost : ""}${p.say ? ` (${p.say})` : ""}`;
+const legsTxt = a => a.map(legTxt).join("; then ");
+
+/* v179 (Amine, Dec 26: "show it to us in a clear visual manner"; Eb: "include any trains or buses as a separate bullet point").
+   How to get from each stop to the next. LEG_SRC is keyed by the start of a row's title: a list of pieces, or 0 when nobody moves.
+   Rides on lines in rail.js give only line, from and to; the rest is worked out. A train outside that table was looked up. */
+const lgW = (min, to, say) => ({mode: "walk", min, to, say}), lgT = (line, from, to, x) => Object.assign({mode: "train", line, from, to}, x);
+const lgX = (line, from, to, min, x) => Object.assign({mode: "train", line, from, to, min, checked: 1}, x), lgB = (min, to, x) => Object.assign({mode: "bus", min, to, checked: 1}, x);
+const lgSay = say => ({mode: "walk", say}), LG_Y = "JR Chuo-Sobu line", LG_G = "JR Yamanote line";
+const LG_OUT = [lgW(10, "Higashi-Nakano Station")], LG_HOME = [lgW(10, "the apartment")], LG_KISHI = [lgW(8, "Kishinosato Station")], LG_TAM = [lgW(8, "Tamachi Station")];
+const LG_LATE = "The last trains leave around midnight. After that, take a taxi.";
+const LEG_SRC = {
+ "dec-26": {"Shinjuku Gyoen": [...LG_OUT, lgT(LG_Y, "Higashi-Nakano", "Shinjuku"), lgW(10, "the garden")], "The Jujutsu Kaisen breakup": [lgW(15, "the KFC, past Shinjuku Station")],
+  "Harajuku: Takeshita": [lgW(3, "Shinjuku Station"), lgT(LG_G, "Shinjuku", "Harajuku")], "Mugiwara Store Harajuku": [lgW(5, "Harakado")], "Shinjuku": [lgW(5, "Harajuku Station"), lgT(LG_G, "Harajuku", "Shinjuku")],
+  "Karaoke, the three": [lgSay("A couple of minutes from the Godzilla head and Kabukicho.")], home: [lgT(LG_Y, "Shinjuku", "Higashi-Nakano"), ...LG_HOME], late: LG_LATE},
+ "dec-27": {"Akihabara": [...LG_OUT, lgT(LG_Y, "Higashi-Nakano", "Akihabara", {exit: "Electric Town exit", say: "No changes."})], "Akihabara, round two": 0,
+  "Nakano Broadway": [lgT(LG_Y, "Akihabara", "Nakano", {exit: "North exit", say: "No changes."}), lgW(5, "Nakano Broadway")], "Hadey lands": 0, home: [lgT(LG_Y, "Nakano", "Higashi-Nakano"), ...LG_HOME], late: LG_LATE},
+ "dec-28": {"P.S.FA JoJo": [...LG_OUT, lgT(LG_Y, "Higashi-Nakano", "Shinjuku", {exit: "East exit"}), lgSay("A short walk from the East exit.")], "Free time in Harajuku": [lgT(LG_G, "Shinjuku", "Harajuku")],
+  "Jujutsu Kaisen walk": [lgSay("It starts here in Harajuku and ends in Shibuya.")], "Sam lands": 0, "Maghrib at Shibuya PARCO": [lgW(6, "PARCO, from Shibuya Crossing")], "JoJo World Shibuya": [lgSay("One floor up, to 6F.")],
+  "Shibuya Sky": [lgW(10, "Shibuya Scramble Square, by the station")], "Pokémon Center": [lgW(10, "PARCO, 6F")], "Mugiwara Store Shibuya": [lgW(6, "MAGNET, at the crossing")], "Shibuya crossing": [lgSay("Right outside MAGNET.")],
+  home: [lgT(LG_G, "Shibuya", "Shinjuku"), lgT(LG_Y, "Shinjuku", "Higashi-Nakano"), ...LG_HOME], late: LG_LATE},
+ "dec-29": {"Ship big bags": 0, "Tokyo Camii": [...LG_OUT, lgT(LG_Y, "Higashi-Nakano", "Shinjuku"), lgT("Odakyu line", "Shinjuku", "Yoyogi-Uehara", {say: "An express gets there in 1 stop."}), lgW(5, "the mosque")],
+  "Asakusa": [lgW(5, "Yoyogi-Uehara Station"), lgT("Chiyoda line", "Yoyogi-Uehara", "Omote-sando"), lgT("Ginza line", "Omote-sando", "Asakusa")], "Language exchange": 0, "Fawwaz lands": 0, "Fawwaz meets us": [lgSay("The big red lantern gate, on the Nakamise street.")],
+  "Halal Wagyu": [lgSay("A few minutes from the gate. 4th floor.")], home: [lgT("Toei Asakusa line", "Asakusa", "Asakusabashi"), lgT(LG_Y, "Asakusabashi", "Higashi-Nakano"), ...LG_HOME], late: LG_LATE},
+ "dec-30": {"Leave the apartment": 0, "Tickets at Shinagawa": [...LG_OUT, lgT(LG_Y, "Higashi-Nakano", "Shinjuku"), lgT(LG_G, "Shinjuku", "Shinagawa")], "Nozomi 335": 0,
+  "Jan 2 tickets": [lgX("Shinkansen Nozomi 335", "Shinagawa", "Shin-Osaka", 140, {fromJp: "品川", toJp: "新大阪", toward: "Shin-Osaka"})],
+  "Drop bags at the Osaka stay": [lgT("Midosuji line", "Shin-Osaka", "Daikokucho"), lgT("Yotsubashi line", "Daikokucho", "Kishinosato"), lgW(8, "the house")],
+  "JoJo World Osaka": [...LG_KISHI, lgT("Yotsubashi line", "Kishinosato", "Nishi-Umeda"), lgSay("Walk to LUCUA South, by Osaka Station.")], "Dotonbori and Den Den": [lgT("Midosuji line", "Umeda", "Namba"), lgW(5, "Dotonbori")],
+  "Shinsekai": [lgW(10, "Tsutenkaku, from the south end of Den Den Town")], home: [lgT("Midosuji line", "Dobutsuen-mae", "Daikokucho"), lgT("Yotsubashi line", "Daikokucho", "Kishinosato"), lgW(8, "the house")], late: LG_LATE},
+ "dec-31": {"Train to Kyoto": 0, "Arashiyama": [...LG_KISHI, lgT("Yotsubashi line", "Kishinosato", "Daikokucho"), lgT("Midosuji line", "Daikokucho", "Umeda"), lgW(5, "Hankyu Osaka-Umeda Station"),
+   lgX("Hankyu Kyoto line, limited express", "Osaka-Umeda", "Katsura", 38, {fromJp: "大阪梅田", toJp: "桂", toward: "Kyoto-Kawaramachi"}), lgX("Hankyu Arashiyama line", "Katsura", "Arashiyama", 8, {fromJp: "桂", toJp: "嵐山", stops: 3})],
+  "Nishiki Market": [lgX("Hankyu Arashiyama line", "Arashiyama", "Katsura", 8, {fromJp: "嵐山", toJp: "桂", stops: 3}), lgX("Hankyu Kyoto line, limited express", "Katsura", "Karasuma", 8, {fromJp: "桂", toJp: "烏丸", toward: "Kyoto-Kawaramachi"}), lgW(5, "Nishiki Market")],
+  "Kiyomizu-dera": [{mode: "bus", to: "Kiyomizu-dera"}], "Mochi Mochi": [lgSay("On the slope below the temple.")],
+  "Fushimi Inari": [lgW(20, "Kiyomizu-Gojo Station"), lgX("Keihan Main line, local", "Kiyomizu-Gojo", "Fushimi-Inari", 8, {fromJp: "清水五条", toJp: "伏見稲荷", toward: "Yodoyabashi (Osaka)", stops: 4, say: "The limited express doesn't stop here."}), lgW(5, "the shrine")],
+  "Karaoke through midnight": [lgW(5, "Fushimi-Inari Station"), lgX("Keihan Main line", "Fushimi-Inari", "Yodoyabashi", 50, {fromJp: "伏見稲荷", toJp: "淀屋橋", toward: "Yodoyabashi (Osaka)", say: "Change at Tambabashi to the limited express."}), lgT("Midosuji line", "Yodoyabashi", "Namba"), lgW(5, "Dotonbori")],
+  home: [{mode: "taxi", min: 15, to: "the house", say: "Two taxis for the six of us."}], late: "The Osaka subway does not run all night tonight."},
+ "jan-1": {"Leave the house": 0, "Kintetsu train to Nara": [...LG_KISHI, lgT("Yotsubashi line", "Kishinosato", "Namba"), lgW(8, "Osaka-Namba Station (Kintetsu)")],
+  "Nara deer park": [lgX("Kintetsu Nara line", "Osaka-Namba", "Kintetsu-Nara", 40, {fromJp: "大阪難波", toJp: "近鉄奈良", toward: "Nara"}), lgW(20, "Todai-ji, through the deer park")], "Leave Todai-ji": 0, "Through train to Kobe": [lgW(20, "Kintetsu-Nara Station, platform 1")],
+  "Jumu'ah at Kobe": [lgX("Kintetsu and Hanshin through train, rapid express", "Kintetsu-Nara", "Kobe-Sannomiya", 82, {fromJp: "近鉄奈良", toJp: "神戸三宮", toward: "Kobe-Sannomiya", say: "No changes."}), lgW(15, "Kobe Mosque, uphill")],
+  "Kobe: lunch": [lgSay("Lunch is on the mosque's street.")], "Hanshin line back": [{mode: "check", to: "Kobe-Sannomiya Station (Hanshin)"}, lgX("Hanshin line, rapid express", "Kobe-Sannomiya", "Osaka-Namba", 41, {fromJp: "神戸三宮", toJp: "大阪難波", toward: "Osaka-Namba and Nara"})],
+  home: [lgT("Yotsubashi line", "Namba", "Kishinosato"), lgW(8, "the house")], late: LG_LATE},
+ "jan-2": {"Check out in Osaka": 0, "Hikari 640": [...LG_KISHI, lgT("Yotsubashi line", "Kishinosato", "Daikokucho"), lgT("Midosuji line", "Daikokucho", "Shin-Osaka")],
+  "Fujikyu bus": [lgX("Shinkansen Hikari 640", "Shin-Osaka", "Mishima", 141, {fromJp: "新大阪", toJp: "三島", toward: "Tokyo", exit: "South exit, stop 2"})], "Bikes around": [lgB(90, "Kawaguchiko Station", {say: "The Fujikyu bus we booked."})],
+  "Mt Fuji Panoramic": [{mode: "check", to: "the ropeway"}], "Check in at Lakeland": [lgB(6, "Lakeland", {say: "The free shuttle from Kawaguchiko Station. Call the hotel when we're there."})], "Maghrib at the stay": 0},
+ "jan-3": {"Sunrise": 0, "Chureito": 0, "Check out and take": 0, "Fuji Lawson": [lgB(6, "Kawaguchiko Station", {say: "Lakeland's free shuttle."})], "At the bus stop": [lgSay("Back at Kawaguchiko Station.")], "Keio bus": 0,
+  "Check in at Tamachi": [lgB(105, "Busta Shinjuku", {say: "The Keio bus we booked. It can run up to 80 min late today."}), lgT(LG_G, "Shinjuku", "Tamachi"), lgW(8, "the hotel")], "Maghrib at Shibuya PARCO": [...LG_TAM, lgT(LG_G, "Tamachi", "Shibuya"), lgW(8, "PARCO, 5F")],
+  "Street karts": [lgW(10, "Street Kart")], "Cab or train back": 0, "Shibuya crossing": [{mode: "check", to: "Shibuya Crossing"}], home: [{mode: "taxi", min: 20, to: "Tamachi", cost: "about $6 to $9 a taxi", say: "Two taxis for the six of us."}], late: "The last trains leave around midnight."},
+ "jan-4": {"Akatsuki Dojo": [...LG_TAM, lgT(LG_G, "Tamachi", "Takadanobaba"), lgT("Tozai line", "Takadanobaba", "Waseda"), lgW(7, "the dojo")],
+  "Wanko soba": [lgW(7, "Waseda Station"), lgT("Tozai line", "Waseda", "Takadanobaba"), lgT(LG_G, "Takadanobaba", "Shinjuku", {exit: "East exit"}), lgW(5, "Kuru Kuru Wanko, 5F")],
+  "Capybara cafe": [lgW(5, "Shinjuku Station"), lgT(LG_G, "Shinjuku", "Harajuku"), lgSay("A short walk, by Takeshita Street.")], "Last dinner together": [lgT(LG_G, "Harajuku", "Tamachi"), lgW(8, "Diyafa, 2F")], home: [lgSay("Our hotel is close by.")], late: ""},
+ "jan-5": {"Check out of Tamachi": 0, "teamLab Planets": [...LG_TAM, lgT(LG_G, "Tamachi", "Yurakucho"), lgT("Yurakucho line", "Yurakucho", "Toyosu"), lgW(10, "teamLab Planets")], "Early lunch": [lgSay("It's right there at teamLab Planets.")], "Sam heads to Narita": 0,
+  "Nezu Shrine": [{mode: "check", to: "Nezu Shrine"}], "Sam heads to the tax": 0, "Amine, Eb and Mousa leave": 0,
+  "Amine, Eb and Mousa head": [lgW(8, "Mita Station"), lgX("Toei Asakusa line, through to the Keikyu line", "Mita", "Haneda Airport Terminal 3", 35, {fromJp: "三田", toJp: "羽田空港第3ターミナル", toward: "Haneda Airport", through: 1, say: "Pick a train marked Haneda Airport."})], "Fawwaz and Hadey stay": 0}
+};
+DAYS.forEach(d => { const L = LEG_SRC[d.id]; if(!L) return;
+  const keys = Object.keys(L).filter(k => k !== "home" && k !== "late").sort((a, b) => b.length - a.length);
+  d.items.forEach(it => { if(it.void || it.own) return; const k = keys.find(q => it.b.startsWith(q)); if(k && L[k]) it.legs = legsFix(L[k]); });
+  if(L.home) d.home = {legs: legsFix(L.home), late: L.late || ""}; });
+
+/* ---- drawing ---- */
+const LG_IC = {walk: "M13.5 5.5a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7z",
+  train: "M12 2c-4 0-8 .5-8 4v9.5A3.5 3.5 0 0 0 7.5 19L6 20.5v.5h2.2l2-2h3.6l2 2H18v-.5L16.5 19a3.5 3.5 0 0 0 3.5-3.5V6c0-3.5-3.6-4-8-4zM7.5 17a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3.5-7H6V6h5v4zm2 0V6h5v4h-5zm3.500 7a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3z",
+  bus: "M4 16c0 .9.400 1.700 1 2.200V20c0 .600.400 1 1 1h1c.600 0 1-.400 1-1v-1h8v1c0 .600.400 1 1 1h1c.600 0 1-.400 1-1v-1.800c.600-.500 1-1.300 1-2.200V6c0-3.500-3.600-4-8-4s-8 .500-8 4v10zm3.500 1a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm9 0a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zM18 11H6V6h12v5z",
+  taxi: "M18.900 6c-.200-.600-.800-1-1.400-1H15V3H9v2H6.500c-.600 0-1.200.400-1.400 1L3 12v8c0 .600.500 1 1 1h1c.600 0 1-.400 1-1v-1h12v1c0 .600.500 1 1 1h1c.600 0 1-.400 1-1v-8l-2.100-6zM6.500 16a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm11 0a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zM5 11l1.500-4.500h11L19 11H5z",
+  check: "M12 2a7 7 0 0 0-7 7c0 5.200 7 13 7 13s7-7.800 7-13a7 7 0 0 0-7-7zm0 9.500a2.500 2.500 0 1 1 0-5 2.500 2.500 0 0 1 0 5z"};
+const lgIc = m => `<svg class="lg-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="${LG_IC[m] || LG_IC.check}"/></svg>`;
+const lgCap = s => s.charAt(0).toUpperCase() + s.slice(1), lgEnd = s => /[.!?]$/.test(s) ? s : s + ".";
+const lgMap = (dest, mode) => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(dest) + "&travelmode=" + (mode || "transit");
+const lgDest = (it, d) => trDest(it) || it.b + " " + (d ? d.city : "");
+function lgPiece(p, dest){
+  const col = /^#[0-9a-f]{3,6}$/i.test(p.color || "") ? p.color : "", say = p.say ? `<small>${esc(lgEnd(p.say))}</small>` : "";
+  let body;
+  if(!p.checked) body = `<b>${p.mode === "check" ? "Getting" : lgCap(p.mode)}${p.to ? " to " + esc(p.to) : p.mode === "check" ? " there" : ""}</b><small>${dest ? `<a href="${lgMap(dest)}" target="_blank" rel="noopener">Check Google Maps</a>` : "Check Google Maps"}</small>`;
+  else if(p.mode === "walk") body = `<b>${p.min ? `Walk ${p.min} min` : "On foot"}</b>${p.min && p.to ? `<small>To ${esc(p.to)}</small>` : ""}${say}`;
+  else if(p.mode === "train") body = `<div class="lg-card"><b>${esc(legName(p))}</b><span class="lg-st">${esc(p.from)}${p.fromJp ? ` <i lang="ja">${esc(p.fromJp)}</i>` : ""} <em>to</em> ${esc(p.to)}${p.toJp ? ` <i lang="ja">${esc(p.toJp)}</i>` : ""}</span>${p.toward ? `<span class="lg-tw">Toward ${esc(p.toward)}</span>` : ""}<span class="lg-n">${[p.stops ? `${p.stops} stop${p.stops > 1 ? "s" : ""}` : "", p.min ? `${p.min} min` : "", p.exit ? esc(p.exit) : ""].filter(Boolean).join(" · ")}</span>${say}</div>`;
+  else body = `<b>${lgCap(p.mode)}${p.min ? ` ${p.min} min` : ""}</b><small>${[p.to ? "To " + esc(p.to) : "", p.cost ? esc(p.cost) : ""].filter(Boolean).join(", ")}</small>${say}`;
+  return `<div class="lg-p ${p.checked ? p.mode : "check"}"${col ? ` style="--lc:${col}"` : ""}><span class="lg-l" aria-hidden="true">${lgIc(p.mode)}</span><div class="lg-b">${body}</div></div>`;
+}
+/* the leave time for a day's first stop, from its legs added up plus five minutes, down to the nearest five */
+function lgLeave(d){
+  const it = d && d.items.find(x => !x.void && !x.own); if(!it || d.leave || !it.legs) return "";
+  const n = legsMin(it.legs), m = /^~?(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i.exec(it.t || ""); if(!n || !m) return "";
+  const at = Math.floor(((+m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + (+m[2] || 0) - n - 5) / 5) * 5; if(at < 0) return "";
+  return `Leave by ${Math.floor(at / 60) % 12 || 12}:${String(at % 60).padStart(2, "0")} ${at < 720 ? "AM" : "PM"}`;
+}
+const lgLi = (it, d) => it && it.legs && it.legs.length ? `<li class="lg-li">${d && d.items && d.items.find(x => !x.void && !x.own) === it && lgLeave(d) ? `<div class="lg-lv">${esc(lgLeave(d))}</div>` : ""}${it.legs.map(p => lgPiece(p, lgDest(it, d))).join("")}${it.late ? `<div class="lg-late">${esc(it.late)}</div>` : ""}</li>` : "";
+const lgHomeLi = h => h && h.legs && h.legs.length ? `<li class="lg-li lg-home"><div class="lg-lv">The way home</div>${h.legs.map(p => lgPiece(p, "")).join("")}${h.late ? `<div class="lg-late">${esc(h.late)}</div>` : ""}</li>` : "";
+/* Now: the next ride in large type, with what comes before and after it, and one button */
+function lgNow(legs, dest, title, late){
+  if(!legs || !legs.length) return "";
+  const k = Math.max(0, legs.findIndex(p => p.mode !== "walk")), p = legs[k], rest = legs.slice(k + 1), walk = legs.every(x => x.mode === "walk");
+  if(walk && !legs.some(x => x.min)) return "";
+  return `<div class="lg-now"><div class="tr-k">${esc(title)}</div>${legs.slice(0, k).map(x => `<p class="small lg-pre">First: ${esc(legTxt(x))}.</p>`).join("")}${lgPiece(p, "")}${rest.length ? `<p class="small lg-pre">Then: ${esc(legsTxt(rest))}.</p>` : ""}${late ? `<p class="small lg-pre">${esc(late)}</p>` : ""}${dest ? `<a class="btn red lg-go" href="${lgMap(dest, walk ? "walking" : "transit")}" target="_blank" rel="noopener">${ICON.map}Open directions</a>` : ""}</div>`;
+}
+/* tonight's message: one line */
+const lgShort = a => a.map(p => !p.checked ? "check Google Maps" : p.mode === "walk" ? (p.min ? `walk ${p.min} min` : "a short walk") : p.mode === "train" ? `${legName(p)} from ${p.from} to ${p.to}${p.stops ? `, ${p.stops} stop${p.stops > 1 ? "s" : ""}` : ""}` : `${p.mode}${p.min ? ` ${p.min} min` : ""}`).join(", then ");
+
 /* =====================================================================
    HELPERS
    ===================================================================== */
@@ -4072,8 +4251,8 @@ function itemsHtml(d){
     const hasMore = it.n || link || uk;
     const head = `<b>${menace(esc(it.b))}</b>${tags?`<span class="row" style="margin-top:3px">${tags}</span>`:""}${uk?updLine(uk):""}`;
     const th = pic(it.pic, "thumb sm", "day:"+d.id);
-    return `<li class="${it.key?'key':''} ${th?'haspic':''}${it.own?' own-li':''}" data-ctx="sched|${d.id}:${d.items.indexOf(it)}|${esc(it.own ? "11 AM to 2 PM" : it.b)}"><div class="t">${esc(it.t)}</div><div class="x">${hasMore?`<details class="it"${uk?` data-keep="it-${uk}"${foldOpen["it-"+uk]?" open":""}`:""}><summary>${head}</summary>${it.n?`<div class="n">${esc(it.n)}</div>`:""}${link?`<div class="daylinks">${link}</div>`:""}${uk?updFold(uk, it.b):""}</details>`:head}${itemPics(uk)}</div>${th}</li>`;
-  }).join("");
+    return `${lgLi(it, d)}<li class="${it.key?'key':''} ${th?'haspic':''}${it.own?' own-li':''}" data-ctx="sched|${d.id}:${d.items.indexOf(it)}|${esc(it.own ? "11 AM to 2 PM" : it.b)}"><div class="t">${esc(it.t)}</div><div class="x">${hasMore?`<details class="it"${uk?` data-keep="it-${uk}"${foldOpen["it-"+uk]?" open":""}`:""}><summary>${head}</summary>${it.n?`<div class="n">${esc(it.n)}</div>`:""}${link?`<div class="daylinks">${link}</div>`:""}${uk?updFold(uk, it.b):""}</details>`:head}${itemPics(uk)}</div>${th}</li>`;
+  }).join("") + lgHomeLi(d.home);
 }
 /* a show-staff card on one food item (H-0153): [English, Japanese, how to say it] */
 function foodCard(c){ const say = (typeof phCanSay === "function" && phCanSay()) ? `<button class="btn ghost sm" data-say="${esc(c[1])}" aria-label="Say it aloud">Say</button>` : "";
@@ -9499,7 +9678,7 @@ function tlCol(iso, h0, h1, multi){
   const d = DAYS[DAYS_ISO.indexOf(iso)], {evs} = tlPlan(iso), H = TL.H, y = h => (h - h0) * H;
   const blocks = evs.map(v => { const h = Math.max(22, (v.ve - v.s) * H - 2), lines = Math.max(1, Math.floor((h - 19) / 15));
     const cls = `tl-ev ${v.booked ? "booked" : v.flex ? "flex" : "set"}${v.key ? " key" : ""}${v.it.void ? " void" : ""}${v.fly ? " fly" : ""}${h < 34 ? " one" : ""}`, st = `top:${y(v.s).toFixed(1)}px;height:${h.toFixed(1)}px;left:${v.x.toFixed(2)}%;width:calc(${v.w.toFixed(2)}% - 3px);--ln:${lines}`;
-    const inner = `<b>${v.fly ? TL_PLANE(v.fly) : ""}${esc(v.it.b)}</b><small>${esc(v.it.t)}${v.booked ? " · Booked" : ""}</small>`;
+    const inner = `<b>${v.fly ? TL_PLANE(v.fly) : ""}${esc(v.it.b)}</b><small>${esc(v.it.t)}${v.booked ? " · Booked" : ""}${legsMin(v.it.legs) ? ` · ${legsMin(v.it.legs)} min to get here` : ""}</small>`;
     return v.syn ? `<a class="${cls}" style="${st}" href="#flights" aria-label="${esc(v.it.t)}: ${esc(v.it.b)}">${inner}</a>`
       : `<button class="${cls}" style="${st}" data-tlev="${d.id}|${v.i}" aria-label="${esc(v.it.t)}: ${esc(v.it.b)}${v.booked ? ", booked" : ""}">${inner}</button>`; }).join("");
   /* the prayer window: Dhuhr starts it, Maghrib (sunset) ends it */
@@ -9534,6 +9713,7 @@ function viewTimeline(dayId){
   return secHead("Calendar", "暦", "Japan time") + calSeg("tl")
     + `<div class="tl-strip" role="group" aria-label="Pick a day">${strip}</div>`
     + `<div class="card tl-card">${head}${anyRow}<div class="tl-grid n${n}"><div class="tl-hours">${hours}</div>${idx.map(i => tlCol(DAYS_ISO[i], h0, h1, n > 1)).join("")}</div></div>`
+    + (n === 1 && d0.items.some(it => it.legs) ? `<div class="card lg-day"><h3>Getting between stops</h3><ol class="lg-ol">${d0.items.filter(it => !it.void && !it.own).map(it => `${lgLi(it, d0)}<li class="lg-stop"><b>${esc(it.b)}</b>${it.t ? `<small>${esc(it.t)}</small>` : ""}</li>`).join("")}${lgHomeLi(d0.home)}</ol></div>` : "")
     + `<div class="tl-nav">${prev ? `<button class="btn ghost sm" data-tlday="${prev.id}">‹ ${dparts(DAYS_ISO[i0 - 1]).wd} ${dparts(DAYS_ISO[i0 - 1]).d}</button>` : "<span></span>"}${next ? `<button class="btn ghost sm" data-tlday="${next.id}">${dparts(DAYS_ISO[i0 + 1]).wd} ${dparts(DAYS_ISO[i0 + 1]).d} ›</button>` : ""}</div>`
     + `<div class="legend tl-leg"><span><i class="tl-k booked"></i>Booked</span><span><i class="tl-k set"></i>Set time</span><span><i class="tl-k flex"></i>Flexible, about then</span><span><i class="tl-k fly"></i>Landing or flying out</span></div>`
     + `<p class="tiny muted" style="margin:8px 0 0">Tap a block for details. A set time with no end written shows as one hour. Dashed blocks cover a part of the day, like "Afternoon", and can move.</p>`;
@@ -9698,9 +9878,11 @@ function tnLines(iso){
   const isMove = p => PEOPLE.some(x => new RegExp("\\b" + x.name + "\\b").test(p.it.b)) && /\b(lands?|heads?|leaves?)\b/i.test(p.it.b);
   const tm = p => { const t = String(p.it.t || "").replace(/^~/, "about "); return /^\d/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); };
   L.push([9, `Tomorrow, ${fmtIso(iso)}: ${d.short || d.title}`]);
-  if(d.leave) L.push([8.8, d.leave]);
+  if(d.leave || lgLeave(d)) L.push([8.8, d.leave || lgLeave(d) + "."]);
   const first = plan.find(p => !isMove(p));
   if(first && !(d.leave && /^(Leave|Check out)/.test(first.it.b))) L.push([7, `First up: ${first.it.b}${first.it.t ? ` (${tm(first)})` : ""}`]);
+  const ride = plan.find(p => p.it.legs && p.it.legs.some(x => x.mode !== "walk"));
+  if(ride) L.push([7.5, `To ${ride.it.b}: ${lgShort(ride.it.legs)}.`]);
   const booked = plan.filter(p => p.booked && !isMove(p) && p !== first);
   booked.slice(0, 2).forEach((p, n) => L.push([8 - n * 3, `Booked: ${p.it.b}, ${tm(p)}. Don't be late.`]));
   const moves = plan.filter(isMove);
@@ -10543,10 +10725,10 @@ function trDest(it){
   return it.map ? it.map : k ? P[k][0] + "," + P[k][1] : "";
 }
 const trDirUrl = dest => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(dest) + "&travelmode=transit";
-function trLinks(x, big){
+function trLinks(x, big, noDir){
   const it = x.it; if(x.priv) return "";
   const dest = trDest(it);
-  return (dest ? `<a class="btn ${big ? "red" : "ghost"} sm" href="${trDirUrl(dest)}" target="_blank" rel="noopener">${ICON.map}Directions</a>` : "")
+  return (dest && !noDir ? `<a class="btn ${big ? "red" : "ghost"} sm" href="${trDirUrl(dest)}" target="_blank" rel="noopener">${ICON.map}Directions</a>` : "")
     + (it.link ? `<a class="btn ghost sm" href="${esc(it.link)}" target="_blank" rel="noopener">${ICON.link}Website</a>` : "")
     + (it.go ? `<a class="btn ghost sm" href="${esc(it.go)}">${ICON.link}${esc(it.goLabel || "Open")}</a>` : "");
 }
@@ -10556,9 +10738,11 @@ function trNote(x){
   const first = trFirst(n);
   return first.length + 8 >= n.length ? `<p class="tr-n">${esc(n)}</p>` : `<details class="tr-more"><summary><span>${esc(first)}</span> <b>More</b></summary><p class="tr-n">${esc(n.slice(first.length).trim())}</p></details>`;
 }
+/* the way back to the place we sleep tonight */
+function trHome(m){ const h = m.d.home; if(!h) return ""; const s = trStayOf(DAYS.indexOf(m.d)); return lgNow(h.legs, s && s.o ? s.o.addrEn || s.o.name : "", "The way home", h.late); }
 function trNowCard(m, t, pv){
   const x = m.cur || m.next;
-  if(!x) return `<section class="card tr-now tr-free"><div class="tr-lab">That's the plan for today</div><p class="small" style="margin:6px 0 0">Nothing else is set. Add an idea to the <a href="#bucket">bucket lists</a>, ask Puran, or rest.</p></section>`;
+  if(!x) return `<section class="card tr-now tr-free"><div class="tr-lab">That's the plan for today</div>${trHome(m)}<p class="small" style="margin:6px 0 0">Nothing else is set. Add an idea to the <a href="#bucket">bucket lists</a>, ask Puran, or rest.</p></section>`;
   const isNow = x === m.cur, nx = isNow ? m.next : m.mine.find(y => !y.done && y.s > x.s && y !== x) || null;
   const wait = x.at - t, tight = !isNow && wait < 45 * 60e3;
   const lab = isNow ? `<div class="tr-lab now"><i></i>Now</div>` : `<div class="tr-lab next">Up next · <span data-trin="${x.at}">in ${inHm(Math.max(0, wait))}</span></div>`;
@@ -10566,13 +10750,17 @@ function trNowCard(m, t, pv){
   const th = x.priv ? "" : pic(x.it.pic, "thumb tr-th", "day:" + m.d.id);
   const soon = isNow && nx && nx.fixed && nx.at - t < 45 * 60e3;
   const then = nx ? `<a class="tr-then${soon ? " soon" : ""}" href="#day/${m.d.id}"><span class="tr-then-l">${soon ? "Start moving" : "Then"}</span><span class="tr-then-b"><b>${esc(nx.lab || "After")}</b> ${esc(nx.it.b)}${nx.booked ? ` <span class="chip c-red">Booked</span>` : ""}</span><span class="tr-then-in" data-trin="${nx.at}">in ${inHm(Math.max(0, nx.at - t))}</span></a>` : `<div class="tr-then none">Nothing set after this today.</div>`;
+  /* v179: the next travel piece. On the way to x when nothing is on now, else on to what comes after it, else home */
+  const go = isNow ? nx : x, lg = go ? lgNow(go.it.legs, lgDest(go.it, m.d), isNow ? `Next, to ${go.it.b}` : "How to get there") : trHome(m);
   const hard = m.hard.filter(h => h !== x && h !== nx && h.booked);
   return `<section class="card tr-now${isNow ? " is-now" : ""}">${lab}
     <div class="tr-main"><div class="tr-mtxt">${x.lab ? `<div class="tr-t">${esc(x.lab)}</div>` : ""}<h2>${esc(x.it.b)}</h2>${chip}</div>${th}</div>
     ${tight ? `<div class="tr-go"><b>Head there now.</b> It ${x.dl ? "is due" : "starts"} <span data-trin="${x.at}">in ${inHm(Math.max(0, wait))}</span>.</div>` : isNow && x.dl && wait > 0 ? `<div class="tr-go"><b>Deadline:</b> <span data-trin="${x.at}">in ${inHm(wait)}</span>.</div>` : ""}
     ${trNote(x)}
-    <div class="tr-acts">${trLinks(x, true)}${trDoneBtn(m, x, pv, true)}${pv || x.priv ? "" : `<button class="btn ghost sm" data-tellpuran="${esc(m.d.id + ":" + x.i)}" data-cititle="${esc(x.it.b)}">Tell Puran</button>`}</div>
+    ${isNow ? "" : lg}
+    <div class="tr-acts">${trLinks(x, true, !isNow && !!lg)}${trDoneBtn(m, x, pv, true)}${pv || x.priv ? "" : `<button class="btn ghost sm" data-tellpuran="${esc(m.d.id + ":" + x.i)}" data-cititle="${esc(x.it.b)}">Tell Puran</button>`}</div>
     ${then}
+    ${isNow ? lg : ""}
     ${hard.length ? `<div class="tr-hard"><span>Booked later today</span>${hard.map(h => `<b>${esc(h.lab)}</b> ${esc(h.it.b)}`).join(" · ")}</div>` : ""}
   </section>`;
 }
@@ -10583,11 +10771,11 @@ function trStepList(m, t, pv){
     const key = m.iso + ":" + x.i, open = TR.open === key && !pv;
     const body = `${x.priv ? `<p class="tr-n">${esc(x.it.void ? x.it.n || "" : "Only on your phone.")}</p>` : x.it.n ? `<p class="tr-n">${esc(x.it.n)}</p>` : ""}${x.mine ? `<div class="tr-acts">${trLinks(x, false)}${trDoneBtn(m, x, pv, false)}</div>` : ""}`;
     const head = `<span class="tr-dot" aria-hidden="true">${mark}</span><span class="tr-st-t">${esc(x.lab)}</span><span class="tr-st-b">${esc(x.it.b)}${x.booked && !x.priv ? ` <i class="tr-bk">booked</i>` : ""}</span>`;
-    return `<li class="tr-st ${state}"><details data-trstep="${key}" ${open ? "open" : ""}><summary>${head}</summary><div class="tr-st-body">${body || `<p class="tr-n muted">No notes for this one.</p>`}</div></details></li>`;
+    return `${lgLi(x.it, m.d)}<li class="tr-st ${state}"><details data-trstep="${key}" ${open ? "open" : ""}><summary>${head}</summary><div class="tr-st-body">${body || `<p class="tr-n muted">No notes for this one.</p>`}</div></details></li>`;
   }).join("");
   const dn = m.mine.filter(x => x.done).length;
   return `<div class="sec"><h2>Today's steps</h2><span class="jp" aria-hidden="true">順</span><span class="aside">${dn} of ${m.mine.length} done · <a href="#day/${m.d.id}">Full day</a></span></div>
-    <div class="card tr-list">${m.d.leave ? `<div class="tr-leave">${esc(m.d.leave)}</div>` : ""}<ol class="tr-steps">${rows}</ol></div>`;
+    <div class="card tr-list">${m.d.leave ? `<div class="tr-leave">${esc(m.d.leave)}</div>` : ""}<ol class="tr-steps">${rows}${lgHomeLi(m.d.home)}</ol></div>`;
 }
 
 /* ---- tonight's stay ---- */
@@ -10824,7 +11012,7 @@ document.addEventListener("change", e => {
    Puran in it. He turns what we decide into a draft; when everyone in Japan is in, or Amine locks it, the day changes on
    every phone: Now, the calendar and tonight's message all read the locked plan through plApply. ---- */
 const PL = {msgs: [], draft: [], here: [], need: [], day: "", busy: false, ok: false, err: false, last: 0, sending: false, text: "", timer: 0, act: false};
-const PL_BASE = new Map(DAYS.map((d, i) => [DAYS_ISO[i], {items: d.items.filter(it => !it.void && !it.own), title: d.title, short: d.short, leave: d.leave}]));
+const PL_BASE = new Map(DAYS.map((d, i) => [DAYS_ISO[i], {items: d.items.filter(it => !it.void && !it.own), title: d.title, short: d.short, leave: d.leave, home: d.home}]));
 const plLocked = () => { const a = store.get("j26-planlock", []); return Array.isArray(a) ? a : []; };
 const plOf = iso => plLocked().find(p => p.day === iso) || null;
 const plIdx = iso => DAYS_ISO.indexOf(iso);
@@ -10835,8 +11023,8 @@ function plApply(list){
     if((d.planId || 0) === sig) return;
     const done = nowDone(), was = (done[iso] || []).map(k => d.items[k] && d.items[k].b);
     d.planId = sig; changed = true;
-    d.items = l ? l.items.map(r => { const o = r.src && base.items.find(x => x.b === r.src); return o ? Object.assign({}, o, {t: r.t}, r.note ? {n: r.n} : {}) : {t: r.t, b: r.b, n: r.n || "", map: r.map || r.b + " " + d.city}; }) : base.items.slice();
-    d.title = (l && l.title) || base.title; d.short = (l && l.title) || base.short; d.leave = (l && l.leave) || base.leave;
+    d.items = l ? l.items.map(r => { const o = r.src && base.items.find(x => x.b === r.src); return o ? Object.assign({}, o, {t: r.t}, r.note ? {n: r.n} : {}, r.legs ? {legs: r.legs} : {}, r.late ? {late: r.late} : {}) : {t: r.t, b: r.b, legs: r.legs, late: r.late, n: r.n || "", map: r.map || r.b + " " + d.city}; }) : base.items.slice();
+    d.title = (l && l.title) || base.title; d.short = (l && l.title) || base.short; d.leave = (l && l.leave) || base.leave; d.home = (l && l.home) || base.home;
     if(was.length){ done[iso] = d.items.map((it, k) => was.includes(it.b) ? k : -1).filter(k => k >= 0); store.set(doneKey, done); }   // ticks follow the row, not its place in the list
   });
   return changed;
@@ -10883,9 +11071,9 @@ function plRows(p){
   const df = p.diff || {}, add = df.add || [], mv = df.move || [], ed = df.edit || [];
   const row = r => { const m = mv.find(x => x.b === r.b), tag = add.includes(r.b) ? `<i class="gcp-tag new">New</i>` : m ? `<i class="gcp-tag mv">Moved</i>` : ed.includes(r.b) ? `<i class="gcp-tag mv">Updated</i>` : "";
     const n = add.includes(r.b) || ed.includes(r.b) ? r.n : "";
-    return `<li class="${tag ? "ch" : ""}"><span class="gcp-t">${esc(r.t || "")}${m && m.from ? `<s>${esc(m.from)}</s>` : ""}</span><span class="gcp-b">${esc(r.b)} ${tag}${r.bk ? ` <i class="gcp-tag bk">Booked</i>` : ""}${n ? `<small>${esc(n)}</small>` : ""}</span></li>`; };
+    return `${lgLi(r, DAYS[plIdx(p.day)])}<li class="${tag ? "ch" : ""}"><span class="gcp-t">${esc(r.t || "")}${m && m.from ? `<s>${esc(m.from)}</s>` : ""}</span><span class="gcp-b">${esc(r.b)} ${tag}${r.bk ? ` <i class="gcp-tag bk">Booked</i>` : ""}${n ? `<small>${esc(n)}</small>` : ""}</span></li>`; };
   const drop = (df.drop || []).map(x => `<li class="gone"><span class="gcp-t">Off</span><span class="gcp-b"><s>${esc(x.b)}</s>${x.bk ? ` <i class="gcp-tag bk">Was booked. Cancel it yourselves</i>` : ""}</span></li>`).join("");
-  return `<ol class="gcp-rows">${p.items.map(row).join("")}${drop}</ol>`;
+  return `<ol class="gcp-rows">${p.items.map(row).join("")}${lgHomeLi(p.home)}${drop}</ol>`;
 }
 function plDraftCard(p){
   const need = PL.need, inn = p.yes.includes(ME), mine = need.includes(ME), left = need.filter(x => !p.yes.includes(x));
@@ -10899,7 +11087,7 @@ function plTop(){
   const iso = PL.day || DAYS_ISO[Math.max(0, Math.min(DAYS.length - 1, plIdx(jstIso(Date.now())) + 1))], d = DAYS[plIdx(iso)], l = plOf(iso); if(!d) return "";
   const items = d.items.filter(it => !it.void && !it.own);
   return `<details class="card tight gcp-now"><summary><span class="hanko sm ind" aria-hidden="true">明</span><span style="flex:1"><b>${esc(plDate(iso))}</b> ${plChip(iso)}<span class="small muted" style="display:block">${esc(d.title)}. Tap to see the plan as it is now.</span></span></summary>
-    <ol class="gcp-rows">${items.map(r => `<li><span class="gcp-t">${esc(r.t || "")}</span><span class="gcp-b">${esc(r.b)}</span></li>`).join("")}</ol>
+    <ol class="gcp-rows">${items.map(r => `${lgLi(r, d)}<li><span class="gcp-t">${esc(r.t || "")}</span><span class="gcp-b">${esc(r.b)}</span></li>`).join("")}${lgHomeLi(d.home)}</ol>
     <div class="gcp-acts"><a class="btn ghost sm" href="#day/${d.id}">Open the full day</a>${l && ME === "Amine" ? `<button class="btn ghost sm" data-plundo="${iso}">Go back to the original plan</button>` : ""}</div></details>`;
 }
 const PL_START = ["Puran, plan our day for tomorrow", "What time do we start tomorrow?", "Find us hibachi for tomorrow night", "Make tomorrow more chill"];
@@ -11733,5 +11921,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v178-->
+<!--j26-end:v179-->
 </html>
