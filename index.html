@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=181,done=0;
+(function(){var V=182,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2766,6 +2766,11 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 .tm-gap span{display:block;text-align:center;font-size:13.5px;font-weight:600;color:var(--green);border:1.5px dashed color-mix(in srgb,var(--green) 45%,var(--line));border-radius:10px;padding:7px 10px;background:var(--green-soft)}
 .tl-free{position:absolute;left:0;right:3px;border:1.5px dashed color-mix(in srgb,var(--green) 40%,var(--line));border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12.5px;font-weight:600;color:var(--green);pointer-events:none}
 .tr-free1{margin:-2px 0 10px;padding:9px 12px;border-radius:10px;background:var(--green-soft);color:var(--green);font-size:16px}
+
+/* v182: a locked frame shows its mark in words instead of three buttons */
+.fx-lock{padding:7px 10px;font-size:13px;font-weight:700;text-align:center;color:var(--muted)}
+.fx-lock.st-p{color:var(--green,#2c7a4b)}
+.fx-lock.st-d{opacity:.7}
 </style>
 </head>
 <body>
@@ -2800,7 +2805,7 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 181;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 182;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 26, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -2936,9 +2941,6 @@ const DAYS = [
     {t:"~2:00 PM", b:"Akihabara, round two", n:"Arcades, retro games and figure shops (Super Potato, GiGO, Radio Kaikan)."},
     {t:"~5:30 PM", b:"Nakano Broadway", pic:"nakano", n:"Retro anime and manga mall (Mandarake). Shops open around noon and most close at 8 PM. About 26 min from Akihabara on the yellow JR Chuo-Sobu line, no changes.", link:"https://www.japan-guide.com/e/e3069.html", key:true},
     {t:"5:55 PM", b:"Hadey lands at Narita", n:"He rides the Narita Express to Shinjuku, where one of us meets him on the platform, and is home about 9:15 to 10 PM. His step-by-step guide is in More > Arrival guides."},
-   ],
-   food:[
-    ["Hangry Joe's","https://www.google.com/maps/search/?api=1&query=Hangry+Joe%27s+Akihabara","halal","Akihabara lunch. Halal-certified fried chicken, 11 AM to 11 PM."],
    ],
  },
  { id:"dec-28", pic:"shibuya-sky", city:"Tokyo", cc:"tok", kan:"東京", short:"JJK walk, Shibuya Sky, JoJo", title:"Jujutsu Kaisen walk, Shibuya Sky, JoJo World", stay:"tokyo1", people:5,
@@ -3752,6 +3754,7 @@ const PVT = (() => { try{ if(JSON.parse(localStorage.getItem("j26-me") || "null"
 if(PVT){ try{
   (PVT.votes || []).forEach(x => { if(!VOTE_ITEMS.some(v => v.id === x.item.id)) VOTE_ITEMS.splice(x.at, 0, x.item); });
   Object.assign(P, PVT.pins || {});
+  (PVT.food || []).forEach(x => { const d = DAYS.find(y => y.id === x.day); if(d && !(d.food || []).some(f => f[0] === x.f[0])) d.food = (d.food || []).concat([x.f]); });
 }catch(e){} }
 function pvtFrames(){ if(!PVT || !PVT.frames) return; PVT.frames.forEach(x => { if(!FRAMES.some(r => r.id === x.r.id)) FRAMES.splice(x.at, 0, x.r); });
   Object.entries(PVT.media || {}).forEach(([k, m]) => { if(FR_MEDIA[k]) Object.assign(FR_MEDIA[k], m); }); }
@@ -3762,12 +3765,12 @@ async function pvtPull(){
     if(!r.ok) return PVT; const j = await r.json(), p = j && j.app; if(!p || !p.v) return PVT;
     const old = store.get("j26-pvt", null); store.set("j26-pvt", p); if(PVT) PVT.bucket = p.bucket;
     /* first time on this phone, or something in it changed: load the page once more so every list has it */
-    if((!old || old.v !== p.v) && !sessionStorage.getItem("j26-pvtr")) pvtAgain();
+    if((!old || old.v !== p.v) && sessionStorage.getItem("j26-pvtr") !== String(p.v)) pvtAgain(String(p.v));
     return p; }catch(e){ return PVT; }
 }
 /* not while a pop-up is open or something is being typed */
-function pvtAgain(){ if(document.querySelector(".bd-ov.open,.who-ov.open") || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "") || document.hidden){ setTimeout(pvtAgain, 2500); return; }
-  if(sessionStorage.getItem("j26-pvtr")) return; sessionStorage.setItem("j26-pvtr", "1"); location.reload(); }
+function pvtAgain(v){ if(document.querySelector(".bd-ov.open,.who-ov.open") || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "") || document.hidden){ setTimeout(() => pvtAgain(v), 2500); return; }
+  if(sessionStorage.getItem("j26-pvtr") === v) return; sessionStorage.setItem("j26-pvtr", v); location.reload(); }
 setTimeout(() => { if(typeof ME !== "undefined" && ME === "Amine") pvtPull(); }, 1800);
 /* the page that comes with it */
 function viewMine(){
@@ -9398,7 +9401,8 @@ async function prnLoad(){
   try{ const j = await crewFetch("/prints?person=" + encodeURIComponent(ME));
     let m = j.marks && typeof j.marks === "object" ? j.marks : null;
     if(m && j.legacy){ const old = m; m = {}; prnPics().forEach(r => m[r.id] = old[r.id] === "p" ? "p" : "d"); }   // the short-lived v120 list: listed is a print, the rest were taken out
-    prn.marks = m; prn.for = ME; prn.loaded = true; }catch(_){ prn.err = true; }
+    prn.marks = m; prn.locked = !!j.locked; prn.for = ME; prn.loaded = true;
+    if(prn.locked && !prn.lockSeen){ prn.lockSeen = true; if(prn.f.st === "all") prn.f.st = "p"; if(typeof fcSync === "function") fcSync(); } }catch(_){ prn.err = true; }
   prn.loading = false; if((location.hash.split("/")[0] || "") === "#prints"){ keepScroll = true; render(); }
 }
 function prnSaveSoon(){ clearTimeout(prn.t); prn.t = setTimeout(async () => { try{ await crewFetch("/prints", {person: ME, marks: prn.marks}); }catch(_){ toast("That didn't save. Check your connection; it tries again on your next tap."); } }, 700); }
@@ -9421,7 +9425,7 @@ function prnShown(){
 }
 function prnBar(){
   const c = prnCounts(), can = typeof navigator.canShare === "function", n = prnSet().keep.length;
-  return `<b class="prn-n">${n} to print<span class="tiny muted"> · ${c.k} pic only · ${c[""]} undecided</span></b>`
+  return `<b class="prn-n">${prn.locked ? `${n} printed` : `${n} to print`}<span class="tiny muted"> · ${c.k} pic only · ${c[""]} undecided</span></b>`
     + (prn.busy ? `<span class="small muted prn-prog">Making cards: ${prn.done} of ${prn.total}…</span>`
       : (can ? `<button class="btn red sm" data-prnsave ${n ? "" : "disabled"}>${prn.left && prn.left.length ? `Save next ${Math.min(20, prn.left.length)} (${prn.left.length} left)` : "Save prints"}</button>` : "")
         + `<button class="btn ${can ? "ghost" : "red"} sm" data-prnzip ${n ? "" : "disabled"}>Zip</button>`);
@@ -9432,13 +9436,13 @@ function prnTile(r){
   const btn = (m, cls, label) => `<button class="fx-b ${cls}" data-fxset="${esc(r.id)}|${m}" aria-pressed="${st === m}">${label}</button>`;
   return `<div class="fx-tile st-${st || "u"}" data-fxid="${esc(r.id)}"><button class="fx-pic" data-fxopen="${esc(r.id)}" aria-label="Look at ${esc(r.shot)}">${r.img ? `<img src="${frSrc(r)}" alt="" loading="lazy" decoding="async">` : `<span class="fx-nopic">No picture yet</span>`}${can ? "" : `<span class="fx-tag">${r.img ? "Spot photo, no frame" : "No frame yet"}</span>`}</button>`
     + `<div class="fx-cap"><b>${esc(r.shot)}</b><small>${esc(prnSeries(r))} · ${esc(prnDay(r))}</small></div>`
-    + `<div class="fx-btns">${can ? btn("p", "g", "Print") + btn("k", "k", "Pic") : btn("k", "g", "Keep")}${btn("d", "r", "Drop")}</div></div>`;
+    + (prn.locked ? `<div class="fx-lock st-${st || "u"}">${st === "p" ? "Printed" : st === "k" ? "Pic only" : st === "d" ? "Dropped" : "Undecided"}</div></div>` : `<div class="fx-btns">${can ? btn("p", "g", "Print") + btn("k", "k", "Pic") : btn("k", "g", "Keep")}${btn("d", "r", "Drop")}</div></div>`);
 }
 function prnListHtml(){
   const list = prnShown(), f = prn.f, m = prnMarks();
   if(!list.length) return `<p class="small muted" style="margin-top:14px">Nothing matches. <button class="linkbtn" data-fxclear>Clear the filters</button></p>`;
   const head = f.sort === "trip" ? prnDay : f.sort === "show" ? prnSeries : null;
-  let html = `<div class="fx-bulk"><span class="tiny muted">All ${list.length} shown:</span>${[["p", "Print"], ["k", "Pic only"], ["d", "Drop"]].map(x => `<button class="linkbtn tiny" data-fxbulk="${x[0]}">${prn.arm === x[0] ? `Tap again: ${x[1].toLowerCase()} ${list.length}` : x[1]}</button>`).join("")}</div>`, last = null, open = false;
+  let html = prn.locked ? "" : `<div class="fx-bulk"><span class="tiny muted">All ${list.length} shown:</span>${[["p", "Print"], ["k", "Pic only"], ["d", "Drop"]].map(x => `<button class="linkbtn tiny" data-fxbulk="${x[0]}">${prn.arm === x[0] ? `Tap again: ${x[1].toLowerCase()} ${list.length}` : x[1]}</button>`).join("")}</div>`, last = null, open = false;
   list.forEach(r => { if(head){ const h = head(r); if(h !== last){ if(open) html += `</div>`; html += `<div class="prn-dayh"><b>${esc(h)}</b><span class="tiny muted">${list.filter(x => head(x) === h).length}</span></div><div class="fx-grid">`; open = true; last = h; } }
     else if(!open){ html += `<div class="fx-grid" style="margin-top:10px">`; open = true; }
     html += prnTile(r); });
@@ -9448,7 +9452,7 @@ function viewPrints(){
   const me = meP();
   if(!me) return secHead("My frames", "刷") + `<div class="card"><b>Pick who you are first.</b> <button class="btn red sm" data-pickme>Who's this?</button></div>`;
   if(!frv.all && !frv.err) frVLoad();
-  if(prn.for !== ME){ prn.marks = null; prn.loaded = false; prn.left = null; }
+  if(prn.for !== ME){ prn.marks = null; prn.locked = false; prn.lockSeen = false; prn.loaded = false; prn.left = null; }
   if(!prn.loaded && !prn.err) prnLoad();
   const f = prn.f, cnt = (key, of) => { const c = {}; FRAMES.forEach(r => of(r).forEach(k => c[k] = (c[k] || 0) + 1)); return c; };
   const shows = cnt("s", r => [prnSeries(r)]), days = cnt("d", r => [...new Set((r.days || []).map(frDayKey))]), kinds = cnt("k", r => [r.type || "Other"]);
@@ -9462,7 +9466,7 @@ function viewPrints(){
     + `<label class="fx-sel wide"><input type="search" data-fxq value="${esc(f.q)}" placeholder="Search a show, a place, a station" autocomplete="off" aria-label="Search"></label>`
     + `<label class="fx-can"><input type="checkbox" data-fxcan ${f.can ? "checked" : ""}> Only frames that can print</label></div>`;
   return secHead("My frames", "刷", `<a href="#frames">Frames</a>`)
-    + `<p class="small" style="margin:-4px 0 10px"><b class="fx-w g">Print</b> to hold it up at the spot, <b class="fx-w k">Pic</b> to take the photo with no print, <b class="fx-w r">Drop</b> to skip it. Every Print and Pic frame is two photos: the frame shot, and one of just us there. Tap a picture to see it big. Print by Tue Dec 22. <a href="#shots">Our shot list</a></p>`
+    + (prn.locked ? `<div class="card small" style="margin:0 0 10px"><b>These are locked in.</b> They stay the way they were when you printed them, and nothing on the site can change them. <a href="#shots">Our shot list</a></div>` : `<p class="small" style="margin:-4px 0 10px"><b class="fx-w g">Print</b> to hold it up at the spot, <b class="fx-w k">Pic</b> to take the photo with no print, <b class="fx-w r">Drop</b> to skip it. Every Print and Pic frame is two photos: the frame shot, and one of just us there. Tap a picture to see it big. <a href="#shots">Our shot list</a></p>`)
     + (prn.err ? `<div class="soft small">Couldn't load your choices. <button class="linkbtn" data-prnreload>Try again</button></div>` : !prn.loaded ? `<p class="small muted">Loading your choices…</p>` : "")
     + `<div class="prn-bar" id="prnBar">${prnBar()}</div>`
     + `<div class="fx-chips" id="fxChips" role="group" aria-label="Show which">${prnChips()}</div>` + filters
@@ -9476,7 +9480,7 @@ function prnPaint(){   // after a tap: update what changed without redrawing the
   const m = prnMarks();
   document.querySelectorAll(".fx-tile").forEach(t => { const st = m[t.dataset.fxid] || ""; t.className = "fx-tile st-" + (st || "u"); t.querySelectorAll(".fx-b").forEach(b => b.setAttribute("aria-pressed", b.dataset.fxset.split("|")[1] === st)); });
 }
-function prnReady(){ if(!prn.loaded || (!prn.marks && !frv.all && !frv.err)){ toast("One second, your choices are still loading."); return false; } if(!prn.marks) prn.marks = prnSeed(); return true; }
+function prnReady(){ if(prn.locked){ toast("Your frames are locked in from when you printed them."); return false; } if(!prn.loaded || (!prn.marks && !frv.all && !frv.err)){ toast("One second, your choices are still loading."); return false; } if(!prn.marks) prn.marks = prnSeed(); return true; }
 function prnSetMark(ids, mark, toggle){
   if(!prnReady()) return;
   ids.forEach(id => { const r = FRAMES.find(x => x.id === id); if(!r) return; let m = mark; if(m === "p" && !frPic(r)) m = "k";
@@ -9491,7 +9495,7 @@ async function prnPreview(id){
     <p class="small muted" style="margin:0 0 8px">${esc(r.work)} · ${esc(prnDay(r))}${r.stn ? " · " + esc(r.stn) : ""}</p>
     ${r.img ? `<div class="prn-prev"><img src="${frSrc(r)}" alt=""></div>` : `<p class="small muted">No picture for this one yet.</p>`}
     ${r.scene ? `<p class="small" style="margin:8px 0 0">${esc(r.scene)}</p>` : ""}
-    <div class="fx-btns big" style="margin-top:12px">${can ? btn("p", "g", "Print") + btn("k", "k", "Pic only") : btn("k", "g", "Keep, pic to take")}${btn("d", "r", "Drop")}</div>
+    ${prn.locked ? `<div class="fx-lock st-${st || "u"}" style="margin-top:12px">${st === "p" ? "Printed" : st === "k" ? "Pic only" : st === "d" ? "Dropped" : "Undecided"}</div>` : `<div class="fx-btns big" style="margin-top:12px">${can ? btn("p", "g", "Print") + btn("k", "k", "Pic only") : btn("k", "g", "Keep, pic to take")}${btn("d", "r", "Drop")}</div>`}
     ${can ? `<h4 class="arr-h">The printed card (4 x 6 inches)</h4><div id="prvBox" class="prn-prev"><p class="small muted">Making the card…</p></div>` : `<p class="tiny muted" style="margin:10px 0 0">${r.img ? "This is a photo of the spot, not a frame from the show, so there's nothing to print. Puran adds frames." : "No frame picture yet. Puran adds frames."}</p>`}</div>`);
   if(!can) return;
   try{ const b = await prnCard(r, i), u = URL.createObjectURL(b), box = document.getElementById("prvBox"); if(box) box.innerHTML = `<img src="${u}" alt="Preview of the printed card">`; }
@@ -10584,7 +10588,7 @@ function fcMount(){
     </section>`);
 }
 function fcSync(){
-  fcMount(); const on = fcOnPage() && !!ME && ME !== "guest", btn = document.getElementById("fcBtn"), p = document.getElementById("fcPanel");
+  fcMount(); const on = fcOnPage() && !prn.locked && !!ME && ME !== "guest", btn = document.getElementById("fcBtn"), p = document.getElementById("fcPanel");
   if(!on && fc.open) fc.open = false;
   if(fc.open && location.hash.split("/")[0] !== "#prints") fc.open = false;
   btn.hidden = !on || fc.open; p.hidden = !fc.open; document.body.classList.toggle("fc-on", fc.open);
@@ -12076,5 +12080,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v181-->
+<!--j26-end:v182-->
 </html>
