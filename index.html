@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=184,done=0;
+(function(){var V=185,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2869,7 +2869,7 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 184;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 185;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 26, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -5522,7 +5522,7 @@ const BAG_TRADE = {
      carry:"The bag itself on Dec 30, on the bullet train and up the stairs at the Osaka house. A backpack only on Jan 2 and Jan 3.",
      cost:"Once, in cash, from Osaka: ¥2,170 ($14) up to 120 cm and 15 kg, ¥2,780 ($18) up to 140 cm, ¥3,160 ($20) up to 160 cm. Drop it on Jan 1 at about 7:30 AM at FamilyMart Kishinosato-eki-nishi (ファミリーマート 岸里駅西店, 1-2-21 Senbon-naka, open 24 hours), on the way to the station. Not a Lawson: they don't take Yamato."}};
 const BAG_TRADE_ROWS = [["w","Nights without your bag"],["pack","In your backpack before it ships"],["carry","What you carry on moving days"],["cost","Cost and drop-off"]];
-const BAG_NEVER = "Never ship your passport, medicine, cash or anything with a battery, like a power bank. Those stay in your backpack.";
+const BAG_NEVER = "Never ship your passport, paper driving permit, US license, medicine, cash or anything with a battery, like a power bank. The Jan 3 karts need the permit and the license on paper. Those stay in your backpack.";
 function bagTradeHtml(){
   return `<div class="card bag-tr"><b>What each choice costs you</b><p class="tiny muted" style="margin:2px 0 10px">Read this before you pick. A shipped bag is gone for days, so those days have to fit in your backpack. Two bags can go two different ways.</p>
     ${["A","B","C","D","E"].map(k => `<div class="bag-tr-c"><div class="bag-tr-t"><span class="bag-tr-k">${k}</span><b>${esc(BAG_CHOICES[k].t)}</b></div><dl>${BAG_TRADE_ROWS.map(r => `<dt>${r[1]}</dt><dd>${esc(BAG_TRADE[k][r[0]])}</dd>`).join("")}</dl></div>`).join("")}
@@ -11098,7 +11098,7 @@ function trFly(t, p, pv){
         <ol class="tr-legs">${legRows}</ol>
         <div class="tr-acts"><a class="btn ghost sm" href="#flights">${ICON.plane}Flight details</a>${a ? `<a class="btn ${up ? "red" : "ghost"} sm" href="#arrive/${a.id}">Your arrival guide</a>` : ""}</div></section>`
     + `<section class="card tight tr-landing"><div class="tr-k">When the plane is down</div><ol class="tr-mini"><li>Passport control, then your bags, then customs. Show the same Visit Japan Web QR code at both.</li>${a ? `<li>Open <a href="#arrive/${a.id}">your arrival guide</a>: ${esc(a.title)}. ${esc(a.sum)}</li>` : ""}<li>Text the group when you sit down on the train.</li></ol></section>`
-    + trTools(p.from) + grp + (pv ? "" : trSys()) + trStayCard(p.from, true) + (pv ? "" : trRest(false));
+    + trTools(p.from) + grp + (pv ? "" : trSys()) + trStayCard(p.from, true) + (pv ? "" : trRest(true));
 }
 /* ---- phase: just landed ---- */
 function trLand(t, p, pv){
@@ -11107,7 +11107,7 @@ function trLand(t, p, pv){
     + `<section class="card tr-now is-now"><div class="tr-lab now"><i></i>Now</div><div class="tr-main"><div class="tr-mtxt"><h2>${esc(a ? a.title : "Get to the group")}</h2></div></div>
         <p class="tr-n">One step at a time. Text the group when you sit down on the train, and if anything goes wrong, stay where you are and text.</p></section>`
     + (a ? `<div class="tr-arr">${arrCard(a, true)}</div>` : "")
-    + trTools(p.from) + (pv ? "" : trSys()) + trStayCard(p.from) + (m ? trStepList(m, t, pv) : "") + (pv ? "" : trRest(true));
+    + trTools(p.from) + (pv ? "" : trSys()) + trStayCard(p.from) + (m ? `<div class="tr-folds">${fold(`<span class="hanko sm ind" aria-hidden="true">順</span>What the group is doing today`, trStepList(m, t, pv))}</div>` : "") + (pv ? "" : trRest(true));
 }
 /* ---- phase: your own days after Jan 5 ---- */
 function trOwn(t, p, pv){
@@ -12428,5 +12428,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v184-->
+<!--j26-end:v185-->
 </html>
