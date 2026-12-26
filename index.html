@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=182,done=0;
+(function(){var V=183,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2771,6 +2771,60 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 .fx-lock{padding:7px 10px;font-size:13px;font-weight:700;text-align:center;color:var(--muted)}
 .fx-lock.st-p{color:var(--green,#2c7a4b)}
 .fx-lock.st-d{opacity:.7}
+
+/* v183: My frames as a checklist */
+.fk-n{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:18px}
+.fk-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 12px}.fk-bar i{display:block;height:100%;border-radius:99px;background:#2f8a4a;transition:width .3s}
+.fk-dh{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-top:26px}.fk-dh b{font-family:var(--display);font-size:20px}.fk-dh a{margin-left:auto}
+.fk-how{margin:6px 0 0}.fk-bring{margin:8px 0 0;padding:9px 11px;border-radius:10px;background:var(--green-soft)}
+.fk-h{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;margin:18px 0 2px}.fk-t{font-size:13px;font-weight:700;color:var(--red)}
+.fk-s ol,.fk-off{list-style:none;margin:0;padding:0}
+.fk{display:grid;grid-template-columns:44px 1fr 92px;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.fk-ck{appearance:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line2);background:var(--card);color:var(--ink);font:700 17px/1 var(--font);cursor:pointer;padding:0;display:grid;place-items:center}
+.fk-ck i{font-style:normal}.fk-ck b{display:none;font-size:22px}.fk.on .fk-ck{background:#2f8a4a;border-color:#2f8a4a;color:#fff}.fk.on .fk-ck i{display:none}.fk.on .fk-ck b{display:block}
+.fk-b>b{display:block;font-size:15px;line-height:1.3}.fk-b small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:2px;overflow-wrap:anywhere}.fk-b small.fk-td{color:var(--indigo);font-weight:600}
+.fk.on .fk-b>b{text-decoration:line-through;opacity:.6}.fk.on .fk-pic{opacity:.45}
+.fk-l{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-top:4px;font-size:13px}.fk-l a{display:inline-flex;align-items:center;min-height:36px;font-weight:700}
+.fk-pic{appearance:none;border:0;padding:0;background:none;cursor:pointer}.fk-pic img{width:92px;height:69px;object-fit:cover;border-radius:8px;background:#111;display:block}
+.fk-go{display:inline-flex;align-items:center;min-height:40px;font-weight:700}
+.fk-pull{display:block;width:100%;text-align:left;font:600 14px/1.4 var(--font);color:var(--ink);background:var(--indigo-soft);border:0;border-radius:10px;padding:11px 12px;margin-top:8px;cursor:pointer}
+
+/* v183: someone joined the party */
+.pt-row{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}.pt-row+.pt-row{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.pt-row small{display:block;color:var(--muted);font-size:13px;line-height:1.4}.pt-acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pt{position:fixed;inset:0;z-index:100000;overflow:hidden;background:#0d1330;color:#fff8ec;font-family:var(--font)}
+.pt-in{position:absolute;inset:0;animation:ptShake .42s 2s}
+.pt-rays{position:absolute;left:50%;top:36%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(from 0deg,#1b2658 0 7deg,#131a42 7deg 15deg);animation:ptSpin 50s linear infinite}
+.pt-rays::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(226,84,52,.0) 0,rgba(226,84,52,.0) 100%);animation:ptBurn .9s 2s both}
+.pt-mid{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom)}
+.pt-mid p{margin:0}.pt-top{font-size:16px;font-weight:700;letter-spacing:.02em;color:#ffcf6b;animation:ptUp .4s .9s both}
+.pt-hero{position:relative;width:150px;height:150px;margin:16px 0 10px;display:grid;place-items:center}
+.pf.pt-big{--sz:150px;border:5px solid #fff8ec;font-size:56px;box-shadow:0 14px 40px rgba(0,0,0,.45);animation:ptDrop .62s 1.6s cubic-bezier(.3,1.5,.5,1) both}
+.pt-ring{position:absolute;inset:0;border-radius:50%;border:6px solid #ff6a4a;opacity:0;animation:ptRing .8s 2s ease-out}.pt-ring.b{border-color:#ffcf6b;animation-delay:2.14s}
+.pt-jp{font-family:var(--display);font-size:20px;color:#ff8a6d;animation:ptUp .35s 2.2s both}
+.pt-name{margin:0;font-family:var(--display);font-weight:800;line-height:1;font-size:min(82px,calc(88vw / var(--n) * 1.35));letter-spacing:.01em;text-shadow:4px 4px 0 #c63f28}
+.pt-name span{display:inline-block;animation:ptSlam .3s var(--d) cubic-bezier(.2,1.4,.5,1) both}
+.pt-sub{font-size:21px;font-weight:700;margin-top:8px!important;animation:ptUp .35s 2.75s both}
+.pt-slots{display:flex;gap:9px;margin-top:26px}.pt-s{position:relative;width:44px;height:44px;border-radius:50%;border:2px dashed rgba(255,248,236,.35);display:grid;place-items:center;color:rgba(255,248,236,.45);font-weight:700}
+.pt-s i{font-style:normal}.pf.pt-f{--sz:44px;border:0;position:absolute;inset:-2px}.pf.pt-f>i{color:#fff}
+.pt-s.in .pt-f{animation:ptPop .34s var(--d) cubic-bezier(.3,1.6,.5,1) both}.pt-s.now{border-color:#ffcf6b}.pt-s.now .pt-f{animation:ptPop .4s 3.05s cubic-bezier(.3,1.7,.5,1) both;box-shadow:0 0 0 4px #ffcf6b}
+.pt-count{font-size:15px;font-weight:700;margin-top:10px!important;animation:ptUp .35s 3.25s both}
+.pt-go{margin-top:22px;font:800 17px/1 var(--font);color:#fff;background:#c63f28;border:0;border-radius:12px;padding:16px 34px;cursor:pointer;animation:ptUp .35s 3.6s both}
+.pt-petals i{position:absolute;top:-24px;width:var(--s);height:calc(var(--s) * .8);border-radius:80% 0 80% 20%;background:#ffb9cb;opacity:0;animation:ptFall var(--t) var(--w) linear infinite}.pt-petals i:nth-child(3n){background:#ffd9e2}.pt.full .pt-petals i:nth-child(4n){background:#ffcf6b}
+.pt-door{position:absolute;top:0;bottom:0;width:50.5%;background:#f3ead8;background-image:linear-gradient(#6b2a1c 0 0),linear-gradient(#6b2a1c 0 0),repeating-linear-gradient(90deg,transparent 0 calc(33.33% - 3px),#8d3a27 calc(33.33% - 3px) 33.33%),repeating-linear-gradient(0deg,transparent 0 calc(16.66% - 3px),#8d3a27 calc(16.66% - 3px) 16.66%);background-size:100% 10px,100% 10px,100% 100%,100% 100%;background-position:0 0,0 100%,0 0,0 0;background-repeat:no-repeat}
+.pt-door.l{left:0;border-right:7px solid #6b2a1c;animation:ptL .5s .35s cubic-bezier(.7,0,.3,1) both}.pt-door.r{right:0;border-left:7px solid #6b2a1c;animation:ptR .5s .35s cubic-bezier(.7,0,.3,1) both}
+.pt.bye{opacity:0;transition:opacity .3s}
+@keyframes ptL{to{transform:translateX(-102%)}}@keyframes ptR{to{transform:translateX(102%)}}@keyframes ptSpin{to{transform:rotate(360deg)}}
+@keyframes ptUp{from{opacity:0;transform:translateY(14px)}}@keyframes ptPop{from{opacity:0;transform:scale(0)}}@keyframes ptSlam{from{opacity:0;transform:scale(2.6)}}
+@keyframes ptDrop{0%{opacity:0;transform:translateY(-70vh) scale(1.5) rotate(-24deg)}60%{opacity:1}100%{transform:none}}
+@keyframes ptRing{0%{opacity:1;transform:scale(.9)}100%{opacity:0;transform:scale(3.6)}}@keyframes ptFall{0%{opacity:0;transform:none}10%{opacity:.95}100%{opacity:.8;transform:translate(var(--x),106vh) rotate(540deg)}}
+@keyframes ptShake{0%,100%{transform:none}20%{transform:translate(-7px,5px)}45%{transform:translate(6px,-4px)}70%{transform:translate(-3px,3px)}}
+@keyframes ptBurn{0%{background:rgba(255,120,80,.0)}25%{background:rgba(255,120,80,.42)}100%{background:rgba(255,120,80,0)}}
+@media (max-height:620px){.pt-hero,.pf.pt-big{--sz:104px;width:104px;height:104px}.pt-slots{margin-top:14px}.pt-go{margin-top:12px}}
+@media (prefers-reduced-motion:reduce){.pt *,.pt-in{animation-duration:.01s!important;animation-delay:0s!important}.pt-petals{display:none}}
+.fk-long{margin:2px 0 4px;padding:8px 11px;border-radius:10px;background:var(--gold-soft)}
+#ptCard>section{margin-top:12px}
+.fk-b>small:first-of-type{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body>
@@ -2805,7 +2859,7 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 182;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 183;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 26, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -5380,7 +5434,7 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 /* v157: the More list without the private entry, so Search can list the pages too */
-function moreStatic(){ return [["taxback","免","Get the tax back","How to shop tax-free, and what to do at the airport"],["receipts","領","Receipts","Every receipt in English, and who had what"],["shop","買","Shopping list","Things to buy here. Each one is private or public"],["plan","相","Plan with everyone","One live chat with all of us and Puran. Change a day and lock it in"],["gifts","贈","My gifts","A private list of gifts to bring or buy, with who each one is for. Only you see yours"],["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","刷","My frames: print, pic or drop","Sort the frames, then print the ones to hold up at the spot"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
+function moreStatic(){ return [["taxback","免","Get the tax back","How to shop tax-free, and what to do at the airport"],["receipts","領","Receipts","Every receipt in English, and who had what"],["shop","買","Shopping list","Things to buy here. Each one is private or public"],["plan","相","Plan with everyone","One live chat with all of us and Puran. Change a day and lock it in"],["gifts","贈","My gifts","A private list of gifts to bring or buy, with who each one is for. Only you see yours"],["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","撮","My frames","The ones you kept, in the order you'll reach them, with a pin and a tick for each"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
 function viewMore(){
   const trOn = typeof tripLive === "function" && tripLive();
   const items = [...pdMore(), ["search","探","Search","Find anything in the plan: a place, a food, a booking, a to-do"], ...(trOn ? [["vote","票","Vote","The votes and what the group decided"]] : []), ["trip","旅", trOn ? "Look ahead in the guide" : "Trip mode preview", trOn ? "See what the guide will say at any moment of the trip" : "What the site turns into when the trip starts"], ...moreStatic()];
@@ -5734,7 +5788,7 @@ let keepScroll = false;
 function render(){
   if(typeof syncVoid === "function") syncVoid();
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), mine:viewMine, phrases:viewPhrases, search:viewSearch, gifts:viewGifts, plan:viewPlan, shop:viewShop, receipts:viewReceipts, taxback:viewTaxback, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:viewPrints, pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, trip:viewTrip, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFrames(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), mine:viewMine, phrases:viewPhrases, search:viewSearch, gifts:viewGifts, plan:viewPlan, shop:viewShop, receipts:viewReceipts, taxback:viewTaxback, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:()=>viewPrintsTop(sub), pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, trip:viewTrip, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFramesTop(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   if(typeof tripSync === "function"){ try{ tripSync(v); }catch(_){} }
@@ -9401,8 +9455,8 @@ async function prnLoad(){
   try{ const j = await crewFetch("/prints?person=" + encodeURIComponent(ME));
     let m = j.marks && typeof j.marks === "object" ? j.marks : null;
     if(m && j.legacy){ const old = m; m = {}; prnPics().forEach(r => m[r.id] = old[r.id] === "p" ? "p" : "d"); }   // the short-lived v120 list: listed is a print, the rest were taken out
-    prn.marks = m; prn.locked = !!j.locked; prn.for = ME; prn.loaded = true;
-    if(prn.locked && !prn.lockSeen){ prn.lockSeen = true; if(prn.f.st === "all") prn.f.st = "p"; if(typeof fcSync === "function") fcSync(); } }catch(_){ prn.err = true; }
+    prn.marks = m; prn.locked = !!j.locked; prn.for = ME; prn.loaded = true; store.set("j26-prnc", {for: ME, locked: prn.locked, marks: m}); if(typeof fkMerge === "function") fkMerge(j.done);
+    if(prn.locked && !prn.lockSeen && location.hash === "#prints/all"){ prn.lockSeen = true; if(prn.f.st === "all") prn.f.st = "p"; } if(typeof fcSync === "function") fcSync(); }catch(_){ prn.err = true; }
   prn.loading = false; if((location.hash.split("/")[0] || "") === "#prints"){ keepScroll = true; render(); }
 }
 function prnSaveSoon(){ clearTimeout(prn.t); prn.t = setTimeout(async () => { try{ await crewFetch("/prints", {person: ME, marks: prn.marks}); }catch(_){ toast("That didn't save. Check your connection; it tries again on your next tap."); } }, 700); }
@@ -10239,7 +10293,7 @@ function viewPoses(sub){
 }
 
 document.addEventListener("change", e => { const t = e.target; if(!t.matches || !t.matches("[data-shotchk]")) return;
-  const k = t.dataset.shotchk; if(t.checked) shotsSt.done[k] = Date.now(); else delete shotsSt.done[k];
+  const k = t.dataset.shotchk; setTimeout(() => { const id = k.split("|")[0], d = shotsSt.done, on = !!(d[id + "|us"] && (d[id + "|print"] || d[id + "|re"])); if(ME === "Amine" && !/^rv/.test(k) && prn.locked && fkIs(id) !== on && (on || !t.checked)){ const keep = {...d}; fkSet(id, on); shotsSt.done = keep; store.set("j26-shots", keep); } }, 0);   // both photos taken is a done frame on the checklist if(t.checked) shotsSt.done[k] = Date.now(); else delete shotsSt.done[k];
   store.set("j26-shots", shotsSt.done); const l = t.closest(".sh-chk"); if(l) l.classList.toggle("on", t.checked); });
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-shotsreload]"); if(b){ shotsSt.err = false; shotsLoad(); render(); } });
 
@@ -11003,7 +11057,7 @@ function trDay(t, p, pv){
     + (p ? personalLine(ti) : `<div class="card tight" style="margin-top:12px;display:flex;gap:12px;align-items:center"><div style="flex:1"><b>Tell the site who you are</b><div class="small muted">The guide then follows your own flights and steps.</div></div><button class="btn red sm" data-pickme>Pick your name</button></div>`)
     + trNowCard(m, t, pv)
     + (pv ? "" : (() => { try{ return tonightCard(); }catch(_){ return ""; } })())
-    + (pv ? "" : planCard())
+    + (pv ? "" : partyCard() + planCard())
     + trTools(ti)
     + (pv ? "" : receiptCard() + shopCard())
     + (pv ? "" : trSys())
@@ -11166,12 +11220,159 @@ document.addEventListener("change", e => {
   if(e.target.id === "trAt" || e.target.id === "trHr"){ TR.pv = {at: document.getElementById("trAt").value, h: +document.getElementById("trHr").value}; keepScroll = true; render(); }
 });
 
+/* ---- v183 (Amine, Dec 27: "make the frames page change to now be like a checklist to mark the ones I've done and give pin
+   location links to each one and maybe help show the order of how I'll get them in the day. And have a button to organize
+   them by how the most current plan with Puran is showing"). Once the marks are locked, My frames is a checklist: every
+   frame to print or shoot, put with the stop on the plan that is closest to it, in walking order, with a pin.
+   The plan it follows is the open draft for a day if there is one, or else the locked plan, or else the original. ---- */
+
+/* where a stop on the plan is. First match wins, tested on the row's name, then on what it searches in Maps. */
+const STOP_AT = [
+  [/kfc|omoide/i, [35.6929, 139.6996]], [/gyoen/i, "gyoen"], [/p\.?s\.?fa|shinjuku east|marui|sanchome|golden gai/i, [35.6909, 139.7045]], [/kabukicho|godzilla/i, [35.6951, 139.7020]],
+  [/shibuya sky|scramble square/i, "sky"], [/parco|jojo world shibuya|pok[eé]mon cent(er|re) shibuya/i, "jojo"], [/mugiwara.*shibuya/i, [35.6609, 139.7010]], [/kart/i, "kart"],
+  [/shibuya|hachiko/i, "shibuya"], [/omotesando|takeshita|harajuku|capybara|meiji.?jingu/i, "harajuku"], [/camii/i, "camii"], [/akihabara|gigo|radio kaikan|super potato/i, "akiba"], [/nakano(?! station)/i, "nakano"],
+  [/panga|kaminarimon/i, [35.7111, 139.7964]], [/asakusa|senso-?ji|nakamise/i, "asakusa"], [/skytree|oshiage/i, "oshiage"], [/kanda(?!.*myojin)/i, [35.6955, 139.7660]], [/ochanomizu|jimbocho|jinbocho/i, [35.6980, 139.7600]],
+  [/akatsuki|waseda/i, "akatsuki"], [/wanko/i, [35.6945, 139.7020]], [/diyafa/i, "shinjukust"], [/planets|toyosu|uzu/i, "planets"], [/nezu|yanaka/i, "nezu"], [/ueno|ameyoko/i, [35.7110, 139.7745]], [/ginza/i, [35.6712, 139.7650]],
+  [/tokyo tower|shiba ?koen|azabudai/i, [35.6586, 139.7454]], [/roppongi/i, [35.6604, 139.7292]], [/tokyo station|marunouchi/i, [35.6812, 139.7671]], [/yotsuya|suga shrine/i, [35.6860, 139.7300]], [/ikebukuro|sunshine/i, [35.7295, 139.7160]], [/odaiba/i, [35.6251, 139.7755]], [/shimokitazawa/i, [35.6615, 139.6680]], [/ebisu/i, "ebisu"],
+  [/tamachi/i, "tamachi"], [/shinagawa(?!.*shin-osaka)/i, "shinagawa"], [/shinjuku|yokocho/i, "shinjukust"],
+  [/lucua|jojo world osaka|umeda/i, "umeda"], [/dotonbori|den den|namba|shinsaibashi|jankara/i, "dotonbori"], [/shinsekai|tsutenkaku/i, "shinsekai"], [/osaka castle/i, "castle"],
+  [/arashiyama/i, "arashiyama"], [/nishiki/i, "nishiki"], [/kiyomizu|higashiyama|mochi mochi/i, "kiyomizu"], [/fushimi|inari/i, "inari"], [/nara deer|todai-?ji(?!.*station)/i, "nara"], [/kobe/i, "kobe"], [/ogaki/i, [35.3670, 136.6180]],
+  [/lawson photo|fuji lawson/i, "lawson"], [/chureito/i, "chureito"], [/fuji-?q/i, "fujiq"], [/ropeway/i, "ropeway"], [/over the lake/i, "lakeland"], [/around the lake|kawaguchiko/i, "kawaguchiko"]];
+/* rows where nobody is out looking around: rides, checking in and out, and rows about one person only */
+const STOP_NO = /^(leave|train|kintetsu|through train|hanshin|nozomi|hikari|fujikyu|keio|cab|bus|check (in|out)|drop bags|ship |tickets|jan 2 tickets|at the bus|everyone up|early night|set up|land )|\b(lands?|heads?|stays?) (at|in|to)\b|leave .* for\b/i;
+function stopKey(it){ if(!it || it.void || it.own || STOP_NO.test(it.b)) return null; for(const s of [it.b, it.map || "", it.src || ""]) for(const [re, k] of STOP_AT) if(s && re.test(s)) return k; return null; }
+const stopLL = it => { const k = stopKey(it); return !k ? null : typeof k === "string" ? pt(k) : k; };
+/* the pins of a day follow a locked plan: used by plApply for the Map page and the day's own map */
+const stopPins = items => [...new Set(items.map(stopKey).filter(k => typeof k === "string" && P[k]).map(k => k === "shinjukust" ? "shinjuku" : k))];
+
+const FK = {by: "plan", only: "", pull: false, off: false, ...store.get("j26-fkv", {})};
+const fkSave = () => store.set("j26-fkv", {by: FK.by, only: FK.only, pull: FK.pull});
+const fkDone = () => store.get("j26-fkdone", {}), fkQ = () => store.get("j26-fkq", {});
+const fkIs = id => !!(fkDone()[id] || {}).on;
+/* what the server has, with taps still waiting for signal on top; frames ticked twice on the old shot list count as done */
+function fkMerge(done){
+  const q = fkQ(), old = fkDone(), m = {}; Object.keys(done || {}).forEach(id => m[id] = {on: true, at: done[id]});
+  if(!store.get("j26-fkold", 0)){ const d = shotsSt.done, now = new Date().toISOString(); FRAMES.forEach(r => { if(!m[r.id] && !q[r.id] && d[r.id + "|us"] && (d[r.id + "|print"] || d[r.id + "|re"])) q[r.id] = {on: true, at: now}; }); store.set("j26-fkold", 1); store.set("j26-fkq", q); }
+  Object.assign(m, q); store.set("j26-fkdone", m); if(Object.keys(q).length) fkFlush();
+  return JSON.stringify(old) !== JSON.stringify(m);
+}
+let fkBusy = false;
+async function fkFlush(){
+  const q = fkQ(), ids = Object.keys(q); if(!ids.length || fkBusy || !meP()) return; fkBusy = true;
+  try{ await crewFetch("/prints", {person: ME, act: "done", items: ids.map(id => ({id, on: q[id].on, at: q[id].at}))});
+    const n = fkQ(); ids.forEach(id => { if(n[id] && n[id].at === q[id].at) delete n[id]; }); store.set("j26-fkq", n); }catch(_){}
+  fkBusy = false; if(Object.keys(fkQ()).some(id => !q[id])) fkFlush();
+}
+window.addEventListener("online", fkFlush);
+function fkSet(id, on){
+  const v = {on, at: new Date().toISOString()}, d = fkDone(), q = fkQ(); d[id] = v; q[id] = v; store.set("j26-fkdone", d); store.set("j26-fkq", q);
+  const first = id + "|" + ((prn.marks || {})[id] === "k" ? "re" : "print"); [first, id + "|us"].forEach(k => { if(on) shotsSt.done[k] = Date.now(); else delete shotsSt.done[k]; }); store.set("j26-shots", shotsSt.done);
+  fkFlush();
+}
+
+const fkM = (a, b) => { const k = Math.PI / 180, x = (b[1] - a[1]) * k * Math.cos((a[0] + b[0]) / 2 * k), y = (b[0] - a[0]) * k; return Math.sqrt(x * x + y * y) * 6371e3; };
+const fkWalk = m => Math.max(1, Math.round(m * 1.35 / 75));
+const fkIds = r => (r.days || []).map(v => { const m = frDayKey(v).match(/^(Dec|Jan) (\d+)/); return m ? (m[1] === "Dec" ? "dec-" : "jan-") + m[2] : ""; }).filter(Boolean);
+/* the stops still ahead of us, in order */
+function fkStops(now = Date.now()){
+  const today = jstIso(now), out = [];
+  DAYS.forEach((d, i) => { const iso = DAYS_ISO[i]; if(iso < today) return;
+    const l = plOf(iso), dr = PL.draft.find(p => p.day === iso && (!l || p.id > l.id)), items = dr ? dr.items : d.items, W = tmList(items), mid = Date.parse(iso + "T00:00:00+09:00");
+    items.forEach((it, k) => { const ll = stopLL(it); if(!ll) return; const w = W[k];
+      if(iso === today && w && mid + w[1] * 36e5 < now) return;   // already over
+      out.push({iso, id: d.id, d, it, w, ll, how: dr ? "draft" : l ? "locked" : ""}); }); });
+  return out;
+}
+const FK_NEAR = 1600, FK_PULL = 1100;
+function fkPlan(list, now){
+  const S = fkStops(now), today = jstIso(now || Date.now()), g = S.map(s => ({s, r: []})), off = [];
+  /* the first day that works, and on it the first stop that is about as close as the closest one */
+  const best = (r, ok, far) => { const c = S.map((s, i) => ({i, s, m: fkM(s.ll, r.ll)})).filter(x => x.m <= far && ok(x.s)); if(!c.length) return null;
+    const day = c.filter(x => x.s.iso === c[0].s.iso), lo = Math.max(500, Math.min(...day.map(x => x.m)) + 1); return day.find(x => x.m <= lo); };
+  const lit = r => s => r.light !== "Day" || !s.w || s.w[0] < 16;   // a daytime scene waits for a stop in daylight if there is one
+  list.forEach(r => { if(!r.ll){ off.push({r}); return; }
+    const days = fkIds(r), own = best(r, s => days.includes(s.id), FK_NEAR), soon = best(r, () => true, FK_PULL), hit = FK.pull ? soon || own : own && lit(r)(S[own.i]) ? own : best(r, lit(r), FK_PULL) || own || soon;
+    if(!hit){ let n = null; S.forEach(s => { const m = fkM(s.ll, r.ll); if(!n || m < n.m) n = {s, m}; }); off.push({r, n}); return; }
+    const td = S[hit.i].iso !== today && soon && S[soon.i].iso === today ? S[soon.i] : null;
+    g[hit.i].r.push({r, td}); });
+  /* inside a stop: always on to the closest one next */
+  g.forEach(x => { let at = x.s.ll; const left = x.r, o = []; while(left.length){ left.sort((a, b) => fkM(at, a.r.ll) - fkM(at, b.r.ll) || a.r.shot.localeCompare(b.r.shot)); const n = left.shift(); n.m = fkM(at, n.r.ll); at = n.r.ll; o.push(n); } x.r = o; });
+  return {g: g.filter(x => x.r.length), off, today};
+}
+const fkPin = r => mapUrl(r.q || r.ll.join(","));
+const fkRoute = a => { const u = a.filter(x => !fkIs(x.r.id)).slice(0, 4).map(x => x.r.ll.join(",")).filter((v, i, z) => v !== z[i - 1]); return u.length < 2 ? "" : "https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=" + encodeURIComponent(u[u.length - 1]) + "&waypoints=" + encodeURIComponent(u.slice(0, -1).join("|")); };
+function fkRow(x, n){
+  const r = x.r, p = prn.marks[r.id] === "p", on = fkIs(r.id), late = x.w && x.w[0] >= 16.6 && r.light === "Day";
+  return `<li class="fk${on ? " on" : ""}" data-fkrow="${esc(r.id)}"><button class="fk-ck" data-fk="${esc(r.id)}" aria-pressed="${on}" aria-label="${esc(r.shot)}: done"><i>${n || ""}</i><b aria-hidden="true">✓</b></button>
+    <div class="fk-b"><b>${esc(r.shot)}</b><small>${esc(r.loc || r.stn || "")}</small>${x.m > 90 ? `<small class="fk-w">About ${fkWalk(x.m)} min on foot from ${n > 1 && !x.first ? "the one before" : "the stop"}</small>` : ""}${late ? `<small class="fk-w">It's a daytime scene, and it will be dark by then.</small>` : ""}${x.td ? `<small class="fk-td">You can get it today too, at ${esc(tmClk(x.td))}</small>` : ""}${x.n ? `<small class="fk-w">Closest stop: ${esc(x.n.s.it.b)} on ${esc(fmtIso(x.n.s.iso))}, ${x.n.m < 2e4 ? (x.n.m / 1000).toFixed(1) : Math.round(x.n.m / 1000)} km away</small>` : ""}
+      <span class="fk-l"><span class="fx-w ${p ? "g" : "k"}">${p ? "Bring the print" : "Pic only"}</span><a href="${esc(fkPin(r))}" target="_blank" rel="noopener">📍 Pin</a></span></div>
+    ${r.img ? `<button class="fk-pic" data-fxopen="${esc(r.id)}" aria-label="See ${esc(r.shot)} big"><img src="${frSrc(r)}" alt="" loading="lazy" decoding="async"></button>` : ""}</li>`;
+}
+const tmClk = s => s.w ? tmTxt(s.w[0]) : s.it.t || "";
+const trClk12 = h => { const m = Math.round(h * 60) % 1440; return `${Math.floor(m / 60) % 12 || 12}${m % 60 ? ":" + String(m % 60).padStart(2, "0") : ""} ${m < 720 ? "AM" : "PM"}`; };
+/* says so when the frames at a stop need more time than the stop has: the walks, and about 5 minutes each */
+function fkLong(x){ const u = x.r.filter(y => !fkIs(y.r.id)); if(!x.s.w || !u.length) return ""; const need = u.reduce((n, y) => n + 5 + (y.m > 90 ? fkWalk(y.m) : 0), 0), has = Math.round((x.s.w[1] - x.s.w[0]) * 60); if(need <= has + 10) return "";
+  const t = n => n < 60 ? `${n} min` : `${Math.floor(n / 60)} hr${n % 60 ? ` ${n % 60} min` : ""}`; return `<p class="small fk-long">All of these take about ${t(Math.round(need / 5) * 5)}, and the plan has ${t(has)} here. Pick your favorites or stay longer.</p>`; }
+function fkListHtml(){
+  const all = FRAMES.filter(r => prn.marks[r.id] === "p" || prn.marks[r.id] === "k"), list = all.filter(r => (!FK.only || prn.marks[r.id] === FK.only));
+  const keep = FK.keep || (FK.keep = new Set()), open = list.filter(r => !fkIs(r.id) || keep.has(r.id)), done = list.filter(r => fkIs(r.id) && !keep.has(r.id));
+  let h = "";
+  if(FK.by === "show"){
+    const by = {}; prnOrder(open).forEach(r => (by[prnSeries(r)] = by[prnSeries(r)] || []).push(r));
+    Object.keys(by).sort((a, b) => by[b].length - by[a].length || a.localeCompare(b)).forEach(k => h += `<section class="fk-s"><div class="fk-h"><b>${esc(k)}</b><span class="tiny muted">${by[k].length}</span></div><ol>${by[k].map(r => fkRow({r}, 0)).join("")}</ol></section>`);
+  } else {
+    const pl = fkPlan(open), days = [...new Set(pl.g.map(x => x.s.iso))]; let near = 0; pl.g.forEach(x => x.r.forEach(y => { if(y.td) near++; }));
+    if(!days.includes(pl.today) && DAYS_ISO.includes(pl.today)) h += `<p class="small muted">None of the ones left are near the rest of today's stops.</p>`;
+    if(near || FK.pull) h += `<button class="fk-pull" data-fkpull>${FK.pull ? "Put them back on the days they were meant for" : `${near} from other days ${near > 1 ? "are" : "is"} near today's stops. Move ${near > 1 ? "them" : "it"} to today`}</button>`;
+    days.forEach(iso => { const G = pl.g.filter(x => x.s.iso === iso), d = G[0].s.d, fr = G.flatMap(x => x.r), pr = fr.filter(x => prn.marks[x.r.id] === "p" && !fkIs(x.r.id)); let n = 0;
+      h += `<section class="fk-d"><div class="fk-dh"><b>${iso === pl.today ? "Today, " : ""}${esc(fmtIso(iso))}</b><span class="tiny muted">${fr.length} to get</span><a class="tiny" href="#day/${d.id}">Day plan</a></div>
+        <p class="tiny muted fk-how">${G[0].s.how === "draft" ? "This follows the draft with Puran, which isn't locked yet." : G[0].s.how === "locked" ? "This follows the plan you locked in with Puran." : "This follows the original plan for the day."}</p>${pr.length ? `<p class="small fk-bring"><b>Prints to bring:</b> ${pr.map(x => esc(x.r.shot)).join("; ")}</p>` : ""}`;
+      G.forEach(x => { const go = fkRoute(x.r); h += `<div class="fk-s"><div class="fk-h"><span class="fk-t">${x.s.w ? `${tmTxt(x.s.w[0])} to ${tmTxt(x.s.w[1])}` : esc(x.s.it.t || "Any time")}</span><b>${esc(x.s.it.b)}</b></div>${fkLong(x)}<ol>${x.r.map((y, k) => fkRow({...y, w: x.s.w, first: !k}, ++n)).join("")}</ol>${go ? `<a class="small fk-go" href="${esc(go)}" target="_blank" rel="noopener">Walk ${x.r.filter(y => !fkIs(y.r.id)).length > 4 ? "the next 4" : "these"} in order, in Google Maps</a>` : ""}</div>`; });
+      h += `</section>`; });
+    if(pl.off.length) h += fold(`Not near any stop on the plan (${pl.off.length})`, `<ol class="fk-off">${pl.off.map(x => fkRow(x, 0)).join("")}</ol>`, FK.off, "", "data-fkoff");
+  }
+  if(!list.length) h = `<p class="small muted">Nothing here.</p>`; else if(!open.length) h = `<div class="card"><b>You got all of them.</b></div>`;
+  return h + (done.length ? fold(`Done (${done.length})`, `<ol class="fk-off">${done.map(r => fkRow({r}, 0)).join("")}</ol>`, false) : "");
+}
+function fkHead(){
+  const all = FRAMES.filter(r => prn.marks[r.id] === "p" || prn.marks[r.id] === "k"), d = all.filter(r => fkIs(r.id)).length;
+  return `<div class="fk-n"><b>${d} of ${all.length} done</b><span class="tiny muted">${all.filter(r => prn.marks[r.id] === "p" && !fkIs(r.id)).length} prints left to use</span></div><div class="fk-bar" role="progressbar" aria-valuenow="${d}" aria-valuemax="${all.length}"><i style="width:${all.length ? d / all.length * 100 : 0}%"></i></div>`;
+}
+function viewCheck(){
+  FK.keep = new Set();
+  const c = (k, v, t) => `<button class="fx-chip" data-fkv="${k}|${v}" aria-pressed="${FK[k] === v}">${t}</button>`;
+  return secHead("My frames", "撮", `<a href="#frames/all">All frames</a>`) + `<div id="fkHead">${fkHead()}</div>
+    <div class="fx-chips" role="group" aria-label="How to sort them">${c("by", "plan", "By the plan with Puran")}${c("by", "show", "By show")}</div>
+    <div class="fx-chips" role="group" aria-label="Which ones">${c("only", "", "Both")}${c("only", "p", "Prints")}${c("only", "k", "Pic only")}</div>
+    <div id="fkList">${fkListHtml()}</div>
+    <p class="tiny muted" style="margin-top:14px">The order goes from stop to stop, then always to the closest one next. Walking times are estimates. Your picks are locked from when you printed them: <a href="#prints/all">see everything, dropped ones too</a>. Poses and the two photos per frame are on <a href="#shots">Our shot list</a>.</p>`;
+}
+function fkPaint(){ const l = document.getElementById("fkList"), h = document.getElementById("fkHead"); if(l) l.innerHTML = fkListHtml(); if(h) h.innerHTML = fkHead(); }
+/* My frames is the checklist once the marks are locked; #prints/all still shows every mark */
+function viewPrintsTop(sub){
+  if(meP()){ if(prn.for !== ME) prnCached(); if(!prn.loaded && !prn.err) prnLoad(); if(prn.locked && prn.marks && sub !== "all") return viewCheck(); }
+  return viewPrints();
+}
+/* the copy kept on the phone, so the list opens with no signal */
+function prnCached(){ const c = store.get("j26-prnc", null); prn.marks = null; prn.locked = false; prn.loaded = false; prn.left = null; prn.for = ME; if(c && c.for === ME && c.locked && c.marks){ prn.marks = c.marks; prn.locked = true; } }
+function viewFramesTop(sub){
+  if(!sub && meP()){ if(prn.for !== ME) prnCached(); if(!prn.locked && !prn.loaded && !prn.err) prnLoad().then(() => { if(prn.locked && location.hash === "#frames") location.replace("#prints"); }); if(prn.locked){ setTimeout(() => location.replace("#prints"), 0); return `<p class="small muted">Opening your checklist…</p>`; } }
+  return viewFrames(sub);
+}
+document.addEventListener("click", e => {
+  const t = e.target; let b;
+  if((b = t.closest("[data-fk]"))){ const id = b.dataset.fk, on = !fkIs(id), row = b.closest(".fk"); if(on) FK.keep.add(id); fkSet(id, on); row.classList.toggle("on", on); b.setAttribute("aria-pressed", on); const h = document.getElementById("fkHead"); if(h) h.innerHTML = fkHead(); return; }
+  if((b = t.closest("[data-fkv]"))){ const [k, v] = b.dataset.fkv.split("|"); FK[k] = v; FK.keep = new Set(); fkSave(); document.querySelectorAll(`[data-fkv^="${k}|"]`).forEach(x => x.setAttribute("aria-pressed", x === b)); fkPaint(); return; }
+  if(t.closest("[data-fkpull]")){ FK.pull = !FK.pull; fkSave(); fkPaint(); }
+});
+if(meP()) prnCached();
+
 /* ---- v173 (Amine, Dec 25: "We need a way to talk to puran in a gc with everyone in the chat live and modify and lock in
    plans for tmr", "not just ask for info but try to plan out what we're gonna do"). #plan is one chat for all of us with
    Puran in it. He turns what we decide into a draft; when everyone in Japan is in, or Amine locks it, the day changes on
    every phone: Now, the calendar and tonight's message all read the locked plan through plApply. ---- */
 const PL = {msgs: [], draft: [], here: [], need: [], day: "", busy: false, ok: false, err: false, last: 0, sending: false, text: "", timer: 0, act: false};
-const PL_BASE = new Map(DAYS.map((d, i) => [DAYS_ISO[i], {items: d.items.filter(it => !it.void && !it.own), title: d.title, short: d.short, leave: d.leave, home: d.home}]));
+const PL_BASE = new Map(DAYS.map((d, i) => [DAYS_ISO[i], {items: d.items.filter(it => !it.void && !it.own), title: d.title, short: d.short, leave: d.leave, home: d.home, pins: d.pins}]));
 const plLocked = () => { const a = store.get("j26-planlock", []); return Array.isArray(a) ? a : []; };
 const plOf = iso => plLocked().find(p => p.day === iso) || null;
 const plIdx = iso => DAYS_ISO.indexOf(iso);
@@ -11184,6 +11385,7 @@ function plApply(list){
     d.planId = sig; changed = true;
     d.items = l ? l.items.map(r => { const o = r.src && base.items.find(x => x.b === r.src); return o ? Object.assign({}, o, {t: r.t, e: r.e, t0: r.t === o.t ? o.t0 : undefined, ex: r.t === o.t && r.e === o.e ? o.ex : undefined}, r.note ? {n: r.n} : {}, r.legs ? {legs: r.legs} : {}, r.late ? {late: r.late} : {}) : {t: r.t, e: r.e, b: r.b, legs: r.legs, late: r.late, n: r.n || "", map: r.map || r.b + " " + d.city}; }) : base.items.slice();
     d.title = (l && l.title) || base.title; d.short = (l && l.title) || base.short; d.leave = (l && l.leave) || base.leave; d.home = (l && l.home) || base.home;
+    if(l){ const pn = stopPins(d.items); d.pins = pn.length ? pn : base.pins; } else d.pins = base.pins;   // v183: the Map page follows a locked plan too
     if(was.length){ done[iso] = d.items.map((it, k) => was.includes(it.b) ? k : -1).filter(k => k >= 0); store.set(doneKey, done); }   // ticks follow the row, not its place in the list
   });
   return changed;
@@ -11332,6 +11534,72 @@ async function doorOpen(){
     if(c){ store.set("j26-door", {who: ME, c}); doorShow(c); } else if(!keep) toast("There's no door code saved for tonight's stay yet.");
   }catch(e){ if(String(e.message) === "403"){ try{ localStorage.removeItem("j26-door"); }catch(_){} if(keep) $("#sheet").classList.remove("open"); toast("The code only shows on a phone that's linked to one of us in Japan. Link yours on the Money page."); } else if(!keep) toast("Couldn't get the code. Check your signal and try again."); }
 }
+
+/* ---- v183 (Amine, Dec 27: "add a fun animation that plays upon opening the app within 2 hrs after someone joins the group for the
+   first time (give me a button to mark when he gets with the group)"). Amine taps "he's here" on Now. For two hours after
+   that, each phone that opens the app gets the arrival scene once; Now keeps a button to see it again. No notification. ---- */
+const PARTY_IN = ["Amine", "Eb", "Mousa"], PARTY_WHO = {Hadey: ["2026-12-27", "ハディ"], Sam: ["2026-12-28", "サム"], Fawwaz: ["2026-12-29", "ファウワーズ"]}, PARTY_MS = 2 * 36e5;
+const ptJoins = () => { const a = store.get("j26-party", []); return Array.isArray(a) ? a : []; };
+const ptFresh = () => ptJoins().filter(j => { const ago = Date.now() - Date.parse(j.at); return ago > -6e4 && ago < PARTY_MS; });
+const ptKey = j => j.person + "|" + j.at, ptSeen = () => store.get("j26-partyseen", []);
+let ptOn = false, ptPulling = false;
+async function ptPull(){
+  if(ptPulling || document.hidden || !ME) return; ptPulling = true;
+  try{ const j = await crewFetch("/party", null), was = JSON.stringify(ptJoins()); if(Array.isArray(j.joins)){ store.set("j26-party", j.joins); if(JSON.stringify(j.joins) !== was) ptCardPaint(); } }catch(_){}
+  ptPulling = false; ptNext();
+}
+/* one scene per person who just joined, after any other pop-up is closed */
+function ptNext(){
+  if(ptOn || document.hidden || !ME) return;
+  const j = ptFresh().find(x => !ptSeen().includes(ptKey(x))); if(!j) return;
+  if((typeof gateOn === "function" && gateOn()) || document.querySelector(".bd-ov.open,.who-ov.open") || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || "")){ setTimeout(ptNext, 2500); return; }
+  store.set("j26-partyseen", ptSeen().concat(ptKey(j)).slice(-12)); ptPlay(j.person);
+}
+function ptPlay(who, test){
+  if(ptOn || !PARTY_WHO[who]) return; ptOn = true;
+  const all = ptJoins(), me = all.find(j => j.person === who), before = all.filter(j => j.person !== who && (!me || Date.parse(j.at) <= Date.parse(me.at))).map(j => j.person);
+  const crew = PARTY_IN.concat(before.filter(n => PARTY_WHO[n])), n = crew.length + 1, full = n === 6, mine = ME === who;
+  const slot = k => k < crew.length ? `<span class="pt-s in" style="--d:${(.75 + k * .13).toFixed(2)}s">${face(crew[k], "pt-f")}</span>` : k === crew.length ? `<span class="pt-s now"><i>?</i>${face(who, "pt-f")}</span>` : `<span class="pt-s"><i>?</i></span>`;
+  const petals = Array.from({length: full ? 46 : 28}, (_, k) => `<i style="left:${(k * 37 + 11) % 100}%;--s:${8 + k * 7 % 9}px;--t:${(3.4 + k * 13 % 27 / 10).toFixed(1)}s;--w:${(2.3 + k * 17 % 23 / 10).toFixed(1)}s;--x:${k * 29 % 90 - 45}px"></i>`).join("");
+  const ov = document.createElement("div"); ov.className = "pt" + (full ? " full" : ""); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", `${who} joined the party`);
+  ov.innerHTML = `<div class="pt-in"><div class="pt-rays" aria-hidden="true"></div><div class="pt-petals" aria-hidden="true">${petals}</div>
+    <div class="pt-mid"><p class="pt-top">${test ? "Preview, only on your phone" : full ? "The party is complete" : "A new party member!"}</p>
+      <div class="pt-hero"><span class="pt-ring" aria-hidden="true"></span><span class="pt-ring b" aria-hidden="true"></span>${face(who, "pt-big")}</div>
+      <p class="pt-jp" lang="ja" aria-hidden="true">${PARTY_WHO[who][1]}</p><h2 class="pt-name" style="--n:${who.length}">${[...who].map((c, k) => `<span style="--d:${(2.25 + k * .07).toFixed(2)}s">${c}</span>`).join("")}</h2>
+      <p class="pt-sub">${mine ? "You joined the party. Welcome to Japan!" : "joined the party!"}</p>
+      <div class="pt-slots">${[0, 1, 2, 3, 4, 5].map(slot).join("")}</div><p class="pt-count">${full ? "All 6 of us are here" : `Party ${n} of 6`}</p>
+      <button class="pt-go">Let's go</button></div></div>
+    <div class="pt-door l" aria-hidden="true"></div><div class="pt-door r" aria-hidden="true"></div>`;
+  document.body.appendChild(ov); document.body.classList.add("noscroll");
+  const t0 = Date.now(), close = () => { if(ov.classList.contains("bye")) return; ov.classList.add("bye"); setTimeout(() => { ov.remove(); ptOn = false; if(!document.querySelector(".bd-ov.open,.who-ov.open")) document.body.classList.remove("noscroll"); if(!test) setTimeout(ptNext, 500); }, 320); };
+  ov.addEventListener("click", e => { if(e.target.closest(".pt-go") || Date.now() - t0 > 3600) close(); });
+  const key = e => { if(e.key === "Escape"){ document.removeEventListener("keydown", key); close(); } }; document.addEventListener("keydown", key);
+}
+
+/* the card on Now: Amine's button from the day someone lands, and "see it again" for everyone while it's fresh */
+let ptArm = "", ptArmT = 0;
+function partyCard(){
+  const inn = ptJoins(), today = jstIso(Date.now()), due = ME === "Amine" ? Object.keys(PARTY_WHO).filter(n => today >= PARTY_WHO[n][0] && !inn.some(j => j.person === n)) : [], fresh = ptFresh();
+  const rows = due.map(n => `<div class="pt-row">${face(n, "md")}<div><b>Is ${esc(n)} with you yet?</b><small>Tap it when he's with the group. For the next 2 hours, anyone who opens the app sees him join.</small></div>
+      <div class="pt-acts"><button class="btn red sm" data-ptin="${n}">${ptArm === n ? `Tap again: ${esc(n)} is here` : `${esc(n)} is here`}</button><button class="btn ghost sm" data-pttry="${n}">Preview it</button></div></div>`)
+    .concat(fresh.map(j => `<div class="pt-row">${face(j.person, "md")}<div><b>${esc(j.person === ME ? "You" : j.person)} joined the party</b><small>${esc(trClock(Date.parse(j.at)))} today</small></div><div class="pt-acts"><button class="btn ghost sm" data-ptagain="${esc(j.person)}">See it again</button>${ME === "Amine" ? `<button class="linkbtn tiny" data-ptundo="${esc(j.person)}">Undo</button>` : ""}</div></div>`));
+  return `<div id="ptCard">${rows.length ? `<section class="card tight">${rows.join("")}</section>` : ""}</div>`;
+}
+function ptCardPaint(){ const el = document.getElementById("ptCard"); if(el) el.outerHTML = partyCard(); }
+async function ptSend(who, on){
+  try{ const j = await crewFetch("/party", {token: tabToken(), who, on}); store.set("j26-party", j.joins || []); ptArm = ""; ptCardPaint(); if(on) ptNext(); else toast("Taken back."); }
+  catch(e){ ptArm = ""; ptCardPaint(); toast(String(e.message) === "403" ? "Use your linked phone for this one." : "That didn't go through. Check your signal and tap it again."); }
+}
+document.addEventListener("click", e => {
+  const t = e.target; let b;
+  if((b = t.closest("[data-pttry]"))){ ptPlay(b.dataset.pttry, true); return; }
+  if((b = t.closest("[data-ptagain]"))){ ptPlay(b.dataset.ptagain); return; }
+  if((b = t.closest("[data-ptundo]"))){ b.disabled = true; ptSend(b.dataset.ptundo, false); return; }
+  if((b = t.closest("[data-ptin]"))){ const n = b.dataset.ptin; clearTimeout(ptArmT);
+    if(ptArm === n){ b.disabled = true; ptSend(n, true); } else { ptArm = n; ptCardPaint(); ptArmT = setTimeout(() => { ptArm = ""; ptCardPaint(); }, 6000); } }
+});
+document.addEventListener("visibilitychange", () => { if(!document.hidden) ptPull(); });
+setTimeout(ptPull, 1500);
 
 /* ---- v174 (Amine, Dec 26: "Make a shopping list feature for things we need to buy here and let us make each thing either
    private or public"). #shop. Every thing has its own switch. Private: the server sends it only to a phone linked to the
@@ -12080,5 +12348,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v182-->
+<!--j26-end:v183-->
 </html>
