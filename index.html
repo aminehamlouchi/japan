@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=185,done=0;
+(function(){var V=186,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2835,6 +2835,12 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 .rcp-ms li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:15px}.rcp-ms li b{white-space:nowrap}.rcp-ms li.sub{color:var(--muted);font-size:13.5px}
 .rcp-inf{margin:10px 0 0;padding:11px 13px;border-radius:10px;background:var(--gold-soft)}.rcp-inf ol{margin:8px 0 10px;padding-left:20px;font-size:14.5px;line-height:1.45}
 .rcp-paper>h2{margin:0 0 4px;font-size:20px}#rcpPage .fx-chips{flex-wrap:wrap;overflow:visible}
+
+/* v186: tabs over pages that share one entry in More */
+.mtabs{display:flex;gap:6px;overflow-x:auto;margin:8px 0 6px;padding:2px 0;scrollbar-width:none}
+.mtabs::-webkit-scrollbar{display:none}
+.mtabs a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:inherit;text-decoration:none;font-weight:600;font-size:14px}
+.mtabs a[aria-current=page]{background:var(--red);border-color:var(--red);color:#fff}
 </style>
 </head>
 <body>
@@ -2869,7 +2875,7 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 185;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 186;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 26, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -3015,11 +3021,12 @@ const DAYS = [
     {t:"11 AM", b:"P.S.FA JoJo suit stop (Shinjuku East)", n:"Eb's find. P.S.FA's JoJo collab came out Nov 26. P.S.FA Shinjuku East sells the JoJo collab suits (confirmed by the shop on Instagram, Dec 4) and has the photo spots. Open 11 AM to 9 PM, Dec 26 to 28. About 30 to 45 minutes, free to look. Then Yamanote line 2 stops to Harajuku.", pic:"psfa-jojo", key:true},
     {t:"~12 PM", b:"Free time in Harajuku", n:"After P.S.FA, 2 stops on the Yamanote line. The capybara cafe moved to Mon Jan 4 so all six can come.", k:"capybara", free:true},
     {t:"Early afternoon", b:"Jujutsu Kaisen walk: the Shibuya Incident spots", n:"Pic ideas (Hadey's reel): the Gojo and Geto duo pose, one arm out and the other crouched low in front, shot from below on the Shibuchika stairs at Shibuya Station; and the two-person crouch in the middle of the Scramble at night. About 1.5 hours on foot from Harajuku down to Shibuya, matching scenes from the anime: Meiji-jingumae Station Exit 2, south on Meiji-dori, the Miyashita Park footbridge, the JR New South Exit and Shibuya Stream (Nanami), Hikarie and the B5F Fukutoshin line Platform 5 where Gojo gets sealed, the B4F and B3F concourses, the B2F Hachiko gate, Hachiko and the Scramble, then Mark City (the Taro Okamoto mural), Dogenzaka and 109. The platform is inside the fare gates, so tap in with Suica. Dhuhr fits at the PARCO 5F prayer room. The breakup KFC (Gojo and Geto) is on Dec 26, not today.", map:"Shibuya Station", go:"#frames/dec-28", goLabel:"Today's frames"},
-    {t:"3:15 PM", b:"Sam lands at Narita", n:"He reaches Shibuya at 5:37 or 6:08 PM and we meet him on the platform."},
+    {t:"3:15 PM", b:"Sam lands at Narita", n:"He reaches Shibuya at 5:37 or 6:08 PM and all of us meet him on the platform: see 5:30 PM."},
     {t:"~4:40 PM", b:"Maghrib at Shibuya PARCO 5F", n:"Prayer room with wudu, 11 AM to 9 PM, one floor below JoJo World. Maghrib is 4:35 PM. Sam reaches Shibuya about 6 PM and can pray on arrival (Isha is 6:02 PM).", map:"Shibuya PARCO"},
-    {t:"Evening", b:"JoJo World Shibuya", pic:"jojo-shibuya", n:"PARCO 6F, plan 2 hours, open until 9 PM. Free entry, attractions ¥660 to ¥990. It may switch to numbered tickets over the holidays, so check @THE_JOJO_WORLD the night before.", link:"https://bandainamco-am.co.jp/official_shop/jojo/tokyo/", key:true},
+    {t:"Evening", b:"JoJo World Shibuya", pic:"jojo-shibuya", n:"PARCO 6F, plan 2 hours, open until 9 PM. Free entry, attractions ¥660 to ¥990. It may switch to numbered tickets over the holidays, so check @THE_JOJO_WORLD the night before. Leave at 5:20 PM to meet Sam. There is time to come back after Shibuya Sky: the Pokémon Center is on the same floor.", link:"https://bandainamco-am.co.jp/official_shop/jojo/tokyo/", key:true},
+    {t:"5:30 PM", b:"Meet Sam at Shibuya Station, platform 3", n:"Everyone goes. Tap in with Suica, or buy a platform ticket (入場券, ¥160), and wait on platform 3 at the car number he texts. His train comes in at 5:37 PM. If he texts that he is on the later one, it comes in at 6:08 PM, so be there by 6:00. Go out through the Central Gate (中央改札), put his suitcase in a locker on floor B1 of Shibuya Scramble Square, then go up.", go:"#arrive/sam", goLabel:"His guide", map:"JR Shibuya Station", key:true},
     {t:"6:20 PM", b:"Shibuya Sky at night, with Sam", pic:"shibuya-sky", n:"Booked: entry is 6:20 to 6:39 PM, and late arrivals can be turned away. Bring your passport. A night view, moved from sunset so Sam can come (he reaches Shibuya at 5:37 or 6:08 PM). Suitcases can't go up, so Sam's goes in a locker on floor B1 first.", link:"https://www.shibuya-scramble-square.com/sky/", key:true},
-    {t:"", b:"Pokémon Center Shibuya", pic:"pokecenter", n:"Same floor as JoJo World.", link:"https://www.pokemon.co.jp/shop/en/"},
+    {t:"", b:"Pokémon Center Shibuya", pic:"pokecenter", n:"Same floor as JoJo World, so you can finish that one too.", link:"https://www.pokemon.co.jp/shop/en/"},
     {t:"", b:"Mugiwara Store Shibuya (One Piece)", n:"The biggest Straw Hat shop, on 6F of MAGNET by SHIBUYA109 at the crossing (not in PARCO). 10 AM to 9 PM.", map:"MAGNET by SHIBUYA109"},
     {t:"Night", b:"Shibuya crossing on the way out (we cross it again on Jan 3 with everyone)", pic:"shibuya-night", map:"Shibuya Scramble Crossing"},
    ],
@@ -3075,12 +3082,12 @@ const DAYS = [
    ],
    notes:["Independent restaurants start closing for New Year around today. Konbini never close."],
  },
- { id:"dec-31", pic:"inari", city:"Kyoto", cc:"kyo", kan:"京都", short:"Kyoto, New Year's Eve", title:"Kyoto day, New Year's Eve in Osaka", stay:"osaka", people:6,
+ { id:"dec-31", leave:"Leave the house by 6:25 AM.", pic:"inari", city:"Kyoto", cc:"kyo", kan:"京都", short:"Kyoto, New Year's Eve", title:"Kyoto day, New Year's Eve in Osaka", stay:"osaka", people:6,
    pray:"Gyumon Kyoto Nishiki has a prayer room for diners. Kyoto Station has no permanent one.",
    travel:"Out: subway to Umeda, then the Hankyu line to Arashiyama, about 1 hr 10 min, ¥650. Back: Keihan line from Fushimi Inari, then the subway to Namba, about 1 hr 10 min. Kyoto buses and trains between stops.",
    pins:["arashiyama","nishiki","kiyomizu","inari","round1"],
    items:[
-    {t:"Early", b:"Train to Kyoto", n:"Leave Namba about 6:50 AM to be in Arashiyama by about 8:10. The grove fills from 9 and is packed by 10. Konbini breakfast before the train."},
+    {t:"6:25 AM", b:"Leave the house for the train to Kyoto", n:"About 8 minutes on foot to Kishinosato, then the subway. Pass Namba by about 6:50 AM to be in Arashiyama by about 8:10. The grove fills from 9 and is packed by 10. Konbini breakfast before the train."},
     {t:"Morning", b:"Arashiyama", pic:"arashiyama", n:"Bamboo grove, Togetsukyo bridge, and the Iwatayama Monkey Park (a 20 min hike up to monkeys and a city view; opens 9 AM, and its Dec 31 hours get checked that week).", link:"https://www.japan-guide.com/e/e3912.html", key:true},
     {t:"Lunch", b:"Nishiki Market", pic:"nishiki", n:"Packed with New Year shoppers, busiest 10 AM to 3 PM, and most shops close around 5 PM today. Eating while walking isn't allowed, so eat at the stall. Halal lunch at Gyumon Kyoto Nishiki.", link:"https://www.japan-guide.com/e/e3931.html"},
     {t:"Afternoon", b:"Kiyomizu-dera and the Higashiyama lanes", pic:"kiyomizu", n:"For photos.", link:"https://www.japan-guide.com/e/e3901.html"},
@@ -3165,7 +3172,7 @@ const DAYS = [
     ["Gyumon Yakiniku Shibuya","https://www.google.com/maps/search/?api=1&query=Gyumon+Yakiniku+Shibuya","halal","Dinner fallback: halal-certified, open to 11 PM. Shinjuku-tei Shibuya (halal ramen) is the other fallback."],
    ],
  },
- { id:"jan-4", pic:"capybara", city:"Tokyo", cc:"tok", kan:"東京", short:"Dojo, wanko soba, capybaras", title:"Akatsuki Dojo, wanko soba, capybaras", stay:"tokyo2", people:6,
+ { id:"jan-4", leave:"Leave Tamachi by 9:00 AM.", pic:"capybara", city:"Tokyo", cc:"tok", kan:"東京", short:"Dojo, wanko soba, capybaras", title:"Akatsuki Dojo, wanko soba, capybaras", stay:"tokyo2", people:6,
    pray:"Pray at the hotel before heading out.",
    travel:"The dojo is 7 min on foot from Waseda station on the Tozai line, or 5 min from the Waseda stop on the Toden tram. Takadanobaba, on the Yamanote line, is 1 stop from Waseda. Shinjuku for the wanko soba and Harajuku for the capybaras are on the Yamanote line too, the same loop as the hotel.",
    pins:["akatsuki","harajuku"],
@@ -3187,8 +3194,9 @@ const DAYS = [
     {t:"7:15 AM", b:"Check out of Tamachi", n:"Leave bags at the desk (free storage) and go: about 40 minutes to teamLab Planets for the 8:00 to 8:30 AM entry. Put tax-free items and paper receipts in one bag you can open at the airport.", key:true},
     {t:"8:00 AM", b:"teamLab Planets, Toyosu", n:"Booked for all 6: entry 8:00 to 8:30 AM. Amine shares the QR tickets before the day, and they can't be refunded. Walk-through digital art, partly in knee-deep water (shorts are lent free). About 1.5 to 2 hours.", link:"https://www.teamlab.art/e/planets/", key:true},
     {t:"10:30 AM", b:"Early lunch at Vegan Ramen UZU", n:"At teamLab Planets, opens 10:30."},
-    {t:"~1:10 PM", b:"Sam heads to Narita", n:"He picks up his bag at Tamachi; his flight is at 6:00 PM. If he bought the Narita Express round trip: JR from Tamachi to Shinagawa, then the Narita Express to Narita Terminal 1. If not: from Mita, the Toei Asakusa Line through to the Keisei Access Express. Either way about 1.5 hours."},
-    {t:"Afternoon", b:"Nezu Shrine and Yanaka, or Akihabara round two", pic:"nezu", n:"A mini torii tunnel and an old-town walk, or last shopping in Akihabara.", map:"Nezu Shrine Tokyo"},
+    {t:"~12 PM", b:"Sam heads back to Tamachi for his bag", n:"From Toyosu, about 40 minutes. The bag is at the hotel desk. Then he leaves Tamachi by 1:10 PM for Narita.", map:"Tamachi Station Tokyo"},
+    {t:"~1:10 PM", b:"Sam heads to Narita", n:"From Tamachi, with his bag. His flight is at 6:00 PM. If he bought the Narita Express round trip: JR from Tamachi to Shinagawa, then the Narita Express to Narita Terminal 1. If not: from Mita, the Toei Asakusa Line through to the Keisei Access Express. Either way about 1.5 hours."},
+    {t:"Afternoon", b:"Nezu Shrine and Yanaka, or Akihabara round two", not:["Sam"], pic:"nezu", n:"A mini torii tunnel and an old-town walk, or last shopping in Akihabara.", map:"Nezu Shrine Tokyo"},
     {t:"~2:45 PM", b:"Sam heads to the tax refund kiosk at Narita, before he checks any bag", n:"In the departures lobby. Scan your passport. Green: done. Red: show the items at the customs desk. Then check your bags.", go:"#taxback", goLabel:"The steps"},
     {t:"3:45 PM", b:"Amine, Eb and Mousa leave Tamachi for Haneda", n:"Bags from the Tamachi desk, then Mita straight to Terminal 3, about 35 min, to be at the counter by about 4:25 PM for the 8:25 PM flight. The Dallas connection is tight, so we go early.", key:true},
     {t:"~4:25 PM", b:"Amine, Eb and Mousa head to the tax refund kiosk, 3F, before checking any bag", n:"Haneda Terminal 3, 3rd floor departures lobby, before security. Scan your passport. Green: done. Red: show the items at the customs desk. Then the airline counter.", go:"#taxback", goLabel:"The steps", key:true},
@@ -3918,7 +3926,7 @@ const LEG_SRC = {
  "dec-27": {"Akihabara": [...LG_OUT, lgT(LG_Y, "Higashi-Nakano", "Akihabara", {exit: "Electric Town exit", say: "No changes."})], "Akihabara, round two": 0,
   "Nakano Broadway": [lgT(LG_Y, "Akihabara", "Nakano", {exit: "North exit", say: "No changes."}), lgW(5, "Nakano Broadway")], "Hadey lands": 0, home: [lgT(LG_Y, "Nakano", "Higashi-Nakano"), ...LG_HOME], late: LG_LATE},
  "dec-28": {"P.S.FA JoJo": [...LG_OUT, lgT(LG_Y, "Higashi-Nakano", "Shinjuku", {exit: "East exit"}), lgSay("A short walk from the East exit.")], "Free time in Harajuku": [lgT(LG_G, "Shinjuku", "Harajuku")],
-  "Jujutsu Kaisen walk": [lgSay("It starts here in Harajuku and ends in Shibuya.")], "Sam lands": 0, "Maghrib at Shibuya PARCO": [lgW(6, "PARCO, from Shibuya Crossing")], "JoJo World Shibuya": [lgSay("One floor up, to 6F.")],
+  "Jujutsu Kaisen walk": [lgSay("It starts here in Harajuku and ends in Shibuya.")], "Sam lands": 0, "Maghrib at Shibuya PARCO": [lgW(6, "PARCO, from Shibuya Crossing")], "JoJo World Shibuya": [lgSay("One floor up, to 6F.")], "Meet Sam": [lgW(10, "JR Shibuya Station")],
   "Shibuya Sky": [lgW(10, "Shibuya Scramble Square, by the station")], "Pokémon Center": [lgW(10, "PARCO, 6F")], "Mugiwara Store Shibuya": [lgW(6, "MAGNET, at the crossing")], "Shibuya crossing": [lgSay("Right outside MAGNET.")],
   home: [lgT(LG_G, "Shibuya", "Shinjuku"), lgT(LG_Y, "Shinjuku", "Higashi-Nakano"), ...LG_HOME], late: LG_LATE},
  "dec-29": {"Ship big bags": 0, "Tokyo Camii": [...LG_OUT, lgT(LG_Y, "Higashi-Nakano", "Shinjuku"), lgT("Odakyu line", "Shinjuku", "Yoyogi-Uehara", {say: "An express gets there in 1 stop."}), lgW(5, "the mosque")],
@@ -3929,7 +3937,7 @@ const LEG_SRC = {
   "Drop bags at the Osaka stay": [lgT("Midosuji line", "Shin-Osaka", "Daikokucho"), lgT("Yotsubashi line", "Daikokucho", "Kishinosato"), lgW(8, "the house")],
   "JoJo World Osaka": [...LG_KISHI, lgT("Yotsubashi line", "Kishinosato", "Nishi-Umeda"), lgSay("Walk to LUCUA South, by Osaka Station.")], "Dotonbori and Den Den": [lgT("Midosuji line", "Umeda", "Namba"), lgW(5, "Dotonbori")],
   "Shinsekai": [lgW(10, "Tsutenkaku, from the south end of Den Den Town")], home: [lgT("Midosuji line", "Dobutsuen-mae", "Daikokucho"), lgT("Yotsubashi line", "Daikokucho", "Kishinosato"), lgW(8, "the house")], late: LG_LATE},
- "dec-31": {"Train to Kyoto": 0, "Arashiyama": [...LG_KISHI, lgT("Yotsubashi line", "Kishinosato", "Daikokucho"), lgT("Midosuji line", "Daikokucho", "Umeda"), lgW(5, "Hankyu Osaka-Umeda Station"),
+ "dec-31": {"Leave the house": 0, "Arashiyama": [...LG_KISHI, lgT("Yotsubashi line", "Kishinosato", "Daikokucho"), lgT("Midosuji line", "Daikokucho", "Umeda"), lgW(5, "Hankyu Osaka-Umeda Station"),
    lgX("Hankyu Kyoto line, limited express", "Osaka-Umeda", "Katsura", 38, {fromJp: "大阪梅田", toJp: "桂", toward: "Kyoto-Kawaramachi"}), lgX("Hankyu Arashiyama line", "Katsura", "Arashiyama", 8, {fromJp: "桂", toJp: "嵐山", stops: 3})],
   "Nishiki Market": [lgX("Hankyu Arashiyama line", "Arashiyama", "Katsura", 8, {fromJp: "嵐山", toJp: "桂", stops: 3}), lgX("Hankyu Kyoto line, limited express", "Katsura", "Karasuma", 8, {fromJp: "桂", toJp: "烏丸", toward: "Kyoto-Kawaramachi"}), lgW(5, "Nishiki Market")],
   "Kiyomizu-dera": [{mode: "bus", to: "Kiyomizu-dera"}], "Mochi Mochi": [lgSay("On the slope below the temple.")],
@@ -3950,7 +3958,7 @@ const LEG_SRC = {
  "jan-4": {"Akatsuki Dojo": [...LG_TAM, lgT(LG_G, "Tamachi", "Takadanobaba"), lgT("Tozai line", "Takadanobaba", "Waseda"), lgW(7, "the dojo")],
   "Wanko soba": [lgW(7, "Waseda Station"), lgT("Tozai line", "Waseda", "Takadanobaba"), lgT(LG_G, "Takadanobaba", "Shinjuku", {exit: "East exit"}), lgW(5, "Kuru Kuru Wanko, 5F")],
   "Capybara cafe": [lgW(5, "Shinjuku Station"), lgT(LG_G, "Shinjuku", "Harajuku"), lgSay("A short walk, by Takeshita Street.")], "Last dinner together": [lgT(LG_G, "Harajuku", "Tamachi"), lgW(8, "Diyafa, 2F")], home: [lgSay("Our hotel is close by.")], late: ""},
- "jan-5": {"Check out of Tamachi": 0, "teamLab Planets": [...LG_TAM, lgT(LG_G, "Tamachi", "Yurakucho"), lgT("Yurakucho line", "Yurakucho", "Toyosu"), lgW(10, "teamLab Planets")], "Early lunch": [lgSay("It's right there at teamLab Planets.")], "Sam heads to Narita": 0,
+ "jan-5": {"Check out of Tamachi": 0, "teamLab Planets": [...LG_TAM, lgT(LG_G, "Tamachi", "Yurakucho"), lgT("Yurakucho line", "Yurakucho", "Toyosu"), lgW(10, "teamLab Planets")], "Early lunch": [lgSay("It's right there at teamLab Planets.")], "Sam heads back": [lgW(10, "Toyosu Station"), lgT("Yurakucho line", "Toyosu", "Yurakucho"), lgT(LG_G, "Yurakucho", "Tamachi"), lgW(8, "the hotel desk")], "Sam heads to Narita": 0,
   "Nezu Shrine": [{mode: "check", to: "Nezu Shrine"}], "Sam heads to the tax": 0, "Amine, Eb and Mousa leave": 0,
   "Amine, Eb and Mousa head": [lgW(8, "Mita Station"), lgX("Toei Asakusa line, through to the Keikyu line", "Mita", "Haneda Airport Terminal 3", 35, {fromJp: "三田", toJp: "羽田空港第3ターミナル", toward: "Haneda Airport", through: 1, say: "Pick a train marked Haneda Airport."})], "Fawwaz and Hadey stay": 0}
 };
@@ -4004,18 +4012,18 @@ const TIME_SRC = {
  "dec-25": {"Land at Haneda": ["6:25 PM", "7:30 PM"], "Set up Suica": ["~7:30 PM", "7:45 PM"], "Train to the stay": ["~8 PM", "9 PM"], "Early night": ["~9:30 PM", "11 PM"]},
  "dec-26": {"Shinjuku Gyoen": ["9 AM", "11:10 AM"], "The Jujutsu": ["~11:30 AM", "11:50 AM"], "Harajuku: Takeshita": ["~12 PM", "3:30 PM"], "Mugiwara Store Harajuku": ["~3:40 PM", "4:30 PM"], "Shinjuku": ["~7 PM", "10 PM"], "Karaoke": ["~10 PM", "12 AM"]},
  "dec-27": {"Akihabara": ["10:00 AM", "11:00 AM"], "Akihabara, round two": ["~2:00 PM", "4:45 PM"], "Nakano Broadway": ["~5:30 PM", "8:00 PM"], "Hadey lands": ["5:55 PM", "7:20 PM"]},
- "dec-28": {"P.S.FA": ["11 AM", "11:45 AM"], "Free time in Harajuku": ["~12 PM", "1:45 PM"], "Jujutsu Kaisen walk": ["~2 PM", "3:30 PM"], "Sam lands": ["3:15 PM", "4:30 PM"], "Maghrib at Shibuya": ["~4:40 PM", "5 PM"], "JoJo World Shibuya": ["~5 PM", "6 PM"],
+ "dec-28": {"P.S.FA": ["11 AM", "11:45 AM"], "Free time in Harajuku": ["~12 PM", "1:45 PM"], "Jujutsu Kaisen walk": ["~2 PM", "3:30 PM"], "Sam lands": ["3:15 PM", "4:30 PM"], "Maghrib at Shibuya": ["~4:40 PM", "5 PM"], "JoJo World Shibuya": ["~5 PM", "5:20 PM"], "Meet Sam": ["5:30 PM", "6:10 PM"],
   "Shibuya Sky": ["6:20 PM", "7:20 PM"], "Pokémon Center": ["~7:30 PM", "8:10 PM"], "Mugiwara Store Shibuya": ["~8:20 PM", "8:50 PM"], "Shibuya crossing": ["~8:50 PM", "9:30 PM"]},
  "dec-29": {"Ship big bags": ["~9 AM", "9:20 AM"], "Tokyo Camii": ["~10:30 AM", "12:30 PM"], "Asakusa": ["~1:30 PM", "4:45 PM"], "Language exchange": ["5 PM", "7 PM"], "Fawwaz lands": ["3:00 PM", "4:15 PM"], "Fawwaz meets us": ["~7:30 PM", "7:50 PM"], "Halal Wagyu": ["8:00 PM", "9:30 PM"]},
  "dec-30": {"Leave the apartment": ["7:05 AM", "7:30 AM"], "Tickets at Shinagawa": ["~8:25 AM", "8:45 AM"], "Nozomi 335": ["8:49 AM", "11:09 AM", 1], "Jan 2 tickets": ["~11:15 AM", "11:35 AM"], "Drop bags at the Osaka": ["~12:15 PM", "12:45 PM"],
   "JoJo World Osaka": ["~1:20 PM", "2:45 PM"], "Dotonbori": ["~3:05 PM", "5 PM"], "Shinsekai": ["~5:15 PM", "7 PM"]},
- "dec-31": {"Train to Kyoto": ["~6:25 AM", "8:10 AM"], "Arashiyama": ["~8:10 AM", "11 AM"], "Nishiki": ["~11:40 AM", "1 PM"], "Kiyomizu": ["~1:30 PM", "3 PM"], "Mochi Mochi": ["~3 PM", "3:45 PM"], "Fushimi": ["~4:30 PM", "6:30 PM"], "Karaoke": ["~9 PM", "12:30 AM"]},
+ "dec-31": {"Leave the house": ["6:25 AM", "8:10 AM"], "Arashiyama": ["~8:10 AM", "11 AM"], "Nishiki": ["~11:40 AM", "1 PM"], "Kiyomizu": ["~1:30 PM", "3 PM"], "Mochi Mochi": ["~3 PM", "3:45 PM"], "Fushimi": ["~4:30 PM", "6:30 PM"], "Karaoke": ["~9 PM", "12:30 AM"]},
  "jan-1": {"Leave the house": ["7:25 AM", "7:35 AM"], "Kintetsu train": ["8:20 AM", "9 AM", 1], "Nara deer": ["9 AM", "10:15 AM"], "Leave Todai-ji": ["10:15 AM", "10:35 AM"], "Through train": ["10:36 AM", "11:58 AM", 1], "Jumu'ah": ["12:15 PM", "1:05 PM"], "Kobe: lunch": ["~1:15 PM", "5 PM"], "Hanshin": ["~5:20 PM", "6 PM"]},
  "jan-2": {"Check out in Osaka": ["6:20 AM", "6:35 AM"], "Hikari 640": ["7:36 AM", "9:57 AM", 1], "Fujikyu": ["10:20 AM", "11:50 AM", 1], "Bikes": ["~12 PM", "2:30 PM"], "Mt Fuji Panoramic": ["~3 PM", "4:15 PM"], "Check in at Lakeland": ["~5 PM", "5:20 PM"], "Maghrib at the stay": ["~5:20 PM", "5:35 PM"]},
  "jan-3": {"Sunrise": ["6:55 AM", "7:30 AM"], "Check out and take": ["10:00 AM", "10:10 AM"], "Fuji Lawson": ["~10:10 AM", "11:30 AM"], "At the bus stop": ["11:35 AM", "11:50 AM", 1], "Keio bus": ["11:50 AM", "1:35 PM", 1], "Check in at Tamachi": ["~3 PM", "4 PM"],
   "Maghrib at Shibuya": ["~4:40 PM", "5:10 PM"], "Street karts": ["5:30 PM", "7 PM"], "Shibuya crossing": ["~7:15 PM", "8 PM"], "Cab or train": ["~8 PM", "8:30 PM"]},
  "jan-4": {"Akatsuki": ["10:00 AM", "11:30 AM", 1], "Wanko": ["3:00 PM", "3:40 PM"], "Capybara": ["5:00 PM", "5:30 PM", 1], "Last dinner": ["7:30 PM", "9:30 PM"]},
- "jan-5": {"Check out of Tamachi": ["7:05 AM", "7:15 AM"], "teamLab": ["8:00 AM", "10 AM"], "Early lunch": ["10:30 AM", "11:15 AM"], "Sam heads to Narita": ["~1:10 PM", "2:40 PM"], "Nezu": ["~12 PM", "2:30 PM"], "Sam heads to the tax": ["~2:45 PM", "3:15 PM"],
+ "jan-5": {"Check out of Tamachi": ["7:05 AM", "7:15 AM"], "teamLab": ["8:00 AM", "10 AM"], "Early lunch": ["10:30 AM", "11:15 AM"], "Sam heads back": ["~12 PM", "12:45 PM"], "Sam heads to Narita": ["~1:10 PM", "2:40 PM"], "Nezu": ["~12 PM", "2:30 PM"], "Sam heads to the tax": ["~2:45 PM", "3:15 PM"],
   "Amine, Eb and Mousa leave": ["3:45 PM", "4:20 PM"], "Amine, Eb and Mousa head": ["~4:25 PM", "4:50 PM"]}
 };
 /* "~2:00 PM" as hours after midnight; mer is the AM or PM of the other end, for "5 to 6 PM" */
@@ -5445,10 +5453,22 @@ document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")
 
 /* v157: the More list without the private entry, so Search can list the pages too */
 function moreStatic(){ return [["taxback","免","Get the tax back","How to shop tax-free, and what to do at the airport"],["receipts","領","Receipts","Every receipt in English, and who had what"],["shop","買","Shopping list","Things to buy here. Each one is private or public"],["plan","相","Plan with everyone","One live chat with all of us and Puran. Change a day and lock it in"],["gifts","贈","My gifts","A private list of gifts to bring or buy, with who each one is for. Only you see yours"],["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","撮","My frames","The ones you kept, in the order you'll reach them, with a pin and a tick for each"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
+/* v186 (council, Dec 27): a short More for the trip. Pages that belong together share one entry and have tabs at the top (mergeTabs);
+   the ones only needed before the trip are left off the list. Every page keeps its address and stays in Search. */
+const MORE_NOW = ["stays","arrive","phrases","info","search","plan","receipts","shop","taxback","bags","flights","frames","journal","bucket","finds","fiqh","guide","gifts","inbox","alarms"];
+const MORE_AS = {info:["Emergency and good to know","Police 110, ambulance 119, money, Suica, onsen"], frames:["Frames and photos","Your checklist, every frame, the shot list and poses"], fiqh:["What the two scholars said","Their own opinions, as a reference. Not a rule for the trip"], inbox:["Notifications","What was sent, what changed, and what reaches your phone"], search:["Search","Find anything in the plan: a place, a food, a booking"]};
+const MERGE = [[["prints","My frames"],["frames","All frames"],["shots","Shot list"],["poses","Poses"]], [["inbox","Sent to you"],["updates","What changed"],["notify","Choose"]], [["cal","Calendar"],["days","All days"]]];
+function mergeTabs(v, sub){
+  const g = MERGE.find(m => m.some(x => x[0] === v)); if(!g || (sub && v !== "cal" && v !== "prints" && !(v === "frames" && sub === "all")) || (v === "cal" && sub)) return "";
+  return `<nav class="mtabs" aria-label="Pages that go together">${g.map(x => `<a href="#${x[0] === "frames" ? "frames/all" : x[0]}"${x[0] === v ? ' aria-current="page"' : ""}>${x[1]}</a>`).join("")}</nav>`;
+}
 function viewMore(){
-  const trOn = typeof tripLive === "function" && tripLive();
-  const items = [...pdMore(), ["search","探","Search","Find anything in the plan: a place, a food, a booking, a to-do"], ...(trOn ? [["vote","票","Vote","The votes and what the group decided"]] : []), ["trip","旅", trOn ? "Look ahead in the guide" : "Trip mode preview", trOn ? "See what the guide will say at any moment of the trip" : "What the site turns into when the trip starts"], ...moreStatic()];
-  return secHead("More","他") + `<div class="morelist">${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>`;
+  const all = [["search","探","Search",""], ...moreStatic()], pick = id => { const x = all.find(y => y[0] === id), a = MORE_AS[id]; return x ? (a ? [x[0], x[1], a[0], a[1]] : x) : null; };
+  const voteOn = typeof extraOpen === "function" && extraOpen();
+  const items = [...MORE_NOW.map(pick).filter(Boolean), ...(voteOn ? [["vote","票","Vote","The votes and what the group decided"]] : [])];
+  const lock = pdMore().map(x => `<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("");
+  const door = `<button class="card" data-door style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">鍵</span><div><b>Door code</b><small>For tonight's stay. Your phone keeps it for when there's no signal</small></div></button>`;
+  return secHead("More","他") + `<div class="morelist">${door}${lock}${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>`;
 }
 
 
@@ -5807,7 +5827,7 @@ function render(){
   { const pg = document.getElementById("rcpPage"); if(v==="receipts" && document.body.dataset.view==="receipts" && pg && pg.dataset.sub===(sub||"") && meP()){ keepScroll = false; rcpDraw(); return; } }
   if(v==="shop" && document.body.dataset.view==="shop" && document.getElementById("spPage") && meP()){ keepScroll = false; spDraw(); return; }   // v174: same for the shopping list
   document.body.dataset.view = v;
-  $("#app").innerHTML = views[v]() + `<div class="foot"><div class="seal" aria-hidden="true">旅</div><a class="btn ghost sm" href="${DOC_URL}" target="_blank" rel="noopener" title="The old Mission Control doc. Only its wants list is still used.">${ICON.link}Wants list (old doc)</a><div style="margin-top:8px">Version ${typeof SITE_V!=="undefined"?SITE_V:"?"} · Updated ${UPDATED} · Private to the ${PEOPLE.length} of us · Plans change, so check the chat</div></div>`;
+  $("#app").innerHTML = mergeTabs(v, sub) + views[v]() + `<div class="foot"><div class="seal" aria-hidden="true">旅</div><div style="margin-top:8px">Version ${typeof SITE_V!=="undefined"?SITE_V:"?"} · Updated ${UPDATED} · Private to the ${PEOPLE.length} of us · Plans change, so check the chat</div></div>`;
   placeLog();
   if(keepScroll) window.scrollTo(0,y);
   else if(v==="stays" && sub){ const el=document.getElementById("s-"+sub); if(el) requestAnimationFrame(()=>el.scrollIntoView({behavior:"smooth"})); }
@@ -10921,7 +10941,7 @@ function trSteps(t, iso, p){
   const d = DAYS[DAYS_ISO.indexOf(iso)]; if(!d) return null;
   const names = PEOPLE.map(x => x.name), dn = nowDone()[iso] || [];
   /* "Sam lands at Narita" is Sam's step, not everyone's (the same test the Right now card used) */
-  const mineIt = it => { const who = names.filter(n => new RegExp("\\b" + n + "\\b").test(it.b)); return !who.length || !/\b(lands?|heads?|leaves?|stays?)\b/i.test(it.b) || !!(p && who.includes(p.name)); };
+  const mineIt = it => { if(p && it.not && it.not.includes(p.name)) return false; const who = names.filter(n => new RegExp("\\b" + n + "\\b").test(it.b)); return !who.length || !/\b(lands?|heads?|leaves?|stays?)\b/i.test(it.b) || !!(p && who.includes(p.name)); };
   const st = planOf(iso).map(x => Object.assign({}, x, {mine: mineIt(x.it), priv: !!(x.it.void || x.it.own)}));
   st.forEach((x, k) => {
     if(x.it.void) x.lab = "11 AM to 2 PM";
@@ -11058,6 +11078,14 @@ function trRest(folded){
 const trSys = () => { const safe = f => { try{ return f(); }catch(_){ return ""; } }; return safe(pushCard) + safe(notifyHint) + safe(alarmToday) + safe(pbTodayCard) + safe(updToday); };
 const trLog = (d, pv) => `<div class="tr-logrow">${pv ? "" : `<button class="btn ghost sm" data-tellpuran="" data-cititle="">Tell Puran what we did</button>`}<a class="btn ghost sm" href="#journal">Post photos</a><a class="btn ghost sm" href="#bucket">Bucket lists</a>${d && typeof shotDayCount === "function" && shotDayCount(d.id) ? `<a class="btn ghost sm" href="#shots/${d.id}">Today's frames</a>` : ""}<a class="btn ghost sm" href="#money">Money</a></div>`;
 
+/* v186: one line for anyone who hasn't said how their big bag travels. It goes away once they answer, or on the morning of Dec 30 */
+function trBags(t, p){
+  if(!p || t >= Date.parse("2026-12-29T22:00:00Z")) return "";
+  if(!bagsSt.all){ if(!bagsSt.err && !bagsSt.loading) setTimeout(loadBags, 0); return ""; }
+  if(bagsSt.all.some(r => r.person === p.name)) return "";
+  const ship = t < Date.parse("2026-12-29T01:00:00Z") && landAt(p) < Date.parse("2026-12-29T00:00:00Z");
+  return `<a class="card tr-tmr tr-bagask" href="#bags"><span class="hanko sm ind" aria-hidden="true">荷</span><div><b>Say how your big bag travels</b><small>${ship ? "To have it in Osaka, it ships on the morning of Dec 29. The form takes a minute." : "We leave Tokyo on the morning of Dec 30. The form takes a minute."}</small></div><span aria-hidden="true">›</span></a>`;
+}
 /* ---- phase: a group day ---- */
 function trDay(t, p, pv){
   const iso = jstIso(t), ti = DAYS_ISO.indexOf(iso), m = trSteps(t, iso, p), d = m.d, dp = dparts(iso);
@@ -11066,6 +11094,7 @@ function trDay(t, p, pv){
   return trHero(`${p ? `Hi ${esc(p.name)} · ` : ""}Day ${ti + 1} of ${DAYS.length} · ${esc(d.city)}`, esc(d.title), `${dp.wd} ${dp.mon} ${dp.d} · <b data-trclk>${trClock(t)}</b> in Japan`, {pic: d.pic, ti, kan: d.kan})
     + (p ? personalLine(ti) : `<div class="card tight" style="margin-top:12px;display:flex;gap:12px;align-items:center"><div style="flex:1"><b>Tell the site who you are</b><div class="small muted">The guide then follows your own flights and steps.</div></div><button class="btn red sm" data-pickme>Pick your name</button></div>`)
     + trNowCard(m, t, pv)
+    + (pv ? "" : trBags(t, p))
     + (pv ? "" : (() => { try{ return tonightCard(); }catch(_){ return ""; } })())
     + (pv ? "" : partyCard() + planCard())
     + trTools(ti)
@@ -11098,7 +11127,7 @@ function trFly(t, p, pv){
         <ol class="tr-legs">${legRows}</ol>
         <div class="tr-acts"><a class="btn ghost sm" href="#flights">${ICON.plane}Flight details</a>${a ? `<a class="btn ${up ? "red" : "ghost"} sm" href="#arrive/${a.id}">Your arrival guide</a>` : ""}</div></section>`
     + `<section class="card tight tr-landing"><div class="tr-k">When the plane is down</div><ol class="tr-mini"><li>Passport control, then your bags, then customs. Show the same Visit Japan Web QR code at both.</li>${a ? `<li>Open <a href="#arrive/${a.id}">your arrival guide</a>: ${esc(a.title)}. ${esc(a.sum)}</li>` : ""}<li>Text the group when you sit down on the train.</li></ol></section>`
-    + trTools(p.from) + grp + (pv ? "" : trSys()) + trStayCard(p.from, true) + (pv ? "" : trRest(true));
+    + (pv ? "" : trBags(t, p)) + trTools(p.from) + grp + (pv ? "" : trSys()) + trStayCard(p.from, true) + (pv ? "" : trRest(true));
 }
 /* ---- phase: just landed ---- */
 function trLand(t, p, pv){
@@ -11107,7 +11136,7 @@ function trLand(t, p, pv){
     + `<section class="card tr-now is-now"><div class="tr-lab now"><i></i>Now</div><div class="tr-main"><div class="tr-mtxt"><h2>${esc(a ? a.title : "Get to the group")}</h2></div></div>
         <p class="tr-n">One step at a time. Text the group when you sit down on the train, and if anything goes wrong, stay where you are and text.</p></section>`
     + (a ? `<div class="tr-arr">${arrCard(a, true)}</div>` : "")
-    + trTools(p.from) + (pv ? "" : trSys()) + trStayCard(p.from) + (m ? `<div class="tr-folds">${fold(`<span class="hanko sm ind" aria-hidden="true">順</span>What the group is doing today`, trStepList(m, t, pv))}</div>` : "") + (pv ? "" : trRest(true));
+    + (pv ? "" : trBags(t, p)) + trTools(p.from) + (pv ? "" : trSys()) + trStayCard(p.from) + (m ? `<div class="tr-folds">${fold(`<span class="hanko sm ind" aria-hidden="true">順</span>What the group is doing today`, trStepList(m, t, pv))}</div>` : "") + (pv ? "" : trRest(true));
 }
 /* ---- phase: your own days after Jan 5 ---- */
 function trOwn(t, p, pv){
@@ -11367,7 +11396,7 @@ function viewPrintsTop(sub){
 function prnCached(){ const c = store.get("j26-prnc", null); prn.marks = null; prn.locked = false; prn.loaded = false; prn.left = null; prn.for = ME; if(c && c.for === ME && c.locked && c.marks){ prn.marks = c.marks; prn.locked = true; } }
 function viewFramesTop(sub){
   if(!sub && meP()){ if(prn.for !== ME) prnCached(); if(!prn.locked && !prn.loaded && !prn.err) prnLoad().then(() => { if(prn.locked && location.hash === "#frames") location.replace("#prints"); }); if(prn.locked){ setTimeout(() => location.replace("#prints"), 0); return `<p class="small muted">Opening your checklist…</p>`; } }
-  return viewFrames(sub);
+  return viewFrames(sub === "all" ? undefined : sub);
 }
 document.addEventListener("click", e => {
   const t = e.target; let b;
@@ -11532,18 +11561,29 @@ setTimeout(() => { if(typeof gateOn === "function" && gateOn()) return; plPoll()
 /* ---- the door code (Amine, Dec 25: "put the pin for the apt on the site for anyone here"). It isn't in this page: the server
    gives it only to a phone linked to one of us who is in Japan. The phone keeps a copy so it opens at the door with no signal. ---- */
 const doorBtn = cls => `<button class="${cls}" data-door>Door code</button>`;
-function doorShow(c){
+/* v186: the newest stay is the one shown; on a moving day the one we leave is a line under it */
+const doorPick = a => (a || []).slice().sort((x, y) => String(y.to_day).localeCompare(String(x.to_day)));
+function doorShow(c, old){
   $("#sheetTitle").textContent = c.place + (c.room ? ", room " + c.room : ""); const big = $("#sheetBig"); big.textContent = c.code; big.classList.remove("long", "xlong");
-  $("#sheetSub").textContent = c.how || ""; $("#sheet").classList.add("open"); $("#sheetClose").focus({preventScroll: true});
+  $("#sheetSub").textContent = (c.how || "") + (old ? ` The place we leave today, ${old.place}: ${old.code}.` : ""); $("#sheet").classList.add("open"); $("#sheetClose").focus({preventScroll: true});
 }
 async function doorOpen(){
   if(!meP()){ openPicker(); return; }
   const today = jstIso(Date.now()), kept = store.get("j26-door", null), keep = kept && kept.who === ME && kept.c && kept.c.to_day >= today ? kept.c : null;
-  if(keep) doorShow(keep);
-  try{ const j = await crewFetch("/door", {token: tabToken()}), c = (j.codes || [])[0];
-    if(c){ store.set("j26-door", {who: ME, c}); doorShow(c); } else if(!keep) toast("There's no door code saved for tonight's stay yet.");
+  if(keep) doorShow(keep, kept.old && kept.old.to_day >= today ? kept.old : null);
+  try{ const j = await crewFetch("/door", {token: tabToken()}), l = doorPick(j.codes), c = l[0], old = l[1] || null;
+    if(c){ store.set("j26-door", {who: ME, c, old}); doorShow(c, old); } else if(!keep) toast("There's no door code saved for tonight's stay yet.");
   }catch(e){ if(String(e.message) === "403"){ try{ localStorage.removeItem("j26-door"); }catch(_){} if(keep) $("#sheet").classList.remove("open"); toast("The code only shows on a phone that's linked to one of us in Japan. Link yours on the Money page."); } else if(!keep) toast("Couldn't get the code. Check your signal and try again."); }
 }
+
+/* v186: the code is saved when the app opens, so the first time at the door works with no signal too. Quiet if this phone isn't linked. */
+async function doorKeep(){
+  if(!meP() || !tabToken() || typeof tripPhase !== "function" || !["land","day"].includes(tripPhase())) return;
+  try{ const l = doorPick((await crewFetch("/door", {token: tabToken()})).codes); if(l[0]) store.set("j26-door", {who: ME, c: l[0], old: l[1] || null}); }
+  catch(e){ if(String(e.message) === "403"){ try{ localStorage.removeItem("j26-door"); }catch(_){} } }
+}
+setTimeout(() => { if(typeof gateOn === "function" && gateOn()) return; doorKeep(); }, 2500);
+document.addEventListener("visibilitychange", () => { if(!document.hidden) doorKeep(); });
 
 /* ---- v183 (Amine, Dec 27: "add a fun animation that plays upon opening the app within 2 hrs after someone joins the group for the
    first time (give me a button to mark when he gets with the group)"). Amine taps "he's here" on Now. For two hours after
@@ -12428,5 +12468,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v185-->
+<!--j26-end:v186-->
 </html>
