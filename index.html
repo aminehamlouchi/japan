@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=186,done=0;
+(function(){var V=187,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2841,6 +2841,16 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 .mtabs::-webkit-scrollbar{display:none}
 .mtabs a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:inherit;text-decoration:none;font-weight:600;font-size:14px}
 .mtabs a[aria-current=page]{background:var(--red);border-color:var(--red);color:#fff}
+
+/* v187: copy the plan for my AI */
+.ma-card{margin-top:14px}
+.ma-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ma-row .btn{min-height:44px}
+.ma-days{display:grid;gap:8px;margin-bottom:14px}
+.ma-days .btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:52px}
+.ma-days small{font-weight:500;opacity:.75}
+.ma-pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 inherit;font-family:inherit;margin:0;max-height:60vh;overflow:auto}
+.ma-box{width:100%;height:46vh;font-size:16px;line-height:1.4;border:1px solid var(--line);border-radius:12px;padding:12px;background:transparent;color:inherit}
 </style>
 </head>
 <body>
@@ -2875,8 +2885,8 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 186;   // the version, from the cache name in sw.js; shown in the footer
-const BUILT_ON = 'Dec 26, 2026';   // the build day in Eastern time; data.js uses it for Updated
+const SITE_V = 187;   // the version, from the cache name in sw.js; shown in the footer
+const BUILT_ON = 'Dec 27, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -3820,6 +3830,8 @@ const PHRASES = [
 Object.assign(PICS, {"dattebayo": {"f": "DATTEBAYO! rich chicken ramen, ¥1,100", "a": "a frame from the TikTok Amine shared", "l": "shown for our trip planning", "u": "https://www.google.com/maps/search/?api=1&query=Dattebayo+ramen+Hanakawado"},
   "dattebayo-2": {"f": "DATTEBAYO! spicy wagyu ramen, ¥2,400", "a": "a frame from the TikTok Amine shared", "l": "shown for our trip planning", "u": "https://www.google.com/maps/search/?api=1&query=Dattebayo+ramen+Hanakawado"}});
 
+/* the food lists as every phone has them, taken before anything below adds to one phone (v187, for the plan as text) */
+const FOOD_PUB = DAYS.map(d => [].concat(d.food || []));
 /* v181: things that belong to one person's phone only. Nothing about them is in the site's files: the server gives them to that
    person's linked phone (deck "mine" on /pd), the phone keeps a copy so it works with no signal, and every other phone gets nothing. */
 const PVT = (() => { try{ if(JSON.parse(localStorage.getItem("j26-me") || "null") !== "Amine") return null; const p = JSON.parse(localStorage.getItem("j26-pvt") || "null"); return p && p.v ? p : null; }catch(e){ return null; } })();
@@ -4083,7 +4095,7 @@ const TABS = [
  {id:"frames", label:"Frames", k:"画"},
  {id:"more", label:"More", k:"他", mobile:true, only:"mobile"},
 ];
-const MORE_IDS = ["taxback","receipts","shop","plan","shots","poses","mine","search","gifts","phrases","fiqh","fiqhan","fiqhdiff","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake","trip"];
+const MORE_IDS = ["myai","taxback","receipts","shop","plan","shots","poses","mine","search","gifts","phrases","fiqh","fiqhan","fiqhdiff","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake","trip"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pic = (id, cls="thumb", set="one") => (id && typeof PICS!=="undefined" && PICS[id]) ? `<img class="${cls}" src="img/${id}.webp" alt="" loading="lazy" decoding="async" data-lb="${id}" data-lbset="${set}" role="button" tabindex="0">` : "";
@@ -4422,7 +4434,7 @@ function viewCal(sub){
   return secHead("Calendar","暦",`Updated ${UPDATED}`) + calSeg("m") + `<p class="lead">Tap a day for its schedule and map. Jan 6 to 11 are ${listAnd(PEOPLE.filter(p=>p.home && p.home > GROUP_END).map(p=>esc(p.name)))}'s own days, so nothing is planned there.${me?" Faded days are ones you're not part of.":""}</p>
     <div class="card calwrap"><div class="cal">${calCells()}</div>
     <div class="legend"><span class="city-tok"><i></i>Tokyo</span><span class="city-osa"><i></i>Osaka</span><span class="city-kyo"><i></i>Kyoto</span><span class="city-kob"><i></i>Kobe, Nara</span><span class="city-fuj"><i></i>Mt Fuji</span><span style="color:var(--red)"><b>予</b>Book ahead</span><span style="color:var(--red)"><b>抽</b>Lottery</span><span style="color:var(--indigo)"><b>六</b>All 6</span><span data-logspot="1"></span>${me?'<span style="color:var(--red)"><b style="background:var(--red);color:#fff;border-color:var(--red)">✈</b>You fly out</span><span style="color:var(--red)"><b style="background:var(--red);color:#fff;border-color:var(--red)">着</b>You land</span><span style="color:var(--red)"><b style="background:var(--red);color:#fff;border-color:var(--red)">発</b>You fly home</span>':""}</div></div>
-    <div style="margin-top:14px">${fold("List view", `<div class="agenda">${agenda}</div>`)}</div>`;
+    <div style="margin-top:14px">${fold("List view", `<div class="agenda">${agenda}</div>`)}</div>` + maCard();
 }
 
 function itemsHtml(d){
@@ -4473,7 +4485,7 @@ function viewDay(id){
       <div class="eyebrow">Day ${i+1} · ${p.wd} ${p.mon} ${p.d} · ${esc(d.city)}</div><h1>${menace(esc(d.title))}</h1>${personalLine(i)}${d.leave ? `<div class="day-leave">${esc(d.leave)}</div>` : ""}${typeof shotDayCount === "function" && shotDayCount(d.id) ? `<a class="day-shots" href="#shots/${d.id}">📸 ${shotDayCount(d.id)} frames to shoot today, and poses</a>` : ""}
       <div class="small" style="color:var(--ink2);margin-top:8px">${ICON.bed} ${d.sleepNote ? "" : "Sleep: "}${d.sleepNote ? (staysSet() ? `Place to stay: <a href="#where">${esc(d.sleepNote)}</a>` : `Place to stay: ${esc(d.sleepNote)} (<a href="#stays/${s.id}">Tokyo options</a>)`) : `<a href="#stays/${s.id}">${stayOpts}</a>`} · ${ICON.ppl} ${inJ.length} of us ${faces(inJ,"xs")}</div>
     </section>
-    ${secHead("Schedule","予定",`<a href="#cal/${d.id}">Timeline</a> · Tap for details`)}<div class="card"><ul class="items" style="margin-top:4px">${itemsHtml(d)}</ul></div>
+    ${secHead("Schedule","予定",`<a href="#cal/${d.id}">Timeline</a> · Tap for details`)}<div class="card"><ul class="items" style="margin-top:4px">${itemsHtml(d)}</ul></div>${maBtns(d.id, true)}
     <div style="margin-top:10px">
       ${fold(`<span class="hanko sm ind" aria-hidden="true">移</span>Getting around`, `<p class="small" style="margin:0">${esc(d.travel)}</p>${d.id==="jan-2"?'<span data-logspot="5"></span>':""}`)}
       ${foodHtml(d)}${prayHtml(d)}${notesHtml(d)}
@@ -4483,7 +4495,7 @@ function viewDay(id){
 }
 
 function viewDaysList(){
-  return secHead("All days","日程",`Updated ${UPDATED}`) + `<p class="lead">Tap a day to open it.</p><div class="card tight">` + DAYS.map((d,i)=>fold(`<span class="dchip city-${d.cc}"><b>${dparts(DAYS_ISO[i]).d}</b><small>${dparts(DAYS_ISO[i]).wd}</small></span><span style="flex:1">${menace(esc(d.title))}<span class="tiny muted" style="display:block;font-weight:500">${esc(d.city)} · ${here(i).length} of us</span></span>`,
+  return secHead("All days","日程",`Updated ${UPDATED}`) + `<p class="lead">Tap a day to open it.</p>` + maCard() + `<div class="card tight">` + DAYS.map((d,i)=>fold(`<span class="dchip city-${d.cc}"><b>${dparts(DAYS_ISO[i]).d}</b><small>${dparts(DAYS_ISO[i]).wd}</small></span><span style="flex:1">${menace(esc(d.title))}<span class="tiny muted" style="display:block;font-weight:500">${esc(d.city)} · ${here(i).length} of us</span></span>`,
     `<ul class="items">${itemsHtml(d)}</ul><div class="daylinks"><a class="btn ghost" href="#day/${d.id}">Open the full day</a></div>`, false, "plain")).join("") + `</div>`;
 }
 
@@ -5452,10 +5464,10 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 /* v157: the More list without the private entry, so Search can list the pages too */
-function moreStatic(){ return [["taxback","免","Get the tax back","How to shop tax-free, and what to do at the airport"],["receipts","領","Receipts","Every receipt in English, and who had what"],["shop","買","Shopping list","Things to buy here. Each one is private or public"],["plan","相","Plan with everyone","One live chat with all of us and Puran. Change a day and lock it in"],["gifts","贈","My gifts","A private list of gifts to bring or buy, with who each one is for. Only you see yours"],["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","撮","My frames","The ones you kept, in the order you'll reach them, with a pin and a tick for each"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
+function moreStatic(){ return [["myai","写","Copy the plan for my AI","The whole trip as text, to paste into your own AI"],["taxback","免","Get the tax back","How to shop tax-free, and what to do at the airport"],["receipts","領","Receipts","Every receipt in English, and who had what"],["shop","買","Shopping list","Things to buy here. Each one is private or public"],["plan","相","Plan with everyone","One live chat with all of us and Puran. Change a day and lock it in"],["gifts","贈","My gifts","A private list of gifts to bring or buy, with who each one is for. Only you see yours"],["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","撮","My frames","The ones you kept, in the order you'll reach them, with a pin and a tick for each"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
 /* v186 (council, Dec 27): a short More for the trip. Pages that belong together share one entry and have tabs at the top (mergeTabs);
    the ones only needed before the trip are left off the list. Every page keeps its address and stays in Search. */
-const MORE_NOW = ["stays","arrive","phrases","info","search","plan","receipts","shop","taxback","bags","flights","frames","journal","bucket","finds","fiqh","guide","gifts","inbox","alarms"];
+const MORE_NOW = ["stays","arrive","phrases","info","search","plan","myai","receipts","shop","taxback","bags","flights","frames","journal","bucket","finds","fiqh","guide","gifts","inbox","alarms"];
 const MORE_AS = {info:["Emergency and good to know","Police 110, ambulance 119, money, Suica, onsen"], frames:["Frames and photos","Your checklist, every frame, the shot list and poses"], fiqh:["What the two scholars said","Their own opinions, as a reference. Not a rule for the trip"], inbox:["Notifications","What was sent, what changed, and what reaches your phone"], search:["Search","Find anything in the plan: a place, a food, a booking"]};
 const MERGE = [[["prints","My frames"],["frames","All frames"],["shots","Shot list"],["poses","Poses"]], [["inbox","Sent to you"],["updates","What changed"],["notify","Choose"]], [["cal","Calendar"],["days","All days"]]];
 function mergeTabs(v, sub){
@@ -5818,7 +5830,7 @@ let keepScroll = false;
 function render(){
   if(typeof syncVoid === "function") syncVoid();
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {shots:()=>viewShots(sub), poses:()=>viewPoses(sub), mine:viewMine, phrases:viewPhrases, search:viewSearch, gifts:viewGifts, plan:viewPlan, shop:viewShop, receipts:viewReceipts, taxback:viewTaxback, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:()=>viewPrintsTop(sub), pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, trip:viewTrip, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFramesTop(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {myai:viewMyai, shots:()=>viewShots(sub), poses:()=>viewPoses(sub), mine:viewMine, phrases:viewPhrases, search:viewSearch, gifts:viewGifts, plan:viewPlan, shop:viewShop, receipts:viewReceipts, taxback:viewTaxback, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:()=>viewPrintsTop(sub), pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, trip:viewTrip, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFramesTop(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   if(typeof tripSync === "function"){ try{ tripSync(v); }catch(_){} }
@@ -9993,7 +10005,7 @@ function viewTimeline(dayId){
     + (n === 1 && d0.items.some(it => it.legs) ? `<div class="card lg-day"><h3>Getting between stops</h3><ol class="lg-ol">${(() => { const I = d0.items.filter(it => !it.void && !it.own), W = tmList(I); return I.map((it, k) => `${lgLi(it, d0)}<li class="lg-stop"><b>${esc(it.b)}</b>${it.t ? `<small>${esc(tmLab(it, W[k]))}</small>` : ""}</li>`).join(""); })()}${lgHomeLi(d0.home)}</ol></div>` : "")
     + `<div class="tl-nav">${prev ? `<button class="btn ghost sm" data-tlday="${prev.id}">‹ ${dparts(DAYS_ISO[i0 - 1]).wd} ${dparts(DAYS_ISO[i0 - 1]).d}</button>` : "<span></span>"}${next ? `<button class="btn ghost sm" data-tlday="${next.id}">${dparts(DAYS_ISO[i0 + 1]).wd} ${dparts(DAYS_ISO[i0 + 1]).d} ›</button>` : ""}</div>`
     + `<div class="legend tl-leg"><span><i class="tl-k booked"></i>Booked</span><span><i class="tl-k set"></i>Set time</span><span><i class="tl-k flex"></i>Flexible, about then</span><span><i class="tl-k fly"></i>Landing or flying out</span></div>`
-    + `<p class="tiny muted" style="margin:8px 0 0">Tap a block for details. A set time with no end written shows as one hour. Dashed blocks cover a part of the day, like "Afternoon", and can move.</p>`;
+    + `<p class="tiny muted" style="margin:8px 0 0">Tap a block for details. A set time with no end written shows as one hour. Dashed blocks cover a part of the day, like "Afternoon", and can move.</p>` + maCard();
 }
 function calSeg(on){ return `<div class="seg tl-seg" role="group" aria-label="Calendar view"><button data-calview="m" aria-pressed="${on === "m"}">Month</button><button data-calview="tl" aria-pressed="${on === "tl"}">Timeline</button></div>${srBar()}`; }
 function tlSheet(dayId, i){
@@ -11651,6 +11663,88 @@ document.addEventListener("click", e => {
 document.addEventListener("visibilitychange", () => { if(!document.hidden) ptPull(); });
 setTimeout(ptPull, 1500);
 
+/* ---- v187 (Amine, Dec 27: Mousa "wants to be able to send information and like the whole plan from our day schedules to his AI").
+   Copy the plan for my AI: the days from today on as plain text, built on the phone at the moment of the tap, so a day locked in with
+   Puran is in it and it works with no signal. It reads only the plan every phone has: rows that belong to one phone (void, own, the
+   private pack) are never read, and a sentence about codes, the site's own pages or money between us is left out. ---- */
+const MA_STAY = {tokyo1: "an apartment in Kita-Shinjuku, Tokyo. The nearest station is Higashi-Nakano", osaka: "a house in Kishinosato, Osaka", lake: "Lakeland Hotel Mizunosato, Lake Kawaguchiko", tokyo2: "Villa Fontaine Grand Tokyo Tamachi, Tokyo"};
+const MA_ROW = [[/^Ship big bags/, "Anyone who chose to ship a big suitcase to Osaka sends it before we leave for Tokyo Camii, so it is there tomorrow. Before it goes, take out everything you need until you see it again."]];
+const MA_DROP = /\b(?:door|pickup|entry|access) codes?\b|\bcodes?\b(?=.*\b(?:door|ticket|machine|password)\b)|pass ?words?\b|passcode|\bPINs?\b|(?:confirmation|booking|reservation) (?:number|code|no\b)|\bQR\b|rejects the code|\bMore >|\b(?:Bags|Money|Vote|Guide|Stays) (?:card|page|tab)\b|\bChoice [A-E]\b|\b(?:Puran|Kodu|Nihon|Chekku|Pakku|Bukku)\b|\bagents?\b|\bH-\d{3,4}|allerg|\bcredit card|\b(?:owes?|owed|pay-?back|pays? (?:him|Amine|them) back)\b|\b(?:their|his|your|my|the) tabs?\b|\bAmine paid\b|\breceipts?\b|on the site\b|\bApple Wallet\b|\bcard ending\b/i;
+/* sentence by sentence, so one line about a code doesn't cost the rest of the note */
+function maTidy(s){
+  return String(s || "").replace(/\*\*/g, "").replace(/\s*\([^()]*\)/g, m => MA_DROP.test(m) ? "" : m).split(/(?<=[.!?])\s+(?=[A-Z0-9¥"'(])/).filter(x => !MA_DROP.test(x)).join(" ").replace(/\.\)/g, ")").replace(/\bthe three of you\b/g, "Amine, Eb and Mousa").replace(/\s+/g, " ").trim();
+}
+const maEnd = s => !s || /[.!?]$/.test(s) ? s : s + ".";
+const maBooked = it => !tmSide(it) && (!!it.bk || /(?:^|[.:] )(?:Booked|Reserved)\b|\bBooked (?:for|and)\b/.test(it.n || ""));
+const maDate = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", {timeZone: "UTC", weekday: "long", month: "long", day: "numeric"});
+const maToday = (t = Date.now()) => jstIso(t);
+const maDays = (t = Date.now()) => { const l = DAYS.filter((d, i) => DAYS_ISO[i] >= maToday(t)); return l.length ? l : DAYS.slice(-1); };
+function maDayTxt(d, today){
+  const i = DAYS.indexOf(d), iso = DAYS_ISO[i], L = [], items = d.items.filter(it => !it.void && !it.own), W = tmList(items);
+  L.push(`${maDate(iso).toUpperCase()}${iso === today ? " (TODAY)" : ""}: ${d.title}`, `In ${d.city}. Here that day: ${plNames(here(i).map(x => x.name))}.`);
+  const leave = d.leave || lgLeave(d); if(leave) L.push(maEnd(leave));
+  items.forEach((it, k) => {
+    const way = it.legs && it.legs.length ? maTidy(legsTxt(it.legs)) : "", r = MA_ROW.find(x => x[0].test(it.b)), n = r ? r[1] : maTidy(it.n), t = tmLab(it, W[k]) || it.t || "";
+    if(way) L.push(`  Getting there: ${maEnd(way)}`);
+    L.push(`- ${t ? t + ": " : ""}${maEnd(maTidy(it.b) || it.b)}${maBooked(it) ? " [BOOKED]" : ""}${n ? " " + maEnd(n) : ""}`);
+    if(it.late) L.push(`  ${maEnd(maTidy(it.late))}`);
+  });
+  if(d.home && d.home.legs && d.home.legs.length) L.push(`Way back: ${maEnd(maTidy(legsTxt(d.home.legs)))}${d.home.late ? " " + maTidy(d.home.late) : ""}`);
+  if(d.travel) L.push(`Getting around: ${maTidy(d.travel)}`);
+  const food = [].concat(FOOD_PUB[i] || []).map(f => Array.isArray(f) ? `${f[0]}${f[2] ? ` (${f[2]})` : ""}: ${maTidy(f[3])}` : maTidy(f)).filter(Boolean);
+  if(food.length) L.push("Food ideas (nothing here is booked unless it says so):", ...food.map(f => "- " + f));
+  [].concat(d.notes || []).map(maTidy).filter(Boolean).forEach(n => L.push("Note: " + n));
+  return L.join("\n");
+}
+function maText(dayId, t = Date.now()){
+  const p = meP(), who = p ? p.name : "a friend", him = p ? "him" : "them", he = p ? "he" : "they", s = p ? "s" : "", today = maToday(t), days = dayId ? DAYS.filter(d => d.id === dayId) : maDays(t), L = [];
+  const flat = x => String(x || "").replace(/\s*\([^)]*\)/g, "");
+  L.push(dayId ? `OUR JAPAN TRIP, ONE DAY: ${maDate(DAYS_ISO[DAYS.indexOf(days[0])])}` : "OUR JAPAN TRIP PLAN", `Copied ${maDate(today)}, ${new Date(t + JST).getUTCFullYear()}, ${trClock(t)} Japan time.`, "",
+    "HOW TO USE THIS", `You are helping ${who}, one of six friends on this trip. This is the group's current plan. Talk it through with ${him}: answer questions, suggest alternatives, and point out what a change would affect.`,
+    "- All times are Japan time. ~ and \"about\" mean the time can slide.", `- Things marked [BOOKED] are fixed. Many can't be refunded, so plan around them unless ${he} say${s} otherwise.`, "- Everything else can change.",
+    `- Nothing changes until the group agrees. When ${he} settle${s} on an idea, write it as a short message ${he} can send to the group: the day, what to swap, the new times and the cost.`,
+    "- Check opening hours before you suggest a place. Many places close or cut their hours from December 30 to January 3.", "",
+    "WHAT THE GROUP NEEDS", "- Food: halal meat, fish or vegetarian. No pork and no alcohol, including sake and mirin.", "- Shrines and temples are for photos and nature only.", "- Friday prayer (Jumu'ah) on January 1 is at Kobe Mosque. Keep that fixed.", `- One US dollar is about ${YEN_PER_USD} yen.`, "",
+    "WHO IS HERE AND WHEN", ...PEOPLE.map(x => `- ${x.name}: ${landAt(x) <= t ? "here now" : `lands ${flat(x.arrive).replace(/^(.*?) at /, `${maDate(DAYS_ISO[x.from])} at $1 at `)}`}. Flies home ${maDate(x.home)}, ${flat(x.leave)}.`), "",
+    "WHERE WE SLEEP", ...STOPS.filter(st => days.some(d => d.stay === st.id) && MA_STAY[st.id] && !(dayId === "jan-5")).map(st => `- ${st.dates}: ${MA_STAY[st.id]}.`), "", dayId ? "THE DAY" : "DAY BY DAY", "", days.map(d => maDayTxt(d, today)).join("\n\n"));
+  if(!dayId) L.push("", "After January 5 nothing is planned for the group.");
+  return L.join("\n") + "\n";
+}
+/* the last check on the phone itself: a line that still names something private is left out */
+const maSafe = dayId => maText(dayId).split("\n").filter(l => !MA_DROP.test(l)).join("\n");
+const maName = dayId => dayId ? `Japan Plan ${maDate(DAYS_ISO[DAYS.findIndex(d => d.id === dayId)]).replace(/^\w+, /, "")}.txt` : "Japan Trip Plan.txt";
+function maShowBox(txt){
+  openSheet("maOv", `<div class="bd-card" role="dialog" aria-modal="true" aria-labelledby="maT"><div class="bd-top"><h2 id="maT">Copy it by hand</h2><button class="theme-btn" data-shclose aria-label="Close">✕</button></div><p class="small">Your phone didn't let the app copy. Hold a finger on the text, pick Select All, then Copy.</p><textarea id="maBox" class="ma-box" readonly aria-label="The plan as text">${esc(txt)}</textarea></div>`);
+  const b = document.getElementById("maBox"); if(b){ b.focus(); b.setSelectionRange(0, txt.length); }
+}
+async function maCopy(dayId){
+  const txt = maSafe(dayId);
+  try{ await navigator.clipboard.writeText(txt); toast("Copied. Paste it into your AI."); return; }catch(e){}
+  const ta = document.createElement("textarea"); ta.value = txt; ta.readOnly = true; ta.style.cssText = "position:fixed;left:0;top:0;opacity:0;font-size:16px"; document.body.appendChild(ta); ta.focus(); ta.setSelectionRange(0, txt.length);
+  let ok = false; try{ ok = document.execCommand("copy"); }catch(e){} ta.remove();
+  if(ok) toast("Copied. Paste it into your AI."); else maShowBox(txt);
+}
+async function maShare(dayId){
+  const txt = maSafe(dayId), name = maName(dayId);
+  try{ const f = new File([txt], name, {type: "text/plain"});
+    if(navigator.canShare && navigator.canShare({files: [f]})){ await navigator.share({files: [f]}); return; }
+    if(navigator.share){ await navigator.share({title: name.replace(".txt", ""), text: txt}); return; }
+  }catch(e){ if(e && e.name === "AbortError") return; }
+  try{ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], {type: "text/plain"})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast("Saved as " + name); }catch(e){ maShowBox(txt); }
+}
+const maBtns = (dayId, sm) => `<div class="row ma-row"><button class="btn ${sm ? "ghost sm" : "red"}" data-macopy="${dayId || ""}">${dayId ? "Copy this day for my AI" : "Copy the plan for my AI"}</button><button class="btn ghost${sm ? " sm" : ""}" data-mashare="${dayId || ""}" aria-label="Share it as a text file">Share as a file</button></div>`;
+const maCard = () => `<section class="card tight ma-card"><b>Talk it over with your own AI</b><p class="small muted" style="margin:4px 0 0">The whole trip from today, as text to paste into ChatGPT, Claude or any other.</p>${maBtns("", true)}</section>`;
+function viewMyai(){
+  const now = maDays();
+  return secHead("Copy the plan for my AI", "写") + `<div class="card"><p style="margin:0">Copies the whole trip from today: every day's times, what's booked, how to get around and food ideas. Paste it into your own AI and talk through ideas.</p>${maBtns("")}<p class="tiny muted" style="margin:10px 0 0">It is the newest plan each time you tap, and it works with no signal. Prices are in it. Door codes, booking numbers and who owes what are never in it. Nothing changes for the group until we agree.</p></div>`
+    + `<h3 class="arr-h">Just one day</h3><div class="ma-days">${now.map(d => `<button class="btn ghost" data-macopy="${d.id}">${esc(fmtIso(DAYS_ISO[DAYS.indexOf(d)]))}<small>${esc(d.short)}</small></button>`).join("")}</div>`
+    + fold("See what it copies", `<pre class="ma-pre">${esc(maSafe(""))}</pre>`);
+}
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-macopy]"); if(c){ maCopy(c.dataset.macopy); return; }
+  const s = e.target.closest("[data-mashare]"); if(s) maShare(s.dataset.mashare);
+});
+
 /* ---- v174 (Amine, Dec 26: "Make a shopping list feature for things we need to buy here and let us make each thing either
    private or public"). #shop. Every thing has its own switch. Private: the server sends it only to a phone linked to the
    person who added it. Public: the six of us see it and any of us can tick it. ---- */
@@ -12468,5 +12562,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v186-->
+<!--j26-end:v187-->
 </html>
