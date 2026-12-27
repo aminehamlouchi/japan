@@ -12,7 +12,7 @@ on:
       rehearse:
         description: "Only rehearse (builds it, publishes nothing)"
         type: boolean
-        default: true
+        default: false
 permissions:
   contents: write
   pages: write
