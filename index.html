@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=187,done=0;
+(function(){var V=188,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2843,8 +2843,8 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 .mtabs a[aria-current=page]{background:var(--red);border-color:var(--red);color:#fff}
 
 /* v187: copy the plan for my AI */
-.ma-card{margin-top:14px}
-.ma-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ma-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.gcp-sys .ma-row{justify-content:center}
 .ma-row .btn{min-height:44px}
 .ma-days{display:grid;gap:8px;margin-bottom:14px}
 .ma-days .btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:52px}
@@ -2885,7 +2885,7 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 187;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 188;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 27, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -4431,10 +4431,10 @@ function viewCal(sub){
   if(DAYS.some(d=>d.id===sub) || store.get("j26-calview","m")==="tl") return viewTimeline(sub);
   const me = meP();
   const agenda = DAYS.map((d,i)=>`<a href="#day/${d.id}" class="city-${d.cc} ${me&&(i<me.from||i>me.to)?'notme':''}"><div class="dt"><b>${dparts(DAYS_ISO[i]).d}</b><small>${dparts(DAYS_ISO[i]).wd.toUpperCase()}</small></div><div><b>${menace(esc(d.title))}</b><div class="small muted">${esc(d.city)} · ${here(i).length} of us</div></div><span class="go" aria-hidden="true">›</span></a>`).join("");
-  return secHead("Calendar","暦",`Updated ${UPDATED}`) + calSeg("m") + `<p class="lead">Tap a day for its schedule and map. Jan 6 to 11 are ${listAnd(PEOPLE.filter(p=>p.home && p.home > GROUP_END).map(p=>esc(p.name)))}'s own days, so nothing is planned there.${me?" Faded days are ones you're not part of.":""}</p>
+  return secHead("Calendar","暦",`Updated ${UPDATED}`) + calSeg("m") + maBtns("") + `<p class="lead">Tap a day for its schedule and map. Jan 6 to 11 are ${listAnd(PEOPLE.filter(p=>p.home && p.home > GROUP_END).map(p=>esc(p.name)))}'s own days, so nothing is planned there.${me?" Faded days are ones you're not part of.":""}</p>
     <div class="card calwrap"><div class="cal">${calCells()}</div>
     <div class="legend"><span class="city-tok"><i></i>Tokyo</span><span class="city-osa"><i></i>Osaka</span><span class="city-kyo"><i></i>Kyoto</span><span class="city-kob"><i></i>Kobe, Nara</span><span class="city-fuj"><i></i>Mt Fuji</span><span style="color:var(--red)"><b>予</b>Book ahead</span><span style="color:var(--red)"><b>抽</b>Lottery</span><span style="color:var(--indigo)"><b>六</b>All 6</span><span data-logspot="1"></span>${me?'<span style="color:var(--red)"><b style="background:var(--red);color:#fff;border-color:var(--red)">✈</b>You fly out</span><span style="color:var(--red)"><b style="background:var(--red);color:#fff;border-color:var(--red)">着</b>You land</span><span style="color:var(--red)"><b style="background:var(--red);color:#fff;border-color:var(--red)">発</b>You fly home</span>':""}</div></div>
-    <div style="margin-top:14px">${fold("List view", `<div class="agenda">${agenda}</div>`)}</div>` + maCard();
+    <div style="margin-top:14px">${fold("List view", `<div class="agenda">${agenda}</div>`)}</div>`;
 }
 
 function itemsHtml(d){
@@ -4485,7 +4485,7 @@ function viewDay(id){
       <div class="eyebrow">Day ${i+1} · ${p.wd} ${p.mon} ${p.d} · ${esc(d.city)}</div><h1>${menace(esc(d.title))}</h1>${personalLine(i)}${d.leave ? `<div class="day-leave">${esc(d.leave)}</div>` : ""}${typeof shotDayCount === "function" && shotDayCount(d.id) ? `<a class="day-shots" href="#shots/${d.id}">📸 ${shotDayCount(d.id)} frames to shoot today, and poses</a>` : ""}
       <div class="small" style="color:var(--ink2);margin-top:8px">${ICON.bed} ${d.sleepNote ? "" : "Sleep: "}${d.sleepNote ? (staysSet() ? `Place to stay: <a href="#where">${esc(d.sleepNote)}</a>` : `Place to stay: ${esc(d.sleepNote)} (<a href="#stays/${s.id}">Tokyo options</a>)`) : `<a href="#stays/${s.id}">${stayOpts}</a>`} · ${ICON.ppl} ${inJ.length} of us ${faces(inJ,"xs")}</div>
     </section>
-    ${secHead("Schedule","予定",`<a href="#cal/${d.id}">Timeline</a> · Tap for details`)}<div class="card"><ul class="items" style="margin-top:4px">${itemsHtml(d)}</ul></div>${maBtns(d.id, true)}
+    ${secHead("Schedule","予定",`<a href="#cal/${d.id}">Timeline</a> · Tap for details`)}<div class="card">${maBtns(d.id)}<ul class="items" style="margin-top:4px">${itemsHtml(d)}</ul></div>
     <div style="margin-top:10px">
       ${fold(`<span class="hanko sm ind" aria-hidden="true">移</span>Getting around`, `<p class="small" style="margin:0">${esc(d.travel)}</p>${d.id==="jan-2"?'<span data-logspot="5"></span>':""}`)}
       ${foodHtml(d)}${prayHtml(d)}${notesHtml(d)}
@@ -4495,8 +4495,8 @@ function viewDay(id){
 }
 
 function viewDaysList(){
-  return secHead("All days","日程",`Updated ${UPDATED}`) + `<p class="lead">Tap a day to open it.</p>` + maCard() + `<div class="card tight">` + DAYS.map((d,i)=>fold(`<span class="dchip city-${d.cc}"><b>${dparts(DAYS_ISO[i]).d}</b><small>${dparts(DAYS_ISO[i]).wd}</small></span><span style="flex:1">${menace(esc(d.title))}<span class="tiny muted" style="display:block;font-weight:500">${esc(d.city)} · ${here(i).length} of us</span></span>`,
-    `<ul class="items">${itemsHtml(d)}</ul><div class="daylinks"><a class="btn ghost" href="#day/${d.id}">Open the full day</a></div>`, false, "plain")).join("") + `</div>`;
+  return secHead("All days","日程",`Updated ${UPDATED}`) + `<p class="lead">Tap a day to open it.</p>` + maBtns("") + `<div class="card tight">` + DAYS.map((d,i)=>fold(`<span class="dchip city-${d.cc}"><b>${dparts(DAYS_ISO[i]).d}</b><small>${dparts(DAYS_ISO[i]).wd}</small></span><span style="flex:1">${menace(esc(d.title))}<span class="tiny muted" style="display:block;font-weight:500">${esc(d.city)} · ${here(i).length} of us</span></span>`,
+    `${maBtns(d.id)}<ul class="items">${itemsHtml(d)}</ul><div class="daylinks"><a class="btn ghost" href="#day/${d.id}">Open the full day</a></div>`, false, "plain")).join("") + `</div>`;
 }
 
 function viewMap(){
@@ -7003,7 +7003,7 @@ function aiLogHtml(){
   if(!ai.msgs.length) return `<div class="ai-hi"><p class="small">Hi ${esc(ME)}. ${aiJp() ? "Ask me what's next, or add a photo of a menu or a sign and I'll read it." : "Ask me anything about the trip. I answer from what's on this site."} Some ideas:</p><div class="ai-st">${(aiJp() ? AI_STARTERS_JP : AI_STARTERS).map(q=>`<button class="chip c-line" data-aiask="${esc(q)}">${esc(q)}</button>`).join("")}</div></div>`;
   const lastBot = ai.busy ? -1 : ai.msgs.map(m => m.role).lastIndexOf("assistant");
   return ai.msgs.map((m, k) => m.role === "user" ? `<div class="ai-m me${m.err?" err":""}">${m.img ? `<img class="ai-ph" src="${m.img}" alt="Your photo">` : ""}<div class="ai-b">${esc(m.content)}</div></div>`
-    : aiBotMsg(m, k === lastBot, `${m.err ? `<p>${esc(m.content)}</p>` : aiMd(m.content)}${(m.notes||[]).map(n=>n.push ? `<span class="chip c-green ai-sent" style="cursor:default">Told Amine</span>` : `<button class="chip c-green ai-sent" data-ainotes>Sent to ${esc(n.agent)} ›</button>`).join("")}`)).join("")
+    : aiBotMsg(m, k === lastBot, `${m.err ? `<p>${esc(m.content)}</p>` : aiMd(m.content) + maUnder(m.content)}${(m.notes||[]).map(n=>n.push ? `<span class="chip c-green ai-sent" style="cursor:default">Told Amine</span>` : `<button class="chip c-green ai-sent" data-ainotes>Sent to ${esc(n.agent)} ›</button>`).join("")}`)).join("")
     + (ai.busy ? aiThinking() : "");
 }
 function aiLeftTxt(){ const s = ai.st || {}; return s.paused ? "Resting until next month." : `${s.left ?? "?"} of ${s.daily || 30} questions left today.`; }
@@ -10001,11 +10001,11 @@ function viewTimeline(dayId){
   const prev = DAYS[i0 - 1], next = DAYS[i0 + 1];
   return secHead("Calendar", "暦", "Japan time") + calSeg("tl")
     + `<div class="tl-strip" role="group" aria-label="Pick a day">${strip}</div>`
-    + `<div class="card tl-card">${head}${anyRow}<div class="tl-grid n${n}"><div class="tl-hours">${hours}</div>${idx.map(i => tlCol(DAYS_ISO[i], h0, h1, n > 1)).join("")}</div></div>`
+    + `<div class="card tl-card">${head}${maBtns(n === 1 ? d0.id : "")}${anyRow}<div class="tl-grid n${n}"><div class="tl-hours">${hours}</div>${idx.map(i => tlCol(DAYS_ISO[i], h0, h1, n > 1)).join("")}</div></div>`
     + (n === 1 && d0.items.some(it => it.legs) ? `<div class="card lg-day"><h3>Getting between stops</h3><ol class="lg-ol">${(() => { const I = d0.items.filter(it => !it.void && !it.own), W = tmList(I); return I.map((it, k) => `${lgLi(it, d0)}<li class="lg-stop"><b>${esc(it.b)}</b>${it.t ? `<small>${esc(tmLab(it, W[k]))}</small>` : ""}</li>`).join(""); })()}${lgHomeLi(d0.home)}</ol></div>` : "")
     + `<div class="tl-nav">${prev ? `<button class="btn ghost sm" data-tlday="${prev.id}">‹ ${dparts(DAYS_ISO[i0 - 1]).wd} ${dparts(DAYS_ISO[i0 - 1]).d}</button>` : "<span></span>"}${next ? `<button class="btn ghost sm" data-tlday="${next.id}">${dparts(DAYS_ISO[i0 + 1]).wd} ${dparts(DAYS_ISO[i0 + 1]).d} ›</button>` : ""}</div>`
     + `<div class="legend tl-leg"><span><i class="tl-k booked"></i>Booked</span><span><i class="tl-k set"></i>Set time</span><span><i class="tl-k flex"></i>Flexible, about then</span><span><i class="tl-k fly"></i>Landing or flying out</span></div>`
-    + `<p class="tiny muted" style="margin:8px 0 0">Tap a block for details. A set time with no end written shows as one hour. Dashed blocks cover a part of the day, like "Afternoon", and can move.</p>` + maCard();
+    + `<p class="tiny muted" style="margin:8px 0 0">Tap a block for details. A set time with no end written shows as one hour. Dashed blocks cover a part of the day, like "Afternoon", and can move.</p>`;
 }
 function calSeg(on){ return `<div class="seg tl-seg" role="group" aria-label="Calendar view"><button data-calview="m" aria-pressed="${on === "m"}">Month</button><button data-calview="tl" aria-pressed="${on === "tl"}">Timeline</button></div>${srBar()}`; }
 function tlSheet(dayId, i){
@@ -10196,7 +10196,7 @@ async function tnCopy(text){
 function tonightCard(){
   if(!tnWho()) return ""; const t = Date.now(), h = new Date(t + 9 * 3600e3).getUTCHours();
   if(!(h >= 18 || h < 4)) return ""; const iso = tnTarget(t); if(!tnText(iso)) return "";
-  return `<div class="card tn-card"><div class="tn-top"><span class="hanko sm ind" aria-hidden="true">夜</span><div><b>Tonight's message for the group</b><small class="muted" style="display:block">About ${esc(fmtIso(iso))}. Copy it, then paste it in the chat.</small></div></div><div class="row" style="margin-top:8px"><button class="btn sm" data-tncopy="${iso}">Copy the message</button><a class="btn ghost sm" href="#tonight">See or edit</a></div></div>`;
+  return `<div class="card tn-card"><div class="tn-top"><span class="hanko sm ind" aria-hidden="true">夜</span><div><b>Tonight's message for the group</b><small class="muted" style="display:block">About ${esc(fmtIso(iso))}. Copy it, then paste it in the chat.</small></div></div><div class="row" style="margin-top:8px"><button class="btn sm" data-tncopy="${iso}">Copy the message</button><a class="btn ghost sm" href="#tonight">See or edit</a></div>${maBtns(DAYS[DAYS_ISO.indexOf(iso)].id)}</div>`;
 }
 const tnS = {day: null};
 function viewTonight(sub){
@@ -10207,7 +10207,7 @@ function viewTonight(sub){
     <div class="card tight"><label class="small" for="tnDay"><b>Which day is it about?</b></label>
     <select id="tnDay" class="inp" style="width:100%;margin:6px 0 10px">${DAYS_ISO.map((x, i) => `<option value="${x}" ${x === iso ? "selected" : ""}>${esc(fmtIso(x))} · ${esc(DAYS[i].short)}</option>`).join("")}</select>
     <textarea id="tnBox" class="inp tn-box" rows="${Math.max(7, n + 1)}" aria-label="Tonight's message">${esc(text)}</textarea>
-    <div class="row" style="margin-top:8px;gap:8px"><button class="btn" data-tncopy="box">Copy the message</button><span class="tiny muted">${n} of ${TN_MAX} lines at most.</span></div></div>
+    <div class="row" style="margin-top:8px;gap:8px"><button class="btn" data-tncopy="box">Copy the message</button><span class="tiny muted">${n} of ${TN_MAX} lines at most.</span></div>${maBtns(DAYS[DAYS_ISO.indexOf(iso)].id)}</div>
     <p class="tiny muted" style="margin-top:10px">In Japan, a Copy button for this also sits on Today from 6 PM, for Amine and Eb only. The site never sends anything to the group by itself.</p>`;
 }
 document.addEventListener("change", e => { if(e.target && e.target.id === "tnDay"){ tnS.day = e.target.value; keepScroll = true; render(); } });
@@ -11030,7 +11030,7 @@ function trStepList(m, t, pv){
   }).join("");
   const dn = m.mine.filter(x => x.done).length;
   return `<div class="sec"><h2>Today's steps</h2><span class="jp" aria-hidden="true">順</span><span class="aside">${dn} of ${m.mine.length} done · <a href="#day/${m.d.id}">Full day</a></span></div>
-    <div class="card tr-list">${m.d.leave ? `<div class="tr-leave">${esc(m.d.leave)}</div>` : ""}<ol class="tr-steps">${rows}${lgHomeLi(m.d.home)}</ol></div>`;
+    <div class="card tr-list">${pv ? "" : maBtns(m.d.id)}${m.d.leave ? `<div class="tr-leave">${esc(m.d.leave)}</div>` : ""}<ol class="tr-steps">${rows}${lgHomeLi(m.d.home)}</ol></div>`;
 }
 
 /* ---- tonight's stay ---- */
@@ -11078,7 +11078,7 @@ function trWho(ti, p){
 function trTomorrow(ti){
   const d = DAYS[ti + 1]; if(!d) return "";
   const pl = planOf(DAYS_ISO[ti + 1]).filter(x => x.fixed && !x.it.void && !x.it.own)[0];
-  return `<a class="card tr-tmr" href="#day/${d.id}"><span class="hanko sm ind" aria-hidden="true">明</span><div><span class="tr-k">Tomorrow · ${esc(fmtIso(DAYS_ISO[ti + 1]))}</span><b>${esc(d.title)}</b> ${plChip(DAYS_ISO[ti + 1])}<small>${esc(d.leave || (pl ? `First set time: ${pl.it.t}, ${pl.it.b}` : "No set times"))}</small></div><span aria-hidden="true">›</span></a>`;
+  return `<a class="card tr-tmr" href="#day/${d.id}"><span class="hanko sm ind" aria-hidden="true">明</span><div><span class="tr-k">Tomorrow · ${esc(fmtIso(DAYS_ISO[ti + 1]))}</span><b>${esc(d.title)}</b> ${plChip(DAYS_ISO[ti + 1])}<small>${esc(d.leave || (pl ? `First set time: ${pl.it.t}, ${pl.it.b}` : "No set times"))}</small></div><span aria-hidden="true">›</span></a>${maBtns(d.id)}`;
 }
 /* the old Today page's cards, kept reachable under the guide */
 function trRest(folded){
@@ -11427,6 +11427,10 @@ const PL_BASE = new Map(DAYS.map((d, i) => [DAYS_ISO[i], {items: d.items.filter(
 const plLocked = () => { const a = store.get("j26-planlock", []); return Array.isArray(a) ? a : []; };
 const plOf = iso => plLocked().find(p => p.day === iso) || null;
 const plIdx = iso => DAYS_ISO.indexOf(iso);
+/* one day as a plan makes it (locked, or a draft that is only being copied): the plan's times and notes over the day's own rows */
+const plMake = (l, base, city) => ({
+  items: l ? l.items.map(r => { const o = r.src && base.items.find(x => x.b === r.src); return o ? Object.assign({}, o, {t: r.t, e: r.e, t0: r.t === o.t ? o.t0 : undefined, ex: r.t === o.t && r.e === o.e ? o.ex : undefined}, r.note ? {n: r.n} : {}, r.legs ? {legs: r.legs} : {}, r.late ? {late: r.late} : {}) : {t: r.t, e: r.e, b: r.b, legs: r.legs, late: r.late, n: r.n || "", map: r.map || r.b + " " + city}; }) : base.items.slice(),
+  title: (l && l.title) || base.title, short: (l && l.title) || base.short, leave: (l && l.leave) || base.leave, home: (l && l.home) || base.home});
 function plApply(list){
   let changed = false;
   DAYS.forEach((d, i) => {
@@ -11434,8 +11438,7 @@ function plApply(list){
     if((d.planId || 0) === sig) return;
     const done = nowDone(), was = (done[iso] || []).map(k => d.items[k] && d.items[k].b);
     d.planId = sig; changed = true;
-    d.items = l ? l.items.map(r => { const o = r.src && base.items.find(x => x.b === r.src); return o ? Object.assign({}, o, {t: r.t, e: r.e, t0: r.t === o.t ? o.t0 : undefined, ex: r.t === o.t && r.e === o.e ? o.ex : undefined}, r.note ? {n: r.n} : {}, r.legs ? {legs: r.legs} : {}, r.late ? {late: r.late} : {}) : {t: r.t, e: r.e, b: r.b, legs: r.legs, late: r.late, n: r.n || "", map: r.map || r.b + " " + d.city}; }) : base.items.slice();
-    d.title = (l && l.title) || base.title; d.short = (l && l.title) || base.short; d.leave = (l && l.leave) || base.leave; d.home = (l && l.home) || base.home;
+    const n = plMake(l, base, d.city); d.items = n.items; d.title = n.title; d.short = n.short; d.leave = n.leave; d.home = n.home;
     if(l){ const pn = stopPins(d.items); d.pins = pn.length ? pn : base.pins; } else d.pins = base.pins;   // v183: the Map page follows a locked plan too
     if(was.length){ done[iso] = d.items.map((it, k) => was.includes(it.b) ? k : -1).filter(k => k >= 0); store.set(doneKey, done); }   // ticks follow the row, not its place in the list
   });
@@ -11454,7 +11457,7 @@ function plTake(j, all){
   PL.msgs = PL.msgs.filter(m => !m.tmp || !add.some(a => a.person === m.person && a.text === m.text)).concat(add).sort((a, b) => a.id - b.id).slice(-150);
   if(add.length){ const real = PL.msgs.filter(m => !m.tmp); PL.last = real.length ? real[real.length - 1].id : 0; store.set("j26-planmsgs", real.slice(-60)); }
   PL.draft = j.draft || []; PL.here = j.here || []; PL.need = j.need || []; PL.day = j.day || PL.day; PL.busy = !!j.busy; PL.ok = true; PL.err = false;
-  store.set("j26-planlock", j.locked || []);
+  store.set("j26-planlock", j.locked || []); store.set("j26-plansync", Date.now());
   if(plOn()) store.set("j26-planseen", PL.last);
   const ch = plApply(j.locked || []);
   if(ch && !plOn() && !document.querySelector(".bd-ov.open,.who-ov.open") && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "")){ keepScroll = true; render(); }
@@ -11490,7 +11493,7 @@ function plRows(p){
 function plDraftCard(p){
   const need = PL.need, inn = p.yes.includes(ME), mine = need.includes(ME), left = need.filter(x => !p.yes.includes(x));
   return `<section class="gcp-card" id="plDraft"><div class="gcp-ch"><b>Draft for ${esc(plDate(p.day))}</b><span class="chip c-gold">Not locked</span></div>
-    ${p.leave ? `<p class="small gcp-leave">${esc(p.leave)}</p>` : ""}${plRows(p)}
+    ${p.leave ? `<p class="small gcp-leave">${esc(p.leave)}</p>` : ""}${maBtns("draft:" + p.id + ":" + p.day)}${plRows(p)}
     <div class="gcp-yes">${need.map(n => `<span class="gcp-who${p.yes.includes(n) ? " in" : ""}">${face(n, "xs")}<small>${p.yes.includes(n) ? "In" : "Not yet"}</small></span>`).join("")}</div>
     <div class="gcp-acts">${mine ? `<button class="btn ${inn ? "ghost" : "red"}" data-plyes="${p.id}" data-on="${inn ? 0 : 1}">${inn ? "You're in. Undo" : "I'm in"}</button>` : ""}${ME === "Amine" ? `<button class="btn ghost" data-pllock="${p.id}">Lock it in now</button>` : ""}</div>
     <p class="tiny muted" style="margin:6px 0 0">${left.length ? `It locks when ${esc(plNames(left))} ${left.length > 1 ? "are" : "is"} in${ME === "Amine" ? ", or when you lock it" : ", or when Amine locks it"}.` : "Locking it now."} Want something different? Just say it below.</p></section>`;
@@ -11500,7 +11503,7 @@ function plTop(){
   const items = d.items.filter(it => !it.void && !it.own), W = tmList(items);
   return `<details class="card tight gcp-now"><summary><span class="hanko sm ind" aria-hidden="true">明</span><span style="flex:1"><b>${esc(plDate(iso))}</b> ${plChip(iso)}<span class="small muted" style="display:block">${esc(d.title)}. Tap to see the plan as it is now.</span></span></summary>
     <ol class="gcp-rows">${items.map((r, k) => `${tmGapLi(items, k, W)}${lgLi(r, d)}<li><span class="gcp-t">${tmHtml(r, W[k])}</span><span class="gcp-b">${esc(r.b)}</span></li>`).join("")}${lgHomeLi(d.home)}</ol>
-    <div class="gcp-acts"><a class="btn ghost sm" href="#day/${d.id}">Open the full day</a>${l && ME === "Amine" ? `<button class="btn ghost sm" data-plundo="${iso}">Go back to the original plan</button>` : ""}</div></details>`;
+    <div class="gcp-acts"><a class="btn ghost sm" href="#day/${d.id}">Open the full day</a>${l && ME === "Amine" ? `<button class="btn ghost sm" data-plundo="${iso}">Go back to the original plan</button>` : ""}</div></details>${maBtns(d.id)}`;
 }
 const PL_START = ["Puran, plan our day for tomorrow", "What time do we start tomorrow?", "Find us hibachi for tomorrow night", "Make tomorrow more chill"];
 function plLog(){
@@ -11509,7 +11512,7 @@ function plLog(){
   let prev = null;
   const out = PL.msgs.map(m => {
     const mine = m.person === ME, same = prev && prev.person === m.person && prev.kind !== "sys" && m.at && Date.parse(m.at) - Date.parse(prev.at) < 4 * 60e3; prev = m;
-    if(m.kind === "sys" || m.kind === "lock") return `<div class="gcp-sys${m.kind === "lock" ? " lock" : ""}">${m.kind === "lock" ? "🔒 " : ""}${esc(m.text)}</div>`;
+    if(m.kind === "sys" || m.kind === "lock") return `<div class="gcp-sys${m.kind === "lock" ? " lock" : ""}">${m.kind === "lock" ? "🔒 " : ""}${esc(m.text)}${m.kind === "lock" && plIdx(m.day) >= 0 && m.day >= maToday() ? maBtns(DAYS[plIdx(m.day)].id) : ""}</div>`;
     const card = m.kind === "plan" ? PL.draft.find(p => p.id === m.plan) : null;
     if(m.person === "Puran") return `<div class="gcp-m bot"><span class="gcp-f">${aiFace()}</span><div class="gcp-c"><span class="gcp-nm">Puran <i>bot</i> <time>${plClock(m.at)}</time></span><div class="ai-b">${aiMd(m.text)}</div>${m.kind === "plan" ? card ? plDraftCard(card) : `<p class="tiny muted gcp-oldd">A draft for ${esc(plDate(m.day))}. It has been replaced or locked since.</p>` : ""}</div></div>`;
     return `<div class="gcp-m${mine ? " me" : ""}${m.err ? " err" : ""}">${mine ? "" : `<span class="gcp-f">${same ? "" : face(m.person, "sm")}</span>`}<div class="gcp-c">${same || mine ? "" : `<span class="gcp-nm">${esc(m.person)} <time>${plClock(m.at)}</time></span>`}<div class="ai-b">${esc(m.text)}</div>${m.err ? `<button class="linkbtn tiny" data-plagain="${m.id}">Not sent. Tap to try again</button>` : ""}</div></div>`;
@@ -11679,8 +11682,8 @@ const maBooked = it => !tmSide(it) && (!!it.bk || /(?:^|[.:] )(?:Booked|Reserved
 const maDate = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", {timeZone: "UTC", weekday: "long", month: "long", day: "numeric"});
 const maToday = (t = Date.now()) => jstIso(t);
 const maDays = (t = Date.now()) => { const l = DAYS.filter((d, i) => DAYS_ISO[i] >= maToday(t)); return l.length ? l : DAYS.slice(-1); };
-function maDayTxt(d, today){
-  const i = DAYS.indexOf(d), iso = DAYS_ISO[i], L = [], items = d.items.filter(it => !it.void && !it.own), W = tmList(items);
+function maDayTxt(d, today, k0){
+  const i = k0 != null ? k0 : DAYS.indexOf(d), iso = DAYS_ISO[i], L = [], items = d.items.filter(it => !it.void && !it.own), W = tmList(items);
   L.push(`${maDate(iso).toUpperCase()}${iso === today ? " (TODAY)" : ""}: ${d.title}`, `In ${d.city}. Here that day: ${plNames(here(i).map(x => x.name))}.`);
   const leave = d.leave || lgLeave(d); if(leave) L.push(maEnd(leave));
   items.forEach((it, k) => {
@@ -11690,58 +11693,104 @@ function maDayTxt(d, today){
     if(it.late) L.push(`  ${maEnd(maTidy(it.late))}`);
   });
   if(d.home && d.home.legs && d.home.legs.length) L.push(`Way back: ${maEnd(maTidy(legsTxt(d.home.legs)))}${d.home.late ? " " + maTidy(d.home.late) : ""}`);
+  if(k0 != null) return L.join("\n");   // a draft: food and the rest are under the current plan
   if(d.travel) L.push(`Getting around: ${maTidy(d.travel)}`);
   const food = [].concat(FOOD_PUB[i] || []).map(f => Array.isArray(f) ? `${f[0]}${f[2] ? ` (${f[2]})` : ""}: ${maTidy(f[3])}` : maTidy(f)).filter(Boolean);
   if(food.length) L.push("Food ideas (nothing here is booked unless it says so):", ...food.map(f => "- " + f));
   [].concat(d.notes || []).map(maTidy).filter(Boolean).forEach(n => L.push("Note: " + n));
   return L.join("\n");
 }
-function maText(dayId, t = Date.now()){
+/* "draft:12:2026-12-28" is the draft on that card; if it was replaced since, the newest draft for that day */
+const maDraft = what => { const m = /^draft:(\d+):(.+)$/.exec(what || ""); return m ? PL.draft.find(p => p.id === +m[1]) || PL.draft.find(p => p.day === m[2]) || null : null; };
+function maDraftTxt(p, today){
+  const i = plIdx(p.day), d = DAYS[i], x = p.diff || {}, ch = [...(x.add || []).map(b => `new: ${b}`), ...(x.move || []).map(m => `moved: ${m.b}${m.from ? `, from ${m.from}` : ""}${m.to ? ` to ${m.to}` : ""}`), ...(x.drop || []).map(m => `taken out: ${m.b}${m.bk ? " (this one is booked)" : ""}`)].map(maTidy).filter(Boolean);
+  return maDayTxt(Object.assign({}, d, {pins: null}, plMake(p, PL_BASE.get(p.day), d.city)), today, i) + (ch.length ? "\nWhat the draft changes:\n" + ch.map(c => "- " + c).join("\n") : "");
+}
+/* what the text says about how new it is. old: the phone couldn't reach the server at this tap */
+function maState(t, old){
+  const at = store.get("j26-plansync", 0), when = at ? `${jstIso(at) === jstIso(t) ? "" : maDate(jstIso(at)) + ", "}${trClock(at)} Japan time` : "", L = [];
+  if(old) L.push(when ? `No signal when this was copied. Last updated ${when}. The plan may have changed since.` : "No signal when this was copied. The plan may have changed since the app was last updated.");
+  if(MA.newer) L.push("The trip app had a newer version than this phone when this was copied, so a few details may be out of date.");
+  return L;
+}
+function maText(what, t = Date.now(), old){
+  const dr = maDraft(what), dayId = dr ? DAYS[plIdx(dr.day)].id : what || "";
   const p = meP(), who = p ? p.name : "a friend", him = p ? "him" : "them", he = p ? "he" : "they", s = p ? "s" : "", today = maToday(t), days = dayId ? DAYS.filter(d => d.id === dayId) : maDays(t), L = [];
   const flat = x => String(x || "").replace(/\s*\([^)]*\)/g, "");
-  L.push(dayId ? `OUR JAPAN TRIP, ONE DAY: ${maDate(DAYS_ISO[DAYS.indexOf(days[0])])}` : "OUR JAPAN TRIP PLAN", `Copied ${maDate(today)}, ${new Date(t + JST).getUTCFullYear()}, ${trClock(t)} Japan time.`, "",
+  L.push(dayId ? `OUR JAPAN TRIP, ONE DAY: ${maDate(DAYS_ISO[DAYS.indexOf(days[0])])}` : "OUR JAPAN TRIP PLAN", `Copied ${maDate(today)}, ${new Date(t + JST).getUTCFullYear()}, ${trClock(t)} Japan time.`, ...maState(t, old), ...(dr ? ["", `THIS IS A DRAFT for ${maDate(dr.day)}. The group has NOT agreed to it yet. The draft comes first, and the current plan for that day is under it, so you can compare them.`] : []), "",
     "HOW TO USE THIS", `You are helping ${who}, one of six friends on this trip. This is the group's current plan. Talk it through with ${him}: answer questions, suggest alternatives, and point out what a change would affect.`,
     "- All times are Japan time. ~ and \"about\" mean the time can slide.", `- Things marked [BOOKED] are fixed. Many can't be refunded, so plan around them unless ${he} say${s} otherwise.`, "- Everything else can change.",
     `- Nothing changes until the group agrees. When ${he} settle${s} on an idea, write it as a short message ${he} can send to the group: the day, what to swap, the new times and the cost.`,
     "- Check opening hours before you suggest a place. Many places close or cut their hours from December 30 to January 3.", "",
     "WHAT THE GROUP NEEDS", "- Food: halal meat, fish or vegetarian. No pork and no alcohol, including sake and mirin.", "- Shrines and temples are for photos and nature only.", "- Friday prayer (Jumu'ah) on January 1 is at Kobe Mosque. Keep that fixed.", `- One US dollar is about ${YEN_PER_USD} yen.`, "",
     "WHO IS HERE AND WHEN", ...PEOPLE.map(x => `- ${x.name}: ${landAt(x) <= t ? "here now" : `lands ${flat(x.arrive).replace(/^(.*?) at /, `${maDate(DAYS_ISO[x.from])} at $1 at `)}`}. Flies home ${maDate(x.home)}, ${flat(x.leave)}.`), "",
-    "WHERE WE SLEEP", ...STOPS.filter(st => days.some(d => d.stay === st.id) && MA_STAY[st.id] && !(dayId === "jan-5")).map(st => `- ${st.dates}: ${MA_STAY[st.id]}.`), "", dayId ? "THE DAY" : "DAY BY DAY", "", days.map(d => maDayTxt(d, today)).join("\n\n"));
+    "WHERE WE SLEEP", ...STOPS.filter(st => days.some(d => d.stay === st.id) && MA_STAY[st.id] && !(dayId === "jan-5")).map(st => `- ${st.dates}: ${MA_STAY[st.id]}.`), "", ...(dr ? ["THE DRAFT (NOT AGREED YET)", "", maDraftTxt(dr, today), "", "", "THE CURRENT PLAN FOR THAT DAY", ""] : [dayId ? "THE DAY" : "DAY BY DAY", ""]), days.map(d => maDayTxt(d, today)).join("\n\n"));
   if(!dayId) L.push("", "After January 5 nothing is planned for the group.");
   return L.join("\n") + "\n";
 }
 /* the last check on the phone itself: a line that still names something private is left out */
-const maSafe = dayId => maText(dayId).split("\n").filter(l => !MA_DROP.test(l)).join("\n");
-const maName = dayId => dayId ? `Japan Plan ${maDate(DAYS_ISO[DAYS.findIndex(d => d.id === dayId)]).replace(/^\w+, /, "")}.txt` : "Japan Trip Plan.txt";
+const maSafe = (what, old) => maText(what, Date.now(), old).split("\n").filter(l => !MA_DROP.test(l)).join("\n");
+const maName = what => { const dr = maDraft(what), dayId = dr ? DAYS[plIdx(dr.day)].id : what; return dayId ? `Japan ${dr ? "Draft" : "Plan"} ${maDate(DAYS_ISO[DAYS.findIndex(d => d.id === dayId)]).replace(/^\w+, /, "")}.txt` : "Japan Trip Plan.txt"; };
 function maShowBox(txt){
   openSheet("maOv", `<div class="bd-card" role="dialog" aria-modal="true" aria-labelledby="maT"><div class="bd-top"><h2 id="maT">Copy it by hand</h2><button class="theme-btn" data-shclose aria-label="Close">✕</button></div><p class="small">Your phone didn't let the app copy. Hold a finger on the text, pick Select All, then Copy.</p><textarea id="maBox" class="ma-box" readonly aria-label="The plan as text">${esc(txt)}</textarea></div>`);
   const b = document.getElementById("maBox"); if(b){ b.focus(); b.setSelectionRange(0, txt.length); }
 }
-async function maCopy(dayId){
-  const txt = maSafe(dayId);
-  try{ await navigator.clipboard.writeText(txt); toast("Copied. Paste it into your AI."); return; }catch(e){}
-  const ta = document.createElement("textarea"); ta.value = txt; ta.readOnly = true; ta.style.cssText = "position:fixed;left:0;top:0;opacity:0;font-size:16px"; document.body.appendChild(ta); ta.focus(); ta.setSelectionRange(0, txt.length);
-  let ok = false; try{ ok = document.execCommand("copy"); }catch(e){} ta.remove();
-  if(ok) toast("Copied. Paste it into your AI."); else maShowBox(txt);
+/* v188 (Amine, Dec 27: "It should literally generate the dossier for however the plan is at that moment"). A tap asks the server for the
+   newest plans first, for at most 2.5 seconds, then builds the text. An iPhone only lets a page copy during the tap itself, so the copy is
+   started right away and handed a promise that fills in once the plans are in. The phone also keeps them fresh in the background. */
+const MA = {at: 0, newer: false, job: null};
+function maFresh(just){
+  if(MA.job) return MA.job;
+  if(just && Date.now() - MA.at < 10000) return Promise.resolve(true);
+  const ac = new AbortController(), opt = {cache: "no-store", signal: ac.signal, headers: {"X-Key": VOTE_KEY}}, since = PL.last || 0;
+  const ask = (meP() ? fetch(CREW_API + "/gc", Object.assign({}, opt, {method: "POST", headers: {"X-Key": VOTE_KEY, "Content-Type": "application/json"}, body: JSON.stringify({act: "poll", token: tabToken(), person: ME, since})})) : fetch(CREW_API + "/gc?since=" + since, opt))
+    .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); }).then(j => { if(!Array.isArray(j.locked)) throw new Error("no plans"); plTake(j); MA.at = Date.now(); return true; });
+  const ver = fetch("sw.js?n=" + Date.now(), {cache: "no-store", signal: ac.signal}).then(r => r.ok ? r.text() : "").then(x => { const m = /j26-v(\d+)/.exec(x); if(m) MA.newer = +m[1] > SITE_V; }).catch(() => {});
+  MA.job = Promise.race([Promise.all([ask, Promise.race([ver, new Promise(ok => setTimeout(ok, 1200))])]).then(() => true), new Promise(ok => setTimeout(ok, 2500, false))]).catch(() => false).then(ok => { if(!ok) ac.abort(); MA.job = null; return ok; });
+  return MA.job;
 }
-async function maShare(dayId){
-  const txt = maSafe(dayId), name = maName(dayId);
+function maSaid(what, ok){
+  const was = /^draft:/.test(what || ""), dr = maDraft(what);
+  toast(MA.newer ? "Copied. The app itself has an update: close it, open it and copy again for the newest." : !ok ? "Copied what's on this phone. No signal, so it may have changed." : was && !dr ? "Copied. That draft is gone, so this is the current plan for that day." : dr ? "Draft copied. Paste it into your AI." : "Copied. Paste it into your AI.");
+}
+/* a draft that was locked or dropped since falls back to that day as it stands */
+const maReal = what => { const m = /^draft:\d+:(.+)$/.exec(what || ""); return m && !maDraft(what) ? (DAYS[plIdx(m[1])] || {id: ""}).id : what; };
+async function maCopy(what){
+  let ok = true, txt = "";
+  const job = maFresh().then(f => { ok = f; return txt = maSafe(maReal(what), !f); });
+  if(typeof ClipboardItem === "function" && navigator.clipboard && navigator.clipboard.write){
+    try{ await navigator.clipboard.write([new ClipboardItem({"text/plain": job.then(x => new Blob([x], {type: "text/plain"}))})]); maSaid(what, ok); return; }catch(e){}
+  }
+  await job;
+  try{ await navigator.clipboard.writeText(txt); maSaid(what, ok); return; }catch(e){}
+  const ta = document.createElement("textarea"); ta.value = txt; ta.readOnly = true; ta.style.cssText = "position:fixed;left:0;top:0;opacity:0;font-size:16px"; document.body.appendChild(ta); ta.focus(); ta.setSelectionRange(0, txt.length);
+  let did = false; try{ did = document.execCommand("copy"); }catch(e){} ta.remove();
+  if(did) maSaid(what, ok); else maShowBox(txt);
+}
+async function maShare(what){
+  const ok = await maFresh(true), w = maReal(what), txt = maSafe(w, !ok), name = maName(w);
   try{ const f = new File([txt], name, {type: "text/plain"});
     if(navigator.canShare && navigator.canShare({files: [f]})){ await navigator.share({files: [f]}); return; }
     if(navigator.share){ await navigator.share({title: name.replace(".txt", ""), text: txt}); return; }
-  }catch(e){ if(e && e.name === "AbortError") return; }
+  }catch(e){ if(e && e.name === "AbortError") return; if(e && e.name === "NotAllowedError"){ toast("The newest plan is ready. Tap Share once more."); return; } }
   try{ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], {type: "text/plain"})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast("Saved as " + name); }catch(e){ maShowBox(txt); }
 }
-const maBtns = (dayId, sm) => `<div class="row ma-row"><button class="btn ${sm ? "ghost sm" : "red"}" data-macopy="${dayId || ""}">${dayId ? "Copy this day for my AI" : "Copy the plan for my AI"}</button><button class="btn ghost${sm ? " sm" : ""}" data-mashare="${dayId || ""}" aria-label="Share it as a text file">Share as a file</button></div>`;
-const maCard = () => `<section class="card tight ma-card"><b>Talk it over with your own AI</b><p class="small muted" style="margin:4px 0 0">The whole trip from today, as text to paste into ChatGPT, Claude or any other.</p>${maBtns("", true)}</section>`;
+/* the row that sits on every schedule: this day (or this draft), the whole trip, and share */
+const maBtns = what => { const w = what || "", one = /^draft:/.test(w) ? "Copy this draft" : w ? "Copy this day" : "Copy the whole trip";
+  return `<div class="ma-row" role="group" aria-label="Copy the plan for your own AI"><button class="btn ghost sm" data-macopy="${esc(w)}">${one}</button>${w ? `<button class="btn ghost sm" data-macopy="">Whole trip</button>` : ""}<button class="btn ghost sm" data-mashare="${esc(w)}" aria-label="Share as a text file">Share</button></div>`; };
+/* under an answer from Puran in the 1:1 chat that lays out a day: that day if the answer links to it, else the whole trip */
+function maUnder(txt){
+  const m = /#(?:day|cal|tonight)\/((?:dec|jan)-\d+)/.exec(txt || ""), d = m && DAYS.find(x => x.id === m[1]);
+  return d ? maBtns(d.id) : (String(txt || "").match(/\d{1,2}(?::\d\d)?\s?[AP]M/g) || []).length >= 3 ? maBtns("") : "";
+}
 function viewMyai(){
   const now = maDays();
-  return secHead("Copy the plan for my AI", "写") + `<div class="card"><p style="margin:0">Copies the whole trip from today: every day's times, what's booked, how to get around and food ideas. Paste it into your own AI and talk through ideas.</p>${maBtns("")}<p class="tiny muted" style="margin:10px 0 0">It is the newest plan each time you tap, and it works with no signal. Prices are in it. Door codes, booking numbers and who owes what are never in it. Nothing changes for the group until we agree.</p></div>`
+  return secHead("Copy the plan for my AI", "写") + `<div class="card"><p style="margin:0">Copies the whole trip from today: every day's times, what's booked, how to get around and food ideas. Paste it into your own AI and talk through ideas.</p><div class="ma-row"><button class="btn red" data-macopy="">Copy the plan for my AI</button><button class="btn ghost" data-mashare="">Share as a file</button></div><p class="tiny muted" style="margin:10px 0 0">Each tap gets the newest plan first. With no signal it copies what your phone has and says so. Prices are in it. Door codes, booking numbers and who owes what are never in it. Nothing changes for the group until we agree.</p></div>`
     + `<h3 class="arr-h">Just one day</h3><div class="ma-days">${now.map(d => `<button class="btn ghost" data-macopy="${d.id}">${esc(fmtIso(DAYS_ISO[DAYS.indexOf(d)]))}<small>${esc(d.short)}</small></button>`).join("")}</div>`
     + fold("See what it copies", `<pre class="ma-pre">${esc(maSafe(""))}</pre>`);
 }
 document.addEventListener("click", e => {
-  const c = e.target.closest("[data-macopy]"); if(c){ maCopy(c.dataset.macopy); return; }
+  const c = e.target.closest("[data-macopy]"); if(c){ e.preventDefault(); maCopy(c.dataset.macopy); return; }
   const s = e.target.closest("[data-mashare]"); if(s) maShare(s.dataset.mashare);
 });
 
@@ -12562,5 +12611,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v187-->
+<!--j26-end:v188-->
 </html>
