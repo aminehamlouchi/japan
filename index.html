@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=189,done=0;
+(function(){var V=190,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2851,6 +2851,16 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 .ma-days small{font-weight:500;opacity:.75}
 .ma-pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 inherit;font-family:inherit;margin:0;max-height:60vh;overflow:auto}
 .ma-box{width:100%;height:46vh;font-size:16px;line-height:1.4;border:1px solid var(--line);border-radius:12px;padding:12px;background:transparent;color:inherit}
+
+/* v190: today first in the plan chat, and running late */
+.gcp-strip.ok{background:var(--green-soft,#e1eee0);color:inherit;text-decoration:none}
+.gcp-strip.later{align-items:center;padding:2px 12px;margin-top:6px;background:transparent;border:1px solid var(--line);cursor:default}
+.gcp-strip.later .linkbtn{min-height:32px;font-size:14px}
+.gcp-strip.later .linkbtn{margin:0;padding:0}
+.late-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.late-row .btn{min-height:44px}
+.late-row p{margin:0;flex-basis:100%}
+.late-opts{display:flex;gap:8px;flex-wrap:wrap;flex-basis:100%}
 </style>
 </head>
 <body>
@@ -2885,7 +2895,7 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 189;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 190;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 27, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -11106,6 +11116,7 @@ function trDay(t, p, pv){
   return trHero(`${p ? `Hi ${esc(p.name)} · ` : ""}Day ${ti + 1} of ${DAYS.length} · ${esc(d.city)}`, esc(d.title), `${dp.wd} ${dp.mon} ${dp.d} · <b data-trclk>${trClock(t)}</b> in Japan`, {pic: d.pic, ti, kan: d.kan})
     + (p ? personalLine(ti) : `<div class="card tight" style="margin-top:12px;display:flex;gap:12px;align-items:center"><div style="flex:1"><b>Tell the site who you are</b><div class="small muted">The guide then follows your own flights and steps.</div></div><button class="btn red sm" data-pickme>Pick your name</button></div>`)
     + trNowCard(m, t, pv)
+    + (pv ? "" : lateCard(m))
     + (pv ? "" : trBags(t, p))
     + (pv ? "" : (() => { try{ return tonightCard(); }catch(_){ return ""; } })())
     + (pv ? "" : partyCard() + planCard())
@@ -11429,7 +11440,7 @@ const plOf = iso => plLocked().find(p => p.day === iso) || null;
 const plIdx = iso => DAYS_ISO.indexOf(iso);
 /* one day as a plan makes it (locked, or a draft that is only being copied): the plan's times and notes over the day's own rows */
 const plMake = (l, base, city) => ({
-  items: l ? l.items.map(r => { const o = r.src && base.items.find(x => x.b === r.src); return o ? Object.assign({}, o, {t: r.t, e: r.e, t0: r.t === o.t ? o.t0 : undefined, ex: r.t === o.t && r.e === o.e ? o.ex : undefined}, r.note ? {n: r.n} : {}, r.legs ? {legs: r.legs} : {}, r.late ? {late: r.late} : {}) : {t: r.t, e: r.e, b: r.b, legs: r.legs, late: r.late, n: r.n || "", map: r.map || r.b + " " + city}; }) : base.items.slice(),
+  items: l ? l.items.map(r => { const o = r.src && base.items.find(x => x.b === r.src); return o ? Object.assign({}, o, {t: r.t, e: r.e, t0: r.t === o.t ? o.t0 : undefined, ex: r.t === o.t && r.e === o.e ? o.ex : undefined}, r.b !== o.b ? {b: r.b} : {}, r.map ? {map: r.map} : {}, r.note ? {n: r.n} : {}, r.legs ? {legs: r.legs} : {}, r.late ? {late: r.late} : {}) : {t: r.t, e: r.e, b: r.b, legs: r.legs, late: r.late, n: r.n || "", map: r.map || r.b + " " + city}; }) : base.items.slice(),
   title: (l && l.title) || base.title, short: (l && l.title) || base.short, leave: (l && l.leave) || base.leave, home: (l && l.home) || base.home});
 function plApply(list){
   let changed = false;
@@ -11460,8 +11471,16 @@ function plTake(j, all){
   store.set("j26-planlock", j.locked || []); store.set("j26-plansync", Date.now());
   if(plOn()) store.set("j26-planseen", PL.last);
   const ch = plApply(j.locked || []);
-  if(ch && !plOn() && !document.querySelector(".bd-ov.open,.who-ov.open") && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "")){ keepScroll = true; render(); }
-  else if(!plOn()) plBadge();
+  if(ch) PL.stale = true;
+  plRedraw(); if(!plOn()) plBadge();
+}
+/* v190: a new plan that arrives while a pop-up is open or someone is typing is drawn as soon as that is over. Before, the page kept the
+   old day until the app was opened again */
+function plRedraw(){
+  if(!PL.stale) return;
+  if(plOn()){ PL.stale = false; return; }
+  if(document.querySelector(".bd-ov.open,.who-ov.open") || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "")){ clearTimeout(PL.again); PL.again = setTimeout(plRedraw, 1500); return; }
+  PL.stale = false; keepScroll = true; render();
 }
 async function plPoll(){
   if(!meP() || document.hidden || PL.act) return;
@@ -11472,14 +11491,48 @@ async function plPoll(){
 }
 function plTick(){ clearTimeout(PL.timer); PL.timer = setTimeout(async () => { await plPoll(); plTick(); }, plOn() ? (PL.busy ? 1500 : 2500) : 45000); }
 const plUnread = () => PL.msgs.filter(m => !m.tmp && m.person !== ME && m.id > store.get("j26-planseen", 0)).length;
-function plBadge(){ const el = document.getElementById("plCount"); if(el){ const n = plUnread(); el.hidden = !n; el.textContent = n > 9 ? "9+" : n; } }
+function plBadge(){ const card = document.querySelector(".gcp-open"); if(card){ const h = planCard(); if(h && h !== PL.card){ PL.card = h; card.outerHTML = h; } } const el = document.getElementById("plCount"); if(el){ const n = plUnread(); el.hidden = !n; el.textContent = n > 9 ? "9+" : n; } }
 
 /* the card on Now that opens it */
+/* v190 (Amine, Dec 28: "It's still asking me to confirm a draft"). Today comes first when it is locked: that it is, and the next stop.
+   A draft for today or tomorrow keeps the main spot; one for a later day comes second, names its day, and can be put away until it is next. */
+const plToday = () => jstIso(Date.now());
+const plTmr = () => jstIso(Date.now() + 864e5);
+function plNow(){
+  const iso = plToday(), i = plIdx(iso), l = plOf(iso); if(!l || i < 0) return null;
+  const m = trSteps(Date.now(), iso, meP()), x = [m.cur, m.next].filter(y => y && !y.priv), n = x.find(y => y === m.next) || null;
+  return {iso, id: DAYS[i].id, txt: n ? `Next: ${n.it.b}, ${n.it.t}.` : m.cur ? `Now: ${m.cur.it.b}.` : "Nothing else is set today."};
+}
+const plMainDraft = () => PL.draft.filter(p => p.day >= plToday() && p.day <= plTmr()).sort((a, b) => a.day < b.day ? -1 : 1)[0] || null;
+const plLater = () => PL.draft.filter(p => p.day > plTmr()).sort((a, b) => a.day < b.day ? -1 : 1);
+const plHidden = () => { const a = store.get("j26-planhide", []); return Array.isArray(a) ? a : []; };
+const plYes = p => `${p.yes.length} of ${PL.need.length} are in`;
 function planCard(){
   if(!meP()) return "";
-  const n = plUnread(), dr = PL.draft[0];
-  return `<a class="pn-open ai-card lv-card gcp-open" href="#plan"><span class="lv-av">${aiFace()}</span><span><b>Plan with everyone <span class="gcp-n" id="plCount"${n ? "" : " hidden"}>${n > 9 ? "9+" : n}</span></b><span class="small muted">${dr ? `A draft for ${esc(plDate(dr.day))} is waiting. ${dr.yes.length} of ${PL.need.length} are in.` : "One live chat with all of us and Puran. Decide tomorrow and lock it in."}</span></span><span aria-hidden="true">›</span></a>`;
+  const n = plUnread(), now = plNow(), dr = plMainDraft(), later = plLater().filter(p => !plHidden().includes(p.day)), L = [];
+  if(dr) L.push(`A draft for ${esc(plDate(dr.day))} is waiting. ${plYes(dr)}.`);
+  if(now) L.push(`<b>Today is locked in.</b> ${esc(now.txt)}`);
+  if(later.length) L.push(`Also waiting: a draft for ${esc(plNames(later.map(p => plDate(p.day))))}. No rush.`);
+  if(!L.length || (!dr && !now)) L.unshift("One live chat with all of us and Puran. Decide tomorrow and lock it in.");
+  return `<a class="pn-open ai-card lv-card gcp-open" href="#plan"><span class="lv-av">${aiFace()}</span><span><b>Plan with everyone <span class="gcp-n" id="plCount"${n ? "" : " hidden"}>${n > 9 ? "9+" : n}</span></b>${L.map(x => `<span class="small muted" style="display:block">${x}</span>`).join("")}</span><span aria-hidden="true">›</span></a>`;
 }
+/* tell Puran how the day is going, in one tap. It goes to the group chat in your name, and he moves the times */
+const LATE = {open: false, sent: 0};
+function lateCard(m){
+  if(!meP() || !plOf(m.iso) || m.iso !== plToday()) return "";
+  const x = m.cur && !m.cur.priv ? m.cur : m.next && !m.next.priv ? m.next : null; if(!x) return "";
+  const busy = PL.busy || Date.now() - LATE.sent < 20e3;
+  return `<div class="late-row" id="lateRow">${busy ? `<p class="small" role="status">Puran is moving today's times. It takes about a minute.</p>` : `<button class="btn ghost sm" data-lateopen aria-expanded="${LATE.open}">Running late?</button><button class="btn ghost sm" data-late="here" data-latest="${esc(x.it.b)}">Just got here</button>${LATE.open ? `<div class="late-opts" role="group" aria-label="How late are we?">${[15, 30, 45, 60].map(k => `<button class="btn sm" data-late="${k}" data-latest="${esc(x.it.b)}">${k} min</button>`).join("")}</div><p class="tiny muted">This posts in the group chat. Puran moves the times for everyone, and booked things stay put.</p>` : ""}`}</div>`;
+}
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-lateopen]"), b = e.target.closest("[data-late]");
+  if(o){ LATE.open = !LATE.open; keepScroll = true; render(); return; }
+  if(!b) return;
+  const at = b.dataset.latest, k = b.dataset.late; LATE.open = false; LATE.sent = Date.now();
+  plSay(k === "here" ? `Puran, we just got to ${at}. Adjust today's times.` : `Puran, we're running ${k} minutes late. We're on ${at}. Adjust today's times.`);
+  toast("Sent to the group chat. Puran is moving the times."); keepScroll = true; render();
+  const t0 = Date.now(), look = async () => { await plPoll(); if((PL.busy || Date.now() - t0 < 12e3) && Date.now() - t0 < 150e3 && !plOn()) setTimeout(look, 4000); else if(!plOn()){ LATE.sent = 0; keepScroll = true; render(); } }; setTimeout(look, 4000);
+});
 
 /* one plan as rows, with what changed marked */
 function plRows(p){
@@ -11492,16 +11545,18 @@ function plRows(p){
 }
 function plDraftCard(p){
   const need = PL.need, inn = p.yes.includes(ME), mine = need.includes(ME), left = need.filter(x => !p.yes.includes(x));
-  return `<section class="gcp-card" id="plDraft"><div class="gcp-ch"><b>Draft for ${esc(plDate(p.day))}</b><span class="chip c-gold">Not locked</span></div>
+  return `<section class="gcp-card" id="plDraft${p.id}"><div class="gcp-ch"><b>Draft for ${esc(plDate(p.day))}</b><span class="chip c-gold">Not locked</span></div>
     ${p.leave ? `<p class="small gcp-leave">${esc(p.leave)}</p>` : ""}${maBtns("draft:" + p.id + ":" + p.day)}${plRows(p)}
     <div class="gcp-yes">${need.map(n => `<span class="gcp-who${p.yes.includes(n) ? " in" : ""}">${face(n, "xs")}<small>${p.yes.includes(n) ? "In" : "Not yet"}</small></span>`).join("")}</div>
     <div class="gcp-acts">${mine ? `<button class="btn ${inn ? "ghost" : "red"}" data-plyes="${p.id}" data-on="${inn ? 0 : 1}">${inn ? "You're in. Undo" : "I'm in"}</button>` : ""}${ME === "Amine" ? `<button class="btn ghost" data-pllock="${p.id}">Lock it in now</button>` : ""}</div>
     <p class="tiny muted" style="margin:6px 0 0">${left.length ? `It locks when ${esc(plNames(left))} ${left.length > 1 ? "are" : "is"} in${ME === "Amine" ? ", or when you lock it" : ", or when Amine locks it"}.` : "Locking it now."} Want something different? Just say it below.</p></section>`;
 }
-function plTop(){
-  const iso = PL.day || DAYS_ISO[Math.max(0, Math.min(DAYS.length - 1, plIdx(jstIso(Date.now())) + 1))], d = DAYS[plIdx(iso)], l = plOf(iso); if(!d) return "";
+/* today first while it is locked, then the day this chat is planning */
+function plTop(){ const now = plNow(), nx = PL.day || plTmr(); return (now && now.iso !== nx ? plTopDay(now.iso, "今", "Today") : "") + plTopDay(); }
+function plTopDay(only, mark, word){
+  const iso = only || PL.day || DAYS_ISO[Math.max(0, Math.min(DAYS.length - 1, plIdx(jstIso(Date.now())) + 1))], d = DAYS[plIdx(iso)], l = plOf(iso); if(!d) return "";
   const items = d.items.filter(it => !it.void && !it.own), W = tmList(items);
-  return `<details class="card tight gcp-now"><summary><span class="hanko sm ind" aria-hidden="true">明</span><span style="flex:1"><b>${esc(plDate(iso))}</b> ${plChip(iso)}<span class="small muted" style="display:block">${esc(d.title)}. Tap to see the plan as it is now.</span></span></summary>
+  return `<details class="card tight gcp-now" data-day="${iso}"><summary><span class="hanko sm ind" aria-hidden="true">${mark || "明"}</span><span style="flex:1"><b>${word ? word + ", " : ""}${esc(plDate(iso))}</b> ${plChip(iso)}<span class="small muted" style="display:block">${only ? esc(plNow().txt) : esc(d.title) + "."} Tap to see the plan as it is now.</span></span></summary>
     <ol class="gcp-rows">${items.map((r, k) => `${tmGapLi(items, k, W)}${lgLi(r, d)}<li><span class="gcp-t">${tmHtml(r, W[k])}</span><span class="gcp-b">${esc(r.b)}</span></li>`).join("")}${lgHomeLi(d.home)}</ol>
     <div class="gcp-acts"><a class="btn ghost sm" href="#day/${d.id}">Open the full day</a>${l && ME === "Amine" ? `<button class="btn ghost sm" data-plundo="${iso}">Go back to the original plan</button>` : ""}</div></details>${maBtns(d.id)}`;
 }
@@ -11514,13 +11569,23 @@ function plLog(){
     const mine = m.person === ME, same = prev && prev.person === m.person && prev.kind !== "sys" && m.at && Date.parse(m.at) - Date.parse(prev.at) < 4 * 60e3; prev = m;
     if(m.kind === "sys" || m.kind === "lock") return `<div class="gcp-sys${m.kind === "lock" ? " lock" : ""}">${m.kind === "lock" ? "🔒 " : ""}${esc(m.text)}${m.kind === "lock" && plIdx(m.day) >= 0 && m.day >= maToday() ? maBtns(DAYS[plIdx(m.day)].id) : ""}</div>`;
     const card = m.kind === "plan" ? PL.draft.find(p => p.id === m.plan) : null;
-    if(m.person === "Puran") return `<div class="gcp-m bot"><span class="gcp-f">${aiFace()}</span><div class="gcp-c"><span class="gcp-nm">Puran <i>bot</i> <time>${plClock(m.at)}</time></span><div class="ai-b">${aiMd(m.text)}</div>${m.kind === "plan" ? card ? plDraftCard(card) : `<p class="tiny muted gcp-oldd">A draft for ${esc(plDate(m.day))}. It has been replaced or locked since.</p>` : ""}</div></div>`;
+    if(m.person === "Puran") return `<div class="gcp-m bot"><span class="gcp-f">${aiFace()}</span><div class="gcp-c"><span class="gcp-nm">Puran <i>bot</i> <time>${plClock(m.at)}</time></span><div class="ai-b">${aiMd(m.text)}</div>${m.kind === "plan" ? card ? plDraftCard(card) : `<p class="tiny muted gcp-oldd">A draft for ${esc(plDate(m.day))}. It has been replaced or locked since.</p>` : m.kind === "moved" ? plMovedCard(m) : ""}</div></div>`;
     return `<div class="gcp-m${mine ? " me" : ""}${m.err ? " err" : ""}">${mine ? "" : `<span class="gcp-f">${same ? "" : face(m.person, "sm")}</span>`}<div class="gcp-c">${same || mine ? "" : `<span class="gcp-nm">${esc(m.person)} <time>${plClock(m.at)}</time></span>`}<div class="ai-b">${esc(m.text)}</div>${m.err ? `<button class="linkbtn tiny" data-plagain="${m.id}">Not sent. Tap to try again</button>` : ""}</div></div>`;
   }).join("");
   return out + (PL.busy ? `<div class="gcp-m bot"><span class="gcp-f">${aiFace()}</span><div class="gcp-c"><div class="ai-b gcp-dots" aria-label="Puran is working on it"><i></i><i></i><i></i> <span class="tiny muted">Puran is on it</span></div></div></div>` : "");
 }
+/* "Today's times moved": live already, with what moved and a way back */
+function plMovedCard(m){
+  const l = plLocked().find(p => p.id === m.plan), mv = l && l.diff ? l.diff.move || [] : [];
+  if(!l) return `<p class="tiny muted gcp-oldd">These times were changed again or put back since.</p>`;
+  return `<section class="gcp-card" id="plDraft${l.id}"><div class="gcp-ch"><b>Today's times moved</b><span class="chip c-green">Live now</span></div><ol class="gcp-rows">${mv.map(x => `<li class="ch"><span class="gcp-t">${esc(x.to)}<s>${esc(x.from)}</s></span><span class="gcp-b">${esc(x.b)}</span></li>`).join("")}</ol>
+    ${maBtns(DAYS[plIdx(l.day)].id)}<div class="gcp-acts">${PL.need.includes(ME) && l.prev ? `<button class="btn ghost" data-plunmove="${l.id}">Undo, put the earlier times back</button>` : ""}</div></section>`;
+}
 const plHereTxt = () => { const o = PL.here.filter(x => x !== ME); return PL.err ? "No signal. It keeps trying." : o.length ? `${faces(o, "xs")}<span>${esc(plNames(o))} ${o.length > 1 ? "are" : "is"} here now</span>` : "<span>Nobody else has this open right now</span>"; };
-function plStrip(){ const p = PL.draft[0]; return p ? `<button class="gcp-strip" data-plgo>Draft for ${esc(plDate(p.day))}: ${p.yes.length} of ${PL.need.length} in <b>See it ↑</b></button>` : ""; }
+function plStrip(){ const p = plMainDraft(), now = plNow(), later = plLater().filter(x => !plHidden().includes(x.day))[0];
+  return (p ? plStrip1(p) : now ? `<a class="gcp-strip ok" href="#day/${now.id}"><span><b>Today is locked in.</b> ${esc(now.txt)}</span></a>` : "")
+    + (later ? `<div class="gcp-strip later"><button class="linkbtn" data-plgo="${later.id}">Also waiting: a draft for ${esc(plDate(later.day))}</button><button class="linkbtn" data-plhide="${later.day}" aria-label="Hide the draft for ${esc(plDate(later.day))} until that day is next">Hide</button></div>` : ""); }
+function plStrip1(p){ return p ? `<button class="gcp-strip" data-plgo="${p.id}">Draft for ${esc(plDate(p.day))}: ${p.yes.length} of ${PL.need.length} in <b>See it ↑</b></button>` : ""; }
 let plSig = "";
 function plDraw(force){
   const log = document.getElementById("plLog"); if(!log) return;
@@ -11529,7 +11594,7 @@ function plDraw(force){
   if(sig === plSig && !force) return;
   plSig = sig; log.innerHTML = html;
   const st = document.getElementById("plStrip"); if(st) st.innerHTML = plStrip();
-  const tp = document.getElementById("plTop"); if(tp){ const open = tp.querySelector("details[open]"); tp.innerHTML = plTop(); if(open){ const d = tp.querySelector("details"); if(d) d.open = true; } }
+  const tp = document.getElementById("plTop"); if(tp){ const open = [...tp.querySelectorAll("details")].map(x => x.open && x.dataset.day); tp.innerHTML = plTop(); tp.querySelectorAll("details").forEach(x => { if(open.includes(x.dataset.day)) x.open = true; }); }
   if(near || force) window.scrollTo(0, document.documentElement.scrollHeight);
 }
 function viewPlan(){
@@ -11564,7 +11629,9 @@ document.addEventListener("click", e => {
   if((b = t.closest("[data-plyes]"))){ b.disabled = true; plAct({act: "yes", plan: +b.dataset.plyes, on: b.dataset.on === "1"}); return; }
   if((b = t.closest("[data-pllock]"))){ b.disabled = true; plAct({act: "lock", plan: +b.dataset.pllock}).then(ok => { if(ok) toast("Locked in. It's on everyone's Now page."); }); return; }
   if((b = t.closest("[data-plundo]"))){ if(b.dataset.sure){ plAct({act: "undo", day: b.dataset.plundo}); } else { b.dataset.sure = 1; b.textContent = "Tap again to go back to the original"; } return; }
-  if(t.closest("[data-plgo]")){ const d = document.getElementById("plDraft"); if(d) d.scrollIntoView({behavior: "smooth", block: "center"}); return; }
+  if((b = t.closest("[data-plhide]"))){ store.set("j26-planhide", plHidden().concat(b.dataset.plhide)); const st = document.getElementById("plStrip"); if(st) st.innerHTML = plStrip(); toast("Hidden until that day is next. The draft is still in the chat."); return; }
+  if((b = t.closest("[data-plunmove]"))){ b.disabled = true; plAct({act: "unmove", plan: +b.dataset.plunmove}).then(ok => { if(ok) toast("The earlier times are back."); else b.disabled = false; }); return; }
+  if((b = t.closest("[data-plgo]"))){ const d = document.getElementById("plDraft" + b.dataset.plgo) || document.getElementById("plTop"); if(d) d.scrollIntoView({behavior: "smooth", block: "center"}); return; }
   if(t.closest("[data-door]")){ doorOpen(); return; }
 });
 document.addEventListener("input", e => { if(e.target.id === "plText"){ PL.text = e.target.value; e.target.style.height = "auto"; e.target.style.height = Math.min(130, e.target.scrollHeight + 2) + "px"; } });
@@ -12611,5 +12678,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v189-->
+<!--j26-end:v190-->
 </html>
