@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=192,done=0;
+(function(){var V=193,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2903,6 +2903,44 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 .bn-go{width:100%;justify-content:center;min-height:48px;margin-top:14px;font-size:16px}
 .bn-now{display:flex;gap:12px;align-items:center;padding:10px 12px;margin-top:12px;text-decoration:none;color:inherit}
 .bn-now-t{flex:1;min-width:0}
+/* v193 (council, Dec 29): a trip between stops is one line that opens; the stops that are over fold; what a stop is sits under its title; times are bigger */
+.items>.lg-li.lg-f,.tr-steps>.lg-li.lg-f{padding:1px 0}
+.lg-d>summary{display:grid;grid-template-columns:30px 1fr 18px;gap:10px;align-items:center;min-height:44px;list-style:none;cursor:pointer;color:var(--ink2);font-size:13px;line-height:1.35}
+.lg-d>summary::-webkit-details-marker{display:none}
+.lg-d>summary .lg-ic,.lg-one .lg-ic{justify-self:center;color:var(--ink2);background:none;padding:0}
+.lg-s b{font-weight:700;color:var(--ink)}
+.lg-s a{font-weight:600}
+.lg-chev{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);justify-self:center;margin-top:-4px}
+details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
+.lg-d[open]>summary{min-height:36px}
+.lg-one{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;min-height:34px;font-size:13px;line-height:1.35;color:var(--ink2)}
+.lg-one small{display:block;font-size:13px}
+.lg-f .lg-lv{margin-top:6px}
+.tr-early{border-bottom:1px solid var(--line)}
+.tr-early>details>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:0 5px 0 2px;list-style:none;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--ink2)}
+.tr-early>details>summary::-webkit-details-marker{display:none}
+.tr-early .tr-steps{opacity:.85}
+.tr-st summary{grid-template-columns:22px 84px 1fr}
+.tr-st-t{font-size:15px;line-height:1.25;color:var(--ink)}
+.tr-st-t .tm-e{font-size:13px;margin-top:1px}
+.tr-st-b{font-size:16px;font-weight:700;line-height:1.3}
+.tr-st.also .tr-st-b,.tr-st.done .tr-st-b{font-weight:600}
+.tr-st-w,.it-w{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:400;font-style:normal;line-height:1.35;color:var(--ink2);margin-top:2px}
+.tr-st details[open] .tr-st-w,.it[open] .it-w{display:none}
+.tr-nl p,.items .x .n-l p{margin:0 0 6px}
+.tr-nl p:last-child,.items .x .n-l p:last-child{margin-bottom:0}
+.items li{grid-template-columns:76px 1fr}
+.items li::before{left:78px}
+.items li.haspic{grid-template-columns:76px 1fr 46px}
+.items .t{font-size:14.5px;color:var(--ink);line-height:1.25}
+.items .t .tm-e{font-size:13px}
+.tr-t{font-size:18px}
+.lg-now .lg-b>b{font-size:16px}
+.items::before{left:82px}
+.items .t{padding-right:3px}
+.items li::before{left:81px}
+.items::before{left:85px}
+.tr-bk{font-size:13px;letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -2937,7 +2975,7 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 192;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 193;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 28, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -4059,6 +4097,42 @@ function lgLeave(d){
 }
 const lgLi = (it, d) => it && it.legs && it.legs.length ? `<li class="lg-li">${d && d.items && d.items.find(x => !x.void && !x.own) === it && lgLeave(d) ? `<div class="lg-lv">${esc(lgLeave(d))}</div>` : ""}${it.legs.map(p => lgPiece(p, lgDest(it, d))).join("")}${it.late ? `<div class="lg-late">${esc(it.late)}</div>` : ""}</li>` : "";
 const lgHomeLi = h => h && h.legs && h.legs.length ? `<li class="lg-li lg-home"><div class="lg-lv">The way home</div>${h.legs.map(p => lgPiece(p, "")).join("")}${h.late ? `<div class="lg-late">${esc(h.late)}</div>` : ""}</li>` : "";
+/* v193 (council, Dec 29: the rides took more room than the stops). In the day's list a trip between two stops is one line, and a tap
+   opens every piece exactly as before. A trip with a piece nobody checked gets no total: the line says so and keeps the Google Maps link.
+   A leave time and a last-train line never fold. LGO holds what a person opened or closed by hand, so a redraw keeps it. */
+const LGO = {};
+const lgHm = n => n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? ` ${n % 60} min` : ""}` : `${n} min`;
+function lgModes(a){
+  const n = m => a.filter(p => p.mode === m).length, out = n("walk") ? ["walk"] : [];
+  [["train", "trains"], ["bus", "buses"], ["taxi", "taxis"]].forEach(([m, pl]) => { const k = n(m); if(k) out.push(k > 1 ? `${k} ${pl}` : m); });
+  return out.join(", ");
+}
+function lgSum(legs, dest){
+  const n = legsMin(legs), bad = legs.find(p => !p.checked) || (n == null ? legs.find(p => !p.min && p.mode !== "walk") || legs[0] : null);
+  if(bad){
+    const to = (legs.slice().reverse().find(p => p.to) || {}).to, how = lgModes(legs), what = `${how ? lgCap(how) : "Getting"}${to ? " to " + to : how ? "" : " there"}`;
+    return `<span class="lg-s"><b>${esc(what)}</b> · time not checked · ${dest ? `<a href="${lgMap(dest)}" target="_blank" rel="noopener">Check Google Maps</a>` : "check Google Maps"}</span>`;
+  }
+  return `<span class="lg-s"><b>About ${lgHm(n)}</b> · ${esc(lgModes(legs))}</span>`;
+}
+/* o: key (which trip, for LGO), open (open unless closed by hand), dest, lead (a line above that never folds), late, home */
+function lgFold(legs, o){
+  if(!legs || !legs.length) return "";
+  const lead = o.lead ? `<div class="lg-lv">${esc(o.lead)}</div>` : "", late = o.late ? `<div class="lg-late">${esc(o.late)}</div>` : "", cls = `lg-li lg-f${o.home ? " lg-home" : ""}`;
+  const one = legs.length === 1 && legs[0].mode === "walk" && legs[0].checked ? legs[0] : null;
+  if(one) return `<li class="${cls}">${lead}<div class="lg-one">${lgIc("walk")}<span>${esc(one.min ? `Walk ${one.min} min${one.to ? " to " + one.to : ""}` : "On foot")}${one.say ? `<small>${esc(lgEnd(one.say))}</small>` : ""}</span></div>${late}</li>`;
+  const open = o.key in LGO ? LGO[o.key] : !!o.open, main = (legs.find(p => p.mode !== "walk") || legs[0]).mode;
+  return `<li class="${cls}">${lead}<details class="lg-d" data-lgd="${esc(o.key)}"${open ? " open" : ""}><summary>${lgIc(main)}${lgSum(legs, o.dest)}<i class="lg-chev" aria-hidden="true"></i></summary>${legs.map(p => lgPiece(p, o.dest)).join("")}</details>${late}</li>`;
+}
+/* which trips of a day open by themselves because of a booking: the trip into a booked stop, the trip out of one, and the trip to
+   where a booked thing starts when that row has no trip of its own (the walk and trains to the station before a booked train) */
+function lgBooked(d){
+  const i = DAYS.indexOf(d), P = i >= 0 ? planOf(DAYS_ISO[i]) : [], bk = k => !!(P[k] && P[k].booked) || !!(d.items[k] && d.items[k].bk);
+  return d.items.map((it, k) => bk(k) || (k > 0 && bk(k - 1)) || (bk(k + 1) && !(d.items[k + 1].legs || []).length));
+}
+const lgFoldIt = (it, d, k, open) => it && it.legs && it.legs.length ? lgFold(it.legs, {key: d.id + ":" + k, open, dest: lgDest(it, d), lead: d.items.find(x => !x.void && !x.own) === it ? lgLeave(d) : "", late: it.late}) : "";
+const lgFoldHome = (d, open) => d.home && d.home.legs && d.home.legs.length ? lgFold(d.home.legs, {key: d.id + ":home", open, dest: "", lead: "The way home", late: d.home.late, home: 1}) : "";
+document.addEventListener("click", e => { const s = e.target.closest && e.target.closest("details[data-lgd] > summary"); if(s && !e.target.closest("a")) LGO[s.parentNode.dataset.lgd] = !s.parentNode.open; });
 /* Now: the next ride in large type, with what comes before and after it, and one button */
 function lgNow(legs, dest, title, late){
   if(!legs || !legs.length) return "";
@@ -4490,7 +4564,9 @@ function viewCal(sub){
 }
 
 function itemsHtml(d){
-  const W = tmList(d.items);
+  const W = tmList(d.items), bk = lgBooked(d);
+  /* v193: on today's own page the trip into the next stop is open too, as on Now */
+  const di = DAYS.indexOf(d), nx = di >= 0 && DAYS_ISO[di] === jstIso(Date.now()) ? (() => { try{ const m = trSteps(Date.now(), DAYS_ISO[di], meP()); return m && m.next ? m.next.i : -1; }catch(_){ return -1; } })() : -1;
   return d.items.map((it, k)=>{
     if(it.void) return `<li class="void-li" data-ctx="sched|${d.id}:${d.items.indexOf(it)}|${esc(it.b)}"><div class="t">11 AM to 2 PM</div><div class="x"><div class="void-card" role="note"><b>${esc(it.b)}</b><span class="void-jp" aria-hidden="true">空白の100年</span><small>${esc(it.n)}</small></div></div></li>`;
     const tags = (it.tags||[]).map(t=>TAG[t]).join("");
@@ -4498,10 +4574,11 @@ function itemsHtml(d){
       + (it.go ? `<a class="btn ghost sm" href="${it.go}">${ICON.link}${esc(it.goLabel||"Open")}</a>` : "");   // go: a page on this site
     const uk = it.k || (VOTE_ITEMS.some(v=>v.id===it.pic) ? it.pic : "");   // v78: the item's update-trail key
     const hasMore = it.n || link || uk;
-    const head = `<b>${menace(esc(it.b))}</b>${tags?`<span class="row" style="margin-top:3px">${tags}</span>`:""}${uk?updLine(uk):""}`;
+    const gl = it.own ? "" : trGloss(it.n);   // v193: what it is, under the title
+    const head = `<b>${menace(esc(it.b))}</b>${gl?`<small class="it-w">${esc(gl)}</small>`:""}${tags?`<span class="row" style="margin-top:3px">${tags}</span>`:""}${uk?updLine(uk):""}`;
     const th = pic(it.pic, "thumb sm", "day:"+d.id);
-    return `${tmGapLi(d.items, k, W)}${lgLi(it, d)}<li class="${it.key?'key':''} ${th?'haspic':''}${it.own?' own-li':''}" data-ctx="sched|${d.id}:${d.items.indexOf(it)}|${esc(it.own ? "11 AM to 2 PM" : it.b)}"><div class="t">${tmHtml(it, W[k])}</div><div class="x">${hasMore?`<details class="it"${uk?` data-keep="it-${uk}"${foldOpen["it-"+uk]?" open":""}`:""}><summary>${head}</summary>${it.n?`<div class="n">${esc(it.n)}</div>`:""}${link?`<div class="daylinks">${link}</div>`:""}${uk?updFold(uk, it.b):""}</details>`:head}${itemPics(uk)}</div>${th}</li>`;
-  }).join("") + lgHomeLi(d.home);
+    return `${tmGapLi(d.items, k, W)}${lgFoldIt(it, d, k, bk[k] || k === nx)}<li class="${it.key?'key':''} ${th?'haspic':''}${it.own?' own-li':''}" data-ctx="sched|${d.id}:${d.items.indexOf(it)}|${esc(it.own ? "11 AM to 2 PM" : it.b)}"><div class="t">${tmHtml(it, W[k])}</div><div class="x">${hasMore?`<details class="it"${uk?` data-keep="it-${uk}"${foldOpen["it-"+uk]?" open":""}`:""}><summary>${head}</summary>${it.n?`<div class="n n-l">${trSents(it.n).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join("")}</div>`:""}${link?`<div class="daylinks">${link}</div>`:""}${uk?updFold(uk, it.b):""}</details>`:head}${itemPics(uk)}</div>${th}</li>`;
+  }).join("") + lgFoldHome(d, false);
 }
 /* a show-staff card on one food item (H-0153): [English, Japanese, how to say it] */
 function foodCard(c){ const say = (typeof phCanSay === "function" && phCanSay()) ? `<button class="btn ghost sm" data-say="${esc(c[1])}" aria-label="Say it aloud">Say</button>` : "";
@@ -11071,18 +11148,34 @@ function trNowCard(m, t, pv){
     ${hard.length ? `<div class="tr-hard"><span>Booked later today</span>${hard.map(h => `<b>${esc(h.lab)}</b> ${esc(h.it.b)}`).join(" · ")}</div>` : ""}
   </section>`;
 }
+/* v193 (council, Dec 29): what a stop is, said under its title: the first sentence of its note, and the next one too when the first is very short */
+function trSents(n){
+  const s = String(n || ""), out = []; let a = 0;
+  for(let i = 0; i < s.length; i++) if(".!?".includes(s[i]) && (i + 1 >= s.length || /\s/.test(s[i + 1]))){ out.push(s.slice(a, i + 1)); a = i + 1; }
+  if(a < s.length) out.push(s.slice(a));
+  return out;
+}
+function trGloss(n){ const S = trSents(n).map(x => x.trim()).filter(Boolean); return !S.length ? "" : S[0].length < 25 && S[1] ? S[0] + " " + S[1] : S[0]; }
+const trNoteLines = n => { const S = trSents(n).map(x => x.trim()).filter(Boolean); return S.length > 1 ? `<div class="tr-n tr-nl">${S.map(x => `<p>${esc(x)}</p>`).join("")}</div>` : `<p class="tr-n">${esc(n)}</p>`; };
 function trStepList(m, t, pv){
-  const rows = m.st.map(x => {
+  const W = m.st.map(y => y.w), bk = lgBooked(m.d);
+  const row = x => {
     const state = !x.mine ? "also" : x.done ? "done" : x === m.cur ? "now" : x === m.next ? "next" : x.until <= t ? "past" : "later";
     const mark = {done: "✓", now: "●", next: "›", past: "", later: "", also: ""}[state];
-    const key = m.iso + ":" + x.i, open = TR.open === key && !pv;
-    const body = `${x.priv ? `<p class="tr-n">${esc(x.it.void ? x.it.n || "" : "Only on your phone.")}</p>` : x.it.n ? `<p class="tr-n">${esc(x.it.n)}</p>` : ""}${x.mine ? `<div class="tr-acts">${trLinks(x, false)}${trDoneBtn(m, x, pv, false)}</div>` : ""}`;
-    const head = `<span class="tr-dot" aria-hidden="true">${mark}</span><span class="tr-st-t">${tmHtml(x.it, x.w) || esc(x.lab)}</span><span class="tr-st-b">${esc(x.it.b)}${x.booked && !x.priv ? ` <i class="tr-bk">booked</i>` : ""}</span>`;
-    return `${tmGapLi(m.d.items, x.i, m.st.map(y => y.w))}${lgLi(x.it, m.d)}<li class="tr-st ${state}"><details data-trstep="${key}" ${open ? "open" : ""}><summary>${head}</summary><div class="tr-st-body">${body || `<p class="tr-n muted">No notes for this one.</p>`}</div></details></li>`;
-  }).join("");
+    const key = m.iso + ":" + x.i, open = TR.open === key && !pv, gl = x.priv ? "" : trGloss(x.it.n);
+    const body = `${x.priv ? `<p class="tr-n">${esc(x.it.void ? x.it.n || "" : "Only on your phone.")}</p>` : x.it.n ? trNoteLines(x.it.n) : ""}${x.mine ? `<div class="tr-acts">${trLinks(x, false)}${trDoneBtn(m, x, pv, false)}</div>` : ""}`;
+    const head = `<span class="tr-dot" aria-hidden="true">${mark}</span><span class="tr-st-t">${tmHtml(x.it, x.w) || esc(x.lab)}</span><span class="tr-st-b">${esc(x.it.b)}${x.booked && !x.priv ? ` <i class="tr-bk">booked</i>` : ""}${gl ? `<small class="tr-st-w">${esc(gl)}</small>` : ""}</span>`;
+    return `${tmGapLi(m.d.items, x.i, W)}${lgFoldIt(x.it, m.d, x.i, x === m.next || bk[x.i])}<li class="tr-st ${state}"><details data-trstep="${key}" ${open ? "open" : ""}><summary>${head}</summary><div class="tr-st-body">${body || `<p class="tr-n muted">No notes for this one.</p>`}</div></details></li>`;
+  };
+  /* the stops that are over fold into one line: the run from the top that is ticked or past, up to what is on now or next */
+  const over = x => x !== m.cur && x !== m.next && (x.done || x.until <= t);
+  let n = 0; while(n < m.st.length && over(m.st[n])) n++;
+  if(n < 2 || pv) n = 0;
+  const ek = "early:" + m.iso, eo = ek in LGO ? LGO[ek] : false;
+  const early = n ? `<li class="tr-early"><details data-lgd="${ek}"${eo ? " open" : ""}><summary><span>${n} earlier stops</span><i class="lg-chev" aria-hidden="true"></i></summary><ol class="tr-steps">${m.st.slice(0, n).map(row).join("")}</ol></details></li>` : "";
   const dn = m.mine.filter(x => x.done).length;
   return `<div class="sec"><h2>Today's steps</h2><span class="jp" aria-hidden="true">順</span><span class="aside">${dn} of ${m.mine.length} done · <a href="#day/${m.d.id}">Full day</a></span></div>
-    <div class="card tr-list">${pv ? "" : maBtns(m.d.id)}${m.d.leave ? `<div class="tr-leave">${esc(m.d.leave)}</div>` : ""}<ol class="tr-steps">${rows}${lgHomeLi(m.d.home)}</ol></div>`;
+    <div class="card tr-list">${pv ? "" : maBtns(m.d.id)}${m.d.leave ? `<div class="tr-leave">${esc(m.d.leave)}</div>` : ""}<ol class="tr-steps">${early}${m.st.slice(n).map(row).join("")}${lgFoldHome(m.d, !m.next && !m.cur)}</ol></div>`;
 }
 
 /* ---- tonight's stay ---- */
@@ -11154,18 +11247,22 @@ function trBags(t, p){
 function trDay(t, p, pv){
   const iso = jstIso(t), ti = DAYS_ISO.indexOf(iso), m = trSteps(t, iso, p), d = m.d, dp = dparts(iso);
   const nm = nowModel(t), spare = nm.sugg.filter(c => c.kind === "bucket").slice(0, 2);
+  const dToday = !pv && !!meP() && PL.draft.some(x => x.day === iso);
   const near = fold(`<span class="hanko sm ind" aria-hidden="true">近</span>Near me: food, konbini, mosques`, nearHtml(nm), !!TR.near && !pv, "nw-f", `data-near id="trNear"`);
   return trHero(`${p ? `Hi ${esc(p.name)} · ` : ""}Day ${ti + 1} of ${DAYS.length} · ${esc(d.city)}`, esc(d.title), `${dp.wd} ${dp.mon} ${dp.d} · <b data-trclk>${trClock(t)}</b> in Japan`, {pic: d.pic, ti, kan: d.kan})
     + (p ? personalLine(ti) : `<div class="card tight" style="margin-top:12px;display:flex;gap:12px;align-items:center"><div style="flex:1"><b>Tell the site who you are</b><div class="small muted">The guide then follows your own flights and steps.</div></div><button class="btn red sm" data-pickme>Pick your name</button></div>`)
     + trNowCard(m, t, pv)
     + (pv ? "" : lateCard(m))
+    /* v193 (council, Dec 29: "the plan is hard to find on the home page"): today's steps come right after the Now card. A draft for today
+       that still needs a yes stays above them, because nothing else on the page can wait less */
+    + (pv || !dToday ? "" : planCard())
+    + trStepList(m, t, pv)
     + (pv ? "" : trBags(t, p))
     + (pv ? "" : (() => { try{ return tonightCard(); }catch(_){ return ""; } })())
-    + (pv ? "" : partyCard() + planCard() + bingoCard())
+    + (pv ? "" : partyCard() + (dToday ? "" : planCard()) + bingoCard())
     + trTools(ti)
     + (pv ? "" : receiptCard() + shopCard())
     + (pv ? "" : trSys())
-    + trStepList(m, t, pv)
     + trWho(ti, p)
     + trStayCard(ti)
     + `<section class="card tight tr-pray">${prayLine(t, iso)}${d.pray ? `<p class="small muted" style="margin:8px 0 0">${esc(d.pray)}</p>` : ""}</section>`
@@ -12867,5 +12964,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v192-->
+<!--j26-end:v193-->
 </html>
