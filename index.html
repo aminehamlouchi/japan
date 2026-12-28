@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=188,done=0;
+(function(){var V=189,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2885,7 +2885,7 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 188;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 189;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 27, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -3034,8 +3034,8 @@ const DAYS = [
     {t:"3:15 PM", b:"Sam lands at Narita", n:"He reaches Shibuya at 5:37 or 6:08 PM and all of us meet him on the platform: see 5:30 PM."},
     {t:"~4:40 PM", b:"Maghrib at Shibuya PARCO 5F", n:"Prayer room with wudu, 11 AM to 9 PM, one floor below JoJo World. Maghrib is 4:35 PM. Sam reaches Shibuya about 6 PM and can pray on arrival (Isha is 6:02 PM).", map:"Shibuya PARCO"},
     {t:"Evening", b:"JoJo World Shibuya", pic:"jojo-shibuya", n:"PARCO 6F, plan 2 hours, open until 9 PM. Free entry, attractions ¥660 to ¥990. It may switch to numbered tickets over the holidays, so check @THE_JOJO_WORLD the night before. Leave at 5:20 PM to meet Sam. There is time to come back after Shibuya Sky: the Pokémon Center is on the same floor.", link:"https://bandainamco-am.co.jp/official_shop/jojo/tokyo/", key:true},
-    {t:"5:30 PM", b:"Meet Sam at Shibuya Station, platform 3", n:"Everyone goes. Tap in with Suica, or buy a platform ticket (入場券, ¥160), and wait on platform 3 at the car number he texts. His train comes in at 5:37 PM. If he texts that he is on the later one, it comes in at 6:08 PM, so be there by 6:00. Go out through the Central Gate (中央改札), put his suitcase in a locker on floor B1 of Shibuya Scramble Square, then go up.", go:"#arrive/sam", goLabel:"His guide", map:"JR Shibuya Station", key:true},
-    {t:"6:20 PM", b:"Shibuya Sky at night, with Sam", pic:"shibuya-sky", n:"Booked: entry is 6:20 to 6:39 PM, and late arrivals can be turned away. Bring your passport. A night view, moved from sunset so Sam can come (he reaches Shibuya at 5:37 or 6:08 PM). Suitcases can't go up, so Sam's goes in a locker on floor B1 first.", link:"https://www.shibuya-scramble-square.com/sky/", key:true},
+    {t:"5:30 PM", b:"Meet Sam at Shibuya Station, platform 3", n:"Everyone goes. Tap in with Suica, or buy a platform ticket (入場券, ¥160), and wait on platform 3 at the car number he texts. His train comes in at 5:37 PM. If he texts that he is on the later one, it comes in at 6:08 PM, so be there by 6:00. His suitcase goes in a large locker inside the Central Gate (中央改札), by the stairs to platforms 3 and 4, before we leave the station. The Shibuya Sky building has no lockers for it. Then go out the Central Gate and up.", go:"#arrive/sam", goLabel:"His guide", map:"JR Shibuya Station", key:true},
+    {t:"6:20 PM", b:"Shibuya Sky at night, with Sam", pic:"shibuya-sky", n:"Booked: entry is 6:20 to 6:39 PM, and late arrivals can be turned away. Bring your passport. A night view, moved from sunset so Sam can come (he reaches Shibuya at 5:37 or 6:08 PM). Suitcases can't go up and the building has no large lockers, so Sam's stays in a station locker.", link:"https://www.shibuya-scramble-square.com/sky/", key:true},
     {t:"", b:"Pokémon Center Shibuya", pic:"pokecenter", n:"Same floor as JoJo World, so you can finish that one too.", link:"https://www.pokemon.co.jp/shop/en/"},
     {t:"", b:"Mugiwara Store Shibuya (One Piece)", n:"The biggest Straw Hat shop, on 6F of MAGNET by SHIBUYA109 at the crossing (not in PARCO). 10 AM to 9 PM.", map:"MAGNET by SHIBUYA109"},
     {t:"Night", b:"Shibuya crossing on the way out (we cross it again on Jan 3 with everyone)", pic:"shibuya-night", map:"Shibuya Scramble Crossing"},
@@ -9260,14 +9260,14 @@ const ARRIVALS = [
    {t:"Text the group: which train and your car number."},
    {t:"The stops are Terminal 2, Tokyo, Shinagawa, then **Shibuya** (渋谷). The 4:19 arrives at **5:37 PM**. The 4:44 arrives at **6:08 PM**. Get off at Shibuya. Do not ride on to Shinjuku.", jp:"渋谷", en:"Shibuya"},
    {t:"**Step off and stop on the platform, by the door you came out of.** All of us are on the platform (platform 3). Don't go through any gate."},
-   {t:"We walk you to Shibuya Scramble Square: your suitcase goes into a large locker on floor B1 (about ¥700, about $4), then we go up to Shibuya Sky.", jp:"渋谷スクランブルスクエア B1 コインロッカー", en:"Shibuya Scramble Square, B1, coin lockers"},
-   {t:"After Shibuya Sky, get your suitcase and ride back with us: the JR Yamanote Line to Shinjuku, the yellow Chuo-Sobu local 2 stops to Higashi-Nakano, then the walk below, about 10 min."},
+   {t:"**Before we leave the station,** your suitcase goes into a large locker inside the Central Gate (中央改札), by the stairs to platforms 3 and 4 (about ¥700, about $4, open 5 AM to midnight). Pay with Suica or a card. The Shibuya Sky building has no lockers for a suitcase. Then we go out the Central Gate and up to Shibuya Sky.", jp:"中央改札内 大型コインロッカー", en:"Large coin lockers, inside the Central Gate"},
+   {t:"At the end of the night, before midnight, tap in at the Central Gate, get your suitcase and ride back with us: the JR Yamanote Line to Shinjuku, the yellow Chuo-Sobu local 2 stops to Higashi-Nakano, then the walk below, about 10 min."},
   ], walkFrom:0, walkFold:true,
   extra:["Missed the 4:44: you miss Shibuya Sky (no refund on your ticket, about $21). Take the 5:16 PM, which reaches Shibuya at 6:41 PM, and do the same thing: get off at Shibuya and wait on the platform. We come down to get you.",
          "Wrong stop, or you rode on to Shinjuku: stay on that platform and text us.",
-         "If the Scramble Square lockers are full: ecbo cloak at Big Echo Shibuya Center-Gai, across the crossing, about ¥800 (about $5), open 24 hours, and you can book it ahead.",
+         "If the lockers inside the Central Gate are full: there are more by the South Gate (南改札). If those are full too: ecbo cloak at Big Echo Shibuya Center-Gai, across the crossing, about ¥800 (about $5), open 24 hours, and you can book it ahead.",
          "Yen: the 7-Eleven ATM in the arrivals hall has an English menu and takes a debit card."],
-  forUs:"Each of us buys a platform ticket at JR Shibuya (入場券, ¥160) or taps in with Suica, and we wait on platform 3 at his car number from 5:30 PM (the 4:19 train) or 6:00 PM (the 4:44 train). Leave through the Central Gate (中央改札), which opens onto Shibuya Scramble Square.",
+  forUs:"Each of us buys a platform ticket at JR Shibuya (入場券, ¥160) or taps in with Suica, and we wait on platform 3 at his car number from 5:30 PM (the 4:19 train) or 6:00 PM (the 4:44 train). Go in 5 minutes early and check that a large locker is free inside the Central Gate (中央改札), by the stairs to platforms 3 and 4. His suitcase goes in there before we leave the station, because Shibuya Scramble Square has no lockers for it. Then leave through the Central Gate, which opens onto Shibuya Scramble Square.",
   maps:[["Narita T1 to Shibuya", gDir("Narita Airport Terminal 1", "Shibuya Station", "transit")], ["Walk from Higashi-Nakano", gDir("Higashi-Nakano Station", APT_LL, "walking")]]},
  {id:"fawwaz", who:["Fawwaz"], flight:2, title:"Narita to the apartment by taxi, then Asakusa", when:"Tue Dec 29 · lands 3:00 PM · Narita Terminal 1 (UA 7938, flown by ANA)",
   sum:"One train to Shinjuku, a taxi to the apartment to drop your bags, then an Uber to Asakusa. We meet you at Kaminarimon at 7:30 PM. Dinner is at 8:00 PM.",
@@ -12611,5 +12611,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v188-->
+<!--j26-end:v189-->
 </html>
