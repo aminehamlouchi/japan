@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=193,done=0;
+(function(){var V=194,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2926,7 +2926,7 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 .tr-st-b{font-size:16px;font-weight:700;line-height:1.3}
 .tr-st.also .tr-st-b,.tr-st.done .tr-st-b{font-weight:600}
 .tr-st-w,.it-w{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:400;font-style:normal;line-height:1.35;color:var(--ink2);margin-top:2px}
-.tr-st details[open] .tr-st-w,.it[open] .it-w{display:none}
+.tr-st details[open] .tr-st-w.wn,.it[open] .it-w.wn{display:none}
 .tr-nl p,.items .x .n-l p{margin:0 0 6px}
 .tr-nl p:last-child,.items .x .n-l p:last-child{margin-bottom:0}
 .items li{grid-template-columns:76px 1fr}
@@ -2941,6 +2941,17 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 .items li::before{left:81px}
 .items::before{left:85px}
 .tr-bk{font-size:13px;letter-spacing:.02em}
+/* v194 (council, Dec 29, part 2): the choices of a "pick one" stop, as rows */
+.op-l{margin:8px 0 10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.op{padding:10px 12px;border-bottom:1px solid var(--line)}
+.op:last-child{border-bottom:0}
+.op b{display:block;font-size:16px;font-weight:700;line-height:1.3;color:var(--ink)}
+.op-w{display:block;font-size:14px;line-height:1.35;color:var(--ink2);margin-top:1px}
+.op-m{display:block;font-size:13px;line-height:1.35;color:var(--ink2);margin-top:3px}
+.op-m a{font-weight:600}
+.op-h{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:10px 0 0}
+.tr-st-o,.it-o,.tr-then-o{display:block;font-size:13.5px;font-weight:600;font-style:normal;color:var(--indigo);margin-top:3px;line-height:1.3}
+.tr-w{font-size:14.5px;line-height:1.35;color:var(--ink2);margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -2975,7 +2986,7 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 193;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 194;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 28, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -4573,11 +4584,12 @@ function itemsHtml(d){
     const link = (it.link ? `<a class="btn ghost sm" href="${it.link}" target="_blank" rel="noopener">${ICON.link}Website</a>` : it.map ? `<a class="btn ghost sm" href="${mapUrl(it.map)}" target="_blank" rel="noopener">${ICON.map}Map</a>` : "")
       + (it.go ? `<a class="btn ghost sm" href="${it.go}">${ICON.link}${esc(it.goLabel||"Open")}</a>` : "");   // go: a page on this site
     const uk = it.k || (VOTE_ITEMS.some(v=>v.id===it.pic) ? it.pic : "");   // v78: the item's update-trail key
-    const hasMore = it.n || link || uk;
-    const gl = it.own ? "" : trGloss(it.n);   // v193: what it is, under the title
-    const head = `<b>${menace(esc(it.b))}</b>${gl?`<small class="it-w">${esc(gl)}</small>`:""}${tags?`<span class="row" style="margin-top:3px">${tags}</span>`:""}${uk?updLine(uk):""}`;
+    const ol = it.own ? "" : optLine(it);   // v194: the choices of a "pick one" stop
+    const hasMore = it.n || link || uk || ol;
+    const w = it.own ? "" : trW(it), gl = it.own ? "" : w || trGloss(it.n);   // v193: what it is, under the title. v194: the row's own line when it has one
+    const head = `<b>${menace(esc(it.b))}</b>${gl?`<small class="it-w${w ? "" : " wn"}">${esc(gl)}</small>`:""}${ol?`<small class="it-o">${esc(ol)}</small>`:""}${tags?`<span class="row" style="margin-top:3px">${tags}</span>`:""}${uk?updLine(uk):""}`;
     const th = pic(it.pic, "thumb sm", "day:"+d.id);
-    return `${tmGapLi(d.items, k, W)}${lgFoldIt(it, d, k, bk[k] || k === nx)}<li class="${it.key?'key':''} ${th?'haspic':''}${it.own?' own-li':''}" data-ctx="sched|${d.id}:${d.items.indexOf(it)}|${esc(it.own ? "11 AM to 2 PM" : it.b)}"><div class="t">${tmHtml(it, W[k])}</div><div class="x">${hasMore?`<details class="it"${uk?` data-keep="it-${uk}"${foldOpen["it-"+uk]?" open":""}`:""}><summary>${head}</summary>${it.n?`<div class="n n-l">${trSents(it.n).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join("")}</div>`:""}${link?`<div class="daylinks">${link}</div>`:""}${uk?updFold(uk, it.b):""}</details>`:head}${itemPics(uk)}</div>${th}</li>`;
+    return `${tmGapLi(d.items, k, W)}${lgFoldIt(it, d, k, bk[k] || k === nx)}<li class="${it.key?'key':''} ${th?'haspic':''}${it.own?' own-li':''}" data-ctx="sched|${d.id}:${d.items.indexOf(it)}|${esc(it.own ? "11 AM to 2 PM" : it.b)}"><div class="t">${tmHtml(it, W[k])}</div><div class="x">${hasMore?`<details class="it"${uk?` data-keep="it-${uk}"${foldOpen["it-"+uk]?" open":""}`:""}><summary>${head}</summary>${optRows(it, d.city)}${it.n?`<div class="n n-l">${trSents(it.n).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join("")}</div>`:""}${link?`<div class="daylinks">${link}</div>`:""}${uk?updFold(uk, it.b):""}</details>`:head}${itemPics(uk)}</div>${th}</li>`;
   }).join("") + lgFoldHome(d, false);
 }
 /* a show-staff card on one food item (H-0153): [English, Japanese, how to say it] */
@@ -11132,17 +11144,18 @@ function trNowCard(m, t, pv){
   const chip = x.priv ? "" : x.booked ? `<span class="chip c-red">Booked</span>` : x.fixed ? `<span class="chip c-gold">Set time</span>` : "";
   const th = x.priv ? "" : pic(x.it.pic, "thumb tr-th", "day:" + m.d.id);
   const soon = isNow && nx && nx.fixed && nx.at - t < 45 * 60e3;
-  const then = nx ? `<a class="tr-then${soon ? " soon" : ""}" href="#day/${m.d.id}"><span class="tr-then-l">${soon ? "Start moving" : "Then"}</span><span class="tr-then-b"><b>${esc(nx.lab || "After")}</b> ${esc(nx.it.b)}${nx.booked ? ` <span class="chip c-red">Booked</span>` : ""}</span><span class="tr-then-in" data-trin="${nx.at}">in ${inHm(Math.max(0, nx.at - t))}</span></a>` : `<div class="tr-then none">Nothing set after this today.</div>`;
+  const then = nx ? `<a class="tr-then${soon ? " soon" : ""}" href="#day/${m.d.id}"><span class="tr-then-l">${soon ? "Start moving" : "Then"}</span><span class="tr-then-b"><b>${esc(nx.lab || "After")}</b> ${esc(nx.it.b)}${nx.booked ? ` <span class="chip c-red">Booked</span>` : ""}${!nx.priv && optLine(nx.it) ? `<small class="tr-then-o">${esc(optLine(nx.it))}</small>` : ""}</span><span class="tr-then-in" data-trin="${nx.at}">in ${inHm(Math.max(0, nx.at - t))}</span></a>` : `<div class="tr-then none">Nothing set after this today.</div>`;
   /* v179: the next travel piece. On the way to x when nothing is on now, else on to what comes after it, else home */
   const go = isNow ? nx : x, lg = go ? lgNow(go.it.legs, lgDest(go.it, m.d), isNow ? `Next, to ${go.it.b}` : "How to get there") : trHome(m);
   const free = !isNow && !x.dl ? tmGap(m.d.items, x.i, m.st.map(y => y.w)) : null, inFree = free && t >= jstAt(m.iso, free[0]) && t < jstAt(m.iso, free[1]);
   const hard = m.hard.filter(h => h !== x && h !== nx && h.booked);
   return `<section class="card tr-now${isNow ? " is-now" : ""}">${inFree ? `<div class="tr-free1"><b>Free time until ${tmTxt(free[1])}</b></div>` : ""}${lab}
-    <div class="tr-main"><div class="tr-mtxt">${x.lab ? `<div class="tr-t">${esc(x.lab)}</div>` : ""}<h2>${esc(x.it.b)}</h2>${chip}</div>${th}</div>
+    <div class="tr-main"><div class="tr-mtxt">${x.lab ? `<div class="tr-t">${esc(x.lab)}</div>` : ""}<h2>${esc(x.it.b)}</h2>${!x.priv && trW(x.it) ? `<p class="tr-w">${esc(trW(x.it))}</p>` : ""}${chip}</div>${th}</div>
     ${tight ? `<div class="tr-go"><b>Head there now.</b> It ${x.dl ? "is due" : "starts"} <span data-trin="${x.at}">in ${inHm(Math.max(0, wait))}</span>.</div>` : isNow && x.dl && wait > 0 ? `<div class="tr-go"><b>Deadline:</b> <span data-trin="${x.at}">in ${inHm(wait)}</span>.</div>` : ""}
+    ${!x.priv && optsOf(x.it).length ? `<div class="op-h">Pick one</div>${optRows(x.it, m.d.city)}` : ""}
     ${trNote(x)}
     ${isNow ? "" : lg}
-    <div class="tr-acts">${trLinks(x, true, !isNow && !!lg)}${trDoneBtn(m, x, pv, true)}${pv || x.priv ? "" : `<button class="btn ghost sm" data-tellpuran="${esc(m.d.id + ":" + x.i)}" data-cititle="${esc(x.it.b)}">Tell Puran</button>`}</div>
+    <div class="tr-acts">${trLinks(x, true, (!isNow && !!lg) || (!x.priv && optsOf(x.it).length > 0))}${trDoneBtn(m, x, pv, true)}${pv || x.priv ? "" : `<button class="btn ghost sm" data-tellpuran="${esc(m.d.id + ":" + x.i)}" data-cititle="${esc(x.it.b)}">Tell Puran</button>`}</div>
     ${then}
     ${isNow ? lg : ""}
     ${hard.length ? `<div class="tr-hard"><span>Booked later today</span>${hard.map(h => `<b>${esc(h.lab)}</b> ${esc(h.it.b)}`).join(" · ")}</div>` : ""}
@@ -11157,14 +11170,25 @@ function trSents(n){
 }
 function trGloss(n){ const S = trSents(n).map(x => x.trim()).filter(Boolean); return !S.length ? "" : S[0].length < 25 && S[1] ? S[0] + " " + S[1] : S[0]; }
 const trNoteLines = n => { const S = trSents(n).map(x => x.trim()).filter(Boolean); return S.length > 1 ? `<div class="tr-n tr-nl">${S.map(x => `<p>${esc(x)}</p>`).join("")}</div>` : `<p class="tr-n">${esc(n)}</p>`; };
+/* v194 (council, Dec 29, part 2): a row can carry w, what it is in one short line, and opts, the choices of a "pick one" stop:
+   up to five of {b name, w what it is, time, cost, map}. Both are optional, and a plan without them draws as before. */
+const trS = v => v == null ? "" : String(v).trim();
+const trW = it => it && typeof it.w === "string" ? it.w.trim().slice(0, 80) : "";
+const optsOf = it => it && Array.isArray(it.opts) ? it.opts.filter(o => o && typeof o === "object" && trS(o.b)).slice(0, 5) : [];
+function optLine(it){ const O = optsOf(it); return O.length ? `${O.length} choice${O.length > 1 ? "s" : ""}: ${O.slice(0, 2).map(o => trS(o.b).slice(0, 30)).join(", ")}${O.length > 2 ? `, +${O.length - 2}` : ""}` : ""; }
+function optRows(it, city){
+  const O = optsOf(it); if(!O.length) return "";
+  return `<div class="op-l" role="list">${O.map(o => { const meta = [trS(o.time).slice(0, 40), trS(o.cost).slice(0, 40)].filter(Boolean).map(esc), q = trS(o.map).slice(0, 120) || trS(o.b).slice(0, 60) + " " + (city || "");
+    return `<div class="op" role="listitem"><b>${esc(trS(o.b).slice(0, 60))}</b>${trS(o.w) ? `<span class="op-w">${esc(trS(o.w).slice(0, 80))}</span>` : ""}<span class="op-m">${meta.join(" · ")}${meta.length ? " · " : ""}<a href="${trDirUrl(q)}" target="_blank" rel="noopener">Directions</a></span></div>`; }).join("")}</div>`;
+}
 function trStepList(m, t, pv){
   const W = m.st.map(y => y.w), bk = lgBooked(m.d);
   const row = x => {
     const state = !x.mine ? "also" : x.done ? "done" : x === m.cur ? "now" : x === m.next ? "next" : x.until <= t ? "past" : "later";
     const mark = {done: "✓", now: "●", next: "›", past: "", later: "", also: ""}[state];
-    const key = m.iso + ":" + x.i, open = TR.open === key && !pv, gl = x.priv ? "" : trGloss(x.it.n);
-    const body = `${x.priv ? `<p class="tr-n">${esc(x.it.void ? x.it.n || "" : "Only on your phone.")}</p>` : x.it.n ? trNoteLines(x.it.n) : ""}${x.mine ? `<div class="tr-acts">${trLinks(x, false)}${trDoneBtn(m, x, pv, false)}</div>` : ""}`;
-    const head = `<span class="tr-dot" aria-hidden="true">${mark}</span><span class="tr-st-t">${tmHtml(x.it, x.w) || esc(x.lab)}</span><span class="tr-st-b">${esc(x.it.b)}${x.booked && !x.priv ? ` <i class="tr-bk">booked</i>` : ""}${gl ? `<small class="tr-st-w">${esc(gl)}</small>` : ""}</span>`;
+    const key = m.iso + ":" + x.i, open = TR.open === key && !pv, w = x.priv ? "" : trW(x.it), gl = x.priv ? "" : w || trGloss(x.it.n), ol = x.priv ? "" : optLine(x.it);
+    const body = `${x.priv ? `<p class="tr-n">${esc(x.it.void ? x.it.n || "" : "Only on your phone.")}</p>` : optRows(x.it, m.d.city) + (x.it.n ? trNoteLines(x.it.n) : "")}${x.mine ? `<div class="tr-acts">${trLinks(x, false)}${trDoneBtn(m, x, pv, false)}</div>` : ""}`;
+    const head = `<span class="tr-dot" aria-hidden="true">${mark}</span><span class="tr-st-t">${tmHtml(x.it, x.w) || esc(x.lab)}</span><span class="tr-st-b">${esc(x.it.b)}${x.booked && !x.priv ? ` <i class="tr-bk">booked</i>` : ""}${gl ? `<small class="tr-st-w${w ? "" : " wn"}">${esc(gl)}</small>` : ""}${ol ? `<small class="tr-st-o">${esc(ol)}</small>` : ""}</span>`;
     return `${tmGapLi(m.d.items, x.i, W)}${lgFoldIt(x.it, m.d, x.i, x === m.next || bk[x.i])}<li class="tr-st ${state}"><details data-trstep="${key}" ${open ? "open" : ""}><summary>${head}</summary><div class="tr-st-body">${body || `<p class="tr-n muted">No notes for this one.</p>`}</div></details></li>`;
   };
   /* the stops that are over fold into one line: the run from the top that is ticked or past, up to what is on now or next */
@@ -11579,7 +11603,7 @@ const plOf = iso => plLocked().find(p => p.day === iso) || null;
 const plIdx = iso => DAYS_ISO.indexOf(iso);
 /* one day as a plan makes it (locked, or a draft that is only being copied): the plan's times and notes over the day's own rows */
 const plMake = (l, base, city) => ({
-  items: l ? l.items.map(r => { const o = r.src && base.items.find(x => x.b === r.src); return o ? Object.assign({}, o, {t: r.t, e: r.e, t0: r.t === o.t ? o.t0 : undefined, ex: r.t === o.t && r.e === o.e ? o.ex : undefined}, r.b !== o.b ? {b: r.b} : {}, r.map ? {map: r.map} : {}, r.note ? {n: r.n} : {}, r.legs ? {legs: r.legs} : {}, r.late ? {late: r.late} : {}) : {t: r.t, e: r.e, b: r.b, legs: r.legs, late: r.late, n: r.n || "", map: r.map || r.b + " " + city}; }) : base.items.slice(),
+  items: l ? l.items.map(r => { const o = r.src && base.items.find(x => x.b === r.src); return o ? Object.assign({}, o, {t: r.t, e: r.e, t0: r.t === o.t ? o.t0 : undefined, ex: r.t === o.t && r.e === o.e ? o.ex : undefined}, r.b !== o.b ? {b: r.b} : {}, r.map ? {map: r.map} : {}, r.note ? {n: r.n} : {}, r.legs ? {legs: r.legs} : {}, r.late ? {late: r.late} : {}, r.w ? {w: r.w} : {}, r.opts ? {opts: r.opts} : {}) : {t: r.t, e: r.e, b: r.b, legs: r.legs, late: r.late, n: r.n || "", map: r.map || r.b + " " + city, w: r.w, opts: r.opts}; }) : base.items.slice(),   // v194: w and opts ride along
   title: (l && l.title) || base.title, short: (l && l.title) || base.short, leave: (l && l.leave) || base.leave, home: (l && l.home) || base.home});
 function plApply(list){
   let changed = false;
@@ -12964,5 +12988,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v193-->
+<!--j26-end:v194-->
 </html>
