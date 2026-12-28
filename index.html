@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=191,done=0;
+(function(){var V=192,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2861,6 +2861,48 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 .late-row .btn{min-height:44px}
 .late-row p{margin:0;flex-basis:100%}
 .late-opts{display:flex;gap:8px;flex-wrap:wrap;flex-basis:100%}
+
+/* v192: Sam's bingo. A stamp card: each called square gets a red seal and the caller's face */
+.bn-head{text-align:center;margin:6px 0 6px}
+.bn-jp{font-family:var(--display);font-weight:800;font-size:34px;letter-spacing:.14em;line-height:1.1;margin:0;color:var(--red)}
+.bn-head h2{font-family:var(--font);font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin:3px 0 0}
+.bn-head .small{margin:2px 0 0}
+.bn-status{text-align:center;margin:0 0 6px;font-size:14px}
+.bn-card{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-auto-rows:1fr;gap:3px;margin:0 -12px;padding:4px;border:2px solid var(--ink);border-radius:14px;background:var(--paper2);box-shadow:var(--panel)}
+.bn-c{position:relative;display:flex;align-items:center;justify-content:center;min-height:76px;margin:0;padding:2px 1px;border:1px solid var(--line2);border-radius:8px;background:var(--card);color:var(--ink);font:500 11px/1.16 var(--font);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden}
+.bn-card[data-n="6"] .bn-c{font-size:10px;min-height:64px}
+.bn-tx{display:block;max-width:100%;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;text-wrap:balance}
+.bn-c:focus-visible{outline:2px solid var(--indigo);outline-offset:1px}
+.bn-c.called{background:var(--red-soft);border-color:var(--red)}
+.bn-c.called .bn-tx{position:relative;z-index:1}
+.bn-c.line{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold);background:var(--gold-soft)}
+.bn-c.hold{background:repeating-linear-gradient(45deg,var(--paper2) 0 6px,var(--card) 6px 12px);color:var(--muted);font-style:italic}
+.bn-c.none{background:transparent;border-style:dashed;cursor:default}
+.bn-st{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:52px;height:52px;margin:-26px 0 0 -26px;border:3px solid var(--red);border-radius:50%;color:var(--red);font:800 28px/1 var(--display);font-style:normal;transform:rotate(-12deg);opacity:.26;pointer-events:none}
+.bn-c .bn-by{position:absolute;left:1px;top:1px;--sz:14px;border-width:1px;z-index:2}
+.bn-how{text-align:center;margin:8px 0 12px}
+.bn-sec{margin-top:12px}
+.bn-sec h3{font-family:var(--display);font-size:18px;margin:0 0 8px}
+.bn-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bn-list li{display:flex;gap:10px;align-items:center}
+.bn-list li>span:not(.pf):not(.bn-acts), .bn-row>span:not(.pf){flex:1;min-width:0}
+.bn-list small, .bn-who small, .bn-now small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.bn-row{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.bn-acts{display:flex;gap:6px;flex:none}
+.bn-acts .btn{min-height:40px}
+.bn-add{display:flex;gap:8px}
+.bn-add input, .bn-sheet input[type=text]{flex:1;min-width:0;width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line2);border-radius:10px;background:var(--card);color:var(--ink)}
+.bn-ideas{margin-top:12px}
+.bn-big{font-family:var(--display);font-size:22px;line-height:1.3;margin:10px 0 14px}
+.bn-who{display:flex;gap:10px;align-items:center}
+.bn-note{margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--line2);background:var(--paper2);border-radius:0 10px 10px 0}
+.bn-pic{margin-top:12px}
+.bn-pic img{display:block;width:100%;max-height:50vh;object-fit:contain;border-radius:12px;background:var(--paper2)}
+.bn-shot{display:flex;gap:10px;align-items:center;margin:10px 0 0}
+.bn-shot .btn{min-height:44px}
+.bn-go{width:100%;justify-content:center;min-height:48px;margin-top:14px;font-size:16px}
+.bn-now{display:flex;gap:12px;align-items:center;padding:10px 12px;margin-top:12px;text-decoration:none;color:inherit}
+.bn-now-t{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -2895,8 +2937,8 @@ body[data-view="receipts"] #rpBub,body[data-view="shop"] #rpBub{display:none}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 191;   // the version, from the cache name in sw.js; shown in the footer
-const BUILT_ON = 'Dec 27, 2026';   // the build day in Eastern time; data.js uses it for Updated
+const SITE_V = 192;   // the version, from the cache name in sw.js; shown in the footer
+const BUILT_ON = 'Dec 28, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -4105,7 +4147,7 @@ const TABS = [
  {id:"frames", label:"Frames", k:"画"},
  {id:"more", label:"More", k:"他", mobile:true, only:"mobile"},
 ];
-const MORE_IDS = ["myai","taxback","receipts","shop","plan","shots","poses","mine","search","gifts","phrases","fiqh","fiqhan","fiqhdiff","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake","trip"];
+const MORE_IDS = ["bingo","myai","taxback","receipts","shop","plan","shots","poses","mine","search","gifts","phrases","fiqh","fiqhan","fiqhdiff","tonight","arrive","notify","prints","bucket","journal","finds","now","flights","stays","book","info","days","bags","frames","alarms","updates","guide","inbox","lake","trip"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pic = (id, cls="thumb", set="one") => (id && typeof PICS!=="undefined" && PICS[id]) ? `<img class="${cls}" src="img/${id}.webp" alt="" loading="lazy" decoding="async" data-lb="${id}" data-lbset="${set}" role="button" tabindex="0">` : "";
@@ -5474,10 +5516,10 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 /* v157: the More list without the private entry, so Search can list the pages too */
-function moreStatic(){ return [["myai","写","Copy the plan for my AI","The whole trip as text, to paste into your own AI"],["taxback","免","Get the tax back","How to shop tax-free, and what to do at the airport"],["receipts","領","Receipts","Every receipt in English, and who had what"],["shop","買","Shopping list","Things to buy here. Each one is private or public"],["plan","相","Plan with everyone","One live chat with all of us and Puran. Change a day and lock it in"],["gifts","贈","My gifts","A private list of gifts to bring or buy, with who each one is for. Only you see yours"],["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","撮","My frames","The ones you kept, in the order you'll reach them, with a pin and a tick for each"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
+function moreStatic(){ return [["bingo","賓","Bingo","Sam's Japan trip bingo. Call a square when it happens"],["myai","写","Copy the plan for my AI","The whole trip as text, to paste into your own AI"],["taxback","免","Get the tax back","How to shop tax-free, and what to do at the airport"],["receipts","領","Receipts","Every receipt in English, and who had what"],["shop","買","Shopping list","Things to buy here. Each one is private or public"],["plan","相","Plan with everyone","One live chat with all of us and Puran. Change a day and lock it in"],["gifts","贈","My gifts","A private list of gifts to bring or buy, with who each one is for. Only you see yours"],["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","撮","My frames","The ones you kept, in the order you'll reach them, with a pin and a tick for each"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
 /* v186 (council, Dec 27): a short More for the trip. Pages that belong together share one entry and have tabs at the top (mergeTabs);
    the ones only needed before the trip are left off the list. Every page keeps its address and stays in Search. */
-const MORE_NOW = ["stays","arrive","phrases","info","search","plan","myai","receipts","shop","taxback","bags","flights","frames","journal","bucket","finds","fiqh","guide","gifts","inbox","alarms"];
+const MORE_NOW = ["stays","arrive","phrases","info","search","plan","bingo","myai","receipts","shop","taxback","bags","flights","frames","journal","bucket","finds","fiqh","guide","gifts","inbox","alarms"];
 const MORE_AS = {info:["Emergency and good to know","Police 110, ambulance 119, money, Suica, onsen"], frames:["Frames and photos","Your checklist, every frame, the shot list and poses"], fiqh:["What the two scholars said","Their own opinions, as a reference. Not a rule for the trip"], inbox:["Notifications","What was sent, what changed, and what reaches your phone"], search:["Search","Find anything in the plan: a place, a food, a booking"]};
 const MERGE = [[["prints","My frames"],["frames","All frames"],["shots","Shot list"],["poses","Poses"]], [["inbox","Sent to you"],["updates","What changed"],["notify","Choose"]], [["cal","Calendar"],["days","All days"]]];
 function mergeTabs(v, sub){
@@ -5840,7 +5882,7 @@ let keepScroll = false;
 function render(){
   if(typeof syncVoid === "function") syncVoid();
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {myai:viewMyai, shots:()=>viewShots(sub), poses:()=>viewPoses(sub), mine:viewMine, phrases:viewPhrases, search:viewSearch, gifts:viewGifts, plan:viewPlan, shop:viewShop, receipts:viewReceipts, taxback:viewTaxback, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:()=>viewPrintsTop(sub), pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, trip:viewTrip, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFramesTop(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {bingo:viewBingo, myai:viewMyai, shots:()=>viewShots(sub), poses:()=>viewPoses(sub), mine:viewMine, phrases:viewPhrases, search:viewSearch, gifts:viewGifts, plan:viewPlan, shop:viewShop, receipts:viewReceipts, taxback:viewTaxback, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:()=>viewPrintsTop(sub), pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, trip:viewTrip, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFramesTop(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   if(typeof tripSync === "function"){ try{ tripSync(v); }catch(_){} }
@@ -11119,7 +11161,7 @@ function trDay(t, p, pv){
     + (pv ? "" : lateCard(m))
     + (pv ? "" : trBags(t, p))
     + (pv ? "" : (() => { try{ return tonightCard(); }catch(_){ return ""; } })())
-    + (pv ? "" : partyCard() + planCard())
+    + (pv ? "" : partyCard() + planCard() + bingoCard())
     + trTools(ti)
     + (pv ? "" : receiptCard() + shopCard())
     + (pv ? "" : trSys())
@@ -11733,6 +11775,151 @@ document.addEventListener("click", e => {
 document.addEventListener("visibilitychange", () => { if(!document.hidden) ptPull(); });
 setTimeout(ptPull, 1500);
 
+/* ---- v192 (Amine, Dec 29: "Make Sam's bingo game on the site"). Sam made the card on Dec 7 and called it 日本之行. Everyone has the
+   same squares in his own order. When something on it happens, anyone taps the square and calls it for all of us, with an optional line
+   or photo. The caller or Amine can take it back. A row, column or diagonal on your own card is a bingo, and the game goes on after it.
+   The squares live on the server, so Sam's card can change with no new build; this file holds none of them. ---- */
+const BN = {sq: [], calls: [], at: 0, busy: false, err: false, pic: {}, shot: "", timer: 0};
+(() => { const k = store.get("j26-bingo", null); if(k && Array.isArray(k.sq)){ BN.sq = k.sq; BN.calls = k.calls || []; BN.at = k.at || 0; } })();
+/* each person's own order: the card's slot numbers, shuffled with a seed made from the name, so a card is the same on every visit and phone */
+function bgPerm(person, n){
+  let h = 2166136261; for(const c of person + "|" + n){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const rnd = () => { h = h + 0x6D2B79F5 | 0; let t = Math.imul(h ^ h >>> 15, h | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const a = Array.from({length: n * n}, (_, k) => k);
+  for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const BG_MAX = 36;
+/* 5 by 5 until Sam has 36 squares, then 6 by 6, which is what he wanted */
+const bgSize = sq => sq.filter(s => s.slot < BG_MAX && (s.status === "on" || s.status === "hold")).length >= BG_MAX ? 6 : 5;
+/* one person's card: which square sits in each cell, the lines that are complete (oldest first) and whether every cell is called */
+function bgCard(person, sq, calls){
+  const n = bgSize(sq), perm = bgPerm(person, n), cells = perm.map(slot => { const s = sq.find(x => x.slot === slot && (x.status === "on" || x.status === "hold")) || null, c = s && s.status === "on" ? calls.find(x => x.square === s.id) || null : null; return {s, c}; });
+  const L = [];
+  for(let r = 0; r < n; r++){ L.push(["row " + (r + 1), Array.from({length: n}, (_, c) => r * n + c)]); L.push(["column " + (r + 1), Array.from({length: n}, (_, c) => c * n + r)]); }
+  L.push(["diagonal", Array.from({length: n}, (_, k) => k * n + k)], ["diagonal", Array.from({length: n}, (_, k) => k * n + n - 1 - k)]);
+  const lines = L.filter(([, ks]) => ks.every(k => cells[k].c)).map(([name, ks]) => ({name, cells: ks, at: ks.map(k => cells[k].c.at).sort().pop()})).sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : 0);
+  /* how many more calls the closest open line needs; a line through a closed square can't be finished */
+  const need = Math.min(...L.filter(([, ks]) => ks.every(k => cells[k].s && cells[k].s.status === "on") && !ks.every(k => cells[k].c)).map(([, ks]) => ks.filter(k => !cells[k].c).length), 99);
+  return {n, cells, lines, need, full: cells.every(x => x.c)};
+}
+const bnOn = () => location.hash.split("/")[0] === "#bingo";
+const bnMine = () => meP() ? bgCard(ME, BN.sq, BN.calls) : null;
+const bnWhen = at => { const t = Date.parse(at), d = jstIso(t); return (d === jstIso(Date.now()) ? "today" : fmtIso(d)) + ", " + trClock(t); };
+const bnSeen = () => store.get("j26-bingoseen", 0);
+const bnNew = () => BN.calls.filter(c => c.id > bnSeen() && c.by !== ME).length;
+function bnTake(j){
+  if(!j || !Array.isArray(j.squares)) return;
+  const had = bnMine(), n0 = had ? had.lines.length : 0;
+  BN.sq = j.squares; BN.calls = j.calls || []; BN.at = Date.now(); BN.err = false; store.set("j26-bingo", {sq: BN.sq, calls: BN.calls, at: BN.at});
+  const now = bnMine(); if(now && now.lines.length > n0) toast(now.lines.length === 1 ? "Bingo! You have a full line." : `Bingo again! That's ${now.lines.length} lines.`);
+}
+async function bnPull(){
+  if(BN.busy || document.hidden || !meP()) return; BN.busy = true;
+  try{ const was = JSON.stringify([BN.sq, BN.calls]); bnTake(await crewFetch("/bingo", {act: "read"})); if(JSON.stringify([BN.sq, BN.calls]) !== was || !BN.drawn) bnPaint(); }catch(e){ BN.err = true; }
+  BN.busy = false;
+}
+/* draw again where the game shows, but never under an open pop-up or while someone is typing */
+function bnPaint(){
+  if(bnOn()){ if(document.querySelector(".bd-ov.open") || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || "")){ BN.stale = true; return; } BN.stale = false; keepScroll = true; render(); return; }
+  const c = document.getElementById("bnCard"); if(c) c.outerHTML = bingoCard();
+}
+function bnTick(){ clearTimeout(BN.timer); if(bnOn()) BN.timer = setTimeout(async () => { await bnPull(); bnTick(); }, 20000); }
+
+/* the slim card on Now */
+function bingoCard(){
+  if(!meP() || !BN.sq.length) return `<div id="bnCard"></div>`;
+  const me = bnMine(), last = BN.calls[BN.calls.length - 1], sq = last && BN.sq.find(s => s.id === last.square), fresh = bnNew();
+  const line = me.lines.length ? `You have ${me.lines.length === 1 ? "a bingo" : me.lines.length + " bingos"}.` : me.need < 99 && BN.calls.length ? `You need ${me.need} more for a line.` : "";
+  return `<a class="card tight bn-now" id="bnCard" href="#bingo"><span class="hanko sm" aria-hidden="true">賓</span><span class="bn-now-t"><b>Bingo</b>${fresh ? ` <i class="chip c-red">${fresh} new</i>` : ""}<small>${last && sq ? `Latest: ${esc(sq.text)} (${esc(last.by === ME ? "you" : last.by)}). ` : "Sam's card. Nothing is called yet. "}${line}</small></span><span aria-hidden="true">›</span></a>`;
+}
+
+function viewBingo(){
+  setTimeout(() => { BN.drawn = true; store.set("j26-bingoseen", Math.max(bnSeen(), ...BN.calls.map(c => c.id), 0)); bnTick(); if(Date.now() - BN.at > 8000) bnPull(); }, 0);
+  const head = `<header class="bn-head"><p class="bn-jp" lang="zh-Hant">日本之行</p><h2>Japan trip bingo</h2><p class="small muted">Sam's card</p></header>`;
+  if(!meP()) return head + `<div class="card"><p style="margin:0 0 10px">Everyone has the same squares in a different order, so pick your name to see your card.</p><button class="btn red" data-pickme>Pick your name</button></div>`;
+  if(!BN.sq.length) return head + `<div class="card"><p style="margin:0">${BN.err ? "The card couldn't load. Check your signal and open this page again." : "Getting the card…"}</p></div>`;
+  const me = bnMine(), n = me.n, inLine = new Set(me.lines.flatMap(l => l.cells)), on = BN.sq.filter(s => s.status === "on" && s.slot < n * n), called = on.filter(s => BN.calls.some(c => c.square === s.id)).length;
+  const cells = me.cells.map((x, k) => {
+    if(!x.s) return `<div class="bn-c none" aria-hidden="true"></div>`;
+    if(x.s.status === "hold") return `<button class="bn-c hold" data-bnsq="${x.s.id}" aria-label="A square that isn't set yet"><span class="bn-tx">Not set yet</span></button>`;
+    return `<button class="bn-c${x.c ? " called" : ""}${inLine.has(k) ? " line" : ""}" data-bnsq="${x.s.id}" aria-label="${esc(x.s.text)}${x.c ? ". Called by " + esc(x.c.by) : ". Not called yet"}"><span class="bn-tx" lang="en">${esc(x.s.text).replace(/\//g, "/\u200b")}</span>${x.c ? `<i class="bn-st" aria-hidden="true">済</i>${face(x.c.by, "bn-by")}` : ""}</button>`;
+  }).join("");
+  const status = me.lines.length ? `<b>Bingo!</b> You have ${me.lines.length === 1 ? "a full line" : me.lines.length + " full lines"}. The game goes on.` : me.need < 99 ? `<b>${called} of ${on.length} called.</b> You need ${me.need} more for a line.` : `<b>${called} of ${on.length} called.</b>`;
+  /* who has bingo, in the order they got it */
+  const wins = PEOPLE.map(p => ({p: p.name, c: bgCard(p.name, BN.sq, BN.calls)})).filter(x => x.c.lines.length).sort((a, b) => a.c.lines[0].at < b.c.lines[0].at ? -1 : 1);
+  const winHtml = wins.length ? `<ul class="bn-list">${wins.map((x, k) => `<li>${face(x.p, "md")}<span><b>${esc(x.p === ME ? "You" : x.p)}</b>${k === 0 ? ` <i class="chip c-gold">First</i>` : ""}<small>${x.c.full ? "The whole card. " : ""}${x.c.lines.length === 1 ? "A line" : x.c.lines.length + " lines"}, the first one ${esc(bnWhen(x.c.lines[0].at))}</small></span></li>`).join("")}</ul>` : `<p class="small muted" style="margin:0">Nobody has a line yet. A full row, column or diagonal on your own card is a bingo.</p>`;
+  const log = BN.calls.slice().reverse().map(c => { const s = BN.sq.find(q => q.id === c.square); return s ? `<li><button class="bn-row" data-bnsq="${s.id}">${face(c.by, "md")}<span><b>${esc(s.text)}</b><small>${esc(c.by === ME ? "You" : c.by)} called it ${esc(bnWhen(c.at))}${c.note ? `. "${esc(c.note)}"` : ""}${c.pic ? " · has a photo" : ""}</small></span></button></li>` : ""; }).join("");
+  const ideas = BN.sq.filter(s => s.status === "idea"), bench = BN.sq.filter(s => s.status === "on" && s.slot >= n * n), isSam = ME === "Sam";
+  const ideaHtml = `<p class="small" style="margin:0 0 8px">Sam wants more squares for a 6 by 6 card. Suggest one here. It goes on the card only if Sam takes it.</p>
+    <div class="bn-add"><input id="bnIdea" type="text" maxlength="90" placeholder="Hadey orders for the whole table…" aria-label="Your idea for a new square"><button class="btn" data-bnidea>Suggest</button></div>
+    ${ideas.length ? `<ul class="bn-list bn-ideas">${ideas.map(s => `<li>${face(s.by, "md")}<span><b>${esc(s.text)}</b><small>From ${esc(s.by === ME ? "you" : s.by)}. Waiting for Sam.</small></span><span class="bn-acts">${isSam ? `<button class="btn sm" data-bnacc="${s.id}">Take it</button><button class="btn ghost sm" data-bnpass="${s.id}">Pass</button>` : s.by === ME ? `<button class="btn ghost sm" data-bnpass="${s.id}">Take back</button>` : ""}</span></li>`).join("")}</ul>` : ""}
+    ${bench.length ? `<p class="small muted" style="margin:10px 0 0">Taken for the 6 by 6 card, ${bench.length} of 11: ${bench.map(s => esc(s.text)).join(" · ")}. The card grows when all 11 are in.</p>` : ""}`;
+  return head
+    + `<p class="bn-status" role="status">${status}</p>`
+    + `<div class="bn-card" style="--n:${n}" data-n="${n}">${cells}</div>`
+    + `<p class="tiny muted bn-how">Tap a square to read it or call it. A call counts for everyone's card. Your squares are in your own order.${BN.err ? " No signal right now, so this may be behind." : ""}</p>`
+    + `<section class="card bn-sec"><h3>Who has bingo</h3>${winHtml}</section>`
+    + `<section class="card bn-sec"><h3>Called so far</h3>${log ? `<ul class="bn-list">${log}</ul>` : `<p class="small muted" style="margin:0">Nothing yet. When one of these happens, tap its square.</p>`}<p class="tiny muted" style="margin:10px 0 0">Sam's rule: when a square gets called, everyone takes a sip of their drink. Tea, soda or water.</p></section>`
+    + `<section class="card tight bn-sec">${fold(`<span class="hanko sm ind" aria-hidden="true">案</span>Suggest a new square${ideas.length ? ` (${ideas.length} waiting)` : ""}`, ideaHtml, !!BN.ideasOpen || (isSam && ideas.length > 0), "", "data-bnfold")}</section>`;
+}
+
+/* the pop-up for one square: read it, call it, or see who called it */
+function bnSheet(id){
+  const s = BN.sq.find(q => q.id === id); if(!s) return;
+  const c = BN.calls.find(x => x.square === id) || null, top = t => `<div class="bd-top"><h2 id="bnT">${t}</h2><button class="theme-btn" data-bnclose aria-label="Close">✕</button></div>`;
+  let body;
+  if(s.status === "hold") body = top("Not set yet") + `<p>Sam's last square isn't on the site yet, so this one stays closed for now. A line through it can't be finished until it is set.</p>`;
+  else if(c){
+    const can = c.by === ME || ME === "Amine";
+    body = top("Called") + `<p class="bn-big">${esc(s.text)}</p><div class="bn-who">${face(c.by, "lgm")}<span><b>${esc(c.by === ME ? "You" : c.by)} called it</b><small>${esc(bnWhen(c.at))}</small></span></div>${c.note ? `<p class="bn-note">"${esc(c.note)}"</p>` : ""}${c.pic ? `<div class="bn-pic" data-bnpic="${c.id}">${BN.pic[c.id] ? `<img src="${BN.pic[c.id]}" alt="Photo sent with the call">` : `<span class="small muted">Getting the photo…</span>`}</div>` : ""}
+      ${can ? `<button class="btn ghost" data-bnundo="${c.id}" style="margin-top:14px">${c.by === ME ? "I called it by mistake. Take it back" : "Take this call back"}</button>` : ""}`;
+    if(c.pic && !BN.pic[c.id]) bnGetPic(c.id);
+  } else {
+    BN.shot = "";
+    body = top("Did it happen?") + `<p class="bn-big">${esc(s.text)}</p>
+      <label class="small" for="bnNote">Say what happened, if you like</label><input id="bnNote" type="text" maxlength="140" placeholder="Optional">
+      <div class="bn-shot"><label class="btn ghost sm" for="bnFile">Add a photo</label><input id="bnFile" type="file" accept="image/*" hidden><span class="small muted" id="bnShotT">Optional</span></div>
+      <button class="btn red bn-go" data-bncall="${s.id}">Call it for everyone</button>
+      <p class="tiny muted" style="margin:8px 0 0">It shows on all six cards with your name and the time. You can take it back.</p>`;
+  }
+  openSheet("bnOv", `<div class="bd-card bn-sheet" role="dialog" aria-modal="true" aria-labelledby="bnT">${body}</div>`);
+}
+function bnClose(){ const o = document.getElementById("bnOv"); if(o && o.classList.contains("open")){ o.classList.remove("open"); if(!document.querySelector(".bd-ov.open,.who-ov.open")) document.body.classList.remove("noscroll"); } if(BN.stale) bnPaint(); }
+async function bnGetPic(id){
+  try{ const r = await fetch(CREW_API + "/bingo", {method: "POST", headers: {"X-Key": VOTE_KEY, "Content-Type": "application/json"}, body: JSON.stringify({act: "pic", call: id})}); if(!r.ok) throw new Error(r.status);
+    BN.pic[id] = URL.createObjectURL(await r.blob()); const el = document.querySelector(`[data-bnpic="${id}"]`); if(el) el.innerHTML = `<img src="${BN.pic[id]}" alt="Photo sent with the call">`;
+  }catch(e){ const el = document.querySelector(`[data-bnpic="${id}"]`); if(el) el.innerHTML = `<span class="small muted">The photo couldn't load. Check your signal.</span>`; }
+}
+/* every change goes to the server and comes back as the whole game, so all phones agree */
+async function bnAct(body, btn){
+  if(btn) btn.disabled = true;
+  try{ const j = await crewFetch("/bingo", Object.assign({person: ME, token: typeof tabToken === "function" ? tabToken() : ""}, body)); bnTake(j); store.set("j26-bingoseen", Math.max(bnSeen(), ...BN.calls.filter(c => c.by === ME).map(c => c.id), 0)); bnClose(); BN.stale = false; if(bnOn()){ keepScroll = true; render(); } return true; }
+  catch(e){ const s = String(e.message); if(btn) btn.disabled = false;
+    toast(s === "409" ? "That just changed on someone else's phone. Have another look." : s === "403" ? "Use the phone that's linked to your name for this." : s === "400" ? "That didn't go through. Try a shorter line or a different photo." : "That didn't go through. Check your signal and try again.");
+    if(s === "409"){ bnClose(); bnPull(); } return false; }
+}
+document.addEventListener("click", e => {
+  const t = e.target; let b;
+  if(t.id === "bnOv" || t.closest("[data-bnclose]")){ bnClose(); return; }
+  if((b = t.closest("[data-bnsq]"))){ bnSheet(+b.dataset.bnsq); return; }
+  if((b = t.closest("[data-bncall]"))){ const note = (document.getElementById("bnNote") || {}).value || ""; bnAct({act: "call", square: +b.dataset.bncall, note, data: BN.shot || undefined}, b).then(ok => { if(ok) toast("Called. It's on everyone's card."); }); return; }
+  if((b = t.closest("[data-bnundo]"))){ if(b.dataset.sure) bnAct({act: "undo", call: +b.dataset.bnundo}, b).then(ok => { if(ok) toast("Taken back."); }); else { b.dataset.sure = 1; b.textContent = "Tap again to take it back"; } return; }
+  if((b = t.closest("[data-bnidea]"))){ const x = document.getElementById("bnIdea"), v = (x.value || "").trim(); if(v.length < 4){ toast("Write the square first."); x.focus(); return; } bnAct({act: "idea", text: v}, b).then(ok => { if(ok) toast("Sent to Sam's list."); }); return; }
+  if((b = t.closest("[data-bnacc]"))){ bnAct({act: "accept", square: +b.dataset.bnacc}, b).then(ok => { if(ok) toast("It's on the card."); }); return; }
+  if((b = t.closest("[data-bnpass]"))){ bnAct({act: "pass", square: +b.dataset.bnpass}, b); return; }
+});
+document.addEventListener("change", async e => {
+  if(e.target.id !== "bnFile" || !e.target.files || !e.target.files[0]) return;
+  const lab = document.getElementById("bnShotT"); if(lab) lab.textContent = "Getting the photo ready…";
+  try{ BN.shot = (await gfShrink(e.target.files[0])).split(",")[1] || ""; if(lab) lab.textContent = BN.shot ? "Photo added" : "Optional"; }catch(_){ BN.shot = ""; if(lab) lab.textContent = "Couldn't read that photo"; }
+});
+document.addEventListener("toggle", e => { if(e.target.matches && e.target.matches("[data-bnfold]")) BN.ideasOpen = e.target.open; }, true);
+document.addEventListener("keydown", e => { if(e.key === "Escape" && document.querySelector("#bnOv.open")) bnClose(); });
+document.addEventListener("visibilitychange", () => { if(!document.hidden) bnPull().then(bnTick); });
+window.addEventListener("hashchange", () => { if(bnOn()) bnTick(); });
+setTimeout(() => { if(typeof gateOn === "function" && gateOn()) return; bnPull(); }, 1800);
+
 /* ---- v187 (Amine, Dec 27: Mousa "wants to be able to send information and like the whole plan from our day schedules to his AI").
    Copy the plan for my AI: the days from today on as plain text, built on the phone at the moment of the tap, so a day locked in with
    Puran is in it and it works with no signal. It reads only the plan every phone has: rows that belong to one phone (void, own, the
@@ -11856,6 +12043,8 @@ function viewMyai(){
     + `<h3 class="arr-h">Just one day</h3><div class="ma-days">${now.map(d => `<button class="btn ghost" data-macopy="${d.id}">${esc(fmtIso(DAYS_ISO[DAYS.indexOf(d)]))}<small>${esc(d.short)}</small></button>`).join("")}</div>`
     + fold("See what it copies", `<pre class="ma-pre">${esc(maSafe(""))}</pre>`);
 }
+/* v192: this pop-up had no way to close. The ✕ and a tap outside it close it now */
+document.addEventListener("click", e => { const o = document.getElementById("maOv"); if(o && o.classList.contains("open") && (e.target === o || e.target.closest("#maOv [data-shclose]"))){ o.classList.remove("open"); if(!document.querySelector(".bd-ov.open,.who-ov.open")) document.body.classList.remove("noscroll"); } });
 document.addEventListener("click", e => {
   const c = e.target.closest("[data-macopy]"); if(c){ e.preventDefault(); maCopy(c.dataset.macopy); return; }
   const s = e.target.closest("[data-mashare]"); if(s) maShare(s.dataset.mashare);
@@ -12678,5 +12867,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v191-->
+<!--j26-end:v192-->
 </html>
