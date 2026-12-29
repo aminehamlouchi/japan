@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=197,done=0;
+(function(){var V=198,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2978,6 +2978,49 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 /* v197: the way to the card, in an answer from Puran */
 .gcp-m.bot .ai-b a[href="#myai"]{display:inline-flex;align-items:center;margin-top:4px;padding:8px 13px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none}
 .br-in>b{line-height:1.3}.br-in>.ma-row{margin:8px 0 6px}.br-in>.br-box{margin-top:8px}.br-in>p.muted:last-child{margin:8px 0 0}
+/* v198: the finale, when the sixth of six joins */
+.fn{position:fixed;inset:0;z-index:100000;overflow:hidden;background:#0d1330;color:#fff8ec;font-family:var(--font);--r:min(31vw,124px)}
+.fn-in{position:absolute;inset:0}.fn.landed .fn-in{animation:ptShake .5s}
+.fn-rays{position:absolute;left:50%;top:38%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(from 0deg,#1b2658 0 7deg,#131a42 7deg 15deg);animation:ptSpin 60s linear infinite}
+.fn-rays.warm{background:repeating-conic-gradient(from 0deg,#b4391f 0 7deg,#8f2a17 7deg 15deg);opacity:0;transition:opacity 1.1s;animation-duration:26s}.fn.landed .fn-rays.warm{opacity:1}
+.fn-rays.warm::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,207,107,.55) 0,rgba(255,207,107,0) 26%)}
+.fn-in::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 50% 38%,rgba(5,8,26,0) 0,rgba(5,8,26,.82) 62%);opacity:0;transition:opacity 1.2s;pointer-events:none}.fn.wait .fn-in::before{opacity:1}
+.fn-flash{position:absolute;inset:0;z-index:3;background:#fff8ec;opacity:0;pointer-events:none}.fn.landed .fn-flash{animation:fnFlash .7s ease-out}
+.fn-mid{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(env(safe-area-inset-top) + 40px) 18px calc(env(safe-area-inset-bottom) + 10px)}
+.fn-mid p{margin:0}.fn-cap{min-height:24px;font-size:17px;font-weight:700;letter-spacing:.02em;color:#ffcf6b;animation:ptUp .4s .9s both}
+.fn-ring{position:relative;flex:none;width:calc(var(--r) * 2.68);height:calc(var(--r) * 2.68);margin:14px 0 6px}
+.fn-loop{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.fn-loop circle{fill:none;stroke:#ffcf6b;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 5px rgba(255,207,107,.9))}.fn.landed .fn-loop circle{animation:fnDraw 1.1s .15s ease-in-out forwards}
+.fn-seat{position:absolute;left:calc(50% + var(--cx) * var(--r));top:calc(50% + var(--cy) * var(--r));width:calc(var(--r) * .58);height:calc(var(--r) * .58);margin:calc(var(--r) * -.29) 0 0 calc(var(--r) * -.29);border-radius:50%;border:2px dashed rgba(255,248,236,.38);display:grid;place-items:center}
+.fn-seat small{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;font-size:13px;font-weight:700;white-space:nowrap;animation:fnFade .3s calc(var(--d) + .15s) both;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.fn-seat:nth-of-type(n).last small{margin-top:5px}
+.fn-pop{position:absolute;inset:-2px;display:block;animation:fnPop .42s var(--d) cubic-bezier(.3,1.6,.5,1) both}
+.pf.fn-f{--sz:calc(var(--r) * .58);width:100%;height:100%;border:3px solid #fff8ec;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:border-color .4s,box-shadow .4s}.pf.fn-f>i{color:#fff}
+.fn.landed .fn-pop .pf{border-color:#ffcf6b;box-shadow:0 0 0 3px rgba(255,207,107,.35),0 6px 18px rgba(0,0,0,.45);animation:fnHop .5s var(--w) cubic-bezier(.3,1.5,.5,1) both}
+.fn-q{font-style:normal;font-weight:800;font-size:22px;color:#ffcf6b}.fn-seat.last{border-color:#ffcf6b}.fn.wait .fn-seat.last{animation:fnWait .55s ease-in-out infinite}.fn.landed .fn-seat.last{border-color:transparent}.fn.landed .fn-q{opacity:0}
+.fn-seat.last .fn-pop{animation:fnLand .58s var(--d) cubic-bezier(.5,0,.8,.6) both}
+.fn-shock{position:absolute;inset:0;border-radius:50%;border:5px solid #ffcf6b;opacity:0;pointer-events:none}.fn.landed .fn-shock{animation:fnShock 1s ease-out}.fn.landed .fn-shock.b{border-color:#ff6a4a;animation-delay:.14s}.fn.landed .fn-shock.c{border-color:#fff8ec;animation-delay:.3s}
+.fn-count{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;line-height:1}
+.fn-count b{font-family:var(--display);font-weight:800;font-size:calc(var(--r) * .62);text-shadow:3px 3px 0 #c63f28;display:block;animation:ptUp .3s .95s both}.fn-count span{font-size:15px;font-weight:700;color:#ffcf6b;margin-top:4px;animation:ptUp .3s .95s both}
+.fn-count.tick b,.fn-count:not(.tick) b{transition:transform .18s}.fn.landed .fn-count{animation:fnBig .6s 1.2s cubic-bezier(.3,1.6,.5,1) both}
+.fn-jp{font-family:var(--display);font-size:18px;color:#ffb9a6;margin-top:16px!important;animation:ptUp .35s 7.15s both}
+.fn-name{margin:2px 0 0;font-family:var(--display);font-weight:800;line-height:1;font-size:min(64px,17vw);letter-spacing:.01em;text-shadow:4px 4px 0 #5e1c10}
+.fn-name span{display:inline-block;animation:ptSlam .3s var(--d) cubic-bezier(.2,1.4,.5,1) both}
+.fn-line{font-size:22px;font-weight:800;margin-top:10px!important;animation:ptUp .4s 8s both}
+.fn-stamp{position:absolute;right:max(14px,calc(50% - 176px));top:calc(env(safe-area-inset-top) + 54px);z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:0 2px;padding:7px 8px;border:4px solid #e2452b;outline:2px solid #e2452b;outline-offset:3px;border-radius:10px;background:rgba(255,248,236,.94);color:#d2391f;font-family:var(--display);font-weight:800;font-size:30px;line-height:1.12;transform:rotate(9deg);box-shadow:0 8px 22px rgba(0,0,0,.4);animation:fnStamp .42s 8.5s cubic-bezier(.3,1.3,.5,1) both}
+.fn-go{margin-top:18px;font:800 17px/1 var(--font);color:#c63f28;background:#fff8ec;border:0;border-radius:12px;padding:16px 38px;cursor:pointer;animation:ptUp .35s 9.4s both;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.fn-skip{position:absolute;z-index:5;left:14px;top:calc(env(safe-area-inset-top) + 12px);font:700 14px/1 var(--font);color:#fff8ec;background:rgba(13,19,48,.55);border:1px solid rgba(255,248,236,.4);border-radius:999px;padding:10px 16px;cursor:pointer;animation:ptUp .3s 1s both}.fn.done .fn-skip{opacity:0;pointer-events:none;transition:opacity .3s}
+.fn-petals{position:absolute;inset:0;z-index:3;pointer-events:none}
+.fn-petals i{position:absolute;top:-26px;width:var(--s);height:calc(var(--s) * .8);border-radius:80% 0 80% 20%;background:#ffb9cb;opacity:0;animation:ptFall var(--t) var(--w) linear infinite}.fn-petals i:nth-child(3n){background:#ffe3ea}.fn-petals i:nth-child(4n){background:#ffcf6b;border-radius:2px}.fn-petals i:nth-child(7n){background:#fff8ec;border-radius:50%}
+.fn.bye{opacity:0;transition:opacity .3s}
+@keyframes fnPop{from{opacity:0;transform:scale(0)}}@keyframes fnFade{from{opacity:0}}@keyframes fnHop{0%{transform:none}45%{transform:translateY(-12px) scale(1.12)}100%{transform:none}}
+@keyframes fnLand{0%{opacity:0;transform:translateY(-58vh) scale(2.6) rotate(-22deg)}35%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes fnWait{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,207,107,.0)}50%{transform:scale(1.14);box-shadow:0 0 0 9px rgba(255,207,107,.28)}}
+@keyframes fnShock{0%{opacity:1;transform:scale(.9)}100%{opacity:0;transform:scale(6)}}@keyframes fnFlash{0%{opacity:.85}100%{opacity:0}}
+@keyframes fnDraw{to{stroke-dashoffset:0}}@keyframes fnBig{0%{transform:translate(-50%,-50%) scale(1)}55%{transform:translate(-50%,-50%) scale(1.5)}100%{transform:translate(-50%,-50%) scale(1.18)}}
+@keyframes fnStamp{0%{opacity:0;transform:rotate(-14deg) scale(3.4)}70%{opacity:1}100%{opacity:1;transform:rotate(9deg) scale(1)}}
+@media (max-height:700px){.fn{--r:min(26vw,96px)}.fn-name{font-size:min(50px,15vw)}.fn-jp{margin-top:8px!important}.fn-line{font-size:19px}.fn-go{margin-top:10px;padding:13px 32px}.fn-stamp{font-size:21px;top:calc(env(safe-area-inset-top) + 8px)}.fn-mid{padding-top:calc(env(safe-area-inset-top) + 34px)}}
+@media (prefers-reduced-motion:reduce){.fn *,.fn-in{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.fn-petals,.fn-flash{display:none}.fn-rays{animation:none}}
 </style>
 </head>
 <body>
@@ -3012,7 +3055,7 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 197;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 198;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 29, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -11875,13 +11918,19 @@ document.addEventListener("visibilitychange", () => { if(!document.hidden) doorK
    that, each phone that opens the app gets the arrival scene once; Now keeps a button to see it again. No notification. ---- */
 const PARTY_IN = ["Amine", "Eb", "Mousa"], PARTY_WHO = {Hadey: ["2026-12-27", "ハディ"], Sam: ["2026-12-28", "サム"], Fawwaz: ["2026-12-29", "ファウワーズ"]}, PARTY_MS = 2 * 36e5;
 const ptJoins = () => { const a = store.get("j26-party", []); return Array.isArray(a) ? a : []; };
-const ptFresh = () => ptJoins().filter(j => { const ago = Date.now() - Date.parse(j.at); return ago > -6e4 && ago < PARTY_MS; });
-const ptKey = j => j.person + "|" + j.at, ptSeen = () => store.get("j26-partyseen", []);
-let ptOn = false, ptPulling = false;
+/* v198 (Amine, Dec 29: "the animation for Fawaz should be special because it completes the group, so make it grand"). The sixth of six
+   gets the finale (ptFinale). It reaches each phone once until the end of that day in Japan, not for two hours, a phone that saw the
+   ordinary scene for him still gets it once (its own seen key), and its "see it again" stays on Now for the rest of the trip. */
+const PT_FIN = "Fawwaz", ptFin = j => j.person === PT_FIN;
+const ptLive = j => { const at = Date.parse(j.at), ago = Date.now() - at; return ago > -6e4 && (ago < PARTY_MS || (ptFin(j) && jstIso(Date.now()) === jstIso(at))); };
+const ptFresh = () => ptJoins().filter(ptLive);
+const ptKey = j => j.person + "|" + j.at + (ptFin(j) ? "|fin" : ""), ptSeen = () => store.get("j26-partyseen", []);
+let ptOn = false, ptPulling = false, ptTries = 0;
 async function ptPull(){
-  if(ptPulling || document.hidden || !ME) return; ptPulling = true;
-  try{ const j = await crewFetch("/party", null), was = JSON.stringify(ptJoins()); if(Array.isArray(j.joins)){ store.set("j26-party", j.joins); if(JSON.stringify(j.joins) !== was) ptCardPaint(); } }catch(_){}
+  if(ptPulling || document.hidden || !ME) return; ptPulling = true; let got = false;
+  try{ const j = await crewFetch("/party", null), was = JSON.stringify(ptJoins()); if(Array.isArray(j.joins)){ got = true; store.set("j26-party", j.joins); if(JSON.stringify(j.joins) !== was) ptCardPaint(); } }catch(_){}
   ptPulling = false; ptNext();
+  if(!got && ptTries++ < 6) setTimeout(ptPull, 5000);   // v198: a pull that fails on a weak signal is tried again, so the scene is not lost until the next open
 }
 /* one scene per person who just joined, after any other pop-up is closed */
 function ptNext(){
@@ -11891,7 +11940,9 @@ function ptNext(){
   store.set("j26-partyseen", ptSeen().concat(ptKey(j)).slice(-12)); ptPlay(j.person);
 }
 function ptPlay(who, test){
-  if(ptOn || !PARTY_WHO[who]) return; ptOn = true;
+  if(ptOn || !PARTY_WHO[who]) return;
+  if(who === PT_FIN) return ptFinale(test);
+  ptOn = true;
   const all = ptJoins(), me = all.find(j => j.person === who), before = all.filter(j => j.person !== who && (!me || Date.parse(j.at) <= Date.parse(me.at))).map(j => j.person);
   const crew = PARTY_IN.concat(before.filter(n => PARTY_WHO[n])), n = crew.length + 1, full = n === 6, mine = ME === who;
   const slot = k => k < crew.length ? `<span class="pt-s in" style="--d:${(.75 + k * .13).toFixed(2)}s">${face(crew[k], "pt-f")}</span>` : k === crew.length ? `<span class="pt-s now"><i>?</i>${face(who, "pt-f")}</span>` : `<span class="pt-s"><i>?</i></span>`;
@@ -11911,13 +11962,55 @@ function ptPlay(who, test){
   const key = e => { if(e.key === "Escape"){ document.removeEventListener("keydown", key); close(); } }; document.addEventListener("keydown", key);
 }
 
+/* The finale, about ten seconds. Six seats in a ring fill in the order the six joined; the last seat waits, then he lands in it, and
+   the screen celebrates: a gold ring through all six, "6 of 6", the stamp, and far more petals. Skip is there from the start. */
+function ptFinale(test){
+  if(ptOn) return; ptOn = true;
+  const who = PT_FIN, mine = ME === who, still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const crew = [["Amine", "Day 1", 1.1], ["Eb", "Day 1", 1.5], ["Mousa", "Day 1", 1.9], ["Hadey", "Dec 27", 2.8], ["Sam", "Dec 28", 3.7], [who, "Dec 29", 6.2]];
+  const seat = (c, k) => { const a = (-90 + (k + 1) * 60) * Math.PI / 180, last = k === 5;
+    return `<span class="fn-seat${last ? " last" : ""}" style="--cx:${Math.cos(a).toFixed(3)};--cy:${Math.sin(a).toFixed(3)};--d:${c[2]}s;--w:${(.35 + k * .09).toFixed(2)}s">${last ? `<i class="fn-q">?</i><span class="fn-shock"></span><span class="fn-shock b"></span><span class="fn-shock c"></span>` : ""}<span class="fn-pop">${face(c[0], "fn-f")}</span><small>${esc(c[0] === ME ? "You" : c[0])}</small></span>`; };
+  const petals = Array.from({length: 84}, (_, k) => `<i style="left:${(k * 37 + 11) % 100}%;--s:${9 + k * 7 % 11}px;--t:${(3.2 + k * 13 % 27 / 10).toFixed(1)}s;--w:${(6.7 + k * 17 % 31 / 10).toFixed(1)}s;--x:${k * 29 % 110 - 55}px"></i>`).join("");
+  const ov = document.createElement("div"); ov.className = "fn" + (still ? " still" : ""); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Fawwaz is here. All six of us are in Japan.");
+  ov.innerHTML = `<div class="fn-in"><div class="fn-rays" aria-hidden="true"></div><div class="fn-rays warm" aria-hidden="true"></div><div class="fn-flash" aria-hidden="true"></div><div class="fn-petals" aria-hidden="true">${petals}</div>
+    <div class="fn-mid"><p class="fn-cap" aria-live="polite">${test ? "Preview, only on your phone" : "Six seats"}</p>
+      <div class="fn-ring"><svg class="fn-loop" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="74.6" pathLength="100"/></svg>${crew.map(seat).join("")}
+        <div class="fn-count" aria-hidden="true"><b>0</b><span>of 6</span></div></div>
+      <p class="fn-jp" lang="ja" aria-hidden="true">${PARTY_WHO[who][1]}</p>
+      <h2 class="fn-name">${[...who].map((c, k) => `<span style="--d:${(7.25 + k * .07).toFixed(2)}s">${c}</span>`).join("")}</h2>
+      <p class="fn-line">${mine ? "You made it. The crew is complete." : "The crew is complete"}</p>
+      <div class="fn-stamp" lang="ja" role="img" aria-label="Everyone is here"><span>全</span><span>員</span><span>集</span><span>合</span></div>
+      <button class="fn-go">Let's go</button></div>
+    <button class="fn-skip">Skip</button></div>
+    <div class="pt-door l" aria-hidden="true"></div><div class="pt-door r" aria-hidden="true"></div>`;
+  document.body.appendChild(ov); document.body.classList.add("noscroll");
+  const cap = ov.querySelector(".fn-cap"), num = ov.querySelector(".fn-count b"), timers = [], at = (sec, f) => timers.push(setTimeout(f, still ? 0 : sec * 1000));
+  const say = t => { if(!test || t === "") cap.textContent = t; }, count = n => { num.textContent = n; ov.querySelector(".fn-count").classList.toggle("tick"); };
+  if(still){ num.textContent = "6"; say("Dec 29: Fawwaz is here"); ov.classList.add("landed", "done"); }
+  else{
+    at(1.1, () => { count(1); say("Day 1: three land in Tokyo"); }); at(1.5, () => count(2)); at(1.9, () => count(3));
+    at(2.8, () => { count(4); say("Dec 27: Hadey"); }); at(3.7, () => { count(5); say("Dec 28: Sam"); });
+    at(4.6, () => { say("One seat left"); ov.classList.add("wait"); });
+    at(6.75, () => { count(6); say(mine ? "Dec 29: you" : "Dec 29: Fawwaz"); ov.classList.remove("wait"); ov.classList.add("landed"); try{ if(navigator.vibrate) navigator.vibrate([60, 40, 60, 40, 220]); }catch(_){} });
+    at(8.5, () => { try{ if(navigator.vibrate) navigator.vibrate(120); }catch(_){} });
+    at(9.4, () => ov.classList.add("done"));
+  }
+  const t0 = Date.now(), close = () => { if(ov.classList.contains("bye")) return; timers.forEach(clearTimeout); ov.classList.add("bye"); document.removeEventListener("keydown", key);
+    setTimeout(() => { ov.remove(); ptOn = false; if(!document.querySelector(".bd-ov.open,.who-ov.open")) document.body.classList.remove("noscroll"); if(!test) setTimeout(ptNext, 500); }, 320); };
+  ov.addEventListener("click", e => { if(e.target.closest(".fn-go,.fn-skip") || ov.classList.contains("done") && Date.now() - t0 > 1200) close(); });
+  const key = e => { if(e.key === "Escape") close(); }; document.addEventListener("keydown", key);
+}
+
 /* the card on Now: Amine's button from the day someone lands, and "see it again" for everyone while it's fresh */
 let ptArm = "", ptArmT = 0;
 function partyCard(){
-  const inn = ptJoins(), today = jstIso(Date.now()), due = ME === "Amine" ? Object.keys(PARTY_WHO).filter(n => today >= PARTY_WHO[n][0] && !inn.some(j => j.person === n)) : [], fresh = ptFresh();
-  const rows = due.map(n => `<div class="pt-row">${face(n, "md")}<div><b>Is ${esc(n)} with you yet?</b><small>Tap it when he's with the group. For the next 2 hours, anyone who opens the app sees him join.</small></div>
+  const inn = ptJoins(), today = jstIso(Date.now()), due = ME === "Amine" ? Object.keys(PARTY_WHO).filter(n => today >= PARTY_WHO[n][0] && !inn.some(j => j.person === n)) : [], fresh = ptFresh(), fin = inn.find(ptFin), kept = fin && !fresh.some(ptFin) ? [fin] : [];
+  const day = j => { const t = Date.parse(j.at); if(jstIso(t) === today) return `${trClock(t)} today`; const d = new Date(t + JST); return "on " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getUTCMonth()] + " " + d.getUTCDate(); };
+  const rows = due.map(n => `<div class="pt-row">${face(n, "md")}<div><b>Is ${esc(n)} with you yet?</b><small>${n === PT_FIN ? "Tap it when he's with the group. Everyone who opens the app tonight gets the finale, once." : "Tap it when he's with the group. For the next 2 hours, anyone who opens the app sees him join."}</small></div>
       <div class="pt-acts"><button class="btn red sm" data-ptin="${n}">${ptArm === n ? `Tap again: ${esc(n)} is here` : `${esc(n)} is here`}</button><button class="btn ghost sm" data-pttry="${n}">Preview it</button></div></div>`)
-    .concat(fresh.map(j => `<div class="pt-row">${face(j.person, "md")}<div><b>${esc(j.person === ME ? "You" : j.person)} joined the party</b><small>${esc(trClock(Date.parse(j.at)))} today</small></div><div class="pt-acts"><button class="btn ghost sm" data-ptagain="${esc(j.person)}">See it again</button>${ME === "Amine" ? `<button class="linkbtn tiny" data-ptundo="${esc(j.person)}">Undo</button>` : ""}</div></div>`));
+    .concat(fresh.concat(kept).map(j => ptFin(j)
+      ? `<div class="pt-row">${face(j.person, "md")}<div><b>All 6 of us are here</b><small>${esc(j.person === ME ? "You" : j.person)} joined ${esc(day(j))}. The crew is complete.</small></div><div class="pt-acts"><button class="btn ghost sm" data-ptagain="${esc(j.person)}">See the finale again</button>${ME === "Amine" && ptLive(j) ? `<button class="linkbtn tiny" data-ptundo="${esc(j.person)}">Undo</button>` : ""}</div></div>`
+      : `<div class="pt-row">${face(j.person, "md")}<div><b>${esc(j.person === ME ? "You" : j.person)} joined the party</b><small>${esc(trClock(Date.parse(j.at)))} today</small></div><div class="pt-acts"><button class="btn ghost sm" data-ptagain="${esc(j.person)}">See it again</button>${ME === "Amine" ? `<button class="linkbtn tiny" data-ptundo="${esc(j.person)}">Undo</button>` : ""}</div></div>`));
   return `<div id="ptCard">${rows.length ? `<section class="card tight">${rows.join("")}</section>` : ""}</div>`;
 }
 function ptCardPaint(){ const el = document.getElementById("ptCard"); if(el) el.outerHTML = partyCard(); }
@@ -11934,7 +12027,9 @@ document.addEventListener("click", e => {
     if(ptArm === n){ b.disabled = true; ptSend(n, true); } else { ptArm = n; ptCardPaint(); ptArmT = setTimeout(() => { ptArm = ""; ptCardPaint(); }, 6000); } }
 });
 document.addEventListener("visibilitychange", () => { if(!document.hidden) ptPull(); });
-setTimeout(ptPull, 1500);
+setTimeout(ptPull, 1500); setTimeout(ptPull, 7000);
+/* v198: on a day someone is due and not marked yet, an app that is already open looks again every 45 seconds, so the scene reaches it too */
+setInterval(() => { const today = jstIso(Date.now()); if(!document.hidden && ME && Object.keys(PARTY_WHO).some(n => PARTY_WHO[n][0] === today && !ptJoins().some(j => j.person === n))) ptPull(); }, 45000);
 
 /* ---- v192 (Amine, Dec 29: "Make Sam's bingo game on the site"). Sam made the card on Dec 7 and called it 日本之行. Everyone has the
    same squares in his own order. When something on it happens, anyone taps the square and calls it for all of us, with an optional line
@@ -13092,5 +13187,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v197-->
+<!--j26-end:v198-->
 </html>
