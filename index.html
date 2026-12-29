@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=196,done=0;
+(function(){var V=197,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2975,6 +2975,9 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 .gcp-pmore .b,.gcp-paste[open] .gcp-pmore .a,.gcp-paste[open] .gcp-pv{display:none}.gcp-paste[open] .gcp-pmore .b{display:inline}
 .gcp-pfull{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;line-height:1.45;color:var(--ink);margin-top:8px;max-height:60vh;overflow:auto}
 .gcp-re{margin:8px 0 0}
+/* v197: the way to the card, in an answer from Puran */
+.gcp-m.bot .ai-b a[href="#myai"]{display:inline-flex;align-items:center;margin-top:4px;padding:8px 13px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none}
+.br-in>b{line-height:1.3}.br-in>.ma-row{margin:8px 0 6px}.br-in>.br-box{margin-top:8px}.br-in>p.muted:last-child{margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -3009,7 +3012,7 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 196;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 197;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 29, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -12134,6 +12137,23 @@ const maWhen = at => { const t = Date.parse(at); return isNaN(t) ? "" : `${maDat
 function maLatest(){
   return maMsgs().filter(x => !x.tmp && x.person === "Puran" && ["msg", "plan", "moved"].includes(x.kind)).slice(-3).map(x => { const s = maSay(x.text); return s ? `- ${maWhen(x.at)}${x.kind === "plan" ? " (with a draft the group has not agreed to)" : x.kind === "moved" ? " (a change to today, already live)" : ""}: ${s.replace(/\n/g, "\n  ")}` : ""; }).filter(Boolean);
 }
+/* v197 (Nihon, Dec 29: Mousa's AI sent a plan that was two hours stale, starting at 10:30 AM when the group was at the 3:30 PM stop).
+   The texts that go out through the bridge open with where the day stands: the time in Japan, what is done, what is on, what is booked. */
+function maNow(t){
+  const iso = maToday(t), i = DAYS_ISO.indexOf(iso), L = [`It is ${maDate(iso)}, ${trClock(t)} in Japan.`], nm = it => maTidy(it.b) || it.b;
+  if(i >= 0){
+    const st = trSteps(t, iso, meP()), rows = st.st.filter(x => !x.priv && !tmSide(x.it)), cur = st.cur && !st.cur.priv && !tmSide(st.cur.it) ? st.cur : null;
+    const done = rows.filter(x => x !== cur && (x.done || x.until <= t)), next = rows.find(x => x !== cur && !x.done && x.s > t);
+    L.push(done.length ? `Already done today: ${done.map(x => nm(x.it)).join("; ")}.` : "Nothing on today's plan is done yet.");
+    if(cur) L.push(`On now: ${nm(cur.it)}${cur.lab ? ` (${cur.lab})` : ""}.`);
+    if(next) L.push(`Next: ${nm(next.it)}${next.lab ? `, ${next.lab}` : ""}.`);
+  }
+  const bk = [];
+  [i, i + 1].forEach((k, n) => { const d = i >= 0 ? DAYS[k] : null; if(!d) return; const items = d.items.filter(it => !it.void && !it.own), W = tmList(items);
+    items.forEach((it, q) => { if(!maBooked(it) || (n === 0 && W[q] && jstAt(iso, W[q][1]) <= t)) return; bk.push(`${n ? "tomorrow" : "today"} ${tmLab(it, W[q]) || it.t || ""}, ${nm(it)}`); }); });
+  L.push(bk.length ? `Booked, and these can't move: ${bk.join("; ")}.` : "Nothing booked is left today or tomorrow.", "Plan only from now on, keep the booked things, and answer in plain text with a time for each stop.");
+  return L;
+}
 function maText(what, t = Date.now(), old){
   what = what || "";
   const re = /^re:(\d+)$/.exec(what), rm = re ? maMsgs().find(x => x.id === +re[1]) || null : null, latest = what === "now2" || what === "trip+";
@@ -12144,7 +12164,7 @@ function maText(what, t = Date.now(), old){
   const said = re ? [`WHAT THE GROUP'S PLANNER ANSWERED${rm ? " (" + maWhen(rm.at) + ")" : ""}`, (rm && maSay(rm.text)) || "That answer is no longer on this phone. The plan below is current.", ""] : latest && maLatest().length ? ["THE LATEST FROM THE GROUP'S PLANNER (newest last)", ...maLatest(), ""] : [];
   const waiting = two ? PL.draft.filter(p => days.some(d => DAYS_ISO[DAYS.indexOf(d)] === p.day)) : [];
   const flat = x => String(x || "").replace(/\s*\([^)]*\)/g, "");
-  L.push(dayId ? `OUR JAPAN TRIP, ONE DAY: ${maDate(DAYS_ISO[DAYS.indexOf(days[0])])}` : two ? "OUR JAPAN TRIP: TODAY AND TOMORROW" : "OUR JAPAN TRIP PLAN", `Copied ${maDate(today)}, ${new Date(t + JST).getUTCFullYear()}, ${trClock(t)} Japan time.`, ...maState(t, old), ...(dr ? ["", `THIS IS A DRAFT for ${maDate(dr.day)}. The group has NOT agreed to it yet. The draft comes first, and the current plan for that day is under it, so you can compare them.`] : []), "",
+  L.push(dayId ? `OUR JAPAN TRIP, ONE DAY: ${maDate(DAYS_ISO[DAYS.indexOf(days[0])])}` : two ? "OUR JAPAN TRIP: TODAY AND TOMORROW" : "OUR JAPAN TRIP PLAN", `Copied ${maDate(today)}, ${new Date(t + JST).getUTCFullYear()}, ${trClock(t)} Japan time.`, ...maState(t, old), ...(re || latest ? ["", "RIGHT NOW", ...maNow(t)] : []), ...(dr ? ["", `THIS IS A DRAFT for ${maDate(dr.day)}. The group has NOT agreed to it yet. The draft comes first, and the current plan for that day is under it, so you can compare them.`] : []), "",
     "HOW TO USE THIS", `You are helping ${who}, one of six friends on this trip. This is the group's current plan. Talk it through with ${him}: answer questions, suggest alternatives, and point out what a change would affect.`,
     "- All times are Japan time. ~ and \"about\" mean the time can slide.", `- Things marked [BOOKED] are fixed. Many can't be refunded, so plan around them unless ${he} say${s} otherwise.`, "- Everything else can change.",
     `- Nothing changes until the group agrees. When ${he} settle${s} on an idea, write it as a short message ${he} can send to the group: the day, what to swap, the new times and the cost.`,
@@ -12226,10 +12246,11 @@ const brNum = n => n.toLocaleString("en-US");
 const brCount = () => { const n = BR.text.length; return n > BR_MAX ? `${brNum(n)} of ${brNum(BR_MAX)} characters. Cut ${brNum(n - BR_MAX)} to send.` : `${brNum(n)} of ${brNum(BR_MAX)} characters`; };
 function bridgeBody(){
   const over = BR.text.length > BR_MAX;
-  return `<div class="br-step"><span class="br-n" aria-hidden="true">1</span><div class="br-in"><b>Copy for my AI</b><p class="small muted">Our plan as it stands, with the latest from our planner on top. Paste it into your own AI.</p><div class="ma-row"><button class="btn red sm" data-macopy="now2">Today and tomorrow</button><button class="btn ghost sm" data-macopy="trip+">Whole trip</button></div></div></div>
-    <div class="br-step"><span class="br-n" aria-hidden="true">2</span><div class="br-in"><b>Paste my AI's reply</b><p class="small muted">It goes into the plan chat under your name, and Puran answers it there. Anything it suggests stays a draft until the group says yes.</p>${meP()
-      ? `<textarea id="brText" class="br-box" rows="4" placeholder="Paste what your AI answered" aria-label="Your AI's reply, up to 8,000 characters" aria-describedby="brCount">${esc(BR.text)}</textarea><div class="br-foot"><span class="tiny ${over ? "br-over" : "muted"}" id="brCount">${brCount()}</span><button class="btn red sm" id="brSend"${BR.busy || over || !BR.text.trim() ? " disabled" : ""}>${BR.busy ? "Sending…" : "Send to the plan chat"}</button></div><p class="small br-msg${BR.bad ? " bad" : ""}" id="brMsg" role="status">${BR.msg}</p>`
-      : `<button class="btn red sm" data-pickme>Pick your name to send</button>`}</div></div>`;
+  return `<div class="br-step"><span class="br-n" aria-hidden="true">1</span><div class="br-in"><b>Tap "Copy for my AI" and paste it into your AI.</b><div class="ma-row"><button class="btn red sm" data-macopy="now2">Copy for my AI</button><button class="btn ghost sm" data-macopy="trip+">Whole trip</button></div><p class="small muted">It has today and tomorrow, the time it is now, what is done, what is booked, and the latest from our planner.</p></div></div>
+    <div class="br-step"><span class="br-n" aria-hidden="true">2</span><div class="br-in"><b>When your AI answers, tap Copy under its answer.</b><p class="small muted">A link will not work. Puran can't open one.</p></div></div>
+    <div class="br-step"><span class="br-n" aria-hidden="true">3</span><div class="br-in"><b>Come back here, tap the box, paste, and tap Send.</b>${meP()
+      ? `<textarea id="brText" class="br-box" rows="4" placeholder="Paste what your AI answered" aria-label="Your AI's reply, up to 8,000 characters" aria-describedby="brCount">${esc(BR.text)}</textarea><div class="br-foot"><span class="tiny ${over ? "br-over" : "muted"}" id="brCount">${brCount()}</span><button class="btn red sm" id="brSend"${BR.busy || over || !BR.text.trim() ? " disabled" : ""}>${BR.busy ? "Sending…" : "Send"}</button></div><p class="small br-msg${BR.bad ? " bad" : ""}" id="brMsg" role="status">${BR.msg}</p><p class="small muted">It goes into the plan chat under your name and Puran answers it there. A change to today goes live with an Undo. A later day is a draft that needs a yes.</p>`
+      : `<div><button class="btn red sm" data-pickme>Pick your name to send</button></div>`}</div></div>`;
 }
 const bridgeCard = () => fold(`<span class="hanko sm ind" aria-hidden="true">橋</span><b>Plan with your own AI</b>`, bridgeBody(), !!foldOpen.bridge, "br-card", 'data-keep="bridge" id="brCard"');
 function brPaint(){ const c = document.querySelector("#brCard .fold-b") || document.getElementById("brPage"); if(!c) return; const had = document.activeElement && document.activeElement.id === "brText"; c.innerHTML = bridgeBody(); if(had){ const x = document.getElementById("brText"); if(x) x.focus({preventScroll: true}); } }
@@ -13071,5 +13092,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v196-->
+<!--j26-end:v197-->
 </html>
