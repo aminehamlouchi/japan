@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=195,done=0;
+(function(){var V=196,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -2952,6 +2952,29 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 .op-h{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:10px 0 0}
 .tr-st-o,.it-o,.tr-then-o{display:block;font-size:13.5px;font-weight:600;font-style:normal;color:var(--indigo);margin-top:3px;line-height:1.3}
 .tr-w{font-size:14.5px;line-height:1.35;color:var(--ink2);margin:0 0 6px}
+/* v196: the bridge to someone's own AI, and a pasted reply in the plan chat */
+.fold.br-card{margin:0 0 10px;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--indigo);border-radius:14px;background:var(--card)}
+.fold.br-card>summary{display:flex;align-items:center;gap:10px;padding:11px 14px;font-size:16px}
+.fold.br-card>.fold-b{padding:2px 14px 12px}
+.br-step{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.br-step:first-child{border-top:0}
+.br-n{width:24px;height:24px;border-radius:50%;background:var(--indigo);color:var(--paper);display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:1px}
+.br-in{min-width:0}.br-in>b{display:block;font-size:16px}
+.br-in>p{margin:2px 0 8px}
+.br-box{display:block;width:100%;box-sizing:border-box;min-height:96px;max-height:260px;resize:vertical;font:inherit;font-size:16px;line-height:1.4;padding:9px 11px;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink)}
+.br-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;flex-wrap:wrap}
+.br-foot .tiny{font-size:13px}.br-over{color:var(--red);font-weight:700}
+.br-msg{margin:8px 0 0;min-height:0}.br-msg:empty{display:none}.br-msg.bad{color:var(--red);font-weight:600}
+.card.br-card{padding:6px 14px 12px}
+.gcp-pm{max-width:92%}.gcp-pm.me{max-width:92%}
+.gcp-paste{border:1px dashed var(--line2);border-radius:12px;background:var(--paper2);padding:8px 11px;max-width:100%}
+.gcp-paste>summary{list-style:none;cursor:pointer;display:block}
+.gcp-paste>summary::-webkit-details-marker{display:none}
+.gcp-pv{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;font-size:14.5px;line-height:1.4;color:var(--ink2);overflow-wrap:anywhere}
+.gcp-pmore{display:block;margin-top:6px;font-size:13.5px;color:var(--indigo)}.gcp-pmore i{font-style:normal}
+.gcp-pmore .b,.gcp-paste[open] .gcp-pmore .a,.gcp-paste[open] .gcp-pv{display:none}.gcp-paste[open] .gcp-pmore .b{display:inline}
+.gcp-pfull{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;line-height:1.45;color:var(--ink);margin-top:8px;max-height:60vh;overflow:auto}
+.gcp-re{margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -2986,7 +3009,7 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 195;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 196;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 29, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -5605,7 +5628,7 @@ document.addEventListener("click", e=>{ const r=e.target.closest("[data-vote]");
 document.addEventListener("click", e=>{ if(e.target.closest("[data-votereload]")) loadVotes(true); });
 
 /* v157: the More list without the private entry, so Search can list the pages too */
-function moreStatic(){ return [["bingo","賓","Bingo","Sam's Japan trip bingo. Call a square when it happens"],["myai","写","Copy the plan for my AI","The whole trip as text, to paste into your own AI"],["taxback","免","Get the tax back","How to shop tax-free, and what to do at the airport"],["receipts","領","Receipts","Every receipt in English, and who had what"],["shop","買","Shopping list","Things to buy here. Each one is private or public"],["plan","相","Plan with everyone","One live chat with all of us and Puran. Change a day and lock it in"],["gifts","贈","My gifts","A private list of gifts to bring or buy, with who each one is for. Only you see yours"],["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","撮","My frames","The ones you kept, in the order you'll reach them, with a pin and a tick for each"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
+function moreStatic(){ return [["bingo","賓","Bingo","Sam's Japan trip bingo. Call a square when it happens"],["myai","写","Plan with your own AI","Copy our plan out for your AI, and paste its reply back in"],["taxback","免","Get the tax back","How to shop tax-free, and what to do at the airport"],["receipts","領","Receipts","Every receipt in English, and who had what"],["shop","買","Shopping list","Things to buy here. Each one is private or public"],["plan","相","Plan with everyone","One live chat with all of us and Puran. Change a day and lock it in"],["gifts","贈","My gifts","A private list of gifts to bring or buy, with who each one is for. Only you see yours"],["shots","撮","Our shot list","Every frame and photo to take, day by day, with poses. Tick them off"],["poses","写","Poses and shots","The poses from the reels in our group, and where each one fits"],["arrive","着","Arrival guides","Airport to the apartment, step by step, for each of us"],["fiqh","答","Sheikh Abu Zakaria's answers","One scholar's opinion, recorded Dec 18, as a reference. Not a rule for the trip"],["fiqhan","答","Imam Abu Noor's answers","One scholar's opinion, recorded Dec 22, as a reference. Not a rule for the trip"],["phrases","言","Phrases to show staff","Food, trains, shops and help: hold the Japanese up, or have the phone say it"],["notify","鈴","Which notifications","Choose what reaches your phone; the essential ones stay on"],["prints","撮","My frames","The ones you kept, in the order you'll reach them, with a pin and a tick for each"],["bucket","願","Bucket lists","Everyone's list for Japan: add yours, join others, check things off"],["journal","記","Trip journal","Photos and videos with a comment, from all of us"],["finds","見","Seen online","TikToks and links we've sent, with previews. Paste a new one"],["bags","荷","Your bags","What you're bringing and how it gets from Tokyo to Osaka, Fuji and back"],["flights","飛","Flights","Everyone's flights and airport trains"],["stays","宿","Stays","Where we're staying and the details"],["book","予","Book ahead","Deadlines and your to-dos"],["guide","案","Guide","What everything is: every activity, food stop and option"],["days","日","All days","Every day in one list"],["frames","画","Frames","Anime, film and game shots to recreate, and send in yours"],["inbox","鈴","Notifications","Everything the site has sent you"],["updates","新","What changed","The latest on every part of the plan, and questions"],["info","知","Good to know","Money, Suica, onsen, phrases, emergency"]].concat(meP() && meP().name==="Amine" ? [["alarms","鐘","Your alarms","Pushes before the bookings you do yourself"]] : []); }
 /* v186 (council, Dec 27): a short More for the trip. Pages that belong together share one entry and have tabs at the top (mergeTabs);
    the ones only needed before the trip are left off the list. Every page keeps its address and stays in Search. */
 const MORE_NOW = ["stays","arrive","phrases","info","search","plan","bingo","myai","receipts","shop","taxback","bags","flights","frames","journal","bucket","finds","fiqh","guide","gifts","inbox","alarms"];
@@ -11280,10 +11303,12 @@ function trDay(t, p, pv){
     /* v193 (council, Dec 29: "the plan is hard to find on the home page"): today's steps come right after the Now card. A draft for today
        that still needs a yes stays above them, because nothing else on the page can wait less */
     + (pv || !dToday ? "" : planCard())
+    /* v196: the bridge to someone's own AI. For Mousa, who plans with his, it sits above the steps; for the others, by the plan chat card */
+    + (!pv && p && p.name === "Mousa" ? bridgeCard() : "")
     + trStepList(m, t, pv)
     + (pv ? "" : trBags(t, p))
     + (pv ? "" : (() => { try{ return tonightCard(); }catch(_){ return ""; } })())
-    + (pv ? "" : partyCard() + (dToday ? "" : planCard()) + bingoCard())
+    + (pv ? "" : partyCard() + (dToday ? "" : planCard()) + (p && p.name === "Mousa" ? "" : bridgeCard()) + bingoCard())
     + trTools(ti)
     + (pv ? "" : receiptCard() + shopCard())
     + (pv ? "" : trSys())
@@ -11727,12 +11752,16 @@ const PL_START = ["Puran, plan our day for tomorrow", "What time do we start tom
 function plLog(){
   if(!PL.msgs.length) return PL.ok || PL.err ? `<div class="ai-hi"><p class="small">${PL.err && !PL.ok ? "The chat didn't load. It keeps trying, so check your signal." : "Say what you feel like doing. Puran turns it into a plan, and all of you can change it here. Some ways to start:"}</p>${PL.ok ? `<div class="ai-st">${PL_START.map(q => `<button class="chip c-line" data-plstart="${esc(q)}">${esc(q)}</button>`).join("")}</div>` : ""}</div>` : `<p class="small muted">Loading the chat…</p>`;
   const lastPlan = {}; PL.msgs.forEach(m => { if(m.kind === "plan") lastPlan[m.plan] = m.id; });
-  let prev = null;
+  let prev = null, afterPaste = false;
   const out = PL.msgs.map(m => {
     const mine = m.person === ME, same = prev && prev.person === m.person && prev.kind !== "sys" && m.at && Date.parse(m.at) - Date.parse(prev.at) < 4 * 60e3; prev = m;
     if(m.kind === "sys" || m.kind === "lock") return `<div class="gcp-sys${m.kind === "lock" ? " lock" : ""}">${m.kind === "lock" ? "🔒 " : ""}${esc(m.text)}${m.kind === "lock" && plIdx(m.day) >= 0 && m.day >= maToday() ? maBtns(DAYS[plIdx(m.day)].id) : ""}</div>`;
+    /* v196: what someone's own AI answered, pasted in. Plain text, folded to a few lines, and the next answer from Puran can be copied back out */
+    if(m.kind === "paste"){ afterPaste = true; const open = !!PL_PASTE[m.id], txt = String(m.text || "");
+      return `<div class="gcp-m gcp-pm${mine ? " me" : ""}">${mine ? "" : `<span class="gcp-f">${face(m.person, "sm")}</span>`}<div class="gcp-c"><span class="gcp-nm">From ${mine ? "your AI" : esc(m.person) + "'s AI"} <time>${plClock(m.at)}</time></span><details class="gcp-paste" data-plpaste="${m.id}"${open ? " open" : ""}><summary><span class="gcp-pv">${esc(txt.slice(0, 500))}</span><b class="gcp-pmore"><i class="a">Read it all</i><i class="b">Fold it</i></b></summary><div class="gcp-pfull">${esc(txt)}</div></details></div></div>`; }
+    const reply = afterPaste && m.person === "Puran" ? `<div class="ma-row gcp-re"><button class="btn ghost sm" data-macopy="re:${m.id}">Copy for my AI</button></div>` : ""; if(m.person === "Puran") afterPaste = false;
     const card = m.kind === "plan" ? PL.draft.find(p => p.id === m.plan) : null;
-    if(m.person === "Puran") return `<div class="gcp-m bot"><span class="gcp-f">${aiFace()}</span><div class="gcp-c"><span class="gcp-nm">Puran <i>bot</i> <time>${plClock(m.at)}</time></span><div class="ai-b">${aiMd(m.text)}</div>${m.kind === "plan" ? card ? plDraftCard(card) : `<p class="tiny muted gcp-oldd">A draft for ${esc(plDate(m.day))}. It has been replaced or locked since.</p>` : m.kind === "moved" ? plMovedCard(m) : ""}</div></div>`;
+    if(m.person === "Puran") return `<div class="gcp-m bot"><span class="gcp-f">${aiFace()}</span><div class="gcp-c"><span class="gcp-nm">Puran <i>bot</i> <time>${plClock(m.at)}</time></span><div class="ai-b">${aiMd(m.text)}</div>${m.kind === "plan" ? card ? plDraftCard(card) : `<p class="tiny muted gcp-oldd">A draft for ${esc(plDate(m.day))}. It has been replaced or locked since.</p>` : m.kind === "moved" ? plMovedCard(m) : ""}${reply}</div></div>`;
     return `<div class="gcp-m${mine ? " me" : ""}${m.err ? " err" : ""}">${mine ? "" : `<span class="gcp-f">${same ? "" : face(m.person, "sm")}</span>`}<div class="gcp-c">${same || mine ? "" : `<span class="gcp-nm">${esc(m.person)} <time>${plClock(m.at)}</time></span>`}<div class="ai-b">${esc(m.text)}</div>${m.err ? `<button class="linkbtn tiny" data-plagain="${m.id}">Not sent. Tap to try again</button>` : ""}</div></div>`;
   }).join("");
   return out + (PL.busy ? `<div class="gcp-m bot"><span class="gcp-f">${aiFace()}</span><div class="gcp-c"><div class="ai-b gcp-dots" aria-label="Puran is working on it"><i></i><i></i><i></i> <span class="tiny muted">Puran is on it</span></div></div></div>` : "");
@@ -11756,6 +11785,8 @@ function plStrip(){ const p = plMainDraft(), now = plNow(), later = plLater().fi
     + (later ? `<div class="gcp-strip later"><button class="linkbtn" data-plgo="${later.id}">Also waiting: a draft for ${esc(plDate(later.day))}</button><button class="linkbtn" data-plhide="${later.day}" aria-label="Hide the draft for ${esc(plDate(later.day))} until that day is next">Hide</button></div>` : ""); }
 function plStrip1(p){ return p ? `<button class="gcp-strip" data-plgo="${p.id}">Draft for ${esc(plDate(p.day))}: ${p.yes.length} of ${PL.need.length} in <b>See it ↑</b></button>` : ""; }
 let plSig = "";
+const PL_PASTE = {};
+document.addEventListener("toggle", e => { const d = e.target; if(d.matches && d.matches("details[data-plpaste]")) PL_PASTE[d.dataset.plpaste] = d.open; }, true);
 function plDraw(force){
   const log = document.getElementById("plLog"); if(!log) return;
   const near = document.documentElement.scrollHeight - innerHeight - scrollY < 220, html = plLog(), sig = html + JSON.stringify(plLocked().map(p => p.id));
@@ -12094,24 +12125,41 @@ function maState(t, old){
   if(MA.newer) L.push("The trip app had a newer version than this phone when this was copied, so a few details may be out of date.");
   return L;
 }
+/* v196 (Amine, Dec 29: Mousa as "the medium of communication between you and his AI"). Three more texts, built the same way:
+   "now2" is today and tomorrow, "trip+" the whole trip, both with what the group's planner last said in the plan chat on top;
+   "re:<id>" is the planner's answer to a pasted AI reply, with the day it is about (and its draft, while that is open) under it. */
+const maMsgs = () => { const a = PL.msgs.length ? PL.msgs : store.get("j26-planmsgs", []); return Array.isArray(a) ? a : []; };
+const maSay = txt => String(txt || "").replace(/\*\*/g, "").split("\n").map(l => l.replace(/^\s*[-•*]\s+/, "- ").trim()).filter(l => l && !MA_DROP.test(l)).join("\n").slice(0, 1500);
+const maWhen = at => { const t = Date.parse(at); return isNaN(t) ? "" : `${maDate(jstIso(t)).replace(/,.*$/, "")} ${trClock(t)}`; };
+function maLatest(){
+  return maMsgs().filter(x => !x.tmp && x.person === "Puran" && ["msg", "plan", "moved"].includes(x.kind)).slice(-3).map(x => { const s = maSay(x.text); return s ? `- ${maWhen(x.at)}${x.kind === "plan" ? " (with a draft the group has not agreed to)" : x.kind === "moved" ? " (a change to today, already live)" : ""}: ${s.replace(/\n/g, "\n  ")}` : ""; }).filter(Boolean);
+}
 function maText(what, t = Date.now(), old){
+  what = what || "";
+  const re = /^re:(\d+)$/.exec(what), rm = re ? maMsgs().find(x => x.id === +re[1]) || null : null, latest = what === "now2" || what === "trip+";
+  const oneDay = !!(rm && rm.day && plIdx(rm.day) >= 0 && (rm.kind === "plan" || rm.kind === "moved")), two = what === "now2" || (!!re && !oneDay);
+  if(re) what = oneDay ? (PL.draft.some(p => p.id === rm.plan) ? `draft:${rm.plan}:${rm.day}` : DAYS[plIdx(rm.day)].id) : ""; else if(latest) what = "";
   const dr = maDraft(what), dayId = dr ? DAYS[plIdx(dr.day)].id : what || "";
-  const p = meP(), who = p ? p.name : "a friend", him = p ? "him" : "them", he = p ? "he" : "they", s = p ? "s" : "", today = maToday(t), days = dayId ? DAYS.filter(d => d.id === dayId) : maDays(t), L = [];
+  const p = meP(), who = p ? p.name : "a friend", him = p ? "him" : "them", he = p ? "he" : "they", s = p ? "s" : "", today = maToday(t), days = dayId ? DAYS.filter(d => d.id === dayId) : two ? maDays(t).slice(0, 2) : maDays(t), L = [];
+  const said = re ? [`WHAT THE GROUP'S PLANNER ANSWERED${rm ? " (" + maWhen(rm.at) + ")" : ""}`, (rm && maSay(rm.text)) || "That answer is no longer on this phone. The plan below is current.", ""] : latest && maLatest().length ? ["THE LATEST FROM THE GROUP'S PLANNER (newest last)", ...maLatest(), ""] : [];
+  const waiting = two ? PL.draft.filter(p => days.some(d => DAYS_ISO[DAYS.indexOf(d)] === p.day)) : [];
   const flat = x => String(x || "").replace(/\s*\([^)]*\)/g, "");
-  L.push(dayId ? `OUR JAPAN TRIP, ONE DAY: ${maDate(DAYS_ISO[DAYS.indexOf(days[0])])}` : "OUR JAPAN TRIP PLAN", `Copied ${maDate(today)}, ${new Date(t + JST).getUTCFullYear()}, ${trClock(t)} Japan time.`, ...maState(t, old), ...(dr ? ["", `THIS IS A DRAFT for ${maDate(dr.day)}. The group has NOT agreed to it yet. The draft comes first, and the current plan for that day is under it, so you can compare them.`] : []), "",
+  L.push(dayId ? `OUR JAPAN TRIP, ONE DAY: ${maDate(DAYS_ISO[DAYS.indexOf(days[0])])}` : two ? "OUR JAPAN TRIP: TODAY AND TOMORROW" : "OUR JAPAN TRIP PLAN", `Copied ${maDate(today)}, ${new Date(t + JST).getUTCFullYear()}, ${trClock(t)} Japan time.`, ...maState(t, old), ...(dr ? ["", `THIS IS A DRAFT for ${maDate(dr.day)}. The group has NOT agreed to it yet. The draft comes first, and the current plan for that day is under it, so you can compare them.`] : []), "",
     "HOW TO USE THIS", `You are helping ${who}, one of six friends on this trip. This is the group's current plan. Talk it through with ${him}: answer questions, suggest alternatives, and point out what a change would affect.`,
     "- All times are Japan time. ~ and \"about\" mean the time can slide.", `- Things marked [BOOKED] are fixed. Many can't be refunded, so plan around them unless ${he} say${s} otherwise.`, "- Everything else can change.",
     `- Nothing changes until the group agrees. When ${he} settle${s} on an idea, write it as a short message ${he} can send to the group: the day, what to swap, the new times and the cost.`,
+    ...(re ? [`- You suggested changes and ${who} passed them to the group's planner. The planner's answer is below, and under it the plan as it stands now. Carry on from there.`] : latest ? [`- ${who} can paste your reply back to the group's planner, so write it plainly: the day, the times, the place, and what it replaces.`] : []),
     "- Check opening hours before you suggest a place. Many places close or cut their hours from December 30 to January 3.", "",
     "WHAT THE GROUP NEEDS", "- Food: halal meat, fish or vegetarian. No pork and no alcohol, including sake and mirin.", "- Shrines and temples are for photos and nature only.", "- Friday prayer (Jumu'ah) on January 1 is at Kobe Mosque. Keep that fixed.", `- One US dollar is about ${YEN_PER_USD} yen.`, "",
     "WHO IS HERE AND WHEN", ...PEOPLE.map(x => `- ${x.name}: ${landAt(x) <= t ? "here now" : `lands ${flat(x.arrive).replace(/^(.*?) at /, `${maDate(DAYS_ISO[x.from])} at $1 at `)}`}. Flies home ${maDate(x.home)}, ${flat(x.leave)}.`), "",
-    "WHERE WE SLEEP", ...STOPS.filter(st => days.some(d => d.stay === st.id) && MA_STAY[st.id] && !(dayId === "jan-5")).map(st => `- ${st.dates}: ${MA_STAY[st.id]}.`), "", ...(dr ? ["THE DRAFT (NOT AGREED YET)", "", maDraftTxt(dr, today), "", "", "THE CURRENT PLAN FOR THAT DAY", ""] : [dayId ? "THE DAY" : "DAY BY DAY", ""]), days.map(d => maDayTxt(d, today)).join("\n\n"));
-  if(!dayId) L.push("", "After January 5 nothing is planned for the group.");
+    "WHERE WE SLEEP", ...STOPS.filter(st => days.some(d => d.stay === st.id) && MA_STAY[st.id] && !(dayId === "jan-5")).map(st => `- ${st.dates}: ${MA_STAY[st.id]}.`), "", ...said, ...(dr ? ["THE DRAFT (NOT AGREED YET)", "", maDraftTxt(dr, today), "", "", "THE CURRENT PLAN FOR THAT DAY", ""] : [dayId ? "THE DAY" : two ? "THE PLAN AS IT STANDS" : "DAY BY DAY", ""]), days.map(d => maDayTxt(d, today)).join("\n\n"));
+  waiting.forEach(p => L.push("", "", `A DRAFT FOR ${maDate(p.day).toUpperCase()} IS WAITING. The group has NOT agreed to it yet. It would replace that day above:`, "", maDraftTxt(p, today)));
+  if(!dayId && !two) L.push("", "After January 5 nothing is planned for the group.");
   return L.join("\n") + "\n";
 }
 /* the last check on the phone itself: a line that still names something private is left out */
 const maSafe = (what, old) => maText(what, Date.now(), old).split("\n").filter(l => !MA_DROP.test(l)).join("\n");
-const maName = what => { const dr = maDraft(what), dayId = dr ? DAYS[plIdx(dr.day)].id : what; return dayId ? `Japan ${dr ? "Draft" : "Plan"} ${maDate(DAYS_ISO[DAYS.findIndex(d => d.id === dayId)]).replace(/^\w+, /, "")}.txt` : "Japan Trip Plan.txt"; };
+const maName = what => { if(/^(?:now2|trip\+|re:)/.test(what || "")) return what === "trip+" ? "Japan Trip Plan.txt" : "Japan Today and Tomorrow.txt"; const dr = maDraft(what), dayId = dr ? DAYS[plIdx(dr.day)].id : what; return dayId ? `Japan ${dr ? "Draft" : "Plan"} ${maDate(DAYS_ISO[DAYS.findIndex(d => d.id === dayId)]).replace(/^\w+, /, "")}.txt` : "Japan Trip Plan.txt"; };
 function maShowBox(txt){
   openSheet("maOv", `<div class="bd-card" role="dialog" aria-modal="true" aria-labelledby="maT"><div class="bd-top"><h2 id="maT">Copy it by hand</h2><button class="theme-btn" data-shclose aria-label="Close">✕</button></div><p class="small">Your phone didn't let the app copy. Hold a finger on the text, pick Select All, then Copy.</p><textarea id="maBox" class="ma-box" readonly aria-label="The plan as text">${esc(txt)}</textarea></div>`);
   const b = document.getElementById("maBox"); if(b){ b.focus(); b.setSelectionRange(0, txt.length); }
@@ -12168,8 +12216,37 @@ function viewMyai(){
   const now = maDays();
   return secHead("Copy the plan for my AI", "写") + `<div class="card"><p style="margin:0">Copies the whole trip from today: every day's times, what's booked, how to get around and food ideas. Paste it into your own AI and talk through ideas.</p><div class="ma-row"><button class="btn red" data-macopy="">Copy the plan for my AI</button><button class="btn ghost" data-mashare="">Share as a file</button></div><p class="tiny muted" style="margin:10px 0 0">Each tap gets the newest plan first. With no signal it copies what your phone has and says so. Prices are in it. Door codes, booking numbers and who owes what are never in it. Nothing changes for the group until we agree.</p></div>`
     + `<h3 class="arr-h">Just one day</h3><div class="ma-days">${now.map(d => `<button class="btn ghost" data-macopy="${d.id}">${esc(fmtIso(DAYS_ISO[DAYS.indexOf(d)]))}<small>${esc(d.short)}</small></button>`).join("")}</div>`
+    + `<h3 class="arr-h">Plan with your own AI</h3><div class="card br-card" id="brPage">${bridgeBody()}</div>`
     + fold("See what it copies", `<pre class="ma-pre">${esc(maSafe(""))}</pre>`);
 }
+/* ---- v196: the bridge. Step 1 copies our side out. Step 2 takes what the person's own AI answered and puts it in the plan chat,
+   where Puran reads it as a suggestion and answers. The pasted text is drawn as plain text everywhere. ---- */
+const BR = {text: "", busy: false, msg: "", bad: false}, BR_MAX = 8000;
+const brNum = n => n.toLocaleString("en-US");
+const brCount = () => { const n = BR.text.length; return n > BR_MAX ? `${brNum(n)} of ${brNum(BR_MAX)} characters. Cut ${brNum(n - BR_MAX)} to send.` : `${brNum(n)} of ${brNum(BR_MAX)} characters`; };
+function bridgeBody(){
+  const over = BR.text.length > BR_MAX;
+  return `<div class="br-step"><span class="br-n" aria-hidden="true">1</span><div class="br-in"><b>Copy for my AI</b><p class="small muted">Our plan as it stands, with the latest from our planner on top. Paste it into your own AI.</p><div class="ma-row"><button class="btn red sm" data-macopy="now2">Today and tomorrow</button><button class="btn ghost sm" data-macopy="trip+">Whole trip</button></div></div></div>
+    <div class="br-step"><span class="br-n" aria-hidden="true">2</span><div class="br-in"><b>Paste my AI's reply</b><p class="small muted">It goes into the plan chat under your name, and Puran answers it there. Anything it suggests stays a draft until the group says yes.</p>${meP()
+      ? `<textarea id="brText" class="br-box" rows="4" placeholder="Paste what your AI answered" aria-label="Your AI's reply, up to 8,000 characters" aria-describedby="brCount">${esc(BR.text)}</textarea><div class="br-foot"><span class="tiny ${over ? "br-over" : "muted"}" id="brCount">${brCount()}</span><button class="btn red sm" id="brSend"${BR.busy || over || !BR.text.trim() ? " disabled" : ""}>${BR.busy ? "Sending…" : "Send to the plan chat"}</button></div><p class="small br-msg${BR.bad ? " bad" : ""}" id="brMsg" role="status">${BR.msg}</p>`
+      : `<button class="btn red sm" data-pickme>Pick your name to send</button>`}</div></div>`;
+}
+const bridgeCard = () => fold(`<span class="hanko sm ind" aria-hidden="true">橋</span><b>Plan with your own AI</b>`, bridgeBody(), !!foldOpen.bridge, "br-card", 'data-keep="bridge" id="brCard"');
+function brPaint(){ const c = document.querySelector("#brCard .fold-b") || document.getElementById("brPage"); if(!c) return; const had = document.activeElement && document.activeElement.id === "brText"; c.innerHTML = bridgeBody(); if(had){ const x = document.getElementById("brText"); if(x) x.focus({preventScroll: true}); } }
+async function brSend(){
+  const text = BR.text.trim(); if(!text || BR.busy || !meP() || BR.text.length > BR_MAX) return;
+  BR.busy = true; BR.msg = ""; BR.bad = false; brPaint();
+  try{
+    await crewFetch("/gc", {act: "paste", token: tabToken(), person: ME, text});
+    BR.text = ""; BR.msg = `Sent. Puran is reading it and answers in the plan chat in about a minute. <a href="#plan">Open the plan chat</a>`; PL.busy = true;
+    crewFetch("/gc", {act: "think", token: tabToken(), person: ME}).then(r => { const e = r && r.error; if(e) toast(e === "paused" ? "Puran is resting until next month. Your paste is in the chat for the others." : e === "limit" ? "Puran is out of answers for today. Your paste is in the chat for the others." : "Puran couldn't answer that one. It is in the chat, so ask him there."); }).catch(() => {}).then(plPoll);
+    plTick();
+  }catch(e){ const s = String(e && e.message); BR.bad = true;
+    BR.msg = s === "413" ? "That is over 8,000 characters. Cut it down and send it again." : s === "429" ? "That is six in an hour. Wait a little, then send it again." : s === "400" ? "There was nothing to send. Paste your AI's reply first." : "No signal, try again. Your text is still in the box."; }
+  BR.busy = false; brPaint();
+}
+document.addEventListener("input", e => { if(e.target.id !== "brText") return; BR.text = e.target.value; const c = document.getElementById("brCount"), b = document.getElementById("brSend"), over = BR.text.length > BR_MAX; if(c){ c.textContent = brCount(); c.className = "tiny " + (over ? "br-over" : "muted"); } if(b) b.disabled = BR.busy || over || !BR.text.trim(); });
+document.addEventListener("click", e => { if(e.target.id === "brSend"){ e.preventDefault(); brSend(); } });
 /* v192: this pop-up had no way to close. The ✕ and a tap outside it close it now */
 document.addEventListener("click", e => { const o = document.getElementById("maOv"); if(o && o.classList.contains("open") && (e.target === o || e.target.closest("#maOv [data-shclose]"))){ o.classList.remove("open"); if(!document.querySelector(".bd-ov.open,.who-ov.open")) document.body.classList.remove("noscroll"); } });
 document.addEventListener("click", e => {
@@ -12994,5 +13071,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v195-->
+<!--j26-end:v196-->
 </html>
