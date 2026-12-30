@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=201,done=0;
+(function(){var V=202,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -3076,6 +3076,67 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 .g-money .g-mon+.g-mon{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.g-mr{display:flex;align-items:center;gap:8px;padding:6px 0;flex-wrap:wrap}.g-mr>span{flex:1;min-width:120px}.g-mr>b{font-variant-numeric:tabular-nums;white-space:nowrap}.g-mr small{font-weight:400;color:var(--muted)}.g-mr.tot{border-top:1px solid var(--line);font-weight:700}
 .g-mon.priv{background:var(--green-soft);border-radius:12px;padding:10px 12px}.g-mon details summary{cursor:pointer}
 .g-exp{flex-basis:100%}.g-exp .g-new{margin:8px 0 0}.tab-chip.g-plus{border-style:dashed;color:var(--muted)}.g-mr .linkbtn.tiny{display:block;margin-top:2px}
+/* v202: a look for each city. Paint only: colors, the header, patterns, the feel of cards and buttons. Nothing moves. */
+/* --- Osaka: neon, canals, food stalls --- */
+:root[data-city="osaka"]{--paper:#fff3ec;--paper2:#fde5da;--card:#fffdfb;--ink:#231428;--ink2:#40283f;--muted:#6d5868;--line:#f1d3cf;--line2:#e2b6bd;--red:#cf1a5a;--red-soft:#ffe0ea;--indigo:#6b21a8;--indigo-soft:#f2e4fb;--gold:#9a5600;--gold-soft:#ffe9c9;--green:#0b6e66;--green-soft:#d6f3ee;--shadow:rgba(80,20,70,.14);--panel:3px 3px 0 #ff5c93;--radius:16px;--trh:#2a0f3a;--trh2:#5a1650;--cband:linear-gradient(90deg,#b8174f,#c2410c);--cbandt:#fff;--cacc:#ff6aa0;--chero:linear-gradient(150deg,#2a0f3a,#5a1650 62%,#a3225c);--cart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='70' viewBox='0 0 340 70' fill='none' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' opacity='.5'%3E%3Cg stroke='%2357e6ff'%3E%3Cpath d='M8 48V26h18v22M32 48V14h14v34M52 48V30h20v18M128 48V20h12v28M146 48V32h18v16M214 48V10h10v38M230 48V26h18v22M300 48V18h14v30M320 48V32h14v16'/%3E%3Cpath d='M36 20h6M36 27h6M36 34h6M218 16h2M218 23h2M218 30h2M304 24h6M304 31h6'/%3E%3C/g%3E%3Cg stroke='%23ff6aa0'%3E%3Ccircle cx='100' cy='28' r='17'/%3E%3Cpath d='M100 11v34M83 28h34M88 16l24 24M112 16L88 40M92 48l8-20 8 20M170 48V16h30v32M176 23h18M176 30h18M176 37h18M262 48V6h4v42M256 16h16M258 26h12M276 48V22h18v26'/%3E%3C/g%3E%3Cg stroke='%23ffc857'%3E%3Cpath d='M0 4c22 9 44 9 66 0s44-9 66 0 44 9 66 0 44-9 66 0 44 9 76 0'/%3E%3C/g%3E%3Cg fill='%23ffc857'%3E%3Cellipse cx='33' cy='13' rx='3' ry='4'/%3E%3Cellipse cx='99' cy='4' rx='0' ry='0'/%3E%3Cellipse cx='165' cy='13' rx='3' ry='4'/%3E%3Cellipse cx='231' cy='4' rx='0' ry='0'/%3E%3Cellipse cx='297' cy='13' rx='3' ry='4'/%3E%3C/g%3E%3Cg stroke='%2357e6ff' opacity='.7'%3E%3Cpath d='M0 56c9-4 18-4 27 0s18 4 27 0 18-4 27 0 18 4 27 0 18-4 27 0 18 4 27 0 18-4 27 0 18 4 27 0 18-4 27 0 18 4 27 0 18-4 27 0 18 4 43 0'/%3E%3C/g%3E%3Cg stroke='%23ff6aa0' opacity='.6'%3E%3Cpath d='M14 64c9-4 18-4 27 0s18 4 27 0 18-4 27 0M150 64c9-4 18-4 27 0s18 4 27 0 18-4 27 0 18 4 27 0'/%3E%3C/g%3E%3C/svg%3E");--ctab:#aa9bc0;--cpos:#6b21a8}
+@media (prefers-color-scheme: dark){:root[data-city="osaka"]:not([data-theme="light"]){--paper:#130a1c;--paper2:#1b0f28;--card:#211330;--ink:#f7eefb;--ink2:#e0cfe8;--muted:#b09cbb;--line:#3a2450;--line2:#4d3166;--red:#ff5c93;--red-soft:#451a30;--indigo:#d5a6ff;--indigo-soft:#33204a;--gold:#ffc04d;--gold-soft:#402c12;--green:#5eead4;--green-soft:#123a36;--shadow:rgba(0,0,0,.45);--panel:3px 3px 0 #57e6ff;--trh:#1d0b2a;--trh2:#4a1247}}
+:root[data-city="osaka"][data-theme="dark"]{--paper:#130a1c;--paper2:#1b0f28;--card:#211330;--ink:#f7eefb;--ink2:#e0cfe8;--muted:#b09cbb;--line:#3a2450;--line2:#4d3166;--red:#ff5c93;--red-soft:#451a30;--indigo:#d5a6ff;--indigo-soft:#33204a;--gold:#ffc04d;--gold-soft:#402c12;--green:#5eead4;--green-soft:#123a36;--shadow:rgba(0,0,0,.45);--panel:3px 3px 0 #57e6ff;--trh:#1d0b2a;--trh2:#4a1247}
+/* --- the lake and Fuji: cold air, water, the mountain --- */
+:root[data-city="fuji"]{--paper:#ecf3f6;--paper2:#dde9ee;--card:#fbfeff;--ink:#0f212c;--ink2:#283d4a;--muted:#536874;--line:#cddde5;--line2:#b2c9d4;--red:#b93c26;--red-soft:#f8dfd7;--indigo:#17647b;--indigo-soft:#dbeef4;--gold:#7d6212;--gold-soft:#f1e8c8;--green:#2c6a4d;--green-soft:#dcefe4;--shadow:rgba(15,33,44,.12);--panel:0 3px 10px rgba(15,60,84,.16);--radius:20px;--trh:#0e2a3b;--trh2:#1f5a73;--cband:linear-gradient(90deg,#17647b,#1d5568);--cbandt:#fff;--cacc:#9fe3f5;--chero:linear-gradient(170deg,#0e2a3b,#1f5a73 58%,#6f93a6);--cart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='96' viewBox='0 0 340 96' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M96 74 196 14c6-4 16-4 22 0L330 74Z' fill='%23ffffff' fill-opacity='.10' stroke='%23dff3fb' stroke-width='1.6'/%3E%3Cpath d='M168 31l12 10 9-8 10 10 9-9 12 8 10-9 12 8-24-17c-6-4-16-4-22 0Z' fill='%23ffffff' fill-opacity='.85'/%3E%3Ccircle cx='52' cy='24' r='11' fill='%23ffd9a8' fill-opacity='.8'/%3E%3Cg stroke='%23bfe6f4' stroke-width='1.4' opacity='.75'%3E%3Cpath d='M0 78h340M18 84h70M112 84h120M250 84h74M40 90h110M176 90h140'/%3E%3C/g%3E%3Cg stroke='%23dff3fb' stroke-width='1.4' opacity='.7'%3E%3Cpath d='M14 74l8-14 8 14M34 74l6-10 6 10M300 74l7-12 7 12'/%3E%3C/g%3E%3C/svg%3E");--ctab:#9fbccb;--cpos:#17647b}
+@media (prefers-color-scheme: dark){:root[data-city="fuji"]:not([data-theme="light"]){--paper:#07131a;--paper2:#0c1c25;--card:#10222d;--ink:#e9f3f7;--ink2:#c9dbe3;--muted:#93aab5;--line:#1f3644;--line2:#2c4858;--red:#ff9077;--red-soft:#3d211b;--indigo:#86d6ea;--indigo-soft:#14323d;--gold:#e6c96a;--gold-soft:#3a3116;--green:#8fd3ae;--green-soft:#15332a;--shadow:rgba(0,0,0,.45);--panel:0 3px 10px rgba(0,0,0,.5);--trh:#081c28;--trh2:#164558}}
+:root[data-city="fuji"][data-theme="dark"]{--paper:#07131a;--paper2:#0c1c25;--card:#10222d;--ink:#e9f3f7;--ink2:#c9dbe3;--muted:#93aab5;--line:#1f3644;--line2:#2c4858;--red:#ff9077;--red-soft:#3d211b;--indigo:#86d6ea;--indigo-soft:#14323d;--gold:#e6c96a;--gold-soft:#3a3116;--green:#8fd3ae;--green-soft:#15332a;--shadow:rgba(0,0,0,.45);--panel:0 3px 10px rgba(0,0,0,.5);--trh:#081c28;--trh2:#164558}
+/* --- the last stop in Tokyo: dusk, the home stretch --- */
+:root[data-city="last"]{--paper:#f7f1e6;--paper2:#efe5d2;--card:#fffcf5;--ink:#1d1a2e;--ink2:#383450;--muted:#665f6e;--line:#e6d8bd;--line2:#d6c39c;--red:#bd3c28;--red-soft:#f8dfd5;--indigo:#3b3378;--indigo-soft:#e5e2f6;--gold:#8f620c;--gold-soft:#f6e6bf;--green:#3f6a3c;--green-soft:#e0ecd8;--shadow:rgba(29,26,46,.12);--panel:3px 3px 0 #c8922a;--radius:10px;--trh:#15132e;--trh2:#3d1c4c;--cband:linear-gradient(90deg,#e6bd55,#cf9a30);--cbandt:#201503;--cacc:#f0c060;--chero:linear-gradient(165deg,#15132e,#4a1f52 55%,#a5433c);--cart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='80' viewBox='0 0 340 80' fill='none' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M210 66a52 52 0 0 1 104 0Z' fill='%23ffcf7a' fill-opacity='.55'/%3E%3Cg stroke='%23ffe6b0' opacity='.8'%3E%3Cpath d='M196 58h132M206 50h112M222 42h80'/%3E%3C/g%3E%3Cg stroke='%23f4d38a'%3E%3Cpath d='M8 66V40h16v26M28 66V26h14v40M46 66V44h20v22M70 66V34h12v32M150 66V46h18v20M172 66V30h14v36M190 66V48h14v18M300 66V38h14v28M318 66V50h16v16'/%3E%3Cpath d='M32 32h6M32 40h6M32 48h6M176 36h6M176 44h6'/%3E%3C/g%3E%3Cg stroke='%23ffb37a'%3E%3Cpath d='M112 66 126 6l14 60M119 36h14M116 50h20M122 22h8M126 6V0M108 66h36'/%3E%3C/g%3E%3Cpath d='M0 66h340' stroke='%23f4d38a' stroke-width='1.6'/%3E%3C/svg%3E");--ctab:#aaa3c4;--cpos:#3b3378}
+@media (prefers-color-scheme: dark){:root[data-city="last"]:not([data-theme="light"]){--paper:#0d0c16;--paper2:#141222;--card:#1a1829;--ink:#f4efe6;--ink2:#d9d2c6;--muted:#a39c98;--line:#2c2942;--line2:#3b3758;--red:#ff7d5c;--red-soft:#3e1f19;--indigo:#b9b2ff;--indigo-soft:#262348;--gold:#f1c35c;--gold-soft:#3b2f12;--green:#a3cf96;--green-soft:#1f2d1c;--shadow:rgba(0,0,0,.45);--panel:3px 3px 0 #8a6a25;--trh:#100e24;--trh2:#33173f}}
+:root[data-city="last"][data-theme="dark"]{--paper:#0d0c16;--paper2:#141222;--card:#1a1829;--ink:#f4efe6;--ink2:#d9d2c6;--muted:#a39c98;--line:#2c2942;--line2:#3b3758;--red:#ff7d5c;--red-soft:#3e1f19;--indigo:#b9b2ff;--indigo-soft:#262348;--gold:#f1c35c;--gold-soft:#3b2f12;--green:#a3cf96;--green-soft:#1f2d1c;--shadow:rgba(0,0,0,.45);--panel:3px 3px 0 #8a6a25;--trh:#100e24;--trh2:#33173f}
+/* --- what every city look shares --- */
+:root[data-city]{--pos:var(--cpos)}
+@media (prefers-color-scheme: dark){:root[data-city]:not([data-theme="light"]){--pos:var(--indigo)}}
+:root[data-city][data-theme="dark"]{--pos:var(--indigo)}
+:root[data-city] .top{background:linear-gradient(180deg,var(--trh),var(--trh2));border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 2px 0 var(--cacc)}
+:root[data-city] .brand{color:#fff}:root[data-city] .brand small{color:rgba(255,255,255,.72)}:root[data-city] .brand .torii path{fill:var(--cacc)}
+:root[data-city] .tabs-top a{color:rgba(255,255,255,.82)}:root[data-city] .tabs-top a[aria-current="page"]{background:#fff;color:var(--trh)}
+:root[data-city] .top .mebtn,:root[data-city] .top .bell-btn,:root[data-city] .top .theme-btn{border-color:rgba(255,255,255,.3)}
+:root[data-city] #tripBand{background:var(--cband);color:var(--cbandt)}:root[data-city] #tripBand i{background:var(--cbandt)}
+:root[data-city] #tripBand::before{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.06em;margin-right:2px}
+:root[data-city="osaka"] #tripBand::before{content:"大阪"}:root[data-city="fuji"] #tripBand::before{content:"富士"}:root[data-city="last"] #tripBand::before{content:"東京"}
+:root[data-city] .tabbar{background:color-mix(in srgb,var(--trh) 96%,transparent);border-top:0;box-shadow:0 -2px 0 var(--cacc)}
+:root[data-city] .tabbar a,:root[data-city] .tabbar a .k{color:var(--ctab)}:root[data-city] .tabbar a[aria-current="page"]{color:#fff}:root[data-city] .tabbar a[aria-current="page"] .k{color:var(--cacc)}
+:root[data-city] .tr-hero{background:var(--cart) right -6px bottom -2px/auto 40% no-repeat,var(--chero)}:root[data-city] .tr-pips{position:relative}
+:root[data-city] .tr-eye{color:var(--cacc)}:root[data-city] .tr-pips i.on{background:var(--cacc)}:root[data-city] .tr-kan{color:rgba(255,255,255,.2)}
+:root[data-city] .tr-sub{color:rgba(255,255,255,.88)}
+:root[data-city] .btn.red,:root[data-city] .rcp-cam-c{color:#fff}
+/* Osaka: chunky sign-like cards and buttons, a ticked paper */
+:root[data-city="osaka"] body{background-image:radial-gradient(color-mix(in srgb,var(--red) 30%,transparent) .8px,transparent .9px),radial-gradient(color-mix(in srgb,var(--indigo) 26%,transparent) .8px,transparent .9px);background-size:16px 16px,16px 16px;background-position:0 0,8px 8px}
+:root[data-city="osaka"] .btn{border-radius:14px}:root[data-city="osaka"] .btn.red{background:linear-gradient(135deg,#d81b60,#c2410c);border-color:#b8174f}
+:root[data-city="osaka"] .sec .jp,:root[data-city="osaka"] .hanko{text-shadow:0 0 10px rgba(255,92,147,.45)}
+/* the lake: soft, rounded, no hard edges, snow on the paper */
+:root[data-city="fuji"] body{background-image:radial-gradient(#fff 1.1px,transparent 1.3px),radial-gradient(var(--line) .7px,transparent .8px);background-size:22px 22px,14px 14px;background-position:0 0,7px 9px}
+:root[data-city="fuji"] .card{border-color:var(--line2)}:root[data-city="fuji"] .btn{border-radius:999px;border-color:var(--line2)}
+:root[data-city="fuji"] .btn.red{border-color:var(--red)}:root[data-city="fuji"] .tr-now{border-color:var(--indigo)}:root[data-city="fuji"] .tr-now.is-now{border-color:var(--red)}
+:root[data-city="fuji"] .hanko{border-radius:50%;transform:none}
+@media (prefers-color-scheme: dark){:root[data-city="fuji"]:not([data-theme="light"]) body{background-image:radial-gradient(rgba(255,255,255,.16) 1.1px,transparent 1.3px);background-size:22px 22px}}
+:root[data-city="fuji"][data-theme="dark"] body{background-image:radial-gradient(rgba(255,255,255,.16) 1.1px,transparent 1.3px);background-size:22px 22px}
+/* the last stop: ivory paper, gold edges, squared corners */
+:root[data-city="last"] body{background-image:radial-gradient(var(--line2) .7px,transparent .8px);background-size:12px 12px}
+:root[data-city="last"] .btn{border-radius:7px}
+:root[data-city="last"] .sec h2{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:5px}
+/* the control under More */
+.city-card{margin-top:14px}.city-h{display:flex;gap:12px;align-items:center}.city-os{display:grid;gap:8px;margin-top:12px}
+.city-o{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:10px 12px;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.city-o.on{border-color:var(--ink);border-width:2px;padding:9.5px 11.5px;background:var(--paper2)}.city-o b{display:block;font-size:15.5px}.city-o small{display:block;font-size:13.5px;color:var(--muted)}
+.city-o.on b::after{content:" ✓"}
+.city-sw{flex:none;width:38px;height:38px;border-radius:10px;border:1.5px solid rgba(0,0,0,.25)}
+.city-sw.c-orig{background:linear-gradient(135deg,#1c2848 0 50%,#c63f28 50% 70%,#eceff6 70%)}.city-sw.c-osaka{background:linear-gradient(135deg,#2a0f3a 0 50%,#ff5c93 50% 70%,#fff3ec 70%)}
+.city-sw.c-fuji{background:linear-gradient(135deg,#0e2a3b 0 50%,#9fe3f5 50% 70%,#ecf3f6 70%)}.city-sw.c-last{background:linear-gradient(135deg,#15132e 0 50%,#e6bd55 50% 70%,#f7f1e6 70%)}
+/* the "new stay unlocked" scene wears its city */
+.su[data-city="osaka"]{background:#1d0b2a}.su[data-city="osaka"] .su-day{background:radial-gradient(circle at 50% 30%,#fffaf6 0,#ffe9df 60%,#ffd3dc 100%)}
+.su[data-city="osaka"] .su-cap,.su[data-city="osaka"] .su-meta b{color:#b8174f}.su[data-city="osaka"] .su-tag,.su[data-city="osaka"] .su-go{background:linear-gradient(135deg,#d81b60,#c2410c)}.su[data-city="osaka"] .su-hop path{stroke:#d81b60}.su[data-city="osaka"] .su-chips li{box-shadow:2px 3px 0 #ff5c93}
+.su[data-city="fuji"]{background:#0b2330}.su[data-city="fuji"] .su-day{background:radial-gradient(circle at 50% 30%,#fbfeff 0,#e6f2f7 60%,#cfe4ee 100%)}
+.su[data-city="fuji"] .su-cap{color:#17647b}.su[data-city="fuji"] .su-tag,.su[data-city="fuji"] .su-go{background:#17647b}.su[data-city="fuji"] .su-hop path{stroke:#17647b}.su[data-city="fuji"] .su-chips li{box-shadow:none;border-radius:999px;border-color:#17647b}.su.open[data-city="fuji"] .su-pips i.now{animation-name:suFillF}
+.su[data-city="last"]{background:#15132e}.su[data-city="last"] .su-day{background:radial-gradient(circle at 50% 30%,#fffaf0 0,#fbe7c2 55%,#f3c98a 100%)}
+.su[data-city="last"] .su-cap{background:#15132e;color:#f0c060}.su[data-city="last"] .su-tag{background:#15132e;color:#f0c060}.su[data-city="last"] .su-chips li{box-shadow:2px 3px 0 #c8922a}
+@keyframes suFillF{to{background:#17647b;border-color:#17647b}}
 </style>
 </head>
 <body>
@@ -3110,8 +3171,8 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 201;   // the version, from the cache name in sw.js; shown in the footer
-const BUILT_ON = 'Dec 29, 2026';   // the build day in Eastern time; data.js uses it for Updated
+const SITE_V = 202;   // the version, from the cache name in sw.js; shown in the footer
+const BUILT_ON = 'Dec 30, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -5745,7 +5806,7 @@ function viewMore(){
   const items = [...MORE_NOW.map(pick).filter(Boolean), ...(voteOn ? [["vote","票","Vote","The votes and what the group decided"]] : [])];
   const lock = pdMore().map(x => `<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("");
   const door = `<button class="card" data-door style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">鍵</span><div><b>Door code</b><small>For tonight's stay. Your phone keeps it for when there's no signal</small></div></button>`;
-  return secHead("More","他") + `<div class="morelist">${door}${lock}${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>`;
+  return secHead("More","他") + `<div class="morelist">${door}${lock}${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>` + (typeof cityCard === "function" ? cityCard() : "");
 }
 
 
@@ -11523,7 +11584,7 @@ function tripSync(view){
   if(!on){ if(band) band.remove(); try{ document.querySelectorAll('meta[name="theme-color"]').forEach(m => { if(m.dataset.was) m.content = m.dataset.was; }); }catch(_){} return; }
   if(!band){ band = document.createElement("a"); band.id = "tripBand"; band.href = "#home"; top.appendChild(band); }
   band.innerHTML = `<i aria-hidden="true"></i><span>${esc(live ? trBandText(t, p) : "Trip mode preview")}</span>`;
-  try{ document.querySelectorAll('meta[name="theme-color"]').forEach(m => { if(!m.dataset.was) m.dataset.was = m.content; m.content = "#1f2c4d"; }); }catch(_){}
+  try{ document.querySelectorAll('meta[name="theme-color"]').forEach(m => { if(!m.dataset.was) m.dataset.was = m.content; m.content = (typeof cityBar === "function" && cityBar()) || "#1f2c4d"; }); }catch(_){}
 }
 function tripSig(t){ const p = meP(), ph = tripPhase(t, p); if(ph !== "day") return ph + (ph === "fly" ? (t >= trDep(p) ? "u" : "d") : ""); const m = trSteps(t, jstIso(t), p); return ph + jstIso(t) + ":" + (m.cur ? m.cur.i : "-") + ":" + (m.next ? m.next.i : "-") + ":" + (m.next && m.next.at - t < 45 * 60e3 ? "t" : ""); }
 function tripTick(){
@@ -11984,7 +12045,7 @@ const ptFresh = () => ptJoins().filter(ptLive);
 const ptKey = j => j.person + "|" + j.at + (ptFin(j) ? "|fin" : ""), ptSeen = () => store.get("j26-partyseen", []);
 let ptOn = false, ptPulling = false, ptTries = 0;
 /* v199: the same answer also carries which stays Amine has marked "We're in" (stayin.js) */
-function ptStore(j){ const was = JSON.stringify([ptJoins(), store.get("j26-stayin", [])]); store.set("j26-party", j.joins || []); if(Array.isArray(j.stays)) store.set("j26-stayin", j.stays); return JSON.stringify([ptJoins(), store.get("j26-stayin", [])]) !== was; }
+function ptStore(j){ const was = JSON.stringify([ptJoins(), store.get("j26-stayin", [])]); store.set("j26-party", j.joins || []); if(Array.isArray(j.stays)) store.set("j26-stayin", j.stays); if(typeof cityApply === "function") cityApply(); return JSON.stringify([ptJoins(), store.get("j26-stayin", [])]) !== was; }
 async function ptPull(){
   if(ptPulling || document.hidden || !ME) return; ptPulling = true; let got = false;
   try{ const j = await crewFetch("/party", null); if(Array.isArray(j.joins)){ got = true; if(ptStore(j)) ptCardPaint(); } }catch(_){}
@@ -12120,7 +12181,7 @@ function suPlay(id, test){
   const o = whereOpt(s), no = suNo(id), all = STOPS.length, last = no === all, pic = (o.pics || [])[0], still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const pips = STOPS.map((_, k) => `<i class="${k + 1 < no ? "old" : k + 1 === no ? "now" : ""}"></i>`).join("");
   const bits = Array.from({length: last ? 54 : 26}, (_, k) => `<i style="left:${(k * 37 + 11) % 100}%;--s:${8 + k * 7 % 9}px;--t:${(3 + k * 13 % 23 / 10).toFixed(1)}s;--w:${(1.2 + k * 17 % 26 / 10).toFixed(1)}s;--x:${k * 29 % 100 - 50}px"></i>`).join("");
-  const ov = document.createElement("div"); ov.className = "su" + (last ? " last" : "") + (still ? " still" : ""); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", `New stay unlocked: ${o.name}, ${u.city}. Stay ${no} of ${all}.`);
+  const ov = document.createElement("div"); ov.className = "su" + (last ? " last" : "") + (still ? " still" : ""); ov.dataset.city = typeof cityOfStop === "function" ? cityOfStop(id) : ""; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", `New stay unlocked: ${o.name}, ${u.city}. Stay ${no} of ${all}.`);
   ov.innerHTML = `<div class="su-in"><div class="su-day" aria-hidden="true"></div><div class="su-bits" aria-hidden="true">${bits}</div>
     <div class="su-gate" aria-hidden="true">${SU_LOCK}<b>Stay ${no} of ${all}</b></div>
     <div class="su-mid">
@@ -12169,6 +12230,46 @@ document.addEventListener("click", e => {
 });
 /* the photo is fetched ahead on a check-in day, so the scene has it even on a weak signal */
 setTimeout(() => { try{ const today = jstIso(Date.now()); Object.keys(SU).forEach(id => { if(suDay(id) === today){ const p = (whereOpt(suStop(id)).pics || [])[0]; if(p){ const im = new Image(); im.referrerPolicy = "no-referrer"; im.src = spUrl(p, "max1024x768"); } } }); }catch(_){} }, 4000);
+
+/* ---- v202 (Amine, Dec 30: "Make the site have a new theme like a new coat of paint a redesign now that we're in a new city").
+   The look follows the stay: Osaka from Dec 30, the lake and Fuji from Jan 2, and a last-stop Tokyo look from Jan 3. A new look goes on
+   when Amine taps "We're in" for that stay (stayin.js), or by itself at 9 PM in Japan on the check-in day if he never taps. Osaka is on
+   from the start of Dec 30, since we were already there. It is paint only: colors, the header, patterns, the feel of cards and
+   buttons. Nothing moves. Each phone can pick a look by hand, or the original, under More (kept in "j26-city"). ---- */
+const CITY = {
+  osaka: {name: "Osaka", kan: "大阪", stop: "osaka", bar: "#2a0f3a", line: "Neon, canals and food stalls", from: "T00:00:00+09:00"},
+  fuji:  {name: "Lake and Fuji", kan: "富士", stop: "lake", bar: "#0e2a3b", line: "Cold air, water and the mountain", from: "T21:00:00+09:00"},
+  last:  {name: "Last Tokyo", kan: "東京", stop: "tokyo2", bar: "#15132e", line: "The home stretch", from: "T21:00:00+09:00"},
+};
+const CITY_ORDER = ["osaka", "fuji", "last"];
+const cityOfStop = id => CITY_ORDER.find(k => CITY[k].stop === id) || "";
+const cityPick = () => { const v = store.get("j26-city", "auto"); return v === "orig" || CITY[v] ? v : "auto"; };
+/* where the trip is: the newest stay that is marked, or whose check-in day has reached its hour */
+function cityAuto(t = Date.now()){
+  if(!(typeof tripLive === "function" && tripLive(t))) return "";
+  let cur = "";
+  CITY_ORDER.forEach(k => { const id = CITY[k].stop; if(suIn(id) || t >= Date.parse(suDay(id) + CITY[k].from)) cur = k; });
+  return cur;
+}
+const cityNow = (t = Date.now()) => { const p = cityPick(); return p === "auto" ? cityAuto(t) : p === "orig" ? "" : p; };
+const cityBar = () => { const c = cityNow(); return c ? CITY[c].bar : ""; };
+function cityApply(){
+  const root = document.documentElement, c = cityNow(), was = root.dataset.city || "";
+  if(c) root.dataset.city = c; else delete root.dataset.city;
+  if(c !== was){ try{ document.querySelectorAll('meta[name="theme-color"]').forEach(m => { if(!m.dataset.was) m.dataset.was = m.content; m.content = c ? CITY[c].bar : root.dataset.trip ? "#1f2c4d" : m.dataset.was; }); }catch(_){} }
+  return c !== was;
+}
+/* the control, at the bottom of More */
+function cityCard(){
+  const p = cityPick(), auto = cityAuto(), on = cityNow(), opt = (k, t, s) => `<button class="city-o${p === k ? " on" : ""}" data-city="${k}" aria-pressed="${p === k}"><span class="city-sw c-${k === "auto" ? (auto || "orig") : k}" aria-hidden="true"></span><span><b>${t}</b><small>${s}</small></span></button>`;
+  return `<section class="card city-card" id="cityCard"><div class="city-h"><span class="hanko sm ind" aria-hidden="true">色</span><div><b>Theme</b><small class="muted" style="display:block">The look changes with the city. This choice is kept on this phone only.</small></div></div>
+    <div class="city-os" role="group" aria-label="Theme">${opt("auto", "Follow the trip", auto ? `${esc(CITY[auto].name)} now` : "The original look for now")}${opt("orig", "Original", "The look from the first days in Tokyo")}${CITY_ORDER.map(k => opt(k, `${esc(CITY[k].name)} <span lang="ja">${CITY[k].kan}</span>`, esc(CITY[k].line))).join("")}</div>
+    <p class="tiny muted" style="margin:10px 0 0">${on ? `On now: ${esc(CITY[on].name)}.` : "On now: the original."} Only the colors change. Every button is where it was.</p></section>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest(".city-o[data-city]"); if(!b) return; store.set("j26-city", b.dataset.city); cityApply(); const c = document.getElementById("cityCard"); if(c) c.outerHTML = cityCard(); toast(b.dataset.city === "orig" ? "Back to the original look." : b.dataset.city === "auto" ? "The look follows the trip." : `${CITY[b.dataset.city].name} look is on.`); });
+cityApply();
+setInterval(() => { if(!document.hidden) cityApply(); }, 30000);
+document.addEventListener("visibilitychange", () => { if(!document.hidden) cityApply(); });
 
 /* ---- v192 (Amine, Dec 29: "Make Sam's bingo game on the site"). Sam made the card on Dec 7 and called it 日本之行. Everyone has the
    same squares in his own order. When something on it happens, anyone taps the square and calls it for all of us, with an optional line
@@ -13436,5 +13537,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v201-->
+<!--j26-end:v202-->
 </html>
