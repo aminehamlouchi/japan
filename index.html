@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=198,done=0;
+(function(){var V=199,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -3021,6 +3021,48 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 @keyframes fnStamp{0%{opacity:0;transform:rotate(-14deg) scale(3.4)}70%{opacity:1}100%{opacity:1;transform:rotate(9deg) scale(1)}}
 @media (max-height:700px){.fn{--r:min(26vw,96px)}.fn-name{font-size:min(50px,15vw)}.fn-jp{margin-top:8px!important}.fn-line{font-size:19px}.fn-go{margin-top:10px;padding:13px 32px}.fn-stamp{font-size:21px;top:calc(env(safe-area-inset-top) + 8px)}.fn-mid{padding-top:calc(env(safe-area-inset-top) + 34px)}}
 @media (prefers-reduced-motion:reduce){.fn *,.fn-in{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.fn-petals,.fn-flash{display:none}.fn-rays{animation:none}}
+/* v199: "New stay unlocked", on a check-in day */
+.su{position:fixed;inset:0;z-index:100000;overflow:hidden;background:#10173a;color:#1b2140;font-family:var(--font)}
+.su-in{position:absolute;inset:0}
+.su-day{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#fffdf6 0,#fff3dc 60%,#ffe6c2 100%);clip-path:circle(0 at 50% 44%);transition:clip-path .7s cubic-bezier(.6,0,.3,1)}.su.open .su-day{clip-path:circle(150% at 50% 44%)}
+.su.last .su-day{background:radial-gradient(circle at 50% 30%,#fffaf0 0,#ffe9c4 55%,#ffd08f 100%)}
+.su-gate{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none;color:#fff8ec}
+.su-gate b{font-size:17px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffcf6b}
+.su-lock{width:108px;height:135px;animation:suWig .5s .2s ease-in-out both;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+.su-shackle{transform-origin:86px 74px;transition:transform .22s cubic-bezier(.3,1.6,.5,1)}.su.open .su-shackle{transform:translateY(-12px) rotate(24deg)}
+.su.open .su-gate{animation:suGone .45s .2s ease-in forwards}
+.su-mid{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(env(safe-area-inset-top) + 46px) 18px calc(env(safe-area-inset-bottom) + 14px)}
+.su-mid>*{opacity:0;flex:none}.su-mid p{margin:0}
+.su.open .su-cap{animation:suUp .35s .35s both}.su-cap{font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#c63f28}
+.su.last .su-cap{background:#c63f28;color:#fff8ec;padding:6px 16px;border-radius:999px}
+.su-hop{display:flex;align-items:flex-end;justify-content:center;gap:8px;width:min(86vw,330px);margin:8px 0 4px;font-size:14px;font-weight:700;color:#565c7c}.su.open .su-hop{animation:suUp .3s .45s both}
+.su-hop svg{flex:1;height:34px;min-width:60px;overflow:visible}.su-hop path{fill:none;stroke:#c63f28;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;vector-effect:non-scaling-stroke}.su.open .su-hop path{animation:suDraw .7s .6s ease-in-out forwards}
+.su-hop .to{color:#1b2140;font-weight:800}.su.open .su-hop .to{animation:suHopTo .4s 1.25s cubic-bezier(.3,1.7,.5,1) both}
+.su-photo{position:relative;width:min(86vw,330px);height:min(27vh,206px);margin-top:12px;border-radius:18px;background:linear-gradient(135deg,#c63f28,#ffb44f);border:4px solid #fff;box-shadow:0 12px 30px rgba(27,33,64,.28)}.su.open .su-photo{animation:suPop .5s 1.3s cubic-bezier(.3,1.5,.5,1) both}
+.su-photo img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}.su-photo.bad img{display:none}
+.su-kan{display:none;position:absolute;inset:0;place-items:center;font-family:var(--display);font-weight:800;font-size:76px;color:rgba(255,255,255,.92)}.su-photo.bad .su-kan{display:grid}
+.su-tag{position:absolute;left:-10px;top:-16px;background:#c63f28;color:#fff8ec;font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:9px;box-shadow:0 6px 14px rgba(0,0,0,.28);transform:rotate(-3deg);opacity:0}.su.open .su-tag{animation:suSlam .34s 1.8s cubic-bezier(.3,1.3,.5,1) both}
+.su-name{margin:16px 0 0;font-family:var(--display);font-weight:800;font-size:min(30px,8vw);line-height:1.12;text-wrap:balance;max-width:340px}.su.open .su-name{animation:suUp .35s 2.05s both}
+.su-meta{font-size:15.5px;margin-top:8px!important;color:#3c4263;max-width:340px;text-wrap:balance}.su-meta b{color:#1b2140}.su-meta span,.su-meta b{white-space:nowrap}.su.open .su-meta{animation:suUp .35s 2.25s both}
+.su-pips{display:flex;gap:9px;margin-top:10px}.su.open .su-pips{animation:suUp .3s 2.4s both}
+.su-pips i{width:26px;height:8px;border-radius:99px;border:2px solid #1b2140;box-sizing:border-box}.su-pips i.old{background:#1b2140}.su-pips i.now{border-color:#c63f28}.su.open .su-pips i.now{animation:suFill .4s 2.75s forwards}
+.su-chips{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:350px;opacity:1!important}
+.su-chips li{opacity:0;background:#fff;border:1.5px solid #1b2140;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;line-height:1.2;box-shadow:2px 3px 0 #1b2140}.su.open .su-chips li{animation:suPop .32s var(--d) cubic-bezier(.3,1.6,.5,1) both}
+.su-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}.su.open .su-btns{animation:suUp .35s 4.1s both}
+.su-btns button{font:800 16px/1 var(--font);border-radius:12px;padding:15px 24px;cursor:pointer}.su-go{color:#fff8ec;background:#c63f28;border:0;box-shadow:0 6px 16px rgba(198,63,40,.35)}.su-open{color:#1b2140;background:transparent;border:2px solid #1b2140}
+.su-skip{position:absolute;z-index:5;left:14px;top:calc(env(safe-area-inset-top) + 12px);font:700 14px/1 var(--font);color:#fff8ec;background:rgba(16,23,58,.6);border:1px solid rgba(255,248,236,.45);border-radius:999px;padding:10px 16px;cursor:pointer}.su.done .su-skip{opacity:0;pointer-events:none;transition:opacity .3s}
+.su-bits{position:absolute;inset:0;z-index:1;pointer-events:none}.su-bits i{position:absolute;top:-26px;width:var(--s);height:var(--s);border-radius:2px;background:#ffcf6b;opacity:0}.su.open .su-bits i{animation:ptFall var(--t) var(--w) linear infinite}
+.su-bits i:nth-child(3n){background:#f08a6c}.su-bits i:nth-child(4n){background:#ffd9a0;border-radius:50%}.su-bits i:nth-child(5n){background:#ffb9cb;border-radius:80% 0 80% 20%}
+.su.bye{opacity:0;transition:opacity .3s}
+.pt-row.su-row .su-th{width:44px;height:44px;border-radius:12px;overflow:hidden;flex:none;background:linear-gradient(135deg,#c63f28,#ffb44f);display:block}.su-th img{width:100%;height:100%;object-fit:cover;display:block}.su-th.bad img{display:none}
+.su-again{margin-top:8px}
+@keyframes suWig{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg)}45%{transform:rotate(8deg)}70%{transform:rotate(-5deg)}}
+@keyframes suGone{to{opacity:0;transform:translateY(-50%) scale(1.5)}}@keyframes suUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes suPop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}@keyframes suSlam{from{opacity:0;transform:rotate(-12deg) scale(2.6)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes suDraw{to{stroke-dashoffset:0}}@keyframes suHopTo{0%{opacity:.4;transform:none}50%{opacity:1;transform:translateY(-7px) scale(1.15)}100%{opacity:1;transform:none}}
+@keyframes suFill{to{background:#c63f28}}
+@media (max-height:700px){.su-photo{height:min(23vh,170px);margin-top:8px}.su-name{margin-top:12px;font-size:min(26px,7.4vw)}.su-pips{display:none}.su-chips{margin-top:10px;gap:6px}.su-chips li{font-size:14px;padding:6px 12px}.su-btns{margin-top:12px}.su-btns button{padding:13px 20px}.su-mid{padding-top:calc(env(safe-area-inset-top) + 40px)}.su-hop{margin:4px 0 0}}
+@media (prefers-reduced-motion:reduce){.su *,.su-in{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.su-bits{display:none}}
 </style>
 </head>
 <body>
@@ -3055,7 +3097,7 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 198;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 199;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 29, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -7604,7 +7646,7 @@ function whereShort(me){
   const cards = STOPS.map(s=>{ const o = whereOpt(s), L = STAYS_SET.lines[s.id] || {}, mine = sh ? sh[s.id] : 0;
     return `<div class="card wh-c">${wherePhoto(o)}<div class="wh-b"><div class="wh-top"><b>${esc(o.name)}</b><span class="small muted">${esc(s.title)} · ${esc(wRange(s))}</span></div>
       ${L.pro?`<div class="wh-l pro"><b>Good:</b> ${esc(L.pro)}</div>`:""}${L.con?`<div class="wh-l con"><b>Catch:</b> ${esc(L.con)}</div>`:""}
-      <div class="small wh-cost">${sh ? (mine > 0 ? `Your share: about <b>${usd(mine)}</b>` : `You're not here.`) : `Whole stay: ${usd(o.yen)}`}</div></div></div>`; }).join("");
+      <div class="small wh-cost">${sh ? (mine > 0 ? `Your share: about <b>${usd(mine)}</b>` : `You're not here.`) : `Whole stay: ${usd(o.yen)}`}</div>${suAgainBtn(s.id, "btn ghost sm su-again")}</div></div>`; }).join("");
   const route = `<div class="wh-route small"><b>The route:</b> land Dec 25 → Tokyo to Dec 30 → Osaka to Jan 2 → the lake Jan 2 → Tokyo again Jan 3 to 5 → home Jan 5.</div>`;
   return whereNotFinal() + cards
     + (sh ? `<div class="card wh-tot"><span>Your four stays, in all</span><b>about ${usd(tot)}</b><span class="small muted">Amine pays, you pay him back, split by the nights you're there. <a href="#money">Money</a> has the details.</span></div>` : "")
@@ -7629,7 +7671,7 @@ function whereDetails(me){
       ${rules ? `<h4 class="tiny muted caps">Good to know</h4><ul class="small wh-ul">${rules}</ul>` : ""}
       <h4 class="tiny muted caps">Who sleeps here</h4><ul class="small wh-ul">${nights}</ul>
       <h4 class="tiny muted caps">What each person pays</h4><table class="mini">${costs}</table>
-      <div class="daylinks"><button class="btn ghost sm" data-stay="${s.id}:${o.key}">Photos and more</button></div></section>`; };
+      <div class="daylinks"><button class="btn ghost sm" data-stay="${s.id}:${o.key}">Photos and more</button>${suAgainBtn(s.id)}</div></section>`; };
   return `<a class="linkbtn" href="#where">‹ Back to the short version</a>` + whereNotFinal()
     + `<div class="soft small" style="margin:8px 0 10px"><b>${esc(STAYS_SET.bring)}</b></div>`
     + `<div class="jump">${STOPS.map(s=>`<a href="#where/details" data-whjump="${s.id}">${esc(stopTabName(s))}${s.id==="tokyo2"?" 2":""}</a>`).join("")}</div>`
@@ -11926,10 +11968,12 @@ const ptLive = j => { const at = Date.parse(j.at), ago = Date.now() - at; return
 const ptFresh = () => ptJoins().filter(ptLive);
 const ptKey = j => j.person + "|" + j.at + (ptFin(j) ? "|fin" : ""), ptSeen = () => store.get("j26-partyseen", []);
 let ptOn = false, ptPulling = false, ptTries = 0;
+/* v199: the same answer also carries which stays Amine has marked "We're in" (stayin.js) */
+function ptStore(j){ const was = JSON.stringify([ptJoins(), store.get("j26-stayin", [])]); store.set("j26-party", j.joins || []); if(Array.isArray(j.stays)) store.set("j26-stayin", j.stays); return JSON.stringify([ptJoins(), store.get("j26-stayin", [])]) !== was; }
 async function ptPull(){
   if(ptPulling || document.hidden || !ME) return; ptPulling = true; let got = false;
-  try{ const j = await crewFetch("/party", null), was = JSON.stringify(ptJoins()); if(Array.isArray(j.joins)){ got = true; store.set("j26-party", j.joins); if(JSON.stringify(j.joins) !== was) ptCardPaint(); } }catch(_){}
-  ptPulling = false; ptNext();
+  try{ const j = await crewFetch("/party", null); if(Array.isArray(j.joins)){ got = true; if(ptStore(j)) ptCardPaint(); } }catch(_){}
+  ptPulling = false; ptNext(); suNext();
   if(!got && ptTries++ < 6) setTimeout(ptPull, 5000);   // v198: a pull that fails on a weak signal is tried again, so the scene is not lost until the next open
 }
 /* one scene per person who just joined, after any other pop-up is closed */
@@ -12011,11 +12055,12 @@ function partyCard(){
     .concat(fresh.concat(kept).map(j => ptFin(j)
       ? `<div class="pt-row">${face(j.person, "md")}<div><b>All 6 of us are here</b><small>${esc(j.person === ME ? "You" : j.person)} joined ${esc(day(j))}. The crew is complete.</small></div><div class="pt-acts"><button class="btn ghost sm" data-ptagain="${esc(j.person)}">See the finale again</button>${ME === "Amine" && ptLive(j) ? `<button class="linkbtn tiny" data-ptundo="${esc(j.person)}">Undo</button>` : ""}</div></div>`
       : `<div class="pt-row">${face(j.person, "md")}<div><b>${esc(j.person === ME ? "You" : j.person)} joined the party</b><small>${esc(trClock(Date.parse(j.at)))} today</small></div><div class="pt-acts"><button class="btn ghost sm" data-ptagain="${esc(j.person)}">See it again</button>${ME === "Amine" ? `<button class="linkbtn tiny" data-ptundo="${esc(j.person)}">Undo</button>` : ""}</div></div>`));
-  return `<div id="ptCard">${rows.length ? `<section class="card tight">${rows.join("")}</section>` : ""}</div>`;
+  const all = suRows().concat(rows);
+  return `<div id="ptCard">${all.length ? `<section class="card tight">${all.join("")}</section>` : ""}</div>`;
 }
 function ptCardPaint(){ const el = document.getElementById("ptCard"); if(el) el.outerHTML = partyCard(); }
 async function ptSend(who, on){
-  try{ const j = await crewFetch("/party", {token: tabToken(), who, on}); store.set("j26-party", j.joins || []); ptArm = ""; ptCardPaint(); if(on) ptNext(); else toast("Taken back."); }
+  try{ const j = await crewFetch("/party", {token: tabToken(), who, on}); ptStore(j); ptArm = ""; ptCardPaint(); if(on) ptNext(); else toast("Taken back."); }
   catch(e){ ptArm = ""; ptCardPaint(); toast(String(e.message) === "403" ? "Use your linked phone for this one." : "That didn't go through. Check your signal and tap it again."); }
 }
 document.addEventListener("click", e => {
@@ -12029,7 +12074,86 @@ document.addEventListener("click", e => {
 document.addEventListener("visibilitychange", () => { if(!document.hidden) ptPull(); });
 setTimeout(ptPull, 1500); setTimeout(ptPull, 7000);
 /* v198: on a day someone is due and not marked yet, an app that is already open looks again every 45 seconds, so the scene reaches it too */
-setInterval(() => { const today = jstIso(Date.now()); if(!document.hidden && ME && Object.keys(PARTY_WHO).some(n => PARTY_WHO[n][0] === today && !ptJoins().some(j => j.person === n))) ptPull(); }, 45000);
+setInterval(() => { const today = jstIso(Date.now()); if(!document.hidden && ME && (Object.keys(PARTY_WHO).some(n => PARTY_WHO[n][0] === today && !ptJoins().some(j => j.person === n)) || Object.keys(SU).some(id => suDay(id) === today && !suIn(id)))) ptPull(); }, 45000);
+
+/* ---- v199 (Amine, Dec 30: "Can we make a fun animation for new stay unlocked"). On a check-in day Amine taps "We're in" on Now once
+   the group is through the door. Each phone then plays that stay's scene once, until the end of that day in Japan: a lock opens, a
+   hop from the last city, the stay's photo and name, "Stay 2 of 4", the nights, and three things worth knowing tonight. Now keeps
+   "See it again" that day, and the stay's card keeps it after. No notification. Only what the stay's card already shows is on it:
+   no code, no address, no price. The art is plain shapes drawn here. ---- */
+const SU = {
+  osaka:  {city: "Osaka", from: "Tokyo", chips: ["Whole house to ourselves", "One bathroom for 6", "No parties"]},
+  lake:   {city: "Lake Kawaguchiko", from: "Osaka", chips: ["Dinner and breakfast included", "Book the private hot spring at the desk", "Check-out 10 AM sharp"]},
+  tokyo2: {city: "Tokyo", from: "Lake Kawaguchiko", chips: ["A real bed for everyone", "Shipped bags wait at the desk", "Check-out 11 AM"]},
+};
+const suStop = id => STOPS.find(s => s.id === id), suDay = id => DAYS_ISO[suStop(id).first], suNo = id => STOPS.findIndex(s => s.id === id) + 1;
+const suIns = () => { const a = store.get("j26-stayin", []); return Array.isArray(a) ? a.filter(x => x && SU[x.stop]) : []; };
+const suIn = id => suIns().find(x => x.stop === id);
+const suLive = x => { const at = Date.parse(x.at), ago = Date.now() - at; return ago > -6e4 && jstIso(Date.now()) === jstIso(at); };
+const suKey = x => x.stop + "|" + x.at, suSeen = () => store.get("j26-stayseen", []);
+/* the stay Amine can mark today: the one whose first night is today (on Jan 2 that is the lake, not the house we leave) */
+const suDue = () => { const today = jstIso(Date.now()); return Object.keys(SU).filter(id => suDay(id) === today && !suIn(id)); };
+function suNext(){
+  if(ptOn || document.hidden || !ME) return;
+  const x = suIns().filter(suLive).find(y => !suSeen().includes(suKey(y))); if(!x) return;
+  if((typeof gateOn === "function" && gateOn()) || document.querySelector(".bd-ov.open,.who-ov.open") || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || "")){ setTimeout(suNext, 2500); return; }
+  store.set("j26-stayseen", suSeen().concat(suKey(x)).slice(-8)); suPlay(x.stop);
+}
+const SU_LOCK = `<svg class="su-lock" viewBox="0 0 120 150" aria-hidden="true"><path class="su-shackle" d="M34 74V46a26 26 0 0 1 52 0v28" fill="none" stroke="#ffcf6b" stroke-width="13" stroke-linecap="round"/><rect x="14" y="68" width="92" height="74" rx="16" fill="#ffcf6b"/><circle cx="60" cy="98" r="10" fill="#10173a"/><path d="M55 102h10l3 22H52z" fill="#10173a"/></svg>`;
+function suPlay(id, test){
+  const u = SU[id], s = suStop(id); if(ptOn || !u || !s) return; ptOn = true;
+  const o = whereOpt(s), no = suNo(id), all = STOPS.length, last = no === all, pic = (o.pics || [])[0], still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const pips = STOPS.map((_, k) => `<i class="${k + 1 < no ? "old" : k + 1 === no ? "now" : ""}"></i>`).join("");
+  const bits = Array.from({length: last ? 54 : 26}, (_, k) => `<i style="left:${(k * 37 + 11) % 100}%;--s:${8 + k * 7 % 9}px;--t:${(3 + k * 13 % 23 / 10).toFixed(1)}s;--w:${(1.2 + k * 17 % 26 / 10).toFixed(1)}s;--x:${k * 29 % 100 - 50}px"></i>`).join("");
+  const ov = document.createElement("div"); ov.className = "su" + (last ? " last" : "") + (still ? " still" : ""); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", `New stay unlocked: ${o.name}, ${u.city}. Stay ${no} of ${all}.`);
+  ov.innerHTML = `<div class="su-in"><div class="su-day" aria-hidden="true"></div><div class="su-bits" aria-hidden="true">${bits}</div>
+    <div class="su-gate" aria-hidden="true">${SU_LOCK}<b>Stay ${no} of ${all}</b></div>
+    <div class="su-mid">
+      <p class="su-cap">${test ? "Preview, only on your phone" : last ? "Final stay" : "We're in"}</p>
+      <div class="su-hop" aria-hidden="true"><span>${esc(u.from)}</span><svg viewBox="0 0 200 44" preserveAspectRatio="none"><path d="M6 38 Q100 -22 194 38" pathLength="100"/></svg><span class="to">${esc(u.city)}</span></div>
+      <div class="su-photo${pic ? "" : " bad"}">${pic ? spImg(pic, "max1024x768").replace(' loading="lazy"', "") : ""}<span class="su-kan" lang="ja" aria-hidden="true">${esc(s.kan || "宿")}</span><b class="su-tag">New stay unlocked</b></div>
+      <h2 class="su-name">${esc(o.name)}</h2>
+      <p class="su-meta"><b>${esc(u.city)}</b> · <span>Stay ${no} of ${all}</span> · <span>${s.nights} night${s.nights > 1 ? "s" : ""}</span> · <span>${esc(wRange(s))}</span></p>
+      <div class="su-pips" role="img" aria-label="Stay ${no} of ${all}">${pips}</div>
+      <ul class="su-chips">${u.chips.map((c, k) => `<li style="--d:${(2.75 + k * .32).toFixed(2)}s">${esc(c)}</li>`).join("")}</ul>
+      <div class="su-btns"><button class="su-go">${last ? "Home stretch" : "Let's go"}</button><button class="su-open" data-suopen="${id}">Open the stay</button></div>
+    </div><button class="su-skip">Skip</button></div>`;
+  document.body.appendChild(ov); document.body.classList.add("noscroll");
+  const timers = [], at = (sec, f) => timers.push(setTimeout(f, still ? 0 : sec * 1000));
+  at(.75, () => { ov.classList.add("open"); try{ if(!still && navigator.vibrate) navigator.vibrate([40, 30, 120]); }catch(_){} });
+  at(4.9, () => ov.classList.add("done"));
+  const t0 = Date.now(), close = then => { if(ov.classList.contains("bye")) return; timers.forEach(clearTimeout); ov.classList.add("bye"); document.removeEventListener("keydown", key);
+    setTimeout(() => { ov.remove(); ptOn = false; if(!document.querySelector(".bd-ov.open,.who-ov.open")) document.body.classList.remove("noscroll"); if(then) then(); else if(!test) setTimeout(() => { ptNext(); suNext(); }, 500); }, 300); };
+  ov.addEventListener("click", e => { const op = e.target.closest("[data-suopen]");
+    if(op){ close(() => { location.hash = "#where/details"; setTimeout(() => { const el = document.getElementById("wd-" + id); if(el) el.scrollIntoView({block: "start"}); }, 250); }); return; }
+    if(e.target.closest(".su-go,.su-skip") || ov.classList.contains("done") && Date.now() - t0 > 1200) close(); });
+  const key = e => { if(e.key === "Escape") close(); }; document.addEventListener("keydown", key);
+}
+/* rows for the card on Now: Amine's button on a check-in day, and "see it again" for everyone for the rest of that day */
+let suArm = "", suArmT = 0;
+function suRows(){
+  const due = ME === "Amine" ? suDue() : [], row = (id, body, acts) => { const o = whereOpt(suStop(id)), p = (o.pics || [])[0]; return `<div class="pt-row su-row"><span class="su-th${p ? "" : " bad"}">${p ? spImg(p, "square200") : ""}</span><div>${body}</div><div class="pt-acts">${acts}</div></div>`; };
+  return due.map(id => { const o = whereOpt(suStop(id)); return row(id, `<b>Are we in at ${esc(o.short)}?</b><small>Tap it once we're through the door. Each phone gets "New stay unlocked" once today.</small>`,
+      `<button class="btn red sm" data-suin="${id}">${suArm === id ? "Tap again: we're in" : "We're in"}</button><button class="btn ghost sm" data-sutry="${id}">Preview it</button>`); })
+    .concat(suIns().filter(suLive).map(x => { const o = whereOpt(suStop(x.stop)); return row(x.stop, `<b>New stay unlocked</b><small>${esc(o.short)}, stay ${suNo(x.stop)} of ${STOPS.length}. In at ${esc(trClock(Date.parse(x.at)))} today.</small>`,
+      `<button class="btn ghost sm" data-suagain="${x.stop}">See it again</button>${ME === "Amine" ? `<button class="linkbtn tiny" data-suundo="${x.stop}">Undo</button>` : ""}`); }));
+}
+/* on the stay's own card, for good once it is unlocked */
+const suAgainBtn = (id, cls) => SU[id] && suIn(id) ? `<button class="${cls || "btn ghost sm"}" data-suagain="${id}">See "New stay unlocked" again</button>` : "";
+async function suSend(stay, on){
+  try{ const j = await crewFetch("/party", {token: tabToken(), stay, on}); ptStore(j); suArm = ""; ptCardPaint(); if(on) suNext(); else toast("Taken back."); }
+  catch(e){ suArm = ""; ptCardPaint(); toast(String(e.message) === "403" ? "Use your linked phone for this one." : "That didn't go through. Check your signal and tap it again."); }
+}
+document.addEventListener("click", e => {
+  const t = e.target; let b;
+  if((b = t.closest("[data-sutry]"))){ suPlay(b.dataset.sutry, true); return; }
+  if((b = t.closest("[data-suagain]"))){ suPlay(b.dataset.suagain); return; }
+  if((b = t.closest("[data-suundo]"))){ b.disabled = true; suSend(b.dataset.suundo, false); return; }
+  if((b = t.closest("[data-suin]"))){ const id = b.dataset.suin; clearTimeout(suArmT);
+    if(suArm === id){ b.disabled = true; suSend(id, true); } else { suArm = id; ptCardPaint(); suArmT = setTimeout(() => { suArm = ""; ptCardPaint(); }, 6000); } }
+});
+/* the photo is fetched ahead on a check-in day, so the scene has it even on a weak signal */
+setTimeout(() => { try{ const today = jstIso(Date.now()); Object.keys(SU).forEach(id => { if(suDay(id) === today){ const p = (whereOpt(suStop(id)).pics || [])[0]; if(p){ const im = new Image(); im.referrerPolicy = "no-referrer"; im.src = spUrl(p, "max1024x768"); } } }); }catch(_){} }, 4000);
 
 /* ---- v192 (Amine, Dec 29: "Make Sam's bingo game on the site"). Sam made the card on Dec 7 and called it 日本之行. Everyone has the
    same squares in his own order. When something on it happens, anyone taps the square and calls it for all of us, with an optional line
@@ -13187,5 +13311,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v198-->
+<!--j26-end:v199-->
 </html>
