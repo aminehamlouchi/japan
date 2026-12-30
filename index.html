@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=199,done=0;
+(function(){var V=200,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -3063,6 +3063,18 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 @keyframes suFill{to{background:#c63f28}}
 @media (max-height:700px){.su-photo{height:min(23vh,170px);margin-top:8px}.su-name{margin-top:12px;font-size:min(26px,7.4vw)}.su-pips{display:none}.su-chips{margin-top:10px;gap:6px}.su-chips li{font-size:14px;padding:6px 12px}.su-btns{margin-top:12px}.su-btns button{padding:13px 20px}.su-mid{padding-top:calc(env(safe-area-inset-top) + 40px)}.su-hop{margin:4px 0 0}}
 @media (prefers-reduced-motion:reduce){.su *,.su-in{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.su-bits{display:none}}
+/* v200: guests on receipts */
+.pf.gst{--pc:#f4efe6;background:#f4efe6;border:2px dashed #7d7566;box-sizing:border-box}.pf.gst>i{color:#5b554b}
+.rcp-f.gst small{max-width:50px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rcp-f.gst.on{background:var(--gold-soft)}
+.g-links{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:flex-start;margin:2px 0 4px}
+.g-box{margin:6px 0 4px;flex-basis:100%;background:var(--paper2)}.g-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.g-new{display:flex;gap:8px;margin:10px 0 6px}.g-new .inp{flex:1;min-width:0;margin:0}
+.g-fix{margin:6px 0 8px}.g-fix summary{cursor:pointer;color:var(--muted)}.g-fix ul{list-style:none;margin:6px 0 0;padding:0}.g-fix li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.g-fix li>span{flex:1;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.g-fix li .inp{flex:1;min-width:0;margin:0}
+.rcp-owe li.g-row .g-paid{display:block;margin-top:6px}.rcp-owe li.g-row .linkbtn{display:block;margin-top:4px}
+.g-cov{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:grid;gap:10px}.g-cov p{margin:4px 0 0}
+.g-chg{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--gold-soft);border:1.5px solid var(--gold)}.g-chg ul{list-style:none;margin:6px 0 4px;padding:0}.g-chg li{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:15px}.g-chg li span:nth-child(2){flex:1}.g-chg li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.g-money .g-mon+.g-mon{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.g-mr{display:flex;align-items:center;gap:8px;padding:6px 0;flex-wrap:wrap}.g-mr>span{flex:1;min-width:120px}.g-mr>b{font-variant-numeric:tabular-nums;white-space:nowrap}.g-mr small{font-weight:400;color:var(--muted)}.g-mr.tot{border-top:1px solid var(--line);font-weight:700}
+.g-mon.priv{background:var(--green-soft);border-radius:12px;padding:10px 12px}.g-mon details summary{cursor:pointer}
 </style>
 </head>
 <body>
@@ -3097,7 +3109,7 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 199;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 200;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 29, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -7545,6 +7557,7 @@ function tabCard(){
     ${(() => { const w = d.pays.filter(x=>x.status==="waiting" && (x.person===M || x.payee===M) && (x.payer_ok ? x.payee!==M : x.person!==M));
       return w.length ? `<div class="tab-todo tab-wait"><b class="small">Waiting on the other person (${w.length})</b>${w.map(x=>tabPendRow("pay", x, M, live)).join("")}</div>` : ""; })()}
     ${cxOpen(d, M, live)}
+    ${typeof gMoney === "function" ? gMoney(M, live) : ""}
     <div class="tight" style="margin-top:10px">
     ${fold(`<span class="hanko sm ind" aria-hidden="true">算</span>Settle up (the whole group)`, settle, !!foldOpen.tabSettle, "plain", 'data-keep="tabSettle"')}
     ${M === "Amine" ? pbAmine(d) : ""}
@@ -12685,12 +12698,12 @@ async function rcpSend(){
 async function rcpCall(body){
   const r = await fetch(CREW_API + "/receipts", {method: "POST", headers: {"X-Key": VOTE_KEY, "Content-Type": "application/json"}, body: JSON.stringify({token: tabToken(), person: ME, ...body})});
   const j = await r.json().catch(() => ({})); if(!r.ok) throw new Error(j.error || String(r.status));
-  rcp.list = rcpNest(j.receipts || []); rcp.person = j.person; rcp.link = j.link; rcp.state = "ok"; rcp.at = Date.now(); store.set("j26-receipts", {who: ME, person: j.person, link: j.link, list: rcp.list.slice(0, 120)});
+  rcp.list = rcpNest(j.receipts || []); rcp.person = j.person; rcp.link = j.link; rcp.state = "ok"; rcp.at = Date.now(); if(Array.isArray(j.guests)) rcp.guests = j.guests; store.set("j26-receipts", {who: ME, person: j.person, link: j.link, guests: rcp.guests || [], list: rcp.list.slice(0, 120)});
   return j;
 }
 async function rcpLoad(){
   if(rcp.busy || !meP()) return; rcp.busy = true;
-  if(!rcp.list){ const c = store.get("j26-receipts", null); if(c && c.who === ME){ rcp.list = c.list || []; rcp.person = c.person; rcp.link = c.link; rcp.state = "cached"; } }
+  if(!rcp.list){ const c = store.get("j26-receipts", null); if(c && c.who === ME){ rcp.list = c.list || []; rcp.person = c.person; rcp.link = c.link; rcp.guests = c.guests || []; rcp.state = "cached"; } }
   try{ await rcpCall({act: "read"}); }catch(_){ rcp.state = rcp.list ? "cached" : "err"; rcp.at = Date.now(); }
   rcp.busy = false; rcpBadge(); rcpDraw(); if(location.hash === "#taxback" && rcp.link){ keepScroll = true; render(); } const h = document.getElementById("rcpHome"); if(h) h.outerHTML = receiptCard();
 }
@@ -12716,7 +12729,7 @@ function rcpBadge(){ const e = document.getElementById("rcpN"); if(e){ const n =
 const rcpSt = r => {
   const n = r.data ? r.data.lines.length : 0, o = r.split || {}, fill = a => Array.from({length: n}, (_, k) => ((Array.isArray(a) && a[k]) || []).slice()), st = {on: fill(o.on), ask: fill(o.ask), done: (o.done || []).slice()}, q = rcp.pend[r.id];
   if(q) Object.entries(q.ops).forEach(([k, on]) => { const c = k.indexOf(":"), i = +k.slice(0, c), p = k.slice(c + 1); if(!st.on[i]) return;
-    if(p === ME){ st.ask[i] = st.ask[i].filter(a => a.p !== p); st.on[i] = st.on[i].filter(x => x !== p).concat(on ? [p] : []); if(on) st.done = st.done.filter(x => x !== p); }
+    if(p === ME || gIs(p)){ st.ask[i] = st.ask[i].filter(a => a.p !== p); st.on[i] = st.on[i].filter(x => x !== p).concat(on ? [p] : []).sort(); if(on && p === ME) st.done = st.done.filter(x => x !== p); }
     else if(on){ if(!st.on[i].includes(p) && !st.ask[i].some(a => a.p === p)) st.ask[i].push({p, by: ME}); } else st.ask[i] = st.ask[i].filter(a => a.p !== p); });
   if(q && typeof q.done === "boolean") st.done = st.done.filter(x => x !== ME).concat(q.done ? [ME] : []);
   return st;
@@ -12748,7 +12761,7 @@ function rcpQuickSet(r, k){
     else ns.forEach(n => { if(n !== ME && !w.includes(n) && !st.ask[i].some(a => a.p === n)) ops[i + ":" + n] = true; }); });
   if(k === "none") extra = {done: !off}; else if(st.done.includes(ME) || (rcp.pend[r.id] || {}).done) extra = {done: false};
   rcpTap(r, ops, extra);
-  if(k === "all" && !off){ const w = ns.filter(n => n !== ME); toast(`Asked ${plNames(w)}.`); } else if(k === "me" && !off && kept.size) toast(`${plNames([...kept])} ${kept.size > 1 ? "are" : "is"} still on some of it, so those stay split.`);
+  if(k === "all" && !off){ const w = ns.filter(n => n !== ME); toast(`Asked ${plNames(w)}.`); } else if(k === "me" && !off && kept.size) toast(`${plNames([...kept].map(gWho))} ${kept.size > 1 ? "are" : "is"} still on some of it, so those stay split.`);
 }
 const rcpTax = d => d.tax_in || (d.adj || []).filter(a => a.rate).reduce((t, a) => t + a.yen, 0) || Math.round(d.total - d.lines.reduce((t, x) => t + (x.rate ? x.yen / (1 + x.rate / 100) : x.yen), 0));
 const rcpTfs = () => (rcp.list || []).filter(r => r.tf && r.tf.who && r.data);
@@ -12769,10 +12782,10 @@ function rcpOwes(r){
   const st = rcpSt(r), pay = rcpPayer(r), sh = rcpShares(r.data, rcpEff(st, pay)), P = pay === ME ? "you" : pay, rows = [];
   const row = (p, t, y, x) => `<li>${face(p, "xs")}<span>${esc(t)}${x ? `<i class="rcp-st">${esc(x)}</i>` : ""}</span><b>${yen(y)} <small>${rcpUsd(y, r.rate)}</small></b></li>`;
   if(sh[pay]) rows.push(row(pay, `${pay === ME ? "You" : pay} had`, sh[pay], ""));
-  Object.keys(sh).filter(n => !/[?~]$/.test(n) && n !== pay).forEach(n => { if(sh[n]) rows.push(row(n, `${n === ME ? "You owe" : n + " owes"} ${P}`, sh[n], "")); });
+  Object.keys(sh).filter(n => !/[?~]$/.test(n) && n !== pay && !gIs(n)).forEach(n => { if(sh[n]) rows.push(row(n, `${n === ME ? "You owe" : n + " owes"} ${P}`, sh[n], "")); });
   Object.keys(sh).filter(n => n.endsWith("?")).forEach(n => { const p = n.slice(0, -1); if(sh[n]) rows.push(row(p, `${p === ME ? "You were" : p + " was"} asked`, sh[n], `Doesn't count until ${p === ME ? "you say" : p + " says"} yes`)); });
   if(sh[pay + "~"]) rows.push(`<li><span class="rcp-q0" aria-hidden="true">?</span><span>Nobody yet<i class="rcp-st">Stays with ${esc(P)} until someone takes it</i></span><b>${yen(sh[pay + "~"])} <small>${rcpUsd(sh[pay + "~"], r.rate)}</small></b></li>`);
-  return `<ul class="rcp-owe">${rows.join("")}</ul>`;
+  return `<ul class="rcp-owe">${rows.join("")}${rcpGuestRows(r, sh, pay)}</ul>${rcpCoverBox(r)}${rcpChgBox(r)}`;
 }
 const rcpBy = r => `<p class="small rcp-by">${face(r.person, "xs")}<span>${r.person === ME ? "You" : esc(r.person)} scanned this, ${esc(fmtIso(jstIso(Date.parse(r.created))))} at ${trClock(Date.parse(r.created))}</span></p>`;
 /* the other papers of the same purchase */
@@ -12799,24 +12812,25 @@ function rcpTfBox(r){
   if(!t.who){
     if(rcp.tfOpen !== r.id && (t.no || !d.tax_free)) return can ? `<div class="rcp-tfq"><button class="btn ghost sm" data-rcptf="${esc(ME)}">Tax-free, on my passport</button><button class="linkbtn small" data-rcptfopen="${r.id}">On someone else's</button></div>` : "";
     return `<div class="card rcp-tf"><b>${d.tax_free && !t.no ? "This looks tax-free. " : ""}Whose passport did the shop scan?</b><div class="rcp-fs pick">${PEOPLE.map(p => rcpFace(p.name, false, `data-rcptf="${esc(p.name)}"${can ? "" : " disabled"}`)).join("")}</div><button class="linkbtn small" data-rcptf="">It wasn't tax-free</button>${inf}</div>`; }
-  const w = t.who, mine = w === ME && rcp.person === ME, W = mine ? "you" : w, who = rcpSt(r).on, oth = [...new Set(who.flat())].filter(p => p !== w), parts = t.back ? rcpBack(d, rcpPaid(rcpSt(r), rcpPayer(r)), t.back) : null;
+  const w = t.who, mine = w === ME && rcp.person === ME, W = mine ? "you" : w, who = rcpSt(r).on, oth = [...new Set(who.flat())].filter(p => p !== w).map(gWho), parts = t.back ? rcpBack(d, rcpPaid(rcpSt(r), rcpPayer(r)), t.back) : null;
   const head = `<b>Tax-free, on ${mine ? "your" : esc(w) + "'s"} passport</b>`;
   if(t.none) return `<div class="card rcp-tf">${head}<p class="small" style="margin:6px 0 0">No refund came back for this one, so nothing changes.</p>${mine ? `<button class="linkbtn small" data-rcpback="${r.id}" data-zero="1">Undo</button>` : ""}</div>`;
-  if(t.back) return `<div class="card rcp-tf">${head}<p class="small rcp-ok">${yen(t.back)} came back to ${esc(W)}.</p>${parts && Object.keys(parts).length > 1 ? `<ul class="rcp-owe">${Object.entries(parts).sort((a, b) => (b[0] === w) - (a[0] === w)).map(([p, y]) => `<li>${face(p, "xs")}<span>${p === w ? `${mine ? "You keep" : esc(w) + " keeps"}` : `${mine ? "You owe" : esc(w) + " owes"} ${p === ME ? "you" : esc(p)}`}</span><b>${yen(y)}</b></li>`).join("")}</ul><p class="tiny muted" style="margin:6px 0 0">Shared like the tax each person was charged. It's on the Money page.</p>` : ""}${mine ? `<button class="linkbtn small" data-rcpback="${r.id}" data-zero="1">That amount is wrong, take it off</button>` : ""}</div>`;
+  if(t.back) return `<div class="card rcp-tf">${head}<p class="small rcp-ok">${yen(t.back)} came back to ${esc(W)}.</p>${parts && Object.keys(parts).length > 1 ? `<ul class="rcp-owe">${Object.entries(parts).sort((a, b) => (b[0] === w) - (a[0] === w)).map(([p, y]) => gIs(p) ? `<li>${gFace(p, "xs")}<span>${esc(gNm(p))}'s part${(gGet(p) || {}).cover ? `, to ${esc(gGet(p).cover === ME ? "you" : gGet(p).cover)} who covers him` : `, a guest: ${mine ? "you settle" : esc(w) + " settles"} it with him`}</span><b>${yen(y)}</b></li>` : `<li>${face(p, "xs")}<span>${p === w ? `${mine ? "You keep" : esc(w) + " keeps"}` : `${mine ? "You owe" : esc(w) + " owes"} ${p === ME ? "you" : esc(p)}`}</span><b>${yen(y)}</b></li>`).join("")}</ul><p class="tiny muted" style="margin:6px 0 0">Shared like the tax each person was charged. It's on the Money page.</p>` : ""}${mine ? `<button class="linkbtn small" data-rcpback="${r.id}" data-zero="1">That amount is wrong, take it off</button>` : ""}</div>`;
   return `<div class="card rcp-tf">${head}${inf}<p class="rcp-doubt">Keep the paper. Don't use these items before you fly.</p><ul class="rcp-tfl"><li>If one thing on it is used, eaten or missing, none of it gets a refund.</li>${oth.length ? `<li>${esc(plNames(oth.map(p => p === ME ? "you" : p)))} had things on it too. ${mine ? "You need" : esc(w) + " needs"} all of them at the airport.</li>` : ""}</ul>
     <p class="small" style="margin:8px 0 0">Tax may come back: about ${yen(rcpTax(d))}, an estimate. It counts for nothing until it arrives.${d.total - rcpTax(d) < 5000 ? " It's under ¥5,000 before tax, so it only counts if the shop's tax-free counter added it to other receipts from that day." : ""}</p>
     ${mine ? `<label class="rcp-vis" style="padding:12px 0 0"><input type="checkbox" data-rcpkiosk="${r.id}" ${t.ok ? "checked" : ""}> <span>Confirmed at the airport kiosk</span></label><div class="rcp-fx"><input class="inp" id="rcpBack" inputmode="numeric" placeholder="¥ received" aria-label="Yen that came back"><button class="btn red sm" data-rcpback="${r.id}">Refund received</button></div><div class="rcp-foot" style="margin-top:8px"><button class="linkbtn small" data-rcpback="${r.id}" data-none="1">No refund came</button><button class="linkbtn small" data-rcptfopen="${r.id}" data-un="1">Wrong person, or not tax-free</button></div>` : `<p class="small muted" style="margin:8px 0 0">${t.ok ? `${esc(w)} confirmed it at the airport. ` : ""}Only ${esc(w)} can say when the refund arrives.</p>${rcpEditor(r) ? `<button class="linkbtn small" data-rcptfopen="${r.id}" data-un="1">Wrong person, or not tax-free</button>` : ""}`}</div>`;
 }
-const rcpLogTxt = x => { const it = x.items ? `: ${x.items}` : "", to = x.to || ""; return ({on: `took${it}`, off: `took himself off${it}`, yes: `said yes to${it}`, no: `said no to${it}`, ask: `asked ${to} to take${it}`, drop: `took back the request to ${to}${it}`, none: "said none of it was his", none0: "is looking again", payer: `said ${to} paid`, fix: "corrected the receipt", pair: `put the ${RCP_SLIP[x.to] || "second copy"} together with this one`, unpair: "said it was a separate purchase", refund: "got the tax refund", refund0: "took the tax refund off", norefund: "said no refund came", kiosk: "confirmed it at the airport kiosk", kiosk0: "unticked the airport kiosk"})[x.what] || x.what; };
+const rcpLogTxt = x => { const it = x.items ? `: ${x.items}` : "", to = x.to || ""; return ({on: `took${it}`, off: `took himself off${it}`, yes: `said yes to${it}`, no: `said no to${it}`, ask: `asked ${to} to take${it}`, drop: `took back the request to ${to}${it}`, none: "said none of it was his", none0: "is looking again", payer: `said ${to} paid`, fix: "corrected the receipt", pair: `put the ${RCP_SLIP[x.to] || "second copy"} together with this one`, unpair: "said it was a separate purchase", refund: "got the tax refund", refund0: "took the tax refund off", norefund: "said no refund came", kiosk: "confirmed it at the airport kiosk", kiosk0: "unticked the airport kiosk", gon: `put ${to} (a guest) on${it}`, goff: `took ${to} (a guest) off${it}`, cover: `is covering ${to}, so ${to}'s part here counts as his`, cover0: `stopped covering ${to}`, gpaid: `ticked that ${to} paid him back`, gpaid0: `unticked that ${to} paid him back`, gtick0: `changed ${to}'s part, so the "paid" tick came off`, gname: `renamed a guest to ${to}`})[x.what] || x.what; };
 const rcpLog = r => (r.log || []).length ? `<details class="fold rcp-log"${rcp.logOpen ? " open" : ""}><summary><span style="flex:1">What happened to this receipt</span></summary><div class="fold-b"><ul>${r.log.slice().reverse().map(x => `<li class="small"><b>${esc(x.who)}</b> ${esc(rcpLogTxt(x))} <span class="muted">${esc(fmtIso(jstIso(Date.parse(x.at))))}, ${trClock(Date.parse(x.at))}</span></li>`).join("")}</ul></div></details>` : "";
 function rcpPaper(r){
   const d = r.data, st = rcpSt(r), hid = r.vis === "private", can = !!rcp.person, ns = hid ? [r.person] : rcpNames(r);
   const f = (i, n) => { const on = st.on[i].includes(n), a = !on && st.ask[i].find(x => x.p === n); return `<button class="rcp-f${on ? " on" : a ? " ask" : ""}" data-rcpwho="${i}:${esc(n)}" aria-pressed="${on}" aria-label="${esc(n)}${on ? ", on this" : a ? ", asked" : ""}"${can ? "" : " disabled"}>${face(n, "sm")}<small>${a ? "Asked" : n === ME ? "Me" : esc(n)}</small></button>`; };
-  const line = (x, i) => `<li><div class="rcp-l"><span>${esc(x.en)}${x.qty > 1 ? ` <i>×${x.qty}</i>` : ""}${x.jp ? `<small lang="ja">${esc(x.jp)}</small>` : ""}</span><b>${yen(x.yen)}</b></div><div class="rcp-fs">${ns.map(n => f(i, n)).join("")}</div></li>`;
+  const gs = hid ? [] : rcpGs(r), gf = (i, n) => { const on = st.on[i].includes(n); return `<button class="rcp-f gst${on ? " on" : ""}" data-rcpwho="${i}:${esc(n)}" aria-pressed="${on}" aria-label="${esc(gNm(n))}, a guest${on ? ", on this" : ""}"${can ? "" : " disabled"}>${gFace(n, "sm")}<small>${esc(gNm(n))}</small></button>`; };
+  const line = (x, i) => `<li><div class="rcp-l"><span>${esc(x.en)}${x.qty > 1 ? ` <i>×${x.qty}</i>` : ""}${x.jp ? `<small lang="ja">${esc(x.jp)}</small>` : ""}</span><b>${yen(x.yen)}</b></div><div class="rcp-fs">${ns.map(n => f(i, n)).join("")}${gs.map(n => gf(i, n)).join("")}</div></li>`;
   return `<section class="card rcp-paper"><div class="rcp-top"><div><h2>${esc(d.shop)}</h2><p class="small muted">${[d.kind, rcpDayTxt(r.day), rcpTm(d.time)].filter(Boolean).map(esc).join(" · ")}</p>${rcpBy(r)}</div><button class="rcp-th" data-rcppic="${r.id}:0" aria-label="See the photo">${rcp.url[r.id + ":0"] ? `<img src="${rcp.url[r.id + ":0"]}" alt="">` : "Photo"}</button></div>
     ${d.doubt ? `<p class="rcp-doubt">Check this one: ${esc(d.doubt)}</p>` : ""}
     ${can ? `<p class="small" style="margin:14px 0 0">${hid ? "Only you can see this receipt. To share it with the others, untick that at the bottom." : "Tap <b>Me</b> on what you had. Tap someone else to ask if it was his. It counts when he says yes."}</p>${hid ? "" : `<div class="rcp-q" role="group" aria-label="Shortcuts">${[["all", "We all shared it"], ["me", "All mine"], ["none", "None of it was mine"]].map(q => `<button class="btn ghost sm rcp-sw" data-rcpall="${q[0]}" aria-pressed="${rcpQuick(r).on === q[0]}">${q[1]}</button>`).join("")}</div>`}` : ""}
-    <ul class="rcp-ls">${d.lines.map(line).join("")}</ul>${!hid && can && rcp.more !== r.id && ns.length < PEOPLE.length ? `<button class="linkbtn small" data-rcpmore>Someone else was there</button>` : ""}
+    <ul class="rcp-ls">${d.lines.map(line).join("")}</ul>${gs.length && can ? `<p class="tiny muted" style="margin:0 0 6px">${esc(plNames(gs.map(gNm)))} ${gs.length > 1 ? "are guests" : "is a guest"}: anyone can tap him on or off, and it counts at once.</p>` : ""}<div class="g-links">${!hid && can && rcp.more !== r.id && ns.length < PEOPLE.length ? `<button class="linkbtn small" data-rcpmore>Someone else was there</button>` : ""}${!hid && can ? rcpGuestBox(r) : ""}</div>
     <div class="rcp-sum">${(d.adj || []).map(a => `<div><span>${esc(a.en)}</span><b>${a.yen < 0 ? "-" : ""}${yen(Math.abs(a.yen))}</b></div>`).join("")}${rcpGap(d) ? `<div class="rcp-gap"><span>Not explained on the receipt</span><b>${rcpGap(d) < 0 ? "-" : ""}${yen(Math.abs(rcpGap(d)))}</b></div>` : ""}<div class="tot"><span>Total</span><b>${yen(d.total)} <small>${rcpUsd(d.total, r.rate)}</small></b></div>${d.tax_in ? `<p class="tiny muted">${yen(d.tax_in)} of tax is already inside these prices.</p>` : ""}${(d.adj || []).length || rcpGap(d) ? `<p class="tiny muted">Tax and fees are shared by how much each person's things cost.</p>` : ""}</div></section>`;
 }
 function rcpDetail(r){
@@ -12848,9 +12862,10 @@ async function rcpFlush(id){
   const q = rcp.pend[id], r = rcpGet(id); if(!q || !r) return; if(q.sending){ q.t = setTimeout(() => rcpFlush(id), 400); return; }
   const send = {act: "items", id, lines: r.data.lines.length, ops: Object.entries(q.ops).map(([k, on]) => ({i: +k.slice(0, k.indexOf(":")), p: k.slice(k.indexOf(":") + 1), on}))}, sent = {...q.ops}; if(q.payer) send.payer = q.payer; if(typeof q.done === "boolean") send.done = q.done;
   q.sending = true; let err = "";
+  if(send.ops.some(o => gIs(o.p)) && rcpReady(r)){ rcp.gchg = rcp.gchg || {}; const c = rcp.gchg[id]; if(!c || Date.now() - c.at > 6e5) rcp.gchg[id] = {at: Date.now(), from: rcpSix(r)}; else c.at = Date.now(); }
   try{ await rcpCall(send); }catch(e){ err = String(e.message); }
   q.sending = false;
-  if(err){ clearTimeout(q.t); delete rcp.pend[id]; toast(({private: "This receipt is private. Untick that first to ask others.", theirs: "Only he can take himself off.", payer: "Only the person marked as paying, or Amine, can change who paid.", link: "Link this phone to your name first.", changed: "The receipt was just corrected. Here's the newest version."})[err] || "That didn't save. Check your signal and try again."); await rcpLoad(); }
+  if(err){ clearTimeout(q.t); delete rcp.pend[id]; toast(({private: "This receipt is private. Untick that first to ask others.", theirs: "Only he can take himself off.", payer: "Only the person marked as paying, or Amine, can change who paid.", link: "Link this phone to your name first.", changed: "The receipt was just corrected. Here's the newest version.", "bad item": "That guest isn't on the list any more."})[err] || "That didn't save. Check your signal and try again."); await rcpLoad(); }
   else { Object.keys(sent).forEach(k => { if(q.ops[k] === sent[k]) delete q.ops[k]; }); if(send.payer === q.payer) delete q.payer; if(send.done === q.done) delete q.done; if(!Object.keys(q.ops).length && !q.payer && typeof q.done !== "boolean") delete rcp.pend[id]; }
   rcpDraw(true); if(typeof tabLoad === "function") tabLoad(true);
 }
@@ -12920,7 +12935,7 @@ function viewTaxback(){
   const lists = ppl.map(n => { const rs = rcpMyTf(n), sum = rcpTfOpen(rs).reduce((t, r) => t + rcpTax(r.data), 0), got = rs.reduce((t, r) => t + (r.tf.back || 0), 0);
     return `<h3 class="rcp-h">${n === ME ? "Your" : esc(n) + "'s"} tax-free receipts</h3><p class="small" style="margin:0 2px 8px">${sum ? `Tax to get back: about <b>${yen(sum)}</b> (${rcpUsd(sum, rs[0].rate)}). This is an estimate, and the shop's refund service may keep a fee.` : ""}${got ? ` ${yen(got)} came back so far.` : ""}</p>`
       + rs.map(r => { const w = rcpSt(r).on, t = r.tf, st = t.back ? `<span class="chip c-green">${yen(t.back)} back</span>` : t.none ? `<span class="chip c-line">No refund</span>` : t.ok ? `<span class="chip c-ind">Confirmed</span>` : `<span class="chip c-gold">About ${yen(rcpTax(r.data))}</span>`;
-        return `<div class="card tight rcp-tfr"><div class="tb-h"><a href="#receipts/${r.id}"><b>${esc(r.data.shop)}</b></a>${st}</div>${t.back || t.none ? "" : `<ul>${r.data.lines.map((x, i) => `<li><label><input type="checkbox" data-rcphave="${r.id}:${i}" ${have[r.id + ":" + i] ? "checked" : ""}${n === ME ? "" : " disabled"}> <span>${esc(x.en)}${x.qty > 1 ? ` ×${x.qty}` : ""}${w[i] && w[i].some(p => p !== n) ? ` <small class="muted">${esc(plNames(w[i].map(p => p === ME ? "you" : p)))} had this</small>` : ""}</span></label></li>`).join("")}</ul>${n === ME && !t.ok && rcpInfo(r) && !store.get("j26-tfreg", {})[r.id] ? `<p class="rcp-doubt" style="margin:0 0 8px">This one needs you to register first. <a href="#receipts/${r.id}">See how</a></p>` : ""}${n === ME && !t.ok ? `<button class="btn ghost sm" data-rcpkioskb="${r.id}">Confirmed at the kiosk</button>` : n === ME ? `<a class="btn red sm" href="#receipts/${r.id}">The refund arrived</a>` : ""}`}</div>`; }).join(""); }).join("");
+        return `<div class="card tight rcp-tfr"><div class="tb-h"><a href="#receipts/${r.id}"><b>${esc(r.data.shop)}</b></a>${st}</div>${t.back || t.none ? "" : `<ul>${r.data.lines.map((x, i) => `<li><label><input type="checkbox" data-rcphave="${r.id}:${i}" ${have[r.id + ":" + i] ? "checked" : ""}${n === ME ? "" : " disabled"}> <span>${esc(x.en)}${x.qty > 1 ? ` ×${x.qty}` : ""}${w[i] && w[i].some(p => p !== n) ? ` <small class="muted">${esc(plNames(w[i].map(p => p === ME ? "you" : gWho(p))))} had this</small>` : ""}</span></label></li>`).join("")}</ul>${n === ME && !t.ok && rcpInfo(r) && !store.get("j26-tfreg", {})[r.id] ? `<p class="rcp-doubt" style="margin:0 0 8px">This one needs you to register first. <a href="#receipts/${r.id}">See how</a></p>` : ""}${n === ME && !t.ok ? `<button class="btn ghost sm" data-rcpkioskb="${r.id}">Confirmed at the kiosk</button>` : n === ME ? `<a class="btn red sm" href="#receipts/${r.id}">The refund arrived</a>` : ""}`}</div>`; }).join(""); }).join("");
   return head + `<p class="lead">You pay the full price in the shop. The tax, 10% on most things and 8% on food, comes back after customs at the airport sees the things are leaving Japan. Meals, trains and tickets don't count.</p>` + TB.map(block).join("")
     + `<div id="tbList">${lists || `<div class="card small" style="margin-top:12px">Your tax-free receipts show up here. Take the picture with the red camera, then tap "Tax-free, on my passport" on it.</div>`}</div><p class="small muted" style="margin-top:12px">If you already used or ate something, tell the customs officer at the counter instead of using the kiosk. A bag sent to our Tamachi hotel is fine. Things mailed out of Japan may not count.</p>`;
 }
@@ -12970,6 +12985,7 @@ document.addEventListener("click", async e => {
     if(await rcpDo({act: "refund", id: r.id, rev: r.rev, yen: y, none: !!b.dataset.none}, () => { toast(y ? "Saved. Everyone's part is worked out." : "Saved."); }) && typeof tabLoad === "function") tabLoad(true); return; }
   if((b = t.closest("[data-rcpwho]"))){
     const k = b.dataset.rcpwho, i = +k.slice(0, k.indexOf(":")), n = k.slice(k.indexOf(":") + 1), st = rcpSt(r), a = st.ask[i].find(x => x.p === n);
+    if(gIs(n)){ rcpTap(r, {[k]: !st.on[i].includes(n)}); return; }
     if(n === ME){ const on = !st.on[i].includes(ME); rcpTap(r, {[k]: on}, on && (rcp.pend[r.id] || {}).done ? {done: false} : null); return; }
     if(st.on[i].includes(n)){ toast(`${n} put himself on this. Only he can take himself off.`); return; }
     if(a && ![a.by, rcpPayer(r), "Amine"].includes(ME)){ toast(`${a.by} already asked ${n}.`); return; }
@@ -12989,6 +13005,92 @@ rcpMount(); rcpWaitLoad().then(() => { rcpBadge(); rcpSend(); });
 window.addEventListener("online", rcpSend);
 document.addEventListener("visibilitychange", () => { if(!document.hidden){ rcpSend(); if(rcpOn()) rcpLoad(); } else Object.keys(rcp.pend).forEach(id => { clearTimeout(rcp.pend[id].t); rcpFlush(id); }); });
 setInterval(() => { if(document.hidden) return; rcpSend(); if(rcpOn() && ((rcp.list || []).some(r => r.status === "queued" || r.status === "reading") || Date.now() - rcp.at > 20000)) rcpLoad(); }, 5000);
+
+/* ---- v200 (Amine, Dec 30: "We need a way to add a guest like how Bilal was with us", "it should be an option to have someone cover
+   his tab"). A guest is a name the six can put on receipt lines. He has no phone here and sees nothing. On a line he is "+g1", so a
+   guest can never be mistaken for one of us. His part, with his share of tax and fees, comes off what the six owe. By default he owes
+   whoever paid, off the tabs, and the payer ticks "He paid me". If one of us covers him (only that person can say so), the guest's
+   part counts as the coverer's everywhere. ---- */
+const gIs = n => typeof n === "string" && n[0] === "+";
+const gAll = () => rcp.guests || [];
+const gGet = n => gAll().find(g => g.id === (gIs(n) ? n.slice(1) : n));
+const gNm = n => { const g = gGet(n); return g ? g.name : "A guest"; };
+const gWho = n => gIs(n) ? gNm(n) : n;
+const gFace = (n, cls) => `<span class="pf gst ${cls || ""}" title="${esc(gNm(n))}, a guest"><i aria-hidden="true">${esc([...gNm(n)][0].toUpperCase())}</i></span>`;
+const pFace = (n, cls) => gIs(n) ? gFace(n, cls) : face(n, cls);
+/* the guests offered on this receipt's lines: whoever is already on one, and whoever was just added here */
+const rcpGs = r => { const st = rcpSt(r), on = new Set(st.on.flat().filter(gIs)); ((rcp.gshow || {})[r.id] || []).forEach(id => { if(gGet(id)) on.add("+" + id); }); return gAll().map(g => "+" + g.id).filter(n => on.has(n)); };
+const rcpGTick = (r, n) => ((r.split && r.split.gp) || {})[n.slice(1)] || null;
+function rcpGuestBox(r){
+  const open = rcp.gbox === r.id, shown = rcpGs(r), rest = gAll().filter(g => !shown.includes("+" + g.id));
+  if(!open) return `<button class="linkbtn small" data-gopen>Add a guest</button>`;
+  const ed = rcp.gedit;
+  return `<div class="card g-box"><b>Add a guest</b><p class="small" style="margin:4px 0 0">Someone who was with us but isn't one of the six. He sees nothing here: we put him on what he had.</p>
+    ${rest.length ? `<div class="g-chips" role="group" aria-label="Guests we already have">${rest.map(g => `<button class="tab-chip" data-gshow="${g.id}">${gFace(g.id, "xs")}${esc(g.name)}</button>`).join("")}</div>` : ""}
+    <div class="g-new"><input class="inp" id="gNew" maxlength="24" autocomplete="off" autocapitalize="words" placeholder="${gAll().length ? "Another guest's name" : "Guest's name"}" aria-label="Guest's name"><button class="btn red sm" data-gadd>Add</button></div>
+    ${gAll().length ? `<details class="g-fix"${rcp.gfix ? " open" : ""}><summary class="small">Fix a name, or remove a guest</summary><ul>${gAll().map(g => ed === g.id
+      ? `<li><input class="inp" id="gRen" maxlength="24" value="${esc(g.name)}" aria-label="New name for ${esc(g.name)}"><button class="btn red sm" data-grensave="${g.id}">Save</button><button class="linkbtn small" data-gren="">Cancel</button></li>`
+      : `<li><span>${gFace(g.id, "xs")} ${esc(g.name)}${g.cover ? ` <small class="muted">covered by ${esc(g.cover === ME ? "you" : g.cover)}</small>` : ""}</span><button class="linkbtn small" data-gren="${g.id}">Rename</button><button class="linkbtn small" data-gdel="${g.id}">Remove</button></li>`).join("")}</ul></details>` : ""}
+    <button class="linkbtn small" data-gopen="0">Done</button></div>`;
+}
+/* the guest rows under "Who paid?": what he owes and to whom, the tick, and who covers him */
+function rcpGuestRows(r, sh, pay){
+  const P = pay === ME ? "you" : esc(pay), row = (n, t, y, x, btn) => `<li class="g-row">${gFace(n, "xs")}<span>${t}${x ? `<i class="rcp-st">${x}</i>` : ""}${btn || ""}</span><b>${yen(y)} <small>${rcpUsd(y, r.rate)}</small></b></li>`;
+  return Object.keys(sh).filter(gIs).map(n => { const g = gGet(n), y = sh[n], nm = esc(gNm(n)), c = g && g.cover, id = n.slice(1), tick = rcpGTick(r, n); if(!y) return "";
+    if(tick) return row(n, `${nm} paid ${P} back`, y, "Ticked, so it's settled", pay === ME && rcp.person === ME ? `<button class="linkbtn small" data-gpaid="${r.id}:${id}:0">Untick</button>` : "");
+    if(c && c === pay) return row(n, `${nm}, covered by ${c === ME ? "you" : esc(c)}`, y, `${c === ME ? "You" : esc(c)} paid this one, so nobody owes it`);
+    if(c) return row(n, `${nm}, covered by ${c === ME ? "you" : esc(c)}: ${c === ME ? "you owe" : esc(c) + " owes"} ${P}`, y, "It's in Settle up on the Money page");
+    return row(n, `${nm} (guest) owes ${P}`, y, pay === ME ? "Not in Settle up. Tick it when he pays you." : `Not in Settle up. ${esc(pay)} collects it himself.`, pay === ME && rcp.person === ME ? `<button class="btn ghost sm g-paid" data-gpaid="${r.id}:${id}:1">He paid me</button>` : ""); }).join("");
+}
+function rcpCoverBox(r){
+  const gs = rcpGs(r).map(gGet).filter(Boolean); if(!gs.length || !rcp.person) return "";
+  return `<div class="g-cov">${gs.map(g => !g.cover ? `<div><button class="btn ghost sm" data-gcover="${g.id}:1">${rcp.garm === g.id ? `Tap again: ${esc(g.name)}'s part becomes mine` : `I'm covering ${esc(g.name)}`}</button><p class="tiny muted">His part on every receipt and tab then counts as yours. He pays you back between the two of you.</p></div>`
+    : g.cover === ME ? `<div><p class="small"><b>You're covering ${esc(g.name)}</b> on every receipt and tab.</p><button class="linkbtn small" data-gcover="${g.id}:0">Stop covering him</button></div>`
+    : `<p class="small"><b>${esc(g.cover)} is covering ${esc(g.name)}</b> on every receipt and tab.</p>`).join("")}</div>`;
+}
+/* what a guest change did to the six, on a receipt that was already split */
+const rcpSix = r => { const o = r.split || {}, n = r.data.lines.length, f = a => Array.from({length: n}, (_, k) => (Array.isArray(a) && a[k]) || []), sh = rcpShares(r.data, rcpEff({on: f(o.on), ask: f(o.ask)}, r.payer)), out = {};
+  Object.entries(sh).forEach(([k, y]) => { if(!gIs(k)){ const p = k.replace(/[?~]$/, ""); out[p] = (out[p] || 0) + y; } }); return out; };
+function rcpChgBox(r){
+  const c = (rcp.gchg || {})[r.id]; if(!c) return ""; const now = rcpSix(r), rows = [...new Set([...Object.keys(c.from), ...Object.keys(now)])].filter(p => (c.from[p] || 0) !== (now[p] || 0));
+  if(!rows.length) return "";
+  return `<div class="g-chg" role="status"><b>What the guest changed</b><ul>${rows.map(p => `<li>${face(p, "xs")}<span>${p === ME ? "You" : esc(p)}</span><span>${yen(c.from[p] || 0)} → <b>${yen(now[p] || 0)}</b></span></li>`).join("")}</ul><p class="tiny muted">Each part before and after, tax and fees included. The Money page already has the new numbers.</p><button class="linkbtn small" data-gchgok>OK</button></div>`;
+}
+/* Money page: what guests owe me, and (only for the person covering) what a covered guest owes him in all */
+function gMoney(M, live){
+  if(!rcp.at && !rcp.busy) setTimeout(rcpLoad, 0);
+  const L = (rcp.list || []).filter(r => rcpReady(r) && r.vis !== "private"), owed = [], cov = {};
+  L.forEach(r => { const pay = r.payer, o = r.split || {}, n = r.data.lines.length, f = a => Array.from({length: n}, (_, k) => (Array.isArray(a) && a[k]) || []), sh = rcpShares(r.data, rcpEff({on: f(o.on), ask: f(o.ask)}, pay));
+    Object.keys(sh).filter(gIs).forEach(k => { const g = gGet(k), y = sh[k]; if(!g || !y || rcpGTick(r, k)) return;
+      if(g.cover === M) (cov[g.id] = cov[g.id] || []).push({r, y}); else if(!g.cover && pay === M) owed.push({r, g, y}); }); });
+  if(!owed.length && !Object.keys(cov).length) return "";
+  const usd = (y, r) => rcpUsd(y, r.rate), sumU = a => "$" + a.reduce((t, x) => t + x.y / (x.r.rate || 162), 0).toFixed(2), sumY = a => a.reduce((t, x) => t + x.y, 0);
+  const a = owed.length ? `<div class="g-mon"><b class="small">Owed by guests</b><p class="tiny muted" style="margin:2px 0 4px">Not in Settle up. A guest isn't on the site, so you collect it yourself.</p>${owed.map(x => `<div class="g-mr">${gFace(x.g.id, "xs")}<span><b>${esc(x.g.name)}</b> <a class="small" href="#receipts/${x.r.id}">${esc(x.r.data.shop)}</a></span><b>${yen(x.y)} <small>${usd(x.y, x.r)}</small></b>${live ? `<button class="btn ghost sm" data-gpaid="${x.r.id}:${x.g.id}:1">He paid me</button>` : ""}</div>`).join("")}${owed.length > 1 ? `<div class="g-mr tot"><span>In all</span><b>${yen(sumY(owed))} <small>${sumU(owed)}</small></b></div>` : ""}</div>` : "";
+  const b = Object.keys(cov).map(id => { const g = gGet(id), rows = cov[id]; return `<div class="g-mon priv"><b class="small">You're covering ${esc(g.name)}</b><p class="small" style="margin:2px 0 4px">${esc(g.name)} owes you <b>${yen(sumY(rows))}</b> in all, about ${sumU(rows)}. Only you see this line. How he pays you is between you two.</p><details><summary class="small">Where it comes from</summary>${rows.map(x => `<div class="g-mr"><span><a class="small" href="#receipts/${x.r.id}">${esc(x.r.data.shop)}</a> <small class="muted">${x.r.payer === M ? "you paid" : esc(x.r.payer) + " paid"}</small></span><b>${yen(x.y)}</b></div>`).join("")}</details></div>`; }).join("");
+  return `<div class="tab-todo g-money">${a}${b}</div>`;
+}
+const G_ERR = {six: "That's one of us. A guest needs a different name.", name: "Type the guest's name first.", many: "The guest list is full. Remove one you don't need.", used: "He's still on a receipt. Take him off those lines first.", covered: "Someone is already covering him.", dup: "Another guest already has that name.", payer: "Only the person who paid can tick that.", private: "This receipt is private, so it can't have a guest.", none: "That guest isn't on the list any more."};
+async function gDo(body, ok){
+  if(!rcp.person){ toast("Link this phone to your name first."); return false; }
+  try{ const j = await rcpCall(body); if(ok) ok(j); rcpDraw(true); if(typeof tabLoad === "function") tabLoad(true); return j; }
+  catch(e){ const m = String(e.message); toast(G_ERR[m] || (m === "link" ? "Link this phone to your name first." : m === "changed" ? "Someone just changed this. Try it again." : "That didn't save. Check your signal and try again.")); await rcpLoad(); rcpDraw(true); return false; }
+}
+document.addEventListener("click", async e => {
+  const t = e.target; let b;
+  if((b = t.closest("[data-gpaid]"))){ const [id, g, on] = b.dataset.gpaid.split(":"); b.disabled = true; if(await gDo({act: "gpaid", id, g, on: on === "1"}, () => toast(on === "1" ? `Ticked. ${gNm(g)} is settled on this one.` : "Unticked."))){ if(location.hash.split("/")[0] === "#money"){ keepScroll = true; render(); } } return; }
+  if(!rcpOn()) return; const r = rcpGet(rcpSub()); if(!r) return;
+  if((b = t.closest("[data-gopen]"))){ rcp.gbox = b.dataset.gopen === "0" ? null : r.id; rcp.gedit = null; rcpDraw(true); if(rcp.gbox){ const i = document.getElementById("gNew"); if(i && !gAll().length) i.focus(); } return; }
+  const show = id => { rcp.gshow = rcp.gshow || {}; rcp.gshow[r.id] = [...new Set([...(rcp.gshow[r.id] || []), id])]; };
+  if((b = t.closest("[data-gshow]"))){ show(b.dataset.gshow); rcp.gbox = null; rcpDraw(true); toast(`Now tap ${gNm(b.dataset.gshow)} on what he had.`); return; }
+  if(t.closest("[data-gadd]")){ const i = document.getElementById("gNew"), name = (i && i.value || "").trim(); if(!name){ toast(G_ERR.name); return; } const j = await gDo({act: "guest-add", name}); if(j && j.guest){ show(j.guest); rcp.gbox = null; rcpDraw(true); toast(`Now tap ${gNm(j.guest)} on what he had.`); } return; }
+  if((b = t.closest("[data-gren]"))){ rcp.gedit = b.dataset.gren || null; rcp.gfix = true; rcpDraw(true); const i = document.getElementById("gRen"); if(i) i.focus(); return; }
+  if((b = t.closest("[data-grensave]"))){ const i = document.getElementById("gRen"), name = (i && i.value || "").trim(); if(!name){ toast(G_ERR.name); return; } if(await gDo({act: "guest-name", g: b.dataset.grensave, name}, () => toast("Renamed."))){ rcp.gedit = null; rcpDraw(true); } return; }
+  if((b = t.closest("[data-gdel]"))){ if(!b.dataset.sure){ b.dataset.sure = 1; b.textContent = "Tap again to remove"; return; } await gDo({act: "guest-del", g: b.dataset.gdel}, () => toast("Removed from the guest list.")); return; }
+  if((b = t.closest("[data-gcover]"))){ const [g, on] = b.dataset.gcover.split(":");
+    if(on === "1" && rcp.garm !== g){ rcp.garm = g; rcpDraw(true); setTimeout(() => { if(rcp.garm === g){ rcp.garm = null; rcpDraw(); } }, 6000); return; }
+    rcp.garm = null; b.disabled = true; await gDo({act: "guest-cover", g, on: on === "1"}, j => toast(on === "1" ? `You're covering ${gNm(g)}.${j.recounted ? ` ${j.recounted} receipt${j.recounted > 1 ? "s" : ""} recounted.` : ""}` : `You stopped covering ${gNm(g)}.${j.recounted ? ` ${j.recounted} receipt${j.recounted > 1 ? "s" : ""} recounted.` : ""}`)); return; }
+  if(t.closest("[data-gchgok]")){ delete rcp.gchg[r.id]; rcpDraw(true); return; }
+});
 
 /* ---- log hunt reward: the sakura garden ---- */
 let skBusy = false;
@@ -13311,5 +13413,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v199-->
+<!--j26-end:v200-->
 </html>
