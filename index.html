@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=200,done=0;
+(function(){var V=201,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -3075,6 +3075,7 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 .g-chg{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--gold-soft);border:1.5px solid var(--gold)}.g-chg ul{list-style:none;margin:6px 0 4px;padding:0}.g-chg li{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:15px}.g-chg li span:nth-child(2){flex:1}.g-chg li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
 .g-money .g-mon+.g-mon{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.g-mr{display:flex;align-items:center;gap:8px;padding:6px 0;flex-wrap:wrap}.g-mr>span{flex:1;min-width:120px}.g-mr>b{font-variant-numeric:tabular-nums;white-space:nowrap}.g-mr small{font-weight:400;color:var(--muted)}.g-mr.tot{border-top:1px solid var(--line);font-weight:700}
 .g-mon.priv{background:var(--green-soft);border-radius:12px;padding:10px 12px}.g-mon details summary{cursor:pointer}
+.g-exp{flex-basis:100%}.g-exp .g-new{margin:8px 0 0}.tab-chip.g-plus{border-style:dashed;color:var(--muted)}.g-mr .linkbtn.tiny{display:block;margin-top:2px}
 </style>
 </head>
 <body>
@@ -3109,7 +3110,7 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 200;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 201;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 29, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -7396,6 +7397,7 @@ async function tabCall(body){
   const r = await fetch(CREW_API + "/tab", {method:"POST", headers:{"X-Key":VOTE_KEY, "Content-Type":"application/json"}, body:JSON.stringify({token:tabToken(), ...body})});
   let j = {}; try{ j = await r.json(); }catch(_){}
   if(!r.ok){ const e = new Error(j.error || r.status); e.j = j; throw e; }
+  if(Array.isArray(j.guests)) rcp.guests = j.guests;   // v201: the guest list rides on tab answers too
   return j;
 }
 const tabShape = j => Array.isArray(j.items) && Array.isArray(j.pays);
@@ -7510,13 +7512,13 @@ function tabExpenseForm(me){
       <label class="small" style="flex-basis:100%"><span>What for</span><input type="text" maxlength="80" data-tabexp="label" placeholder="Taxi to Tamachi, konbini run…" value="${esc(e.label)}"></label>
       <label class="small"><span>Total ($)</span><input type="number" inputmode="decimal" step="0.01" min="0.01" data-tabexp="amt" value="${esc(e.amt)}"></label>
       <label class="small"><span>In yen (optional)</span><input type="number" inputmode="numeric" step="1" min="0" data-tabexp="yen" value="${esc(e.yen)}"></label>
-      <div style="flex-basis:100%"><span class="small">Split between</span><div class="tab-who">${others.map(p=>`<button class="tab-chip ${e.people.includes(p)?"on":""}" data-tabwho="${esc(p)}" aria-pressed="${e.people.includes(p)}">${face(p,"xs")}${esc(p)}</button>`).join("")}<button class="tab-chip ${e.withMe?"on":""}" data-tabwho="__me" aria-pressed="${e.withMe}">${face(me,"xs")}Me too</button></div></div>
+      <div style="flex-basis:100%"><span class="small">Split between</span><div class="tab-who">${others.map(p=>`<button class="tab-chip ${e.people.includes(p)?"on":""}" data-tabwho="${esc(p)}" aria-pressed="${e.people.includes(p)}">${face(p,"xs")}${esc(p)}</button>`).join("")}<button class="tab-chip ${e.withMe?"on":""}" data-tabwho="__me" aria-pressed="${e.withMe}">${face(me,"xs")}Me too</button></div>${gExpRow(e, me)}</div>
       <label class="small" style="flex-basis:100%"><span>Note (optional)</span><input type="text" maxlength="200" data-tabexp="note" placeholder="Anything they should know" value="${esc(e.note)}"></label>
       <div class="small" style="flex-basis:100%" id="tabExpEach">${tabEachTxt(e)}</div>
       <button class="btn red sm" data-tabexpgo ${tabSt.busy?"disabled":""}>Add it</button></div>`;
 }
-function tabEachTxt(e){ const n = e.people.length + (e.withMe?1:0), c = Math.round(parseFloat(e.amt)*100), each = e.people.length && c > 0 ? Math.round(c/n) : 0;
-  return each ? `Each of ${e.people.length} owes you <b>${cents$(each)}</b>${e.withMe ? `, and your own share is ${cents$(each)}` : ""}.` : "Pick who it's for and the total."; }
+function tabEachTxt(e){ const gs = gExp(e), n = e.people.length + gs.length + (e.withMe?1:0), c = Math.round(parseFloat(e.amt)*100), each = (e.people.length || gs.length) && c > 0 ? Math.round(c/n) : 0;
+  return each ? `${e.people.length ? `Each of ${e.people.length} owes you <b>${cents$(each)}</b>` : `Each share is <b>${cents$(each)}</b>`}${e.withMe ? `, and your own share is ${cents$(each)}` : ""}.${gExpTxt(gs, each)}` : "Pick who it's for and the total."; }
 const TAB_GATED_C = "Amine";
 function tabLinkLine(me, dev){
   if(!dev) return `<p class="small" style="margin:8px 0 0">${me.name===TAB_GATED_C ? "To mark anything, link this phone first. Kodu OKs it once." : "To mark a payment or add what you paid, link this phone to your name. You only do this once."} <button class="btn ghost sm" data-tabclaim ${tabSt.busy?"disabled":""}>Link this phone</button></p>`;
@@ -7571,7 +7573,7 @@ document.addEventListener("input", e=>{
   if(x && tabSt.exp){ tabSt.exp[x.dataset.tabexp] = x.value; const el = document.getElementById("tabExpEach"); if(el) el.innerHTML = tabEachTxt(tabSt.exp); }
   if(y && tabSt.pay){ tabSt.pay[y.dataset.tabpayf] = y.value; }
 });
-const TAB_ERR = {yen:"Enter a whole amount in yen, from ¥1 to ¥500,000.", paid:"Some of it is already marked as paid back. Take that back first.", image:"That picture is too big or not a photo. Try a screenshot.", link:"Link this phone first.", amount:"Enter an amount from $0.01 to $5,000 a person.", "too many":"Too many are waiting. Wait for the other side to confirm.", gone:"That one already changed. Refreshed.", nope:"You can't do that one.", label:"Say what it was for.", people:"Pick who it's for."};
+const TAB_ERR = {yen:"Enter a whole amount in yen, from ¥1 to ¥500,000.", paid:"Some of it is already marked as paid back. Take that back first.", image:"That picture is too big or not a photo. Try a screenshot.", link:"Link this phone first.", amount:"Enter an amount from $0.01 to $5,000 a person.", "too many":"Too many are waiting. Wait for the other side to confirm.", gone:"That one already changed. Refreshed.", nope:"You can't do that one.", label:"Say what it was for.", people:"Pick who it's for.", guest:"That guest isn't on the list any more.", covered:"Someone is covering him, so there's nothing for him to pay you."};
 async function tabDo(body, ok, after){
   if(tabSt.busy) return; tabSt.busy = true;
   try{ const j = await tabCall(body); if(after) after(); if(tabShape(j)){ tabSt.data = j; tabSt.for = (meP()||{}).name; } else { tabSt.busy = false; await tabLoad(true); } toast(ok); }
@@ -7603,11 +7605,11 @@ document.addEventListener("click", async e=>{
     if(p === "__me") x.withMe = !x.withMe; else x.people = x.people.includes(p) ? x.people.filter(q=>q!==p) : x.people.concat(p);
     keepScroll = true; render(); return; }
   if(e.target.closest("[data-tabexpgo]")){ const x = tabSt.exp; if(!x) return;
-    const cents = Math.round(parseFloat(x.amt) * 100), n = x.people.length + (x.withMe?1:0);
+    const gs = gExp(x).map(g => g.id), cents = Math.round(parseFloat(x.amt) * 100), n = x.people.length + gs.length + (x.withMe?1:0);
     if(!String(x.label).trim()){ toast(TAB_ERR.label); return; }
-    if(!x.people.length){ toast(TAB_ERR.people); return; }
+    if(!x.people.length && !gs.length){ toast(TAB_ERR.people); return; }
     if(!(cents >= 1) || cents / n > 500000){ toast(TAB_ERR.amount); return; }
-    tabDo({act:"charge", label:x.label, cents, yen: x.yen === "" ? null : Math.round(Number(x.yen)), people:x.people, withMe:x.withMe, note:x.note}, `Added. ${x.people.length===1 ? x.people[0] + " OKs it" : "Each of them OKs his share"} on his side.`, ()=>{ tabSt.exp = null; foldOpen.tabexp = false; });
+    tabDo({act:"charge", label:x.label, cents, yen: x.yen === "" ? null : Math.round(Number(x.yen)), people:x.people, guests:gs, withMe:x.withMe, note:x.note}, `Added.${x.people.length ? ` ${x.people.length===1 ? x.people[0] + " OKs it" : "Each of them OKs his share"} on his side.` : ""}${gs.length ? " The guest's share is under Owed by guests." : ""}`, ()=>{ tabSt.exp = null; foldOpen.tabexp = false; });
     return; }
 });
 
@@ -13056,18 +13058,33 @@ function rcpChgBox(r){
   if(!rows.length) return "";
   return `<div class="g-chg" role="status"><b>What the guest changed</b><ul>${rows.map(p => `<li>${face(p, "xs")}<span>${p === ME ? "You" : esc(p)}</span><span>${yen(c.from[p] || 0)} → <b>${yen(now[p] || 0)}</b></span></li>`).join("")}</ul><p class="tiny muted">Each part before and after, tax and fees included. The Money page already has the new numbers.</p><button class="linkbtn small" data-gchgok>OK</button></div>`;
 }
-/* Money page: what guests owe me, and (only for the person covering) what a covered guest owes him in all */
+/* v201: guests in "I paid for something". A guest is one more share of the split. */
+const gExp = e => (e.guests || []).map(gGet).filter(Boolean);
+function gExpRow(e, me){
+  const on = id => (e.guests || []).includes(id);
+  return `<div class="g-exp"><span class="small">Guests in the split</span><div class="tab-who">${gAll().map(g => `<button class="tab-chip ${on(g.id) ? "on" : ""}" data-tabguest="${g.id}" aria-pressed="${on(g.id)}">${gFace(g.id, "xs")}${esc(g.name)}</button>`).join("")}<button class="tab-chip g-plus" data-tabgnew>+ Add a guest</button></div>${tabSt.gnew ? `<div class="g-new"><input class="inp" id="gNewTab" maxlength="24" autocomplete="off" autocapitalize="words" placeholder="Guest's name" aria-label="Guest's name"><button class="btn red sm" data-tabgadd>Add</button></div>` : ""}</div>`;
+}
+const gExpTxt = (gs, each) => gs.map(g => g.cover === ME ? ` ${esc(g.name)}'s share is yours, because you cover him.` : g.cover ? ` ${esc(g.name)}'s ${cents$(each)} goes on ${esc(g.cover)}'s tab, because he covers him.` : ` ${esc(g.name)} (guest) owes you ${cents$(each)}, outside Settle up.`).join("");
+/* Money page: what guests owe me, and (only for the person covering) what a covered guest owes him in all.
+   A row is {g, usd, yen, label, href, paid, tab} from a receipt (yen, at that day's rate) or from a plain charge (dollars, yen if it was typed). */
 function gMoney(M, live){
   if(!rcp.at && !rcp.busy) setTimeout(rcpLoad, 0);
-  const L = (rcp.list || []).filter(r => rcpReady(r) && r.vis !== "private"), owed = [], cov = {};
-  L.forEach(r => { const pay = r.payer, o = r.split || {}, n = r.data.lines.length, f = a => Array.from({length: n}, (_, k) => (Array.isArray(a) && a[k]) || []), sh = rcpShares(r.data, rcpEff({on: f(o.on), ask: f(o.ask)}, pay));
-    Object.keys(sh).filter(gIs).forEach(k => { const g = gGet(k), y = sh[k]; if(!g || !y || rcpGTick(r, k)) return;
-      if(g.cover === M) (cov[g.id] = cov[g.id] || []).push({r, y}); else if(!g.cover && pay === M) owed.push({r, g, y}); }); });
-  if(!owed.length && !Object.keys(cov).length) return "";
-  const usd = (y, r) => rcpUsd(y, r.rate), sumU = a => "$" + a.reduce((t, x) => t + x.y / (x.r.rate || 162), 0).toFixed(2), sumY = a => a.reduce((t, x) => t + x.y, 0);
-  const a = owed.length ? `<div class="g-mon"><b class="small">Owed by guests</b><p class="tiny muted" style="margin:2px 0 4px">Not in Settle up. A guest isn't on the site, so you collect it yourself.</p>${owed.map(x => `<div class="g-mr">${gFace(x.g.id, "xs")}<span><b>${esc(x.g.name)}</b> <a class="small" href="#receipts/${x.r.id}">${esc(x.r.data.shop)}</a></span><b>${yen(x.y)} <small>${usd(x.y, x.r)}</small></b>${live ? `<button class="btn ghost sm" data-gpaid="${x.r.id}:${x.g.id}:1">He paid me</button>` : ""}</div>`).join("")}${owed.length > 1 ? `<div class="g-mr tot"><span>In all</span><b>${yen(sumY(owed))} <small>${sumU(owed)}</small></b></div>` : ""}</div>` : "";
-  const b = Object.keys(cov).map(id => { const g = gGet(id), rows = cov[id]; return `<div class="g-mon priv"><b class="small">You're covering ${esc(g.name)}</b><p class="small" style="margin:2px 0 4px">${esc(g.name)} owes you <b>${yen(sumY(rows))}</b> in all, about ${sumU(rows)}. Only you see this line. How he pays you is between you two.</p><details><summary class="small">Where it comes from</summary>${rows.map(x => `<div class="g-mr"><span><a class="small" href="#receipts/${x.r.id}">${esc(x.r.data.shop)}</a> <small class="muted">${x.r.payer === M ? "you paid" : esc(x.r.payer) + " paid"}</small></span><b>${yen(x.y)}</b></div>`).join("")}</details></div>`; }).join("");
-  return `<div class="tab-todo g-money">${a}${b}</div>`;
+  const owed = [], cov = {}, theirs = [], put = (a, x) => a.push(x);
+  (rcp.list || []).filter(r => rcpReady(r) && r.vis !== "private").forEach(r => { const pay = r.payer, o = r.split || {}, n = r.data.lines.length, f = a => Array.from({length: n}, (_, k) => (Array.isArray(a) && a[k]) || []), sh = rcpShares(r.data, rcpEff({on: f(o.on), ask: f(o.ask)}, pay));
+    Object.keys(sh).filter(gIs).forEach(k => { const g = gGet(k), y = sh[k]; if(!g || !y || rcpGTick(r, k)) return; const x = {g, yen: y, usd: y / (r.rate || 162), label: r.data.shop, href: "#receipts/" + r.id, who: pay, rid: r.id};
+      if(g.cover === M) put(cov[g.id] = cov[g.id] || [], x); else if(!g.cover && pay === M) put(owed, x); }); });
+  ((tabSt.data && tabSt.data.gtabs) || []).forEach(t => { const g = gGet(t.g); if(!g || t.paid) return; const x = {g, yen: t.yen, usd: t.cents / 100, label: t.label, who: t.creditor, tab: t.id, cov: t.cov};
+    if(t.cov === M) put(cov[g.id] = cov[g.id] || [], x); else if(t.creditor === M) put(t.cov ? theirs : owed, x); });
+  if(!owed.length && !theirs.length && !Object.keys(cov).length) return "";
+  const amt = x => x.yen ? `${yen(x.yen)} <small>$${x.usd.toFixed(2)}</small>` : `$${x.usd.toFixed(2)}`, sum = a => { const u = a.reduce((t, x) => t + x.usd, 0); return a.every(x => x.yen) ? `${yen(a.reduce((t, x) => t + x.yen, 0))} <small>$${u.toFixed(2)}</small>` : `$${u.toFixed(2)}`; };
+  const sumTxt = a => { const u = a.reduce((t, x) => t + x.usd, 0); return a.every(x => x.yen) ? `<b>${yen(a.reduce((t, x) => t + x.yen, 0))}</b> in all, about $${u.toFixed(2)}` : `about <b>$${u.toFixed(2)}</b> in all`; };
+  const what = x => x.href ? `<a class="small" href="${x.href}">${esc(x.label)}</a>` : `<span class="small">${esc(x.label)}</span>`;
+  const paidBtn = x => !live ? "" : x.tab ? `<button class="btn ghost sm" data-gtpaid="${x.tab}">He paid me</button>` : `<button class="btn ghost sm" data-gpaid="${x.rid}:${x.g.id}:1">He paid me</button>`;
+  const drop = x => live && x.tab ? `<button class="linkbtn tiny" data-gtdrop="${x.tab}">Take it back</button>` : "";
+  const a = owed.length ? `<div class="g-mon"><b class="small">Owed by guests</b><p class="tiny muted" style="margin:2px 0 4px">Not in Settle up. A guest isn't on the site, so you collect it yourself.</p>${owed.map(x => `<div class="g-mr">${gFace(x.g.id, "xs")}<span><b>${esc(x.g.name)}</b> ${what(x)}${drop(x)}</span><b>${amt(x)}</b>${paidBtn(x)}</div>`).join("")}${owed.length > 1 ? `<div class="g-mr tot"><span>In all</span><b>${sum(owed)}</b></div>` : ""}</div>` : "";
+  const t = theirs.length ? `<div class="g-mon"><b class="small">Guest shares someone covers</b>${theirs.map(x => `<div class="g-mr">${gFace(x.g.id, "xs")}<span><b>${esc(x.g.name)}</b> ${what(x)} <small class="muted">on ${esc(x.cov)}'s tab</small>${drop(x)}</span><b>${amt(x)}</b></div>`).join("")}</div>` : "";
+  const b = Object.keys(cov).map(id => { const g = gGet(id), rows = cov[id]; return `<div class="g-mon priv"><b class="small">You're covering ${esc(g.name)}</b><p class="small" style="margin:2px 0 4px">${esc(g.name)} owes you ${sumTxt(rows)}. Only you see this line. How he pays you is between you two.</p><details><summary class="small">Where it comes from</summary>${rows.map(x => `<div class="g-mr"><span>${what(x)} <small class="muted">${x.who === M ? "you paid" : esc(x.who) + " paid"}</small></span><b>${amt(x)}</b></div>`).join("")}</details></div>`; }).join("");
+  return `<div class="tab-todo g-money">${a}${t}${b}</div>`;
 }
 const G_ERR = {six: "That's one of us. A guest needs a different name.", name: "Type the guest's name first.", many: "The guest list is full. Remove one you don't need.", used: "He's still on a receipt. Take him off those lines first.", covered: "Someone is already covering him.", dup: "Another guest already has that name.", payer: "Only the person who paid can tick that.", private: "This receipt is private, so it can't have a guest.", none: "That guest isn't on the list any more."};
 async function gDo(body, ok){
@@ -13078,6 +13095,12 @@ async function gDo(body, ok){
 document.addEventListener("click", async e => {
   const t = e.target; let b;
   if((b = t.closest("[data-gpaid]"))){ const [id, g, on] = b.dataset.gpaid.split(":"); b.disabled = true; if(await gDo({act: "gpaid", id, g, on: on === "1"}, () => toast(on === "1" ? `Ticked. ${gNm(g)} is settled on this one.` : "Unticked."))){ if(location.hash.split("/")[0] === "#money"){ keepScroll = true; render(); } } return; }
+  if((b = t.closest("[data-gtpaid]"))){ b.disabled = true; tabDo({act: "gpaid", t: b.dataset.gtpaid, on: true}, "Ticked. That share is settled."); return; }
+  if((b = t.closest("[data-gtdrop]"))){ if(!b.dataset.sure){ b.dataset.sure = 1; b.textContent = "Tap again: take this share off"; return; } tabDo({act: "gdrop", t: b.dataset.gtdrop}, "Taken off."); return; }
+  if((b = t.closest("[data-tabguest]")) && tabSt.exp){ const x = tabSt.exp, id = b.dataset.tabguest; x.guests = (x.guests || []).includes(id) ? x.guests.filter(q => q !== id) : (x.guests || []).concat(id); keepScroll = true; render(); return; }
+  if(t.closest("[data-tabgnew]")){ tabSt.gnew = !tabSt.gnew; keepScroll = true; render(); const i = document.getElementById("gNewTab"); if(i) i.focus(); return; }
+  if(t.closest("[data-tabgadd]") && tabSt.exp){ const i = document.getElementById("gNewTab"), name = (i && i.value || "").trim(); if(!name){ toast(G_ERR.name); return; }
+    const j = await gDo({act: "guest-add", name}); if(j && j.guest){ tabSt.exp.guests = [...new Set([...(tabSt.exp.guests || []), j.guest])]; tabSt.gnew = false; keepScroll = true; render(); } return; }
   if(!rcpOn()) return; const r = rcpGet(rcpSub()); if(!r) return;
   if((b = t.closest("[data-gopen]"))){ rcp.gbox = b.dataset.gopen === "0" ? null : r.id; rcp.gedit = null; rcpDraw(true); if(rcp.gbox){ const i = document.getElementById("gNew"); if(i && !gAll().length) i.focus(); } return; }
   const show = id => { rcp.gshow = rcp.gshow || {}; rcp.gshow[r.id] = [...new Set([...(rcp.gshow[r.id] || []), id])]; };
@@ -13413,5 +13436,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v200-->
+<!--j26-end:v201-->
 </html>
