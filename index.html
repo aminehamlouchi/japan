@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=202,done=0;
+(function(){var V=203,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -3137,6 +3137,19 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 .su[data-city="last"]{background:#15132e}.su[data-city="last"] .su-day{background:radial-gradient(circle at 50% 30%,#fffaf0 0,#fbe7c2 55%,#f3c98a 100%)}
 .su[data-city="last"] .su-cap{background:#15132e;color:#f0c060}.su[data-city="last"] .su-tag{background:#15132e;color:#f0c060}.su[data-city="last"] .su-chips li{box-shadow:2px 3px 0 #c8922a}
 @keyframes suFillF{to{background:#17647b;border-color:#17647b}}
+/* v203: the yen and dollar boxes of "I paid for something" */
+.tab-clash{display:block;padding:10px 12px;border:1.5px solid var(--red);border-radius:10px;background:var(--red-soft);color:var(--ink)}
+.tab-fx{display:block;margin-top:4px;color:var(--muted);font-size:13px}
+/* v203: Kyoto, for the Kyoto day. Matcha green, cream paper and temple wood. */
+:root[data-city="kyoto"]{--paper:#f6f3e6;--paper2:#ebe6d0;--card:#fffdf4;--ink:#1e2a1f;--ink2:#354235;--muted:#5b6756;--line:#dcd8bd;--line2:#c2c19c;--red:#b0371e;--red-soft:#f6dfd4;--indigo:#2f5d3a;--indigo-soft:#deeccf;--gold:#76571a;--gold-soft:#f0e3c0;--green:#356a2c;--green-soft:#dcecd0;--shadow:rgba(30,42,31,.12);--panel:3px 3px 0 #8fae5b;--radius:12px;--trh:#1f3a2a;--trh2:#3b6638;--cband:linear-gradient(90deg,#55782d,#3f6a34);--cbandt:#fff;--cacc:#dcefa6;--chero:linear-gradient(165deg,#1f3a2a,#35603a 60%,#3f6a34);--cart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='96' viewBox='0 0 340 96' fill='none' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' opacity='.6'%3E%3Cg stroke='%23e9f2c8'%3E%3Cpath d='M0 84c40-22 80-22 120-6s80 10 120-8 70-12 100-2'/%3E%3Cpath d='M236 84V70M224 70h24l-4-7h-16zM227 63V54M218 54h36l-5-7h-26zM229 47V39M221 39h30l-4-7h-22zM231 32V25M225 25h22l-3-6h-16zM236 19V8'/%3E%3C/g%3E%3Cg stroke='%23ffb199'%3E%3Cpath d='M284 84V52M312 84V52M276 52h44M279 45c12 3 26 3 38 0M288 60h20'/%3E%3C/g%3E%3Cg stroke='%23c9e08a'%3E%3Cpath d='M30 84V30M30 42l8-6M30 56l-8-6M30 68l8-6M46 84V40M46 52l-7-5M46 64l8-6M60 84V24M60 38l8-6M60 52l-8-6M60 66l8-6'/%3E%3C/g%3E%3Ccircle cx='150' cy='22' r='10' fill='%23ffe9b0' fill-opacity='.7'/%3E%3C/svg%3E");--ctab:#a9c0a0;--cpos:#2f5d3a}
+@media (prefers-color-scheme: dark){:root[data-city="kyoto"]:not([data-theme="light"]){--paper:#0d140e;--paper2:#131c14;--card:#18241a;--ink:#eef3e6;--ink2:#d2dcc8;--muted:#9aa890;--line:#26372a;--line2:#35492f;--red:#ff8a6b;--red-soft:#3d2018;--indigo:#a9d48a;--indigo-soft:#203320;--gold:#e0c078;--gold-soft:#3a3016;--green:#a3d39a;--green-soft:#1c3220;--shadow:rgba(0,0,0,.45);--panel:3px 3px 0 #55783a;--trh:#142a1c;--trh2:#2f5530}}
+:root[data-city="kyoto"][data-theme="dark"]{--paper:#0d140e;--paper2:#131c14;--card:#18241a;--ink:#eef3e6;--ink2:#d2dcc8;--muted:#9aa890;--line:#26372a;--line2:#35492f;--red:#ff8a6b;--red-soft:#3d2018;--indigo:#a9d48a;--indigo-soft:#203320;--gold:#e0c078;--gold-soft:#3a3016;--green:#a3d39a;--green-soft:#1c3220;--shadow:rgba(0,0,0,.45);--panel:3px 3px 0 #55783a;--trh:#142a1c;--trh2:#2f5530}
+:root[data-city="kyoto"] #tripBand::before{content:"京都"}
+:root[data-city="kyoto"] body{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:26px 26px}
+:root[data-city="kyoto"] .btn{border-radius:5px}:root[data-city="kyoto"] .btn.red{background:#2f5d3a;border-color:#24492d}
+@media (prefers-color-scheme: dark){:root[data-city="kyoto"]:not([data-theme="light"]) .btn.red{background:#3f7a4b;border-color:#3f7a4b}}
+:root[data-city="kyoto"][data-theme="dark"] .btn.red{background:#3f7a4b;border-color:#3f7a4b}
+.city-sw.c-kyoto{background:linear-gradient(135deg,#1f3a2a 0 50%,#8fae5b 50% 70%,#f6f3e6 70%)}
 </style>
 </head>
 <body>
@@ -3171,7 +3184,7 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 202;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 203;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 30, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -7568,18 +7581,37 @@ function tabPayForm(me){
 function tabExpenseForm(me){
   const others = PEOPLE.map(p=>p.name).filter(n=>n!==me);
   const e = tabSt.exp || (tabSt.exp = {label:"", amt:"", yen:"", note:"", people: others.slice(), withMe:true});
-  return `<p class="small muted" style="margin:0 0 8px">Add what you paid for the others. Each person's share counts once he OKs it.</p>
+  return `<p class="small muted" style="margin:0 0 8px">Add what you paid for the others, in yen or in dollars. One of the two is enough. Each person's share counts once he OKs it.</p>
     <div class="tab-form" style="margin-top:0;padding-top:0;border-top:0">
       <label class="small" style="flex-basis:100%"><span>What for</span><input type="text" maxlength="80" data-tabexp="label" placeholder="Taxi to Tamachi, konbini run…" value="${esc(e.label)}"></label>
-      <label class="small"><span>Total ($)</span><input type="number" inputmode="decimal" step="0.01" min="0.01" data-tabexp="amt" value="${esc(e.amt)}"></label>
-      <label class="small"><span>In yen (optional)</span><input type="number" inputmode="numeric" step="1" min="0" data-tabexp="yen" value="${esc(e.yen)}"></label>
+      <label class="small"><span>Total in yen (¥)</span><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="9" autocomplete="off" data-tabexp="yen" placeholder="940" value="${esc(e.yen)}"></label>
+      <label class="small"><span>Or in dollars ($)</span><input type="number" inputmode="decimal" step="0.01" min="0.01" data-tabexp="amt" placeholder="Only if paid in $" value="${esc(e.amt)}"></label>
       <div style="flex-basis:100%"><span class="small">Split between</span><div class="tab-who">${others.map(p=>`<button class="tab-chip ${e.people.includes(p)?"on":""}" data-tabwho="${esc(p)}" aria-pressed="${e.people.includes(p)}">${face(p,"xs")}${esc(p)}</button>`).join("")}<button class="tab-chip ${e.withMe?"on":""}" data-tabwho="__me" aria-pressed="${e.withMe}">${face(me,"xs")}Me too</button></div>${gExpRow(e, me)}</div>
       <label class="small" style="flex-basis:100%"><span>Note (optional)</span><input type="text" maxlength="200" data-tabexp="note" placeholder="Anything they should know" value="${esc(e.note)}"></label>
       <div class="small" style="flex-basis:100%" id="tabExpEach">${tabEachTxt(e)}</div>
       <button class="btn red sm" data-tabexpgo ${tabSt.busy?"disabled":""}>Add it</button></div>`;
 }
-function tabEachTxt(e){ const gs = gExp(e), n = e.people.length + gs.length + (e.withMe?1:0), c = Math.round(parseFloat(e.amt)*100), each = (e.people.length || gs.length) && c > 0 ? Math.round(c/n) : 0;
-  return each ? `${e.people.length ? `Each of ${e.people.length} owes you <b>${cents$(each)}</b>` : `Each share is <b>${cents$(each)}</b>`}${e.withMe ? `, and your own share is ${cents$(each)}` : ""}.${gExpTxt(gs, each)}` : "Pick who it's for and the total."; }
+/* v203 (Amine, Dec 30 and 31: "Anyone needs to be able to input bill splits in yen", "just make it either yen or dollars that we
+   input"). Either box alone is enough. With yen typed, the dollars come from the yen at the day's rate (the same rate the receipts
+   use), never from the dollar box. Both boxes filled and more than 5% apart: nothing saves until one is picked. */
+const tabYenTxt = y => "¥" + Math.round(y).toLocaleString("en-US");
+function tabExpAmt(e){
+  const r = (tabSt.data && Number(tabSt.data.rate)) || 0, R = r || YEN_PER_USD;
+  const ys = String(e.yen == null ? "" : e.yen).replace(/[^\d]/g, ""), y = ys === "" ? 0 : Math.round(Number(ys)), c = String(e.amt == null ? "" : e.amt).trim() === "" ? 0 : Math.round(parseFloat(e.amt) * 100);
+  const yOk = y >= 1, cOk = c >= 1, from = yOk ? Math.round(y / R * 100) : 0;
+  if(yOk && cOk && Math.abs(c - from) / Math.max(1, from) > 0.05) return {clash: true, y, c, from, r};
+  if(yOk) return {src: "yen", y, c: from, r, R};
+  if(cOk) return {src: "usd", c, r};
+  return {};
+}
+function tabEachTxt(e){
+  const a = tabExpAmt(e), gs = gExp(e), n = e.people.length + gs.length + (e.withMe?1:0);
+  if(a.clash) return `<span class="tab-clash" role="alert"><b>These two don't match.</b> ${tabYenTxt(a.y)} is about ${cents$(a.from)}, but the dollar box says ${cents$(a.c)}. Which one is right?<span class="row" style="margin-top:6px"><button type="button" class="btn sm" data-tabuse="yen">${tabYenTxt(a.y)}</button><button type="button" class="btn ghost sm" data-tabuse="usd">${cents$(a.c)}</button></span></span>`;
+  if(!a.src || !(e.people.length || gs.length)) return "Pick who it's for and the total, in yen or in dollars.";
+  if(a.src === "yen"){ const ye = Math.round(a.y / n), ce = Math.round(ye / a.R * 100);
+    return `${e.people.length ? `Each of ${e.people.length} owes you <b>${tabYenTxt(ye)}</b> <span class="muted">(${cents$(ce)})</span>` : `Each share is <b>${tabYenTxt(ye)}</b> <span class="muted">(${cents$(ce)})</span>`}${e.withMe ? `, and your own share is ${tabYenTxt(ye)}` : ""}.${gExpTxt(gs, ce)}<span class="tab-fx">${tabYenTxt(a.y)} is ${a.r ? "" : "about "}${cents$(a.c)} at ¥${a.R} to $1${a.r ? ", today's rate" : ". The exact rate is set when it saves"}.</span>`; }
+  const each = Math.round(a.c / n);
+  return `${e.people.length ? `Each of ${e.people.length} owes you <b>${cents$(each)}</b>` : `Each share is <b>${cents$(each)}</b>`}${e.withMe ? `, and your own share is ${cents$(each)}` : ""}.${gExpTxt(gs, each)}`; }
 const TAB_GATED_C = "Amine";
 function tabLinkLine(me, dev){
   if(!dev) return `<p class="small" style="margin:8px 0 0">${me.name===TAB_GATED_C ? "To mark anything, link this phone first. Kodu OKs it once." : "To mark a payment or add what you paid, link this phone to your name. You only do this once."} <button class="btn ghost sm" data-tabclaim ${tabSt.busy?"disabled":""}>Link this phone</button></p>`;
@@ -7631,10 +7663,10 @@ function tabCard(){
 }
 document.addEventListener("input", e=>{
   const x = e.target.closest("[data-tabexp]"), y = e.target.closest("[data-tabpayf]");
-  if(x && tabSt.exp){ tabSt.exp[x.dataset.tabexp] = x.value; const el = document.getElementById("tabExpEach"); if(el) el.innerHTML = tabEachTxt(tabSt.exp); }
+  if(x && tabSt.exp){ if(x.dataset.tabexp === "yen"){ const v = x.value.replace(/[^\d]/g, "").slice(0, 8); if(v !== x.value) x.value = v; } tabSt.exp[x.dataset.tabexp] = x.value; const el = document.getElementById("tabExpEach"); if(el) el.innerHTML = tabEachTxt(tabSt.exp); }
   if(y && tabSt.pay){ tabSt.pay[y.dataset.tabpayf] = y.value; }
 });
-const TAB_ERR = {yen:"Enter a whole amount in yen, from ¥1 to ¥500,000.", paid:"Some of it is already marked as paid back. Take that back first.", image:"That picture is too big or not a photo. Try a screenshot.", link:"Link this phone first.", amount:"Enter an amount from $0.01 to $5,000 a person.", "too many":"Too many are waiting. Wait for the other side to confirm.", gone:"That one already changed. Refreshed.", nope:"You can't do that one.", label:"Say what it was for.", people:"Pick who it's for.", guest:"That guest isn't on the list any more.", covered:"Someone is covering him, so there's nothing for him to pay you."};
+const TAB_ERR = {yen:"Enter a whole amount in yen, from ¥1 to ¥500,000.", paid:"Some of it is already marked as paid back. Take that back first.", image:"That picture is too big or not a photo. Try a screenshot.", link:"Link this phone first.", amount:"Enter the total in yen or in dollars, up to $5,000 a person.", mismatch:"The yen and the dollars don't match. Tap the one that is right.", "too many":"Too many are waiting. Wait for the other side to confirm.", gone:"That one already changed. Refreshed.", nope:"You can't do that one.", label:"Say what it was for.", people:"Pick who it's for.", guest:"That guest isn't on the list any more.", covered:"Someone is covering him, so there's nothing for him to pay you."};
 async function tabDo(body, ok, after){
   if(tabSt.busy) return; tabSt.busy = true;
   try{ const j = await tabCall(body); if(after) after(); if(tabShape(j)){ tabSt.data = j; tabSt.for = (meP()||{}).name; } else { tabSt.busy = false; await tabLoad(true); } toast(ok); }
@@ -7665,12 +7697,14 @@ document.addEventListener("click", async e=>{
   const wh = e.target.closest("[data-tabwho]"); if(wh && tabSt.exp){ const p = wh.dataset.tabwho, x = tabSt.exp;
     if(p === "__me") x.withMe = !x.withMe; else x.people = x.people.includes(p) ? x.people.filter(q=>q!==p) : x.people.concat(p);
     keepScroll = true; render(); return; }
+  { const u = e.target.closest("[data-tabuse]"); if(u && tabSt.exp){ if(u.dataset.tabuse === "yen") tabSt.exp.amt = ""; else tabSt.exp.yen = ""; keepScroll = true; render(); return; } }
   if(e.target.closest("[data-tabexpgo]")){ const x = tabSt.exp; if(!x) return;
-    const gs = gExp(x).map(g => g.id), cents = Math.round(parseFloat(x.amt) * 100), n = x.people.length + gs.length + (x.withMe?1:0);
+    const gs = gExp(x).map(g => g.id), a = tabExpAmt(x), n = x.people.length + gs.length + (x.withMe?1:0);
     if(!String(x.label).trim()){ toast(TAB_ERR.label); return; }
     if(!x.people.length && !gs.length){ toast(TAB_ERR.people); return; }
-    if(!(cents >= 1) || cents / n > 500000){ toast(TAB_ERR.amount); return; }
-    tabDo({act:"charge", label:x.label, cents, yen: x.yen === "" ? null : Math.round(Number(x.yen)), people:x.people, guests:gs, withMe:x.withMe, note:x.note}, `Added.${x.people.length ? ` ${x.people.length===1 ? x.people[0] + " OKs it" : "Each of them OKs his share"} on his side.` : ""}${gs.length ? " The guest's share is under Owed by guests." : ""}`, ()=>{ tabSt.exp = null; foldOpen.tabexp = false; });
+    if(a.clash){ toast(TAB_ERR.mismatch); const el = document.getElementById("tabExpEach"); if(el) el.scrollIntoView({block: "center"}); return; }
+    if(!a.src || !(a.c >= 1) || a.c / n > 500000){ toast(TAB_ERR.amount); return; }
+    tabDo(Object.assign({act:"charge", label:x.label, people:x.people, guests:gs, withMe:x.withMe, note:x.note}, a.src === "yen" ? Object.assign({yen: a.y}, a.r ? {rate: a.r} : {}) : {cents: a.c}), `Added.${x.people.length ? ` ${x.people.length===1 ? x.people[0] + " OKs it" : "Each of them OKs his share"} on his side.` : ""}${gs.length ? " The guest's share is under Owed by guests." : ""}`, ()=>{ tabSt.exp = null; foldOpen.tabexp = false; });
     return; }
 });
 
@@ -12240,8 +12274,11 @@ const CITY = {
   osaka: {name: "Osaka", kan: "大阪", stop: "osaka", bar: "#2a0f3a", line: "Neon, canals and food stalls", from: "T00:00:00+09:00"},
   fuji:  {name: "Lake and Fuji", kan: "富士", stop: "lake", bar: "#0e2a3b", line: "Cold air, water and the mountain", from: "T21:00:00+09:00"},
   last:  {name: "Last Tokyo", kan: "東京", stop: "tokyo2", bar: "#15132e", line: "The home stretch", from: "T21:00:00+09:00"},
+  /* v203 (Amine, Dec 31, in Kyoto: "you didn't change the color or theme"; Dec 30: "isn't it like a matcha kind of thing?"). Kyoto is a
+     day trip, not a stay, so its look goes by the day: it is on for the whole Kyoto day and the stay's look comes back after. */
+  kyoto: {name: "Kyoto", kan: "京都", cc: "kyo", bar: "#1f3a2a", line: "Matcha green, cream and temple wood"},
 };
-const CITY_ORDER = ["osaka", "fuji", "last"];
+const CITY_ORDER = ["osaka", "fuji", "last"], CITY_LIST = ["osaka", "kyoto", "fuji", "last"];
 const cityOfStop = id => CITY_ORDER.find(k => CITY[k].stop === id) || "";
 const cityPick = () => { const v = store.get("j26-city", "auto"); return v === "orig" || CITY[v] ? v : "auto"; };
 /* where the trip is: the newest stay that is marked, or whose check-in day has reached its hour */
@@ -12249,7 +12286,8 @@ function cityAuto(t = Date.now()){
   if(!(typeof tripLive === "function" && tripLive(t))) return "";
   let cur = "";
   CITY_ORDER.forEach(k => { const id = CITY[k].stop; if(suIn(id) || t >= Date.parse(suDay(id) + CITY[k].from)) cur = k; });
-  return cur;
+  const i = DAYS_ISO.indexOf(jstIso(t)), day = i >= 0 ? CITY_LIST.find(k => CITY[k].cc && CITY[k].cc === DAYS[i].cc) : "";   // a day-trip city wins for its own day
+  return day || cur;
 }
 const cityNow = (t = Date.now()) => { const p = cityPick(); return p === "auto" ? cityAuto(t) : p === "orig" ? "" : p; };
 const cityBar = () => { const c = cityNow(); return c ? CITY[c].bar : ""; };
@@ -12263,7 +12301,7 @@ function cityApply(){
 function cityCard(){
   const p = cityPick(), auto = cityAuto(), on = cityNow(), opt = (k, t, s) => `<button class="city-o${p === k ? " on" : ""}" data-city="${k}" aria-pressed="${p === k}"><span class="city-sw c-${k === "auto" ? (auto || "orig") : k}" aria-hidden="true"></span><span><b>${t}</b><small>${s}</small></span></button>`;
   return `<section class="card city-card" id="cityCard"><div class="city-h"><span class="hanko sm ind" aria-hidden="true">色</span><div><b>Theme</b><small class="muted" style="display:block">The look changes with the city. This choice is kept on this phone only.</small></div></div>
-    <div class="city-os" role="group" aria-label="Theme">${opt("auto", "Follow the trip", auto ? `${esc(CITY[auto].name)} now` : "The original look for now")}${opt("orig", "Original", "The look from the first days in Tokyo")}${CITY_ORDER.map(k => opt(k, `${esc(CITY[k].name)} <span lang="ja">${CITY[k].kan}</span>`, esc(CITY[k].line))).join("")}</div>
+    <div class="city-os" role="group" aria-label="Theme">${opt("auto", "Follow the trip", auto ? `${esc(CITY[auto].name)} now` : "The original look for now")}${opt("orig", "Original", "The look from the first days in Tokyo")}${CITY_LIST.map(k => opt(k, `${esc(CITY[k].name)} <span lang="ja">${CITY[k].kan}</span>`, esc(CITY[k].line))).join("")}</div>
     <p class="tiny muted" style="margin:10px 0 0">${on ? `On now: ${esc(CITY[on].name)}.` : "On now: the original."} Only the colors change. Every button is where it was.</p></section>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest(".city-o[data-city]"); if(!b) return; store.set("j26-city", b.dataset.city); cityApply(); const c = document.getElementById("cityCard"); if(c) c.outerHTML = cityCard(); toast(b.dataset.city === "orig" ? "Back to the original look." : b.dataset.city === "auto" ? "The look follows the trip." : `${CITY[b.dataset.city].name} look is on.`); });
@@ -13537,5 +13575,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v202-->
+<!--j26-end:v203-->
 </html>
