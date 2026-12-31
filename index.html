@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=203,done=0;
+(function(){var V=204,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -3150,6 +3150,26 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 @media (prefers-color-scheme: dark){:root[data-city="kyoto"]:not([data-theme="light"]) .btn.red{background:#3f7a4b;border-color:#3f7a4b}}
 :root[data-city="kyoto"][data-theme="dark"] .btn.red{background:#3f7a4b;border-color:#3f7a4b}
 .city-sw.c-kyoto{background:linear-gradient(135deg,#1f3a2a 0 50%,#8fae5b 50% 70%,#f6f3e6 70%)}
+/* v204: a stop's own page, and titles that are links to it */
+.stop-a{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px;-webkit-tap-highlight-color:transparent}
+.stop-a::after{content:" ›";color:var(--red);font-weight:800;text-decoration:none;display:inline-block}
+.tr-then.stop-row .tr-then-b{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+.tr-then.stop-row .tr-then-b b,.tr-then.stop-row .tr-then-b small,.tr-then.stop-row .tr-then-b .chip{text-decoration:none;display:inline-block}
+.stop-h{font-family:var(--display);font-size:25px;line-height:1.2;margin:4px 0 0}
+.stop-t{margin-top:8px;font-weight:800;font-size:17px}.stop-t .tm-e{font-style:normal;display:inline;font-size:inherit;color:inherit}
+.stop-w{margin:4px 0 0;color:var(--ink2);font-size:15.5px}
+.stop-pics{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stop-pics .stop-ph,.stop-fig .stop-ph{grid-column:1/-1;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1.5px solid var(--line2);background:var(--paper2);display:block;cursor:pointer}
+.stop-pics .stop-th{width:100%;height:auto;aspect-ratio:4/3;border-radius:10px;cursor:pointer}
+.stop-fig{margin:12px 0 0}.stop-fig figcaption{margin-top:4px}.stop-cap{margin:6px 0 0}
+.stop-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stop-n p{margin:0 0 8px}.stop-n p:last-child{margin-bottom:0}
+.stop-ol{margin:4px 0 0;padding-left:22px}.stop-ol li{margin:0 0 8px;padding-left:2px}.stop-ol li::marker{font-weight:800;color:var(--red)}
+.stop-legs{list-style:none;margin:0;padding:0}
+.stop-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.stop-side{display:block;padding:10px 12px;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;min-height:44px}
+.stop-side small{display:block;color:var(--muted);font-size:13px}.stop-side b{display:block;font-size:14.5px;line-height:1.25}
+.stop-side:last-child:not(:first-child),.stop-nav>.stop-side:only-child[href]{text-align:left}
 </style>
 </head>
 <body>
@@ -3184,7 +3204,7 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 203;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 204;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 30, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -4538,11 +4558,11 @@ const FOODTAG = {halal:'<span class="chip c-green">Halal</span>', fish:'<span cl
 const CITYCOL = {tok:"#2a3c66",osa:"#c63f28",kyo:"#a87a22",kob:"#47663f",fuj:"#2b7a80"};
 
 function setNav(active){
-  const act = MORE_IDS.includes(active) ? "more" : active==="day" ? "cal" : active;
+  const act = MORE_IDS.includes(active) ? "more" : active==="day" || active==="stop" ? "cal" : active;
   const nOpen = (typeof tripPhase === "function" && !["off","pre"].includes(tripPhase())) ? 0 : myOpenActions().length;   // v161: once you have left, the pre-trip count stops nagging on the tab
   $(".tabbar").innerHTML = TABS.filter(t=>t.mobile).map(t=>`<a href="#${t.id}" ${t.id===act?'aria-current="page"':''}><span class="k" aria-hidden="true">${t.k}${t.id==="home"&&nOpen?`<i class="badge">${nOpen}</i>`:""}</span>${t.label}</a>`).join("");
   if(typeof rcpTab === "function") rcpTab();
-  $(".tabs-top").innerHTML = TABS.filter(t=>t.only!=="mobile").map(t=>`<a href="#${t.id}" ${t.id===active||(active==="day"&&t.id==="cal")?'aria-current="page"':''}>${t.label}</a>`).join("");
+  $(".tabs-top").innerHTML = TABS.filter(t=>t.only!=="mobile").map(t=>`<a href="#${t.id}" ${t.id===active||((active==="day"||active==="stop")&&t.id==="cal")?'aria-current="page"':''}>${t.label}</a>`).join("");
   /* v151 (Eb's note 54): on a narrow laptop window the top tabs stay on one line and slide; keep the current one in view */
   { const tt = $(".tabs-top"), cur = tt.querySelector('[aria-current="page"]'); if(cur && tt.scrollWidth > tt.clientWidth + 1) tt.scrollLeft = Math.max(0, cur.offsetLeft - (tt.clientWidth - cur.offsetWidth) / 2); }
   const me = meP();
@@ -4785,7 +4805,7 @@ function itemsHtml(d){
     const ol = it.own ? "" : optLine(it);   // v194: the choices of a "pick one" stop
     const hasMore = it.n || link || uk || ol;
     const w = it.own ? "" : trW(it), gl = it.own ? "" : w || trGloss(it.n);   // v193: what it is, under the title. v194: the row's own line when it has one
-    const head = `<b>${menace(esc(it.b))}</b>${gl?`<small class="it-w${w ? "" : " wn"}">${esc(gl)}</small>`:""}${ol?`<small class="it-o">${esc(ol)}</small>`:""}${tags?`<span class="row" style="margin-top:3px">${tags}</span>`:""}${uk?updLine(uk):""}`;
+    const head = `<b>${stopA(d, d.items.indexOf(it), menace(esc(it.b)))}</b>${gl?`<small class="it-w${w ? "" : " wn"}">${esc(gl)}</small>`:""}${ol?`<small class="it-o">${esc(ol)}</small>`:""}${tags?`<span class="row" style="margin-top:3px">${tags}</span>`:""}${uk?updLine(uk):""}`;
     const th = pic(it.pic, "thumb sm", "day:"+d.id);
     return `${tmGapLi(d.items, k, W)}${lgFoldIt(it, d, k, bk[k] || k === nx)}<li class="${it.key?'key':''} ${th?'haspic':''}${it.own?' own-li':''}" data-ctx="sched|${d.id}:${d.items.indexOf(it)}|${esc(it.own ? "11 AM to 2 PM" : it.b)}"><div class="t">${tmHtml(it, W[k])}</div><div class="x">${hasMore?`<details class="it"${uk?` data-keep="it-${uk}"${foldOpen["it-"+uk]?" open":""}`:""}><summary>${head}</summary>${optRows(it, d.city)}${it.n?`<div class="n n-l">${trSents(it.n).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join("")}</div>`:""}${link?`<div class="daylinks">${link}</div>`:""}${uk?updFold(uk, it.b):""}</details>`:head}${itemPics(uk)}</div>${th}</li>`;
   }).join("") + lgFoldHome(d, false);
@@ -6169,7 +6189,7 @@ let keepScroll = false;
 function render(){
   if(typeof syncVoid === "function") syncVoid();
   const [view, sub] = (location.hash.replace("#","") || "home").split("/");
-  const views = {bingo:viewBingo, myai:viewMyai, shots:()=>viewShots(sub), poses:()=>viewPoses(sub), mine:viewMine, phrases:viewPhrases, search:viewSearch, gifts:viewGifts, plan:viewPlan, shop:viewShop, receipts:viewReceipts, taxback:viewTaxback, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:()=>viewPrintsTop(sub), pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, trip:viewTrip, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFramesTop(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
+  const views = {bingo:viewBingo, myai:viewMyai, shots:()=>viewShots(sub), poses:()=>viewPoses(sub), mine:viewMine, phrases:viewPhrases, search:viewSearch, gifts:viewGifts, plan:viewPlan, shop:viewShop, receipts:viewReceipts, taxback:viewTaxback, fiqh:viewFiqhAZ, fiqhan:viewFiqhAN, fiqhdiff:viewFiqhDiff, tonight:()=>viewTonight(sub), stop:()=>viewStop(sub), arrive:()=>viewArrive(sub), notify:viewNotify, prints:()=>viewPrintsTop(sub), pd:()=>viewPd(sub), finds:viewFinds, bucket:viewBucket, journal:viewJournal, now:()=>viewNow(sub), lake:viewLake, inbox:viewInbox, guide:viewGuide, trip:viewTrip, alarms:viewAlarms, updates:()=>viewUpdates(sub), frames:()=>viewFramesTop(sub), where:()=>viewWhere(sub), home:viewHome, cal:()=>viewCal(sub), day:()=>viewDay(sub), days:viewDaysList, map:viewMap, flights:()=>viewFlights(sub), stays:viewStays, money:viewMoney, book:viewBook, info:viewInfo, more:viewMore, bags:viewBags, vote:()=>viewVote(sub)};
   const v = views[view] ? view : "home";
   const y = window.scrollY;
   if(typeof tripSync === "function"){ try{ tripSync(v); }catch(_){} }
@@ -10375,7 +10395,7 @@ function tlSheet(dayId, i){
   const iso = DAYS_ISO[DAYS.indexOf(d)], tags = (it.tags || []).map(t => TAG[t]).join("");
   const link = (it.link ? `<a class="btn ghost sm" href="${it.link}" target="_blank" rel="noopener">${ICON.link}Website</a>` : it.map ? `<a class="btn ghost sm" href="${mapUrl(it.map)}" target="_blank" rel="noopener">${ICON.map}Map</a>` : "")
     + (it.go ? `<a class="btn ghost sm" href="${it.go}" data-shclose>${ICON.link}${esc(it.goLabel || "Open")}</a>` : "");
-  return `<div class="bd-card" role="dialog" aria-modal="true" aria-labelledby="tlT"><div class="bd-top"><h2 id="tlT">${menace(esc(it.b))}</h2><button class="theme-btn" data-shclose aria-label="Close">✕</button></div>
+  return `<div class="bd-card" role="dialog" aria-modal="true" aria-labelledby="tlT"><div class="bd-top"><h2 id="tlT">${stopA(d, i, menace(esc(it.b)), " data-shclose")}</h2><button class="theme-btn" data-shclose aria-label="Close">✕</button></div>
     <p class="small muted" style="margin:0 0 8px">${esc(fmtIso(iso))}${it.t ? " · " + esc(it.t) : " · any time that day"} · ${esc(d.city)}</p>
     ${tags ? `<div class="row" style="margin-bottom:8px">${tags}</div>` : ""}${pic(it.pic, "thumb", "day:" + d.id) || ""}
     ${it.n ? `<p class="small" style="margin:8px 0 0;white-space:pre-wrap">${esc(it.n)}</p>` : ""}
@@ -10570,6 +10590,7 @@ function viewTonight(sub){
     <select id="tnDay" class="inp" style="width:100%;margin:6px 0 10px">${DAYS_ISO.map((x, i) => `<option value="${x}" ${x === iso ? "selected" : ""}>${esc(fmtIso(x))} · ${esc(DAYS[i].short)}</option>`).join("")}</select>
     <textarea id="tnBox" class="inp tn-box" rows="${Math.max(7, n + 1)}" aria-label="Tonight's message">${esc(text)}</textarea>
     <div class="row" style="margin-top:8px;gap:8px"><button class="btn" data-tncopy="box">Copy the message</button><span class="tiny muted">${n} of ${TN_MAX} lines at most.</span></div>${maBtns(DAYS[DAYS_ISO.indexOf(iso)].id)}</div>
+    ${(() => { const D = DAYS[DAYS_ISO.indexOf(iso)], W = tmList(D.items), rows = D.items.map((x, i) => stopOk(x) ? `<li><span class="gcp-t">${tmHtml(x, W[i])}</span><span class="gcp-b">${stopA(D, i, esc(x.b))}</span></li>` : "").join(""); return rows ? `<div class="card tight" style="margin-top:12px"><b>The stops that day</b><small class="muted" style="display:block;margin-bottom:6px">Tap a title for its pictures, links and how to get there.</small><ol class="gcp-rows">${rows}</ol></div>` : ""; })()}
     <p class="tiny muted" style="margin-top:10px">In Japan, a Copy button for this also sits on Today from 6 PM, for Amine and Eb only. The site never sends anything to the group by itself.</p>`;
 }
 document.addEventListener("change", e => { if(e.target && e.target.id === "tnDay"){ tnS.day = e.target.value; keepScroll = true; render(); } });
@@ -11365,13 +11386,13 @@ function trNowCard(m, t, pv){
   const chip = x.priv ? "" : x.booked ? `<span class="chip c-red">Booked</span>` : x.fixed ? `<span class="chip c-gold">Set time</span>` : "";
   const th = x.priv ? "" : pic(x.it.pic, "thumb tr-th", "day:" + m.d.id);
   const soon = isNow && nx && nx.fixed && nx.at - t < 45 * 60e3;
-  const then = nx ? `<a class="tr-then${soon ? " soon" : ""}" href="#day/${m.d.id}"><span class="tr-then-l">${soon ? "Start moving" : "Then"}</span><span class="tr-then-b"><b>${esc(nx.lab || "After")}</b> ${esc(nx.it.b)}${nx.booked ? ` <span class="chip c-red">Booked</span>` : ""}${!nx.priv && optLine(nx.it) ? `<small class="tr-then-o">${esc(optLine(nx.it))}</small>` : ""}</span><span class="tr-then-in" data-trin="${nx.at}">in ${inHm(Math.max(0, nx.at - t))}</span></a>` : `<div class="tr-then none">Nothing set after this today.</div>`;
+  const then = nx ? `<a class="tr-then${soon ? " soon" : ""}${nx.priv ? "" : " stop-row"}" href="${nx.priv ? "#day/" + m.d.id : stopHref(m.d, nx.i)}"><span class="tr-then-l">${soon ? "Start moving" : "Then"}</span><span class="tr-then-b"><b>${esc(nx.lab || "After")}</b> ${esc(nx.it.b)}${nx.booked ? ` <span class="chip c-red">Booked</span>` : ""}${!nx.priv && optLine(nx.it) ? `<small class="tr-then-o">${esc(optLine(nx.it))}</small>` : ""}</span><span class="tr-then-in" data-trin="${nx.at}">in ${inHm(Math.max(0, nx.at - t))}</span></a>` : `<div class="tr-then none">Nothing set after this today.</div>`;
   /* v179: the next travel piece. On the way to x when nothing is on now, else on to what comes after it, else home */
   const go = isNow ? nx : x, lg = go ? lgNow(go.it.legs, lgDest(go.it, m.d), isNow ? `Next, to ${go.it.b}` : "How to get there") : trHome(m);
   const free = !isNow && !x.dl ? tmGap(m.d.items, x.i, m.st.map(y => y.w)) : null, inFree = free && t >= jstAt(m.iso, free[0]) && t < jstAt(m.iso, free[1]);
   const hard = m.hard.filter(h => h !== x && h !== nx && h.booked);
   return `<section class="card tr-now${isNow ? " is-now" : ""}">${inFree ? `<div class="tr-free1"><b>Free time until ${tmTxt(free[1])}</b></div>` : ""}${lab}
-    <div class="tr-main"><div class="tr-mtxt">${x.lab ? `<div class="tr-t">${esc(x.lab)}</div>` : ""}<h2>${esc(x.it.b)}</h2>${!x.priv && trW(x.it) ? `<p class="tr-w">${esc(trW(x.it))}</p>` : ""}${chip}</div>${th}</div>
+    <div class="tr-main"><div class="tr-mtxt">${x.lab ? `<div class="tr-t">${esc(x.lab)}</div>` : ""}<h2>${x.priv ? esc(x.it.b) : stopA(m.d, x.i, esc(x.it.b))}</h2>${!x.priv && trW(x.it) ? `<p class="tr-w">${esc(trW(x.it))}</p>` : ""}${chip}</div>${th}</div>
     ${tight ? `<div class="tr-go"><b>Head there now.</b> It ${x.dl ? "is due" : "starts"} <span data-trin="${x.at}">in ${inHm(Math.max(0, wait))}</span>.</div>` : isNow && x.dl && wait > 0 ? `<div class="tr-go"><b>Deadline:</b> <span data-trin="${x.at}">in ${inHm(wait)}</span>.</div>` : ""}
     ${!x.priv && optsOf(x.it).length ? `<div class="op-h">Pick one</div>${optRows(x.it, m.d.city)}` : ""}
     ${trNote(x)}
@@ -11379,7 +11400,7 @@ function trNowCard(m, t, pv){
     <div class="tr-acts">${trLinks(x, true, (!isNow && !!lg) || (!x.priv && optsOf(x.it).length > 0))}${trDoneBtn(m, x, pv, true)}${pv || x.priv ? "" : `<button class="btn ghost sm" data-tellpuran="${esc(m.d.id + ":" + x.i)}" data-cititle="${esc(x.it.b)}">Tell Puran</button>`}</div>
     ${then}
     ${isNow ? lg : ""}
-    ${hard.length ? `<div class="tr-hard"><span>Booked later today</span>${hard.map(h => `<b>${esc(h.lab)}</b> ${esc(h.it.b)}`).join(" · ")}</div>` : ""}
+    ${hard.length ? `<div class="tr-hard"><span>Booked later today</span>${hard.map(h => `<b>${esc(h.lab)}</b> ${h.priv ? esc(h.it.b) : stopA(m.d, h.i, esc(h.it.b))}`).join(" · ")}</div>` : ""}
   </section>`;
 }
 /* v193 (council, Dec 29): what a stop is, said under its title: the first sentence of its note, and the next one too when the first is very short */
@@ -11409,7 +11430,7 @@ function trStepList(m, t, pv){
     const mark = {done: "✓", now: "●", next: "›", past: "", later: "", also: ""}[state];
     const key = m.iso + ":" + x.i, open = TR.open === key && !pv, w = x.priv ? "" : trW(x.it), gl = x.priv ? "" : w || trGloss(x.it.n), ol = x.priv ? "" : optLine(x.it);
     const body = `${x.priv ? `<p class="tr-n">${esc(x.it.void ? x.it.n || "" : "Only on your phone.")}</p>` : optRows(x.it, m.d.city) + (x.it.n ? trNoteLines(x.it.n) : "")}${x.mine ? `<div class="tr-acts">${trLinks(x, false)}${trDoneBtn(m, x, pv, false)}</div>` : ""}`;
-    const head = `<span class="tr-dot" aria-hidden="true">${mark}</span><span class="tr-st-t">${tmHtml(x.it, x.w) || esc(x.lab)}</span><span class="tr-st-b">${esc(x.it.b)}${x.booked && !x.priv ? ` <i class="tr-bk">booked</i>` : ""}${gl ? `<small class="tr-st-w${w ? "" : " wn"}">${esc(gl)}</small>` : ""}${ol ? `<small class="tr-st-o">${esc(ol)}</small>` : ""}</span>`;
+    const head = `<span class="tr-dot" aria-hidden="true">${mark}</span><span class="tr-st-t">${tmHtml(x.it, x.w) || esc(x.lab)}</span><span class="tr-st-b">${x.priv ? esc(x.it.b) : stopA(m.d, x.i, esc(x.it.b))}${x.booked && !x.priv ? ` <i class="tr-bk">booked</i>` : ""}${gl ? `<small class="tr-st-w${w ? "" : " wn"}">${esc(gl)}</small>` : ""}${ol ? `<small class="tr-st-o">${esc(ol)}</small>` : ""}</span>`;
     return `${tmGapLi(m.d.items, x.i, W)}${lgFoldIt(x.it, m.d, x.i, x === m.next || bk[x.i])}<li class="tr-st ${state}"><details data-trstep="${key}" ${open ? "open" : ""}><summary>${head}</summary><div class="tr-st-body">${body || `<p class="tr-n muted">No notes for this one.</p>`}</div></details></li>`;
   };
   /* the stops that are over fold into one line: the run from the top that is ticked or past, up to what is on now or next */
@@ -11826,7 +11847,7 @@ const plOf = iso => plLocked().find(p => p.day === iso) || null;
 const plIdx = iso => DAYS_ISO.indexOf(iso);
 /* one day as a plan makes it (locked, or a draft that is only being copied): the plan's times and notes over the day's own rows */
 const plMake = (l, base, city) => ({
-  items: l ? l.items.map(r => { const o = r.src && base.items.find(x => x.b === r.src); return o ? Object.assign({}, o, {t: r.t, e: r.e, t0: r.t === o.t ? o.t0 : undefined, ex: r.t === o.t && r.e === o.e ? o.ex : undefined}, r.b !== o.b ? {b: r.b} : {}, r.map ? {map: r.map} : {}, r.note ? {n: r.n} : {}, r.legs ? {legs: r.legs} : {}, r.late ? {late: r.late} : {}, r.w ? {w: r.w} : {}, r.opts ? {opts: r.opts} : {}) : {t: r.t, e: r.e, b: r.b, legs: r.legs, late: r.late, n: r.n || "", map: r.map || r.b + " " + city, w: r.w, opts: r.opts}; }) : base.items.slice(),   // v194: w and opts ride along
+  items: l ? l.items.map(r => { const o = r.src && base.items.find(x => x.b === r.src); return o ? Object.assign({}, o, {t: r.t, e: r.e, t0: r.t === o.t ? o.t0 : undefined, ex: r.t === o.t && r.e === o.e ? o.ex : undefined}, r.b !== o.b ? {b: r.b} : {}, r.map ? {map: r.map} : {}, r.note ? {n: r.n} : {}, r.legs ? {legs: r.legs} : {}, r.late ? {late: r.late} : {}, r.w ? {w: r.w} : {}, r.opts ? {opts: r.opts} : {}, r.pic ? {pic: r.pic, picBy: r.picBy} : {}, r.links ? {links: r.links} : {}) : {t: r.t, e: r.e, b: r.b, legs: r.legs, late: r.late, n: r.n || "", map: r.map || r.b + " " + city, w: r.w, opts: r.opts, pic: r.pic, picBy: r.picBy, links: r.links}; }) : base.items.slice(),   // v194: w and opts ride along
   title: (l && l.title) || base.title, short: (l && l.title) || base.short, leave: (l && l.leave) || base.leave, home: (l && l.home) || base.home});
 function plApply(list){
   let changed = false;
@@ -11925,7 +11946,7 @@ function plRows(p){
   const W = tmList(p.items), df = p.diff || {}, add = df.add || [], mv = df.move || [], ed = df.edit || [];
   const row = (r, k) => { const m = mv.find(x => x.b === r.b), tag = add.includes(r.b) ? `<i class="gcp-tag new">New</i>` : m ? `<i class="gcp-tag mv">Moved</i>` : ed.includes(r.b) ? `<i class="gcp-tag mv">Updated</i>` : "";
     const n = add.includes(r.b) || ed.includes(r.b) ? r.n : "";
-    return `${tmGapLi(p.items, k, W)}${lgLi(r, DAYS[plIdx(p.day)])}<li class="${tag ? "ch" : ""}"><span class="gcp-t">${tmHtml(r, W[k])}${m && m.from ? `<s>${esc(m.from)}</s>` : ""}</span><span class="gcp-b">${esc(r.b)} ${tag}${r.bk ? ` <i class="gcp-tag bk">Booked</i>` : ""}${n ? `<small>${esc(n)}</small>` : ""}</span></li>`; };
+    return `${tmGapLi(p.items, k, W)}${lgLi(r, DAYS[plIdx(p.day)])}<li class="${tag ? "ch" : ""}"><span class="gcp-t">${tmHtml(r, W[k])}${m && m.from ? `<s>${esc(m.from)}</s>` : ""}</span><span class="gcp-b">${(() => { const D = DAYS[plIdx(p.day)], li = D ? D.items.findIndex(x => x.b === r.b) : -1; return li >= 0 ? stopA(D, li, esc(r.b)) : esc(r.b); })()} ${tag}${r.bk ? ` <i class="gcp-tag bk">Booked</i>` : ""}${n ? `<small>${esc(n)}</small>` : ""}</span></li>`; };
   const drop = (df.drop || []).map(x => `<li class="gone"><span class="gcp-t">Off</span><span class="gcp-b"><s>${esc(x.b)}</s>${x.bk ? ` <i class="gcp-tag bk">Was booked. Cancel it yourselves</i>` : ""}</span></li>`).join("");
   return `<ol class="gcp-rows">${p.items.map(row).join("")}${lgHomeLi(p.home)}${drop}</ol>`;
 }
@@ -11943,7 +11964,7 @@ function plTopDay(only, mark, word){
   const iso = only || PL.day || DAYS_ISO[Math.max(0, Math.min(DAYS.length - 1, plIdx(jstIso(Date.now())) + 1))], d = DAYS[plIdx(iso)], l = plOf(iso); if(!d) return "";
   const items = d.items.filter(it => !it.void && !it.own), W = tmList(items);
   return `<details class="card tight gcp-now" data-day="${iso}"><summary><span class="hanko sm ind" aria-hidden="true">${mark || "明"}</span><span style="flex:1"><b>${word ? word + ", " : ""}${esc(plDate(iso))}</b> ${plChip(iso)}<span class="small muted" style="display:block">${only ? esc(plNow().txt) : esc(d.title) + "."} Tap to see the plan as it is now.</span></span></summary>
-    <ol class="gcp-rows">${items.map((r, k) => `${tmGapLi(items, k, W)}${lgLi(r, d)}<li><span class="gcp-t">${tmHtml(r, W[k])}</span><span class="gcp-b">${esc(r.b)}</span></li>`).join("")}${lgHomeLi(d.home)}</ol>
+    <ol class="gcp-rows">${items.map((r, k) => `${tmGapLi(items, k, W)}${lgLi(r, d)}<li><span class="gcp-t">${tmHtml(r, W[k])}</span><span class="gcp-b">${stopA(d, d.items.indexOf(r), esc(r.b))}</span></li>`).join("")}${lgHomeLi(d.home)}</ol>
     <div class="gcp-acts"><a class="btn ghost sm" href="#day/${d.id}">Open the full day</a>${l && ME === "Amine" ? `<button class="btn ghost sm" data-plundo="${iso}">Go back to the original plan</button>` : ""}</div></details>${maBtns(d.id)}`;
 }
 const PL_START = ["Puran, plan our day for tomorrow", "What time do we start tomorrow?", "Find us hibachi for tomorrow night", "Make tomorrow more chill"];
@@ -12192,7 +12213,7 @@ setInterval(() => { const today = jstIso(Date.now()); if(!document.hidden && ME 
    "See it again" that day, and the stay's card keeps it after. No notification. Only what the stay's card already shows is on it:
    no code, no address, no price. The art is plain shapes drawn here. ---- */
 const SU = {
-  osaka:  {city: "Osaka", from: "Tokyo", chips: ["Whole house to ourselves", "One bathroom for 6", "No parties"]},
+  osaka:  {city: "Osaka", from: "Tokyo", chips: ["Quiet after 8 PM", "Shoes off at the door", "No smoking inside, vapes too"]},
   lake:   {city: "Lake Kawaguchiko", from: "Osaka", chips: ["Dinner and breakfast included", "Book the private hot spring at the desk", "Check-out 10 AM sharp"]},
   tokyo2: {city: "Tokyo", from: "Lake Kawaguchiko", chips: ["A real bed for everyone", "Shipped bags wait at the desk", "Check-out 11 AM"]},
 };
@@ -12308,6 +12329,70 @@ document.addEventListener("click", e => { const b = e.target.closest(".city-o[da
 cityApply();
 setInterval(() => { if(!document.hidden) cityApply(); }, 30000);
 document.addEventListener("visibilitychange", () => { if(!document.hidden) cityApply(); });
+
+/* ---- v204 (Amine, Dec 30: "have any titles be hyperlinks that take us to the page in the app where we can see the pictures and have
+   links and whatever else"). Every stop has its own page, #stop/<day>:<row>: the pictures, what it is, the times, how to get there,
+   directions, the website and any other links, and the choices when it has some. It reads the day's rows as they are now, so a
+   same-day change shows at once. A title that is a link looks like one. Hidden rows (a private row, the blank block) have no page.
+   A plan row can carry its own picture and links: pic (a picture id of this site, or an https picture address, with picBy for the
+   credit) and links (up to four of {label, url}; url is https, or a page of this app that starts with #). No door code is ever here. ---- */
+const stopOk = it => !!it && !it.void && !it.own;
+const stopHref = (d, k) => `#stop/${d.id}:${k}`;
+const stopA = (d, k, html, more) => d && k >= 0 && stopOk(d.items[k]) ? `<a class="stop-a" href="${stopHref(d, k)}"${more || ""}>${html}</a>` : html;
+function stopPicIds(it){
+  const id = typeof it.pic === "string" && typeof PICS !== "undefined" && PICS[it.pic] ? it.pic : ""; if(!id) return [];
+  const base = id.replace(/-\d+$/, "");
+  return Object.keys(PICS).filter(k => k === base || (k.startsWith(base + "-") && /^\d+$/.test(k.slice(base.length + 1)))).sort((a, b) => a === id ? -1 : b === id ? 1 : a.localeCompare(b, "en", {numeric: true})).slice(0, 6);
+}
+const stopExt = it => typeof it.pic === "string" && /^https:\/\/[^\s"'<>]{8,300}$/.test(it.pic) && !(typeof PICS !== "undefined" && PICS[it.pic]) ? it.pic : "";
+const stopLinks = it => (Array.isArray(it.links) ? it.links : []).filter(l => l && typeof l.url === "string" && typeof l.label === "string" && l.label.trim() && (/^https:\/\/[^\s"'<>]{4,300}$/.test(l.url) || /^#[a-z][a-z0-9\/:-]{0,60}$/.test(l.url))).slice(0, 4);
+/* a note with parts numbered 1) 2) 3) reads as a short list */
+function stopNote(n){
+  n = String(n || "").trim(); if(!n) return "";
+  const paras = t => trSents(t).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join("");
+  const m = [...n.matchAll(/(?:^|\s)(\d)\)\s/g)];
+  if(!(m.length >= 2 && m.every((x, i) => +x[1] === i + 1))) return `<div class="n n-l stop-n">${paras(n)}</div>`;
+  const head = n.slice(0, m[0].index).trim(), parts = m.map((x, i) => n.slice(x.index + x[0].length, i + 1 < m.length ? m[i + 1].index : n.length).trim());
+  return `<div class="n n-l stop-n">${head ? paras(head) : ""}<ol class="stop-ol">${parts.map(p => `<li>${esc(p)}</li>`).join("")}</ol></div>`;
+}
+function viewStop(sub){
+  const [id, ks] = String(sub || "").split(":"), di = DAYS.findIndex(x => x.id === id), d = DAYS[di], k = /^\d+$/.test(ks || "") ? Number(ks) : -1, it = d && k >= 0 ? d.items[k] : null;
+  const back = `<a class="btn ghost" href="${d ? "#day/" + d.id : "#cal"}" data-stopback>‹ Back</a>`;
+  if(!stopOk(it)) return `<nav class="daynav" aria-label="Stop navigation">${back}</nav><section class="card"><h1 class="stop-h">This stop is not on the plan now</h1><p class="small" style="margin:6px 0 12px">Plans change during the day. Open the day to see what is on it now.</p>${d ? `<a class="btn" href="#day/${d.id}">Open ${esc(d.short || d.title)}</a>` : `<a class="btn" href="#cal">Open the calendar</a>`}</section>`;
+  const iso = DAYS_ISO[di], p = dparts(iso), W = tmList(d.items), ok = d.items.map((x, i) => stopOk(x) ? i : -1).filter(i => i >= 0), at = ok.indexOf(k), pv = ok[at - 1], nx = ok[at + 1];
+  const ids = stopPicIds(it), ext = stopExt(it), set = "stop:" + d.id + ":" + k;
+  const pics = ids.length ? `<div class="stop-pics${ids.length > 1 ? " many" : ""}">${ids.map((x, i) => pic(x, i ? "thumb stop-th" : "stop-ph", set)).join("")}</div>${ids.length > 1 ? `<p class="tiny muted stop-cap">${ids.length} pictures. Tap one to see it large.</p>` : ""}`
+    : ext ? `<figure class="stop-fig"><img class="stop-ph" src="${esc(ext)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">${it.picBy ? `<figcaption class="tiny muted">${esc(String(it.picBy).slice(0, 80))}</figcaption>` : ""}</figure>` : "";
+  const dest = lgDest(it, d), w = trW(it), tags = (it.tags || []).map(t => TAG[t]).join(""), time = tmHtml(it, W[k]);
+  const uk = it.k || (VOTE_ITEMS.some(v => v.id === it.pic) ? it.pic : "");
+  const btns = `<a class="btn red sm" href="${lgMap(dest)}" target="_blank" rel="noopener">${ICON.map}Directions</a><a class="btn ghost sm" href="${mapUrl(it.map || dest)}" target="_blank" rel="noopener">${ICON.map}Map</a>`
+    + (it.link ? `<a class="btn ghost sm" href="${esc(it.link)}" target="_blank" rel="noopener">${ICON.link}Website</a>` : "")
+    + stopLinks(it).map(l => l.url[0] === "#" ? `<a class="btn ghost sm" href="${esc(l.url)}">${ICON.link}${esc(l.label.trim().slice(0, 40))}</a>` : `<a class="btn ghost sm" href="${esc(l.url)}" target="_blank" rel="noopener">${ICON.link}${esc(l.label.trim().slice(0, 40))}</a>`).join("")
+    + (it.go ? `<a class="btn ghost sm" href="${esc(it.go)}">${ICON.link}${esc(it.goLabel || "Open")}</a>` : "");
+  const O = optsOf(it), legs = it.legs && it.legs.length ? lgFold(it.legs, {key: "stop:" + d.id + ":" + k, open: true, dest, lead: "", late: it.late}) : "";
+  const side = (i, lab) => i == null ? "" : `<a class="stop-side" href="${stopHref(d, i)}"><small>${lab}</small><b>${esc(d.items[i].b)}</b></a>`;
+  return `<nav class="daynav" aria-label="Stop navigation">${back}<span class="sp"></span><a class="btn ghost" href="#day/${d.id}">${esc(p.wd)} ${esc(p.mon)} ${p.d}</a></nav>
+    <section class="card stop-card city-${d.cc} fade" data-ctx="sched|${d.id}:${k}|${esc(it.b)}">
+      <div class="eyebrow">Day ${di + 1} · ${esc(d.city)} · stop ${at + 1} of ${ok.length}</div>
+      <h1 class="stop-h">${menace(esc(it.b))}</h1>
+      ${time ? `<div class="stop-t">${time}</div>` : ""}${w ? `<p class="stop-w">${esc(w)}</p>` : ""}${tags ? `<div class="row" style="margin-top:6px">${tags}</div>` : ""}
+      ${pics}
+      <div class="stop-acts">${btns}</div>
+    </section>
+    ${it.n ? `${secHead("What it is", "説")}<div class="card">${stopNote(it.n)}${uk ? updLine(uk) + updFold(uk, it.b) : ""}${itemPics(uk)}</div>` : ""}
+    ${O.length ? `${secHead("Pick one", "選")}<div class="card">${optRows(it, d.city)}</div>` : ""}
+    ${legs ? `${secHead("How to get there", "行")}<div class="card"><ul class="items stop-legs">${legs}</ul></div>` : ""}
+    <nav class="stop-nav" aria-label="Other stops that day">${side(pv, "‹ Before")}${side(nx, "Next ›")}</nav>
+    <div class="daylinks" style="margin-top:12px"><a class="btn ghost" href="#day/${d.id}">Open the full day</a></div>`;
+}
+/* "Back" returns to where the tap came from, at the same scroll place */
+let STOP_FROM = null;
+document.addEventListener("click", e => {
+  const t = e.target.closest ? e.target : null; if(!t) return;
+  if(t.closest('a[href^="#stop/"]') && !/^#stop\//.test(location.hash)) STOP_FROM = {h: location.hash || "#home", y: window.scrollY};
+  const b = t.closest("[data-stopback]");
+  if(b && STOP_FROM){ e.preventDefault(); const f = STOP_FROM; STOP_FROM = null; const done = () => { window.removeEventListener("hashchange", done); setTimeout(() => window.scrollTo(0, f.y), 40); }; window.addEventListener("hashchange", done); location.hash = f.h; }
+}, true);
 
 /* ---- v192 (Amine, Dec 29: "Make Sam's bingo game on the site"). Sam made the card on Dec 7 and called it 日本之行. Everyone has the
    same squares in his own order. When something on it happens, anyone taps the square and calls it for all of us, with an optional line
@@ -13575,5 +13660,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v203-->
+<!--j26-end:v204-->
 </html>
