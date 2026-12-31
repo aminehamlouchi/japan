@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=204,done=0;
+(function(){var V=205,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -3170,6 +3170,55 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 .stop-side{display:block;padding:10px 12px;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;min-height:44px}
 .stop-side small{display:block;color:var(--muted);font-size:13px}.stop-side b{display:block;font-size:14.5px;line-height:1.25}
 .stop-side:last-child:not(:first-child),.stop-nav>.stop-side:only-child[href]{text-align:left}
+/* v205: the Kyoto opening scene */
+.ky{position:fixed;inset:0;z-index:100000;overflow:hidden;background:#16301f;color:#fff;opacity:0;transition:opacity .35s ease;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:var(--font)}
+.ky.open{opacity:1}.ky.bye{opacity:0;pointer-events:none}
+.ky-sky{position:absolute;inset:0;background:linear-gradient(180deg,#16301f 0,#2f5d3a 34%,#8fae5b 62%,#dfe9b8 80%,#f6f3e6 100%)}
+.ky-sun{position:absolute;left:50%;bottom:36%;width:170px;height:170px;margin-left:-85px;border-radius:50%;background:radial-gradient(circle,#fff6d6 0,#ffe9b0 45%,rgba(255,233,176,0) 70%);transform:translateY(90px);opacity:0}
+.ky.open .ky-sun{animation:kyRise 2.2s .15s cubic-bezier(.2,.7,.2,1) both}
+.ky-mist{position:absolute;left:-30%;right:-30%;bottom:27%;height:70px;background:radial-gradient(ellipse at 30% 50%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),radial-gradient(ellipse at 72% 40%,rgba(255,255,255,.45),rgba(255,255,255,0) 55%);opacity:0;z-index:3}
+.ky.open .ky-mist{animation:kyMist 6s .6s ease-out both}
+.ky-hill{position:absolute;left:0;width:100%;bottom:0;transform:translateY(102%)}
+.ky-hill.h1{height:44%;z-index:1}.ky-hill.h2{height:36%;z-index:2}.ky-hill.h3{height:27%;z-index:4}
+.ky.open .ky-hill{animation:kyUp .9s cubic-bezier(.2,.8,.2,1) both}.ky.open .ky-hill.h2{animation-delay:.18s}.ky.open .ky-hill.h3{animation-delay:.36s}
+.ky-pagoda{position:absolute;right:19%;bottom:24%;width:27%;max-width:150px;z-index:2;transform:translateY(60%);opacity:0}
+.ky.open .ky-pagoda{animation:kyUpIn 1.1s .6s cubic-bezier(.2,.8,.2,1) both}
+.ky-gates{position:absolute;left:17%;bottom:9%;width:42%;max-width:210px;aspect-ratio:100/92;z-index:5}
+.ky-gate{position:absolute;bottom:0;opacity:0;transform:translateY(18px)}
+.ky-gate.g1{left:0;width:100%}.ky-gate.g2{left:17%;width:66%;bottom:1%}.ky-gate.g3{left:29%;width:42%;bottom:2%}
+.ky.open .ky-gate{animation:kyDrop .5s var(--d) cubic-bezier(.3,1.4,.5,1) both}
+.ky-bamboo{position:absolute;bottom:-2%;height:56%;z-index:6;transform-origin:50% 100%;opacity:0}
+.ky-bamboo.bl{left:-15%}.ky-bamboo.br{right:-9%;height:50%}
+.ky.open .ky-bamboo{animation:kyUpIn .9s .8s ease-out both,kySway 3.6s 1.7s ease-in-out infinite alternate}
+.ky.open .ky-bamboo.br{animation:kyUpIn .9s .95s ease-out both,kySway 4.2s 1.85s ease-in-out infinite alternate-reverse}
+.ky-snow{position:absolute;inset:0;z-index:7;pointer-events:none}
+.ky-snow i{position:absolute;top:-12px;width:var(--s);height:var(--s);border-radius:50%;background:rgba(255,255,255,.9);opacity:0}
+.ky.open .ky-snow i{animation:kySnow var(--t) var(--w) linear infinite}
+.ky-txt{position:absolute;left:0;right:0;top:max(11%,calc(env(safe-area-inset-top) + 56px));text-align:center;z-index:8;padding:0 24px}
+.ky-seal{display:inline-block;background:#b0371e;color:#fff;font-family:var(--display);font-weight:800;font-size:26px;line-height:1.12;padding:9px 10px 8px;border-radius:9px;box-shadow:0 0 0 2px #b0371e,0 0 0 4px rgba(255,255,255,.85) inset;opacity:0;transform:scale(1.9) rotate(-9deg)}
+.ky.open .ky-seal{animation:kySeal .45s 1.75s cubic-bezier(.2,1.5,.4,1) both}
+.ky-hi{margin:16px 0 0;font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#dcefa6;opacity:0}
+.ky-txt h2{margin:2px 0 0;font-family:var(--display);font-size:62px;line-height:1.05;letter-spacing:.01em;color:#fff;text-shadow:0 2px 0 rgba(18,36,26,.55);opacity:0}
+.ky-day{margin:8px 0 0;font-size:16px;font-weight:700;color:#fff;opacity:0}.ky-line{margin:4px 0 0;font-size:15px;color:#eef3e6;opacity:0}
+.ky.open .ky-hi{animation:kyFade .5s 2.05s ease-out both}.ky.open .ky-txt h2{animation:kyFade .6s 2.2s ease-out both}.ky.open .ky-day{animation:kyFade .5s 2.5s ease-out both}.ky.open .ky-line{animation:kyFade .5s 2.7s ease-out both}
+.ky-hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);margin:0;text-align:center;z-index:9;font-size:14px;font-weight:800;color:#1e2a1f;opacity:0}
+.ky-hint::before{content:"";position:absolute;left:50%;top:50%;width:150px;height:30px;margin:-15px 0 0 -75px;border-radius:999px;background:rgba(255,253,244,.92);z-index:-1}
+.ky.open .ky-hint{animation:kyFade .5s 2.6s ease-out both}
+@keyframes kyRise{from{transform:translateY(90px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes kyUp{from{transform:translateY(102%)}to{transform:translateY(0)}}
+@keyframes kyUpIn{from{transform:translateY(60%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes kyDrop{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes kySway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}
+@keyframes kySnow{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(var(--x),105vh);opacity:.5}}
+@keyframes kySeal{from{opacity:0;transform:scale(1.9) rotate(-9deg)}to{opacity:1;transform:scale(1) rotate(-4deg)}}
+@keyframes kyFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes kyMist{0%{opacity:0;transform:translateX(-6%)}30%{opacity:1}100%{opacity:.75;transform:translateX(6%)}}
+.ky.still *{animation:none!important}.ky.still{transition:none}
+.ky.still .ky-sun,.ky.still .ky-pagoda,.ky.still .ky-gate,.ky.still .ky-bamboo,.ky.still .ky-hi,.ky.still .ky-txt h2,.ky.still .ky-day,.ky.still .ky-line,.ky.still .ky-hint{opacity:1;transform:none}
+.ky.still .ky-hill{transform:none}.ky.still .ky-seal{opacity:1;transform:rotate(-4deg)}.ky.still .ky-mist{opacity:.75}.ky.still .ky-snow{display:none}
+@media (min-width:700px){.ky-txt h2{font-size:84px}.ky-gates{max-width:260px}}
+@media (max-height:700px){.ky-txt{top:max(7%,calc(env(safe-area-inset-top) + 30px))}.ky-txt h2{font-size:50px}.ky-seal{font-size:22px}.ky-hi{margin-top:10px}.ky-sun{bottom:31%;width:140px;height:140px;margin-left:-70px}}
+.ky-row{margin-top:12px;padding-top:12px;border-top:1.5px dashed var(--line2)}
 </style>
 </head>
 <body>
@@ -3204,7 +3253,7 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 204;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 205;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Dec 30, 2026';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -12323,7 +12372,7 @@ function cityCard(){
   const p = cityPick(), auto = cityAuto(), on = cityNow(), opt = (k, t, s) => `<button class="city-o${p === k ? " on" : ""}" data-city="${k}" aria-pressed="${p === k}"><span class="city-sw c-${k === "auto" ? (auto || "orig") : k}" aria-hidden="true"></span><span><b>${t}</b><small>${s}</small></span></button>`;
   return `<section class="card city-card" id="cityCard"><div class="city-h"><span class="hanko sm ind" aria-hidden="true">色</span><div><b>Theme</b><small class="muted" style="display:block">The look changes with the city. This choice is kept on this phone only.</small></div></div>
     <div class="city-os" role="group" aria-label="Theme">${opt("auto", "Follow the trip", auto ? `${esc(CITY[auto].name)} now` : "The original look for now")}${opt("orig", "Original", "The look from the first days in Tokyo")}${CITY_LIST.map(k => opt(k, `${esc(CITY[k].name)} <span lang="ja">${CITY[k].kan}</span>`, esc(CITY[k].line))).join("")}</div>
-    <p class="tiny muted" style="margin:10px 0 0">${on ? `On now: ${esc(CITY[on].name)}.` : "On now: the original."} Only the colors change. Every button is where it was.</p></section>`;
+    <p class="tiny muted" style="margin:10px 0 0">${on ? `On now: ${esc(CITY[on].name)}.` : "On now: the original."} Only the colors change. Every button is where it was.</p>${typeof kyRow === "function" ? kyRow() : ""}</section>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest(".city-o[data-city]"); if(!b) return; store.set("j26-city", b.dataset.city); cityApply(); const c = document.getElementById("cityCard"); if(c) c.outerHTML = cityCard(); toast(b.dataset.city === "orig" ? "Back to the original look." : b.dataset.city === "auto" ? "The look follows the trip." : `${CITY[b.dataset.city].name} look is on.`); });
 cityApply();
@@ -12393,6 +12442,46 @@ document.addEventListener("click", e => {
   const b = t.closest("[data-stopback]");
   if(b && STOP_FROM){ e.preventDefault(); const f = STOP_FROM; STOP_FROM = null; const done = () => { window.removeEventListener("hashchange", done); setTimeout(() => window.scrollTo(0, f.y), 40); }; window.addEventListener("hashchange", done); location.hash = f.h; }
 }, true);
+
+/* ---- v205 (Amine, Dec 31, in Kyoto: "when people open up the app today, at least while we're still in Kyoto, give them a quick
+   little animation with the color and just like some nice scenery from here, like animated graphics, just making it look special").
+   On the Kyoto day the app opens with a short scene: green hills rise, a pagoda and a row of red gates come up, bamboo sways, light
+   snow falls, and a seal reads 京都. About five seconds; a tap anywhere goes on at once. At most once in 30 minutes on a phone, never
+   over a pop-up or while someone is typing. The Theme box under More can play it again or turn it off. With reduced motion it is one
+   still picture. Everything is drawn here from plain shapes: no photo, no logo, no real sign. ---- */
+const KY_GAP = 30 * 60e3, KY_ART = `<svg class='ky-hill h1' viewBox='0 0 390 200' preserveAspectRatio='none' aria-hidden='true'><path d='M0 200V96Q60 40 130 78T260 56T390 86V200Z' fill='#9db86a'/></svg><svg class='ky-hill h2' viewBox='0 0 390 200' preserveAspectRatio='none' aria-hidden='true'><path d='M0 200V120Q70 70 150 110T300 92T390 124V200Z' fill='#6d9148'/></svg><svg class='ky-hill h3' viewBox='0 0 390 200' preserveAspectRatio='none' aria-hidden='true'><path d='M0 200V150Q90 112 190 146T390 140V200Z' fill='#3f6a34'/></svg><svg class='ky-pagoda' viewBox='0 0 120 220' aria-hidden='true'><path d='M60 2v30' stroke='#12241a' stroke-width='3' stroke-linecap='round'/><circle cx='60' cy='10' r='3.4' fill='#12241a'/><circle cx='60' cy='18' r='4.2' fill='#12241a'/><circle cx='60' cy='26' r='5' fill='#12241a'/><path d='M27.0 44 Q35.0 41 45.0 32 L75.0 32 Q85.0 41 93.0 44 L87.0 46 L33.0 46Z' fill='#12241a'/><rect x='48.5' y='46' width='23.0' height='22' fill='#1c3526'/><rect x='57.0' y='51' width='6' height='10' rx='1' fill='#f2d58a' opacity='.85'/><path d='M19.5 80 Q27.5 77 37.5 68 L82.5 68 Q92.5 77 100.5 80 L94.5 82 L25.5 82Z' fill='#12241a'/><rect x='44.8' y='82' width='30.5' height='22' fill='#1c3526'/><rect x='57.0' y='87' width='6' height='10' rx='1' fill='#f2d58a' opacity='.85'/><path d='M12.0 116 Q20.0 113 30.0 104 L90.0 104 Q100.0 113 108.0 116 L102.0 118 L18.0 118Z' fill='#12241a'/><rect x='41.0' y='118' width='38.0' height='22' fill='#1c3526'/><rect x='57.0' y='123' width='6' height='10' rx='1' fill='#f2d58a' opacity='.85'/><path d='M4.5 152 Q12.5 149 22.5 140 L97.5 140 Q107.5 149 115.5 152 L109.5 154 L10.5 154Z' fill='#12241a'/><rect x='37.2' y='154' width='45.5' height='22' fill='#1c3526'/><rect x='57.0' y='159' width='6' height='10' rx='1' fill='#f2d58a' opacity='.85'/><path d='M-3.0 188 Q5.0 185 15.0 176 L105.0 176 Q115.0 185 123.0 188 L117.0 190 L3.0 190Z' fill='#12241a'/><rect x='33.5' y='190' width='53.0' height='22' fill='#1c3526'/><rect x='57.0' y='195' width='6' height='10' rx='1' fill='#f2d58a' opacity='.85'/><rect x='18' y='212' width='84' height='8' fill='#12241a'/></svg><div class='ky-gates'><svg class='ky-gate g3' style='--d:1.45s' viewBox='0 0 100 92' aria-hidden='true'><path d='M0 12 Q50 2 100 12 L97 21 Q50 12 3 21Z' fill='#2a1712'/><path d='M4 20 Q50 11 96 20 L95 26 Q50 17 5 26Z' fill='#c8452b'/><rect x='12' y='34' width='76' height='7' fill='#c8452b'/><rect x='46' y='22' width='8' height='14' fill='#c8452b'/><rect x='20' y='24' width='9' height='68' fill='#c8452b'/><rect x='71' y='24' width='9' height='68' fill='#c8452b'/><rect x='18' y='86' width='13' height='6' fill='#2a1712'/><rect x='69' y='86' width='13' height='6' fill='#2a1712'/></svg><svg class='ky-gate g2' style='--d:1.25s' viewBox='0 0 100 92' aria-hidden='true'><path d='M0 12 Q50 2 100 12 L97 21 Q50 12 3 21Z' fill='#2a1712'/><path d='M4 20 Q50 11 96 20 L95 26 Q50 17 5 26Z' fill='#c8452b'/><rect x='12' y='34' width='76' height='7' fill='#c8452b'/><rect x='46' y='22' width='8' height='14' fill='#c8452b'/><rect x='20' y='24' width='9' height='68' fill='#c8452b'/><rect x='71' y='24' width='9' height='68' fill='#c8452b'/><rect x='18' y='86' width='13' height='6' fill='#2a1712'/><rect x='69' y='86' width='13' height='6' fill='#2a1712'/></svg><svg class='ky-gate g1' style='--d:1.05s' viewBox='0 0 100 92' aria-hidden='true'><path d='M0 12 Q50 2 100 12 L97 21 Q50 12 3 21Z' fill='#2a1712'/><path d='M4 20 Q50 11 96 20 L95 26 Q50 17 5 26Z' fill='#c8452b'/><rect x='12' y='34' width='76' height='7' fill='#c8452b'/><rect x='46' y='22' width='8' height='14' fill='#c8452b'/><rect x='20' y='24' width='9' height='68' fill='#c8452b'/><rect x='71' y='24' width='9' height='68' fill='#c8452b'/><rect x='18' y='86' width='13' height='6' fill='#2a1712'/><rect x='69' y='86' width='13' height='6' fill='#2a1712'/></svg></div><svg class='ky-bamboo bl' viewBox='0 0 140 420' preserveAspectRatio='xMidYMax meet' aria-hidden='true'><rect x='10' y='103' width='10' height='317' rx='5.0' fill='#4f8f45'/><rect x='9' y='137' width='12' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='183' width='12' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='229' width='12' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='275' width='12' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='321' width='12' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='367' width='12' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='413' width='12' height='3' rx='1.5' fill='#24492d'/><ellipse cx='-1.0' cy='123' rx='15' ry='4' fill='#4f8f45' transform='rotate(28 -1.0 123)'/><ellipse cx='31.0' cy='161' rx='15' ry='4' fill='#4f8f45' transform='rotate(-28 31.0 161)'/><ellipse cx='-1.0' cy='199' rx='15' ry='4' fill='#4f8f45' transform='rotate(28 -1.0 199)'/><ellipse cx='31.0' cy='237' rx='15' ry='4' fill='#4f8f45' transform='rotate(-28 31.0 237)'/><rect x='38' y='50' width='9' height='370' rx='4.5' fill='#356a2c'/><rect x='37' y='84' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='37' y='141' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='37' y='198' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='37' y='255' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='37' y='312' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='37' y='369' width='11' height='3' rx='1.5' fill='#24492d'/><ellipse cx='58.5' cy='70' rx='15' ry='4' fill='#356a2c' transform='rotate(-28 58.5 70)'/><ellipse cx='26.5' cy='108' rx='15' ry='4' fill='#356a2c' transform='rotate(28 26.5 108)'/><ellipse cx='58.5' cy='146' rx='15' ry='4' fill='#356a2c' transform='rotate(-28 58.5 146)'/><ellipse cx='26.5' cy='184' rx='15' ry='4' fill='#356a2c' transform='rotate(28 26.5 184)'/><rect x='70' y='87' width='12' height='333' rx='6.0' fill='#5a9a4c'/><rect x='69' y='121' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='175' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='229' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='283' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='337' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='391' width='14' height='3' rx='1.5' fill='#24492d'/><ellipse cx='60.0' cy='107' rx='15' ry='4' fill='#5a9a4c' transform='rotate(28 60.0 107)'/><ellipse cx='92.0' cy='145' rx='15' ry='4' fill='#5a9a4c' transform='rotate(-28 92.0 145)'/><ellipse cx='60.0' cy='183' rx='15' ry='4' fill='#5a9a4c' transform='rotate(28 60.0 183)'/><ellipse cx='92.0' cy='221' rx='15' ry='4' fill='#5a9a4c' transform='rotate(-28 92.0 221)'/><rect x='102' y='34' width='11' height='386' rx='5.5' fill='#3f7a3a'/><rect x='101' y='68' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='101' y='119' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='101' y='170' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='101' y='221' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='101' y='272' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='101' y='323' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='101' y='374' width='13' height='3' rx='1.5' fill='#24492d'/><ellipse cx='123.5' cy='54' rx='15' ry='4' fill='#3f7a3a' transform='rotate(-28 123.5 54)'/><ellipse cx='91.5' cy='92' rx='15' ry='4' fill='#3f7a3a' transform='rotate(28 91.5 92)'/><ellipse cx='123.5' cy='130' rx='15' ry='4' fill='#3f7a3a' transform='rotate(-28 123.5 130)'/><ellipse cx='91.5' cy='168' rx='15' ry='4' fill='#3f7a3a' transform='rotate(28 91.5 168)'/></svg><svg class='ky-bamboo br' viewBox='0 0 114 420' preserveAspectRatio='xMidYMax meet' aria-hidden='true'><rect x='10' y='52' width='9' height='368' rx='4.5' fill='#3f7a3a'/><rect x='9' y='86' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='132' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='178' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='224' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='270' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='316' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='362' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='408' width='11' height='3' rx='1.5' fill='#24492d'/><ellipse cx='-1.5' cy='72' rx='15' ry='4' fill='#3f7a3a' transform='rotate(28 -1.5 72)'/><ellipse cx='30.5' cy='110' rx='15' ry='4' fill='#3f7a3a' transform='rotate(-28 30.5 110)'/><ellipse cx='-1.5' cy='148' rx='15' ry='4' fill='#3f7a3a' transform='rotate(28 -1.5 148)'/><ellipse cx='30.5' cy='186' rx='15' ry='4' fill='#3f7a3a' transform='rotate(-28 30.5 186)'/><rect x='40' y='89' width='12' height='331' rx='6.0' fill='#4f8f45'/><rect x='39' y='123' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='39' y='180' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='39' y='237' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='39' y='294' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='39' y='351' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='39' y='408' width='14' height='3' rx='1.5' fill='#24492d'/><ellipse cx='62.0' cy='109' rx='15' ry='4' fill='#4f8f45' transform='rotate(-28 62.0 109)'/><ellipse cx='30.0' cy='147' rx='15' ry='4' fill='#4f8f45' transform='rotate(28 30.0 147)'/><ellipse cx='62.0' cy='185' rx='15' ry='4' fill='#4f8f45' transform='rotate(-28 62.0 185)'/><ellipse cx='30.0' cy='223' rx='15' ry='4' fill='#4f8f45' transform='rotate(28 30.0 223)'/><rect x='70' y='36' width='11' height='384' rx='5.5' fill='#356a2c'/><rect x='69' y='70' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='124' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='178' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='232' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='286' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='340' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='394' width='13' height='3' rx='1.5' fill='#24492d'/><ellipse cx='59.5' cy='56' rx='15' ry='4' fill='#356a2c' transform='rotate(28 59.5 56)'/><ellipse cx='91.5' cy='94' rx='15' ry='4' fill='#356a2c' transform='rotate(-28 91.5 94)'/><ellipse cx='59.5' cy='132' rx='15' ry='4' fill='#356a2c' transform='rotate(28 59.5 132)'/><ellipse cx='91.5' cy='170' rx='15' ry='4' fill='#356a2c' transform='rotate(-28 91.5 170)'/></svg>`, KY_SNOW = `<i style='left:9%;--s:3px;--t:5.0s;--w:0.0s;--x:-30px'></i><i style='left:46%;--s:4px;--t:6.3s;--w:1.7s;--x:-1px'></i><i style='left:83%;--s:5px;--t:7.6s;--w:0.2s;--x:28px'></i><i style='left:20%;--s:6px;--t:5.9s;--w:1.9s;--x:-3px'></i><i style='left:57%;--s:3px;--t:7.2s;--w:0.4s;--x:26px'></i><i style='left:94%;--s:4px;--t:5.5s;--w:2.1s;--x:-5px'></i><i style='left:31%;--s:5px;--t:6.8s;--w:0.6s;--x:24px'></i><i style='left:68%;--s:6px;--t:5.1s;--w:2.3s;--x:-7px'></i><i style='left:5%;--s:3px;--t:6.4s;--w:0.8s;--x:22px'></i><i style='left:42%;--s:4px;--t:7.7s;--w:2.5s;--x:-9px'></i><i style='left:79%;--s:5px;--t:6.0s;--w:1.0s;--x:20px'></i><i style='left:16%;--s:6px;--t:7.3s;--w:2.7s;--x:-11px'></i><i style='left:53%;--s:3px;--t:5.6s;--w:1.2s;--x:18px'></i><i style='left:90%;--s:4px;--t:6.9s;--w:2.9s;--x:-13px'></i><i style='left:27%;--s:5px;--t:5.2s;--w:1.4s;--x:16px'></i><i style='left:64%;--s:6px;--t:6.5s;--w:3.1s;--x:-15px'></i><i style='left:1%;--s:3px;--t:7.8s;--w:1.6s;--x:14px'></i><i style='left:38%;--s:4px;--t:6.1s;--w:0.1s;--x:-17px'></i><i style='left:75%;--s:5px;--t:7.4s;--w:1.8s;--x:12px'></i><i style='left:12%;--s:6px;--t:5.7s;--w:0.3s;--x:-19px'></i><i style='left:49%;--s:3px;--t:7.0s;--w:2.0s;--x:10px'></i><i style='left:86%;--s:4px;--t:5.3s;--w:0.5s;--x:-21px'></i>`;
+const kyDay = (t = Date.now()) => { if(!(typeof tripLive === "function" && tripLive(t))) return -1; const i = DAYS_ISO.indexOf(jstIso(t)); return i >= 0 && DAYS[i].cc === "kyo" ? i : -1; };
+const kyOff = () => !!store.get("j26-ky-off", false);
+function kyPlay(test){
+  const i = test ? DAYS.findIndex(d => d.cc === "kyo") : kyDay(); if(ptOn || i < 0 || document.querySelector(".ky")) return false; ptOn = true;
+  const p = dparts(DAYS_ISO[i]), me = typeof meP === "function" && meP(), still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const ov = document.createElement("div"); ov.className = "ky" + (still ? " still" : ""); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", `Kyoto. Day ${i + 1} of ${DAYS.length}. Tap to go on.`); ov.tabIndex = -1;
+  ov.innerHTML = `<div class="ky-sky" aria-hidden="true"></div><div class="ky-sun" aria-hidden="true"></div><div class="ky-mist" aria-hidden="true"></div>${KY_ART}<div class="ky-snow" aria-hidden="true">${KY_SNOW}</div>
+    <div class="ky-txt"><span class="ky-seal" lang="ja" aria-hidden="true">京<br>都</span><p class="ky-hi">${me ? `Welcome, ${esc(me.name)}` : "Welcome"}</p><h2>Kyoto</h2><p class="ky-day">Day ${i + 1} of ${DAYS.length} · ${esc(p.wd)} ${esc(p.mon)} ${p.d}</p><p class="ky-line">Temples, bamboo and matcha</p></div>
+    <p class="ky-hint">${test ? "Preview. " : ""}Tap to go on</p>`;
+  document.body.appendChild(ov); document.body.classList.add("noscroll");
+  if(!test) store.set("j26-ky-at", Date.now());
+  let done = false; const timers = [];
+  const close = () => { if(done) return; done = true; timers.forEach(clearTimeout); document.removeEventListener("keydown", key); ov.classList.add("bye");
+    setTimeout(() => { ov.remove(); ptOn = false; if(!document.querySelector(".bd-ov.open,.who-ov.open")) document.body.classList.remove("noscroll"); if(!test) setTimeout(() => { try{ ptNext(); suNext(); }catch(_){} }, 500); }, still ? 0 : 420); };
+  const key = e => { if(e.key === "Escape" || e.key === "Enter" || e.key === " ") close(); };
+  ov.addEventListener("click", close); document.addEventListener("keydown", key);
+  timers.push(setTimeout(() => ov.classList.add("open"), 30), setTimeout(close, still ? 3200 : 5600));
+  return true;
+}
+function kyNext(n = 0){
+  if(kyOff() || kyDay() < 0 || document.hidden || Date.now() - Number(store.get("j26-ky-at", 0)) < KY_GAP) return;
+  if(ptOn || (typeof gateOn === "function" && gateOn()) || document.querySelector(".bd-ov.open,.who-ov.open,.lb.open") || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "")){ if(n < 6) setTimeout(() => kyNext(n + 1), 2500); return; }
+  kyPlay();
+}
+/* in the Theme box under More */
+const kyRow = () => `<div class="ky-row"><b>Kyoto opening scene</b><small class="muted" style="display:block">It plays when the app opens on the Kyoto day, at most once in 30 minutes.</small><div class="row" style="margin-top:8px"><button class="btn ghost sm" data-kyplay>Play it</button><button class="btn ghost sm" data-kyoff aria-pressed="${!kyOff()}">${kyOff() ? "It is off. Turn it on" : "Turn it off"}</button></div></div>`;
+document.addEventListener("click", e => {
+  if(e.target.closest("[data-kyplay]")){ kyPlay(true); return; }
+  if(e.target.closest("[data-kyoff]")){ store.set("j26-ky-off", !kyOff()); const c = document.getElementById("cityCard"); if(c && typeof cityCard === "function") c.outerHTML = cityCard(); toast(kyOff() ? "The opening scene is off on this phone." : "The opening scene is on."); }
+});
+setTimeout(kyNext, 900);
+document.addEventListener("visibilitychange", () => { if(!document.hidden) setTimeout(kyNext, 400); });
 
 /* ---- v192 (Amine, Dec 29: "Make Sam's bingo game on the site"). Sam made the card on Dec 7 and called it 日本之行. Everyone has the
    same squares in his own order. When something on it happens, anyone taps the square and calls it for all of us, with an optional line
@@ -13660,5 +13749,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v204-->
+<!--j26-end:v205-->
 </html>
