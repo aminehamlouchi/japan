@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=206,done=0;
+(function(){var V=207,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -3267,6 +3267,8 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 @keyframes kbStar{from{opacity:.15}to{opacity:.95}}
 @media (max-height:700px){.ky.s-nara .ky-sun{bottom:33%;width:150px;height:150px;margin-left:-75px}}
 .ky-day,.ky-line,.ky-hi{text-shadow:0 1px 3px rgba(0,0,0,.5)}
+/* v207: ahead with Amine */
+.sp-ahead{margin:8px 0;padding:10px 12px;border:1.5px solid var(--green);border-radius:10px;background:var(--green-soft);color:var(--ink);font-size:14.5px}
 </style>
 </head>
 <body>
@@ -3301,8 +3303,8 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 206;   // the version, from the cache name in sw.js; shown in the footer
-const BUILT_ON = 'Dec 31, 2026';   // the build day in Eastern time; data.js uses it for Updated
+const SITE_V = 207;   // the version, from the cache name in sw.js; shown in the footer
+const BUILT_ON = 'Jan 1, 2027';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
    Edit the data below, run build.py, push. Every page renders from it.
@@ -5054,7 +5056,7 @@ function viewMoney(){
   const other = OTHER_COSTS.map(c=>`<tr><td><b>${esc(c[0])}</b><div class="small muted">${esc(c[1])}</div></td><td class="n">${c[3]==null?usd(c[2]):`${usd(c[2])} to ${usd(c[3])}`}</td></tr>`).join("");
   const lo = OTHER_COSTS.reduce((a,c)=>a+c[2],0), hi = OTHER_COSTS.reduce((a,c)=>a+(c[3]??c[2]),0);
   const top = me
-    ? `<div class="card moneytop"><div><span class="small muted">${esc(me.name)}, your share of stays</span><b class="big">${usd(personTotal(me.name))}</b><span class="small muted">${yen(personTotal(me.name))} · ${nightsWithGroup(me)} nights${me.name==="Amine"?"":" · Amine pays, you pay him back"}</span></div><div><span class="small muted">Whole group</span><b>${usd(gt)}</b></div></div>`
+    ? `<div class="card moneytop"><div><span class="small muted">${esc(me.name)}, your share of stays</span><b class="big">${(() => { const c = typeof stayTabC === "function" ? stayTabC(me.name) : 0; return c ? cents$(c) : usd(personTotal(me.name)); })()}</b><span class="small muted">${yen(personTotal(me.name))} · ${nightsWithGroup(me)} nights${me.name==="Amine"?"":(typeof stayTabC === "function" && stayTabC(me.name) ? " · on your tab" : " · Amine pays, you pay him back")}</span></div><div><span class="small muted">Whole group</span><b>${usd(gt)}</b></div></div>`
     : `<div class="card moneytop"><div><span class="small muted">Whole group, all stays</span><b class="big">${usd(gt)}</b><span class="small muted">${yen(gt)}</span></div><button class="btn red" data-pickme>Show my share</button></div>`;
   return secHead("Money","お金") + `<p class="lead">We split stays by the nights you're there: each night's cost is shared by whoever sleeps there that night. Stays are booked under Amine, so each person pays Amine back. Flights and food are on each person.</p>`
    + top
@@ -8681,16 +8683,30 @@ function stayPayCard(){
   const by = {}; d.stays.forEach(r => (by[r.stop] = by[r.stop] || []).push(r));
   const order = STOPS.map(s => s.id).filter(k => by[k]);
   const sum = a => a.reduce((t, r) => t + mine(r), 0), rowsOff = d.stays.filter(r => !r.on_tab), off = sum(rowsOff), all = sum(d.stays);
-  const rows = order.map(k => { const rs = by[k].filter(r => mine(r) > 0); if(!rs.length) return ""; const st = stayPayStatus(rs);
-    return `<div class="sp-row"><span class="sp-n"><b>${esc(rs[0].place)}</b><span class="tiny muted">${esc(stopById(k).dates)}${rs.some(r => r.on_tab) ? " · on your tab" : ""}</span></span><span class="sp-s"><b>${usd(sum(rs))}</b><span class="chip ${st[0]}">${esc(st[1])}</span>${st[2] ? `<span class="tiny muted">${esc(st[2])}</span>` : ""}</span></div>`; }).join("");
+  /* v207: once a stay's share is a tab line ("stay:<stop>:<person>"), the card shows that line's dollars, to the cent, and not the
+     planning figure at ¥158 to $1. The two differ a little, and the tab line is the one that counts. */
+  const tabLine = k => d.items.find(x => x.stay === `stay:${k}:${M}` && x.status === "ok"), onC = order.reduce((t, k) => t + ((tabLine(k) || {}).cents || 0), 0), hasTab = order.some(k => tabLine(k)), est = order.some(k => (tabLine(k) || {}).estimate);
+  const allTxt = hasTab ? cents$(onC + Math.round(off / YEN_PER_USD * 100)) : usd(all);
+  const rows = order.map(k => { const rs = by[k].filter(r => mine(r) > 0); if(!rs.length) return ""; const st = stayPayStatus(rs), tl = tabLine(k);
+    return `<div class="sp-row"><span class="sp-n"><b>${esc(rs[0].place)}</b><span class="tiny muted">${esc(stopById(k).dates)}${rs.some(r => r.on_tab) ? " · on your tab" : ""}${tl && tl.estimate ? " · estimate" : ""}</span></span><span class="sp-s"><b>${tl ? cents$(tl.cents) : usd(sum(rs))}</b><span class="chip ${st[0]}">${esc(st[1])}</span>${st[2] ? `<span class="tiny muted">${esc(st[2])}</span>` : ""}</span></div>`; }).join("");
+  /* v207: someone who has sent Amine more than his lines add up to sees it said plainly */
+  const sentC = d.pays.filter(x => payCounts(x) && x.person === M && x.payee === "Amine").reduce((t, x) => t + x.cents, 0) - d.pays.filter(x => payCounts(x) && x.person === "Amine" && x.payee === M).reduce((t, x) => t + x.cents, 0) + d.items.filter(x => x.status === "ok" && x.person === "Amine" && x.creditor === M).reduce((t, x) => t + x.cents, 0);
+  const owedC = d.items.filter(x => x.status === "ok" && x.person === M && x.creditor === "Amine").reduce((t, x) => t + x.cents, 0), aheadC = sentC - owedC;
+  const ahead = !boss && aheadC > 0 ? `<p class="sp-ahead"><b>You are ${cents$(aheadC)} ahead with Amine.</b> You have sent him ${cents$(sentC)}, and your lines add up to ${cents$(owedC)}. Whether the extra comes back or stays as credit is for you and Amine to agree.</p>` : "";
   const paidY = d.stays.filter(r => r.paid_on).reduce((t, r) => t + r.yen, 0), leftY = d.stays.filter(r => !r.paid_on).reduce((t, r) => t + r.yen, 0);
   if(boss) return `<div class="card sp-card"><b>Which stays are paid</b><p class="small" style="margin:4px 0 8px">For the whole group, ${usd(paidY)} is paid and ${usd(leftY)} is still to be charged. The amounts below are your own share.</p>${rows}</div>`;
   const gs = pbGroups(d, M), late = gs.filter(g => g.date && pbDays(g.date) < 0).reduce((t, g) => t + g.c, 0), later = gs.reduce((t, g) => t + g.c, 0) - late;
   const held = d.pays.filter(x => x.status === "held" && x.person === M).reduce((t, x) => t + x.cents, 0);
-  const why = off <= 0 ? `Your share of the stays is ${usd(all)}, and all of it is on your tab now.`
-    : `Your share of the stays is <b>${usd(all)}</b>. ${off >= all - 1 ? "None of it" : usd(off) + " of it isn't"} ${off >= all - 1 ? "is due yet" : "due yet"}. A stay goes on your tab after Amine has been charged for it and adds your share.`;
+  const why = off <= 0 ? `Your share of the stays is <b>${allTxt}</b>, and all of it is on your tab now.${est ? " The dollars are an estimate at the exchange rate on the day of each charge, until Amine posts the exact amounts." : ""}`
+    : `Your share of the stays is <b>${allTxt}</b>. ${off >= all - 1 ? "None of it" : usd(off) + " of it isn't"} ${off >= all - 1 ? "is due yet" : "due yet"}. A stay goes on your tab after Amine has been charged for it and adds your share.`;
   const three = `<div class="sp-three"><div class="${late ? "over" : ""}"><span>Overdue now</span><b>${cents$(late)}</b></div><div><span>Due later</span><b>${cents$(later)}</b></div><div><span>Not on your tab yet</span><b>about ${usd(off)}</b></div></div>`;
-  return `<div class="card sp-card"><b>What you owe, and what isn't due yet</b>${three}<p class="small" style="margin:8px 0">${why}${held ? ` You've already sent ${cents$(held)} toward it.` : ""}</p>${rows}<p class="tiny muted" style="margin:8px 0 0">Paid by Amine means his charge for that stay went through. Amounts are rounded to the dollar, so they can be off by $1.</p></div>`;
+  return `<div class="card sp-card"><b>What you owe, and what isn't due yet</b>${three}<p class="small" style="margin:8px 0">${why}${held ? ` You've already sent ${cents$(held)} toward it.` : ""}</p>${ahead}${rows}<p class="tiny muted" style="margin:8px 0 0">Paid by Amine means his charge for that stay went through.${hasTab ? "" : " Amounts are rounded to the dollar, so they can be off by $1."}</p></div>`;
+}
+
+/* v207: the dollars of one person's stay lines on the tab, or 0 when they are not all there yet (then the planning figure shows) */
+function stayTabC(name){
+  const d = typeof tabSt !== "undefined" && tabSt.data; if(!d || !Array.isArray(d.items) || !(d.stays || []).length || d.stays.some(r => !r.on_tab)) return 0;
+  return d.items.filter(x => x.stay && x.person === name && x.status === "ok").reduce((t, x) => t + x.cents, 0);
 }
 
 /* v180 (Amine, Dec 26): cash one of us borrowed from another, and paybacks in yen. The server turns yen into dollars. A yen payment
@@ -13823,5 +13839,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v206-->
+<!--j26-end:v207-->
 </html>
