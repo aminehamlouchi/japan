@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=207,done=0;
+(function(){var V=208,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -3269,6 +3269,11 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 .ky-day,.ky-line,.ky-hi{text-shadow:0 1px 3px rgba(0,0,0,.5)}
 /* v207: ahead with Amine */
 .sp-ahead{margin:8px 0;padding:10px 12px;border:1.5px solid var(--green);border-radius:10px;background:var(--green-soft);color:var(--ink);font-size:14.5px}
+/* v208: "Don't play this again" on every scene, and the Animations card */
+.anim-no{position:absolute;z-index:12;right:12px;top:calc(env(safe-area-inset-top) + 12px);font:700 13px/1.1 var(--font);color:#fff;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:10px 14px;min-height:38px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.anim-stopped,.anim-play{margin-top:12px;padding-top:12px;border-top:1.5px dashed var(--line2)}
+.anim-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}.anim-row span{font-size:15px}
+#animCard .city-o{min-height:52px}#animCard .city-o.on b::after{content:" ✓"}
 </style>
 </head>
 <body>
@@ -3303,7 +3308,7 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 207;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 208;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Jan 1, 2027';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -5938,7 +5943,7 @@ function viewMore(){
   const items = [...MORE_NOW.map(pick).filter(Boolean), ...(voteOn ? [["vote","票","Vote","The votes and what the group decided"]] : [])];
   const lock = pdMore().map(x => `<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("");
   const door = `<button class="card" data-door style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">鍵</span><div><b>Door code</b><small>For tonight's stay. Your phone keeps it for when there's no signal</small></div></button>`;
-  return secHead("More","他") + `<div class="morelist">${door}${lock}${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>` + (typeof cityCard === "function" ? cityCard() : "");
+  return secHead("More","他") + `<div class="morelist">${door}${lock}${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>` + (typeof cityCard === "function" ? cityCard() : "") + (typeof animCard === "function" ? animCard() : "");
 }
 
 
@@ -12199,6 +12204,56 @@ async function doorKeep(){
 setTimeout(() => { if(typeof gateOn === "function" && gateOn()) return; doorKeep(); }, 2500);
 document.addEventListener("visibilitychange", () => { if(!document.hidden) doorKeep(); });
 
+/* ---- v208 (Amine, Jan 2: "People are getting annoyed by the animations playing every time they open the app, so give them a button
+   to say stop playing this"). One place decides whether a scene may play by itself on this phone.
+   - Every scene has "Don't play this again": one tap closes it, and scenes of that kind never start by themselves here again.
+   - More has one switch, Animations on or off. Off stops every kind, also kinds that do not exist yet.
+   - A scene that did not play is still told on Now, as a quiet row with "See it".
+   - A "played" mark is kept in two places, the phone's storage and a small cookie, so a phone whose storage does not keep it
+     does not get the same scene at every open.
+   The kinds: arrive (someone joins), finale (all six), stay (new stay unlocked), city (a day-trip city's opening scene). ---- */
+const ANIM = {arrive: "Someone joins the group", finale: "The finale, all six", stay: "New stay unlocked", city: "A day-trip city's opening scene"};
+const animOn = () => store.get("j26-anim", "on") !== "off";
+const animNo = () => { const a = store.get("j26-anim-no", []); return Array.isArray(a) ? a.filter(k => typeof k === "string") : []; };
+const animOk = kind => animOn() && !animNo().includes(kind);
+function animStop(kind){ store.set("j26-anim-no", [...new Set(animNo().concat(String(kind)))].slice(-20)); }
+function animAllow(kind){ store.set("j26-anim-no", animNo().filter(k => k !== kind)); }
+/* played marks, short and in two places */
+const animHash = s => { let h = 5381; for(let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); };
+const animCk = () => { try{ const m = /(?:^|; )j26seen=([^;]*)/.exec(document.cookie || ""); return m ? decodeURIComponent(m[1]).split(".").filter(Boolean) : []; }catch(_){ return []; } };
+const animLs = () => { const a = store.get("j26-anim-seen", []); return Array.isArray(a) ? a : []; };
+const animSeen = key => { const h = animHash(String(key)); return animLs().includes(h) || animCk().includes(h); };
+function animMark(key){
+  const h = animHash(String(key));
+  store.set("j26-anim-seen", [...new Set(animLs().concat(h))].slice(-60));
+  try{ document.cookie = "j26seen=" + encodeURIComponent([...new Set(animCk().concat(h))].slice(-30).join(".")) + "; max-age=2592000; path=" + (location.pathname.replace(/[^/]*$/, "") || "/") + "; SameSite=Lax"; }catch(_){}
+}
+/* the button every scene carries (not a preview) */
+const animBtn = (kind, test) => test ? "" : `<button type="button" class="anim-no" data-animno="${kind}">Don't play this again</button>`;
+document.addEventListener("click", e => {
+  const t = e.target.closest ? e.target : null; if(!t) return;
+  const b = t.closest("[data-animno]");
+  if(b){ e.preventDefault(); e.stopPropagation(); animStop(b.dataset.animno); const ov = b.closest(".pt,.fn,.su,.ky"); if(ov && typeof ov._close === "function") ov._close(); else if(ov) ov.remove();
+    setTimeout(() => toast("Done. It won't start by itself on this phone. More, then Animations, turns it back on."), 350); return; }
+}, true);
+/* the card under More, next to Theme */
+function animCard(){
+  const on = animOn(), no = animNo().filter(k => ANIM[k]);
+  const opt = (v, t, s) => `<button class="city-o${(v === "on") === on ? " on" : ""}" data-animset="${v}" aria-pressed="${(v === "on") === on}"><span><b>${t}</b><small>${s}</small></span></button>`;
+  const stopped = no.length ? `<div class="anim-stopped"><b>Stopped on this phone</b>${no.map(k => `<div class="anim-row"><span>${esc(ANIM[k])}</span><button class="btn ghost sm" data-animallow="${k}">Let it play again</button></div>`).join("")}</div>` : "";
+  const play = typeof SCENES === "object" ? `<div class="anim-play"><b>Play one now</b><div class="row" style="margin-top:6px;flex-wrap:wrap">${Object.keys(SCENES).map(k => `<button class="btn ghost sm" data-kyplay="${k}">${esc(SCENES[k].name)}</button>`).join("")}</div></div>` : "";
+  return `<section class="card city-card" id="animCard"><div class="city-h"><span class="hanko sm ind" aria-hidden="true">動</span><div><b>Animations</b><small class="muted" style="display:block">The short scenes that start by themselves: someone joins, a new stay, a day-trip city. This choice is kept on this phone only.</small></div></div>
+    <div class="city-os" role="group" aria-label="Animations">${opt("on", "On", "Each scene plays once, then never again by itself")}${opt("off", "Off", "No scene starts by itself. The news still shows on Now, with a button to see it")}</div>${stopped}${play}</section>`;
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest ? e.target : null; if(!t) return; let b;
+  const paint = () => { const c = document.getElementById("animCard"); if(c) c.outerHTML = animCard(); if(typeof ptCardPaint === "function") ptCardPaint(); };
+  if((b = t.closest("[data-animset]"))){ store.set("j26-anim", b.dataset.animset === "off" ? "off" : "on"); paint(); toast(animOn() ? "Animations are on." : "Animations are off on this phone."); return; }
+  if((b = t.closest("[data-animallow]"))){ animAllow(b.dataset.animallow); paint(); toast("It can play again."); return; }
+});
+/* v206 had its own off switch for the city scenes; carry that choice over once */
+try{ if(store.get("j26-ky-off", false) === true && !store.get("j26-anim-moved", false)){ animStop("city"); store.set("j26-anim-moved", true); } }catch(_){}
+
 /* ---- v183 (Amine, Dec 27: "add a fun animation that plays upon opening the app within 2 hrs after someone joins the group for the
    first time (give me a button to mark when he gets with the group)"). Amine taps "he's here" on Now. For two hours after
    that, each phone that opens the app gets the arrival scene once; Now keeps a button to see it again. No notification. ---- */
@@ -12211,6 +12266,9 @@ const PT_FIN = "Fawwaz", ptFin = j => j.person === PT_FIN;
 const ptLive = j => { const at = Date.parse(j.at), ago = Date.now() - at; return ago > -6e4 && (ago < PARTY_MS || (ptFin(j) && jstIso(Date.now()) === jstIso(at))); };
 const ptFresh = () => ptJoins().filter(ptLive);
 const ptKey = j => j.person + "|" + j.at + (ptFin(j) ? "|fin" : ""), ptSeen = () => store.get("j26-partyseen", []);
+/* v208: "played" is also kept in a cookie (anim.js), so one storage that forgets does not replay a scene */
+const ptWas = j => ptSeen().includes(ptKey(j)) || animSeen("p:" + ptKey(j));
+function ptMark(j){ store.set("j26-partyseen", ptSeen().concat(ptKey(j)).slice(-12)); animMark("p:" + ptKey(j)); }
 let ptOn = false, ptPulling = false, ptTries = 0;
 /* v199: the same answer also carries which stays Amine has marked "We're in" (stayin.js) */
 function ptStore(j){ const was = JSON.stringify([ptJoins(), store.get("j26-stayin", [])]); store.set("j26-party", j.joins || []); if(Array.isArray(j.stays)) store.set("j26-stayin", j.stays); if(typeof cityApply === "function") cityApply(); return JSON.stringify([ptJoins(), store.get("j26-stayin", [])]) !== was; }
@@ -12223,9 +12281,9 @@ async function ptPull(){
 /* one scene per person who just joined, after any other pop-up is closed */
 function ptNext(){
   if(ptOn || document.hidden || !ME) return;
-  const j = ptFresh().find(x => !ptSeen().includes(ptKey(x))); if(!j) return;
+  const j = ptFresh().find(x => !ptWas(x) && animOk(ptFin(x) ? "finale" : "arrive")); if(!j) return;   // v208: a scene this phone may not play by itself is left for the row on Now
   if((typeof gateOn === "function" && gateOn()) || document.querySelector(".bd-ov.open,.who-ov.open") || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || "")){ setTimeout(ptNext, 2500); return; }
-  store.set("j26-partyseen", ptSeen().concat(ptKey(j)).slice(-12)); ptPlay(j.person);
+  ptMark(j); ptCardPaint(); ptPlay(j.person);   // repaint: the row on Now says "See it again" once it has played
 }
 function ptPlay(who, test){
   if(ptOn || !PARTY_WHO[who]) return;
@@ -12243,9 +12301,10 @@ function ptPlay(who, test){
       <p class="pt-sub">${mine ? "You joined the party. Welcome to Japan!" : "joined the party!"}</p>
       <div class="pt-slots">${[0, 1, 2, 3, 4, 5].map(slot).join("")}</div><p class="pt-count">${full ? "All 6 of us are here" : `Party ${n} of 6`}</p>
       <button class="pt-go">Let's go</button></div></div>
-    <div class="pt-door l" aria-hidden="true"></div><div class="pt-door r" aria-hidden="true"></div>`;
+    <div class="pt-door l" aria-hidden="true"></div><div class="pt-door r" aria-hidden="true"></div>${animBtn("arrive", test)}`;
   document.body.appendChild(ov); document.body.classList.add("noscroll");
   const t0 = Date.now(), close = () => { if(ov.classList.contains("bye")) return; ov.classList.add("bye"); setTimeout(() => { ov.remove(); ptOn = false; if(!document.querySelector(".bd-ov.open,.who-ov.open")) document.body.classList.remove("noscroll"); if(!test) setTimeout(ptNext, 500); }, 320); };
+  ov._close = close;
   ov.addEventListener("click", e => { if(e.target.closest(".pt-go") || Date.now() - t0 > 3600) close(); });
   const key = e => { if(e.key === "Escape"){ document.removeEventListener("keydown", key); close(); } }; document.addEventListener("keydown", key);
 }
@@ -12270,7 +12329,7 @@ function ptFinale(test){
       <div class="fn-stamp" lang="ja" role="img" aria-label="Everyone is here"><span>全</span><span>員</span><span>集</span><span>合</span></div>
       <button class="fn-go">Let's go</button></div>
     <button class="fn-skip">Skip</button></div>
-    <div class="pt-door l" aria-hidden="true"></div><div class="pt-door r" aria-hidden="true"></div>`;
+    <div class="pt-door l" aria-hidden="true"></div><div class="pt-door r" aria-hidden="true"></div>${animBtn("finale", test)}`;
   document.body.appendChild(ov); document.body.classList.add("noscroll");
   const cap = ov.querySelector(".fn-cap"), num = ov.querySelector(".fn-count b"), timers = [], at = (sec, f) => timers.push(setTimeout(f, still ? 0 : sec * 1000));
   const say = t => { if(!test || t === "") cap.textContent = t; }, count = n => { num.textContent = n; ov.querySelector(".fn-count").classList.toggle("tick"); };
@@ -12285,6 +12344,7 @@ function ptFinale(test){
   }
   const t0 = Date.now(), close = () => { if(ov.classList.contains("bye")) return; timers.forEach(clearTimeout); ov.classList.add("bye"); document.removeEventListener("keydown", key);
     setTimeout(() => { ov.remove(); ptOn = false; if(!document.querySelector(".bd-ov.open,.who-ov.open")) document.body.classList.remove("noscroll"); if(!test) setTimeout(ptNext, 500); }, 320); };
+  ov._close = close;
   ov.addEventListener("click", e => { if(e.target.closest(".fn-go,.fn-skip") || ov.classList.contains("done") && Date.now() - t0 > 1200) close(); });
   const key = e => { if(e.key === "Escape") close(); }; document.addEventListener("keydown", key);
 }
@@ -12297,8 +12357,8 @@ function partyCard(){
   const rows = due.map(n => `<div class="pt-row">${face(n, "md")}<div><b>Is ${esc(n)} with you yet?</b><small>${n === PT_FIN ? "Tap it when he's with the group. Everyone who opens the app tonight gets the finale, once." : "Tap it when he's with the group. For the next 2 hours, anyone who opens the app sees him join."}</small></div>
       <div class="pt-acts"><button class="btn red sm" data-ptin="${n}">${ptArm === n ? `Tap again: ${esc(n)} is here` : `${esc(n)} is here`}</button><button class="btn ghost sm" data-pttry="${n}">Preview it</button></div></div>`)
     .concat(fresh.concat(kept).map(j => ptFin(j)
-      ? `<div class="pt-row">${face(j.person, "md")}<div><b>All 6 of us are here</b><small>${esc(j.person === ME ? "You" : j.person)} joined ${esc(day(j))}. The crew is complete.</small></div><div class="pt-acts"><button class="btn ghost sm" data-ptagain="${esc(j.person)}">See the finale again</button>${ME === "Amine" && ptLive(j) ? `<button class="linkbtn tiny" data-ptundo="${esc(j.person)}">Undo</button>` : ""}</div></div>`
-      : `<div class="pt-row">${face(j.person, "md")}<div><b>${esc(j.person === ME ? "You" : j.person)} joined the party</b><small>${esc(trClock(Date.parse(j.at)))} today</small></div><div class="pt-acts"><button class="btn ghost sm" data-ptagain="${esc(j.person)}">See it again</button>${ME === "Amine" ? `<button class="linkbtn tiny" data-ptundo="${esc(j.person)}">Undo</button>` : ""}</div></div>`));
+      ? `<div class="pt-row">${face(j.person, "md")}<div><b>All 6 of us are here</b><small>${esc(j.person === ME ? "You" : j.person)} joined ${esc(day(j))}. The crew is complete.</small></div><div class="pt-acts"><button class="btn ${ptLive(j) && !ptWas(j) ? "red" : "ghost"} sm" data-ptagain="${esc(j.person)}">${ptLive(j) && !ptWas(j) ? "See it" : "See the finale again"}</button>${ME === "Amine" && ptLive(j) ? `<button class="linkbtn tiny" data-ptundo="${esc(j.person)}">Undo</button>` : ""}</div></div>`
+      : `<div class="pt-row">${face(j.person, "md")}<div><b>${esc(j.person === ME ? "You" : j.person)} joined the party</b>${ptWas(j) ? "" : ` <span class="chip c-red">New</span>`}<small>${esc(trClock(Date.parse(j.at)))} today</small></div><div class="pt-acts"><button class="btn ${ptWas(j) ? "ghost" : "red"} sm" data-ptagain="${esc(j.person)}">${ptWas(j) ? "See it again" : "See it"}</button>${ME === "Amine" ? `<button class="linkbtn tiny" data-ptundo="${esc(j.person)}">Undo</button>` : ""}</div></div>`));
   const all = suRows().concat(rows);
   return `<div id="ptCard">${all.length ? `<section class="card tight">${all.join("")}</section>` : ""}</div>`;
 }
@@ -12310,7 +12370,7 @@ async function ptSend(who, on){
 document.addEventListener("click", e => {
   const t = e.target; let b;
   if((b = t.closest("[data-pttry]"))){ ptPlay(b.dataset.pttry, true); return; }
-  if((b = t.closest("[data-ptagain]"))){ ptPlay(b.dataset.ptagain); return; }
+  if((b = t.closest("[data-ptagain]"))){ const j = ptJoins().find(x => x.person === b.dataset.ptagain); if(j && !ptWas(j)){ ptMark(j); ptCardPaint(); } ptPlay(b.dataset.ptagain); return; }
   if((b = t.closest("[data-ptundo]"))){ b.disabled = true; ptSend(b.dataset.ptundo, false); return; }
   if((b = t.closest("[data-ptin]"))){ const n = b.dataset.ptin; clearTimeout(ptArmT);
     if(ptArm === n){ b.disabled = true; ptSend(n, true); } else { ptArm = n; ptCardPaint(); ptArmT = setTimeout(() => { ptArm = ""; ptCardPaint(); }, 6000); } }
@@ -12335,13 +12395,15 @@ const suIns = () => { const a = store.get("j26-stayin", []); return Array.isArra
 const suIn = id => suIns().find(x => x.stop === id);
 const suLive = x => { const at = Date.parse(x.at), ago = Date.now() - at; return ago > -6e4 && jstIso(Date.now()) === jstIso(at); };
 const suKey = x => x.stop + "|" + x.at, suSeen = () => store.get("j26-stayseen", []);
+const suWas = x => suSeen().includes(suKey(x)) || animSeen("s:" + suKey(x));
+function suMark(x){ store.set("j26-stayseen", suSeen().concat(suKey(x)).slice(-8)); animMark("s:" + suKey(x)); }
 /* the stay Amine can mark today: the one whose first night is today (on Jan 2 that is the lake, not the house we leave) */
 const suDue = () => { const today = jstIso(Date.now()); return Object.keys(SU).filter(id => suDay(id) === today && !suIn(id)); };
 function suNext(){
   if(ptOn || document.hidden || !ME) return;
-  const x = suIns().filter(suLive).find(y => !suSeen().includes(suKey(y))); if(!x) return;
+  const x = suIns().filter(suLive).find(y => !suWas(y)); if(!x || !animOk("stay")) return;   // v208: not allowed to start by itself here: the row on Now tells it
   if((typeof gateOn === "function" && gateOn()) || document.querySelector(".bd-ov.open,.who-ov.open") || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || "")){ setTimeout(suNext, 2500); return; }
-  store.set("j26-stayseen", suSeen().concat(suKey(x)).slice(-8)); suPlay(x.stop);
+  suMark(x); ptCardPaint(); suPlay(x.stop);
 }
 const SU_LOCK = `<svg class="su-lock" viewBox="0 0 120 150" aria-hidden="true"><path class="su-shackle" d="M34 74V46a26 26 0 0 1 52 0v28" fill="none" stroke="#ffcf6b" stroke-width="13" stroke-linecap="round"/><rect x="14" y="68" width="92" height="74" rx="16" fill="#ffcf6b"/><circle cx="60" cy="98" r="10" fill="#10173a"/><path d="M55 102h10l3 22H52z" fill="#10173a"/></svg>`;
 function suPlay(id, test){
@@ -12361,13 +12423,14 @@ function suPlay(id, test){
       <div class="su-pips" role="img" aria-label="Stay ${no} of ${all}">${pips}</div>
       <ul class="su-chips">${u.chips.map((c, k) => `<li style="--d:${(2.75 + k * .32).toFixed(2)}s">${esc(c)}</li>`).join("")}</ul>
       <div class="su-btns"><button class="su-go">${last ? "Home stretch" : "Let's go"}</button><button class="su-open" data-suopen="${id}">Open the stay</button></div>
-    </div><button class="su-skip">Skip</button></div>`;
+    </div><button class="su-skip">Skip</button></div>${animBtn("stay", test)}`;
   document.body.appendChild(ov); document.body.classList.add("noscroll");
   const timers = [], at = (sec, f) => timers.push(setTimeout(f, still ? 0 : sec * 1000));
   at(.75, () => { ov.classList.add("open"); try{ if(!still && navigator.vibrate) navigator.vibrate([40, 30, 120]); }catch(_){} });
   at(4.9, () => ov.classList.add("done"));
   const t0 = Date.now(), close = then => { if(ov.classList.contains("bye")) return; timers.forEach(clearTimeout); ov.classList.add("bye"); document.removeEventListener("keydown", key);
     setTimeout(() => { ov.remove(); ptOn = false; if(!document.querySelector(".bd-ov.open,.who-ov.open")) document.body.classList.remove("noscroll"); if(then) then(); else if(!test) setTimeout(() => { ptNext(); suNext(); }, 500); }, 300); };
+  ov._close = () => close();
   ov.addEventListener("click", e => { const op = e.target.closest("[data-suopen]");
     if(op){ close(() => { location.hash = "#where/details"; setTimeout(() => { const el = document.getElementById("wd-" + id); if(el) el.scrollIntoView({block: "start"}); }, 250); }); return; }
     if(e.target.closest(".su-go,.su-skip") || ov.classList.contains("done") && Date.now() - t0 > 1200) close(); });
@@ -12379,8 +12442,8 @@ function suRows(){
   const due = ME === "Amine" ? suDue() : [], row = (id, body, acts) => { const o = whereOpt(suStop(id)), p = (o.pics || [])[0]; return `<div class="pt-row su-row"><span class="su-th${p ? "" : " bad"}">${p ? spImg(p, "square200") : ""}</span><div>${body}</div><div class="pt-acts">${acts}</div></div>`; };
   return due.map(id => { const o = whereOpt(suStop(id)); return row(id, `<b>Are we in at ${esc(o.short)}?</b><small>Tap it once we're through the door. Each phone gets "New stay unlocked" once today.</small>`,
       `<button class="btn red sm" data-suin="${id}">${suArm === id ? "Tap again: we're in" : "We're in"}</button><button class="btn ghost sm" data-sutry="${id}">Preview it</button>`); })
-    .concat(suIns().filter(suLive).map(x => { const o = whereOpt(suStop(x.stop)); return row(x.stop, `<b>New stay unlocked</b><small>${esc(o.short)}, stay ${suNo(x.stop)} of ${STOPS.length}. In at ${esc(trClock(Date.parse(x.at)))} today.</small>`,
-      `<button class="btn ghost sm" data-suagain="${x.stop}">See it again</button>${ME === "Amine" ? `<button class="linkbtn tiny" data-suundo="${x.stop}">Undo</button>` : ""}`); }));
+    .concat(suIns().filter(suLive).map(x => { const o = whereOpt(suStop(x.stop)); return row(x.stop, `<b>New stay unlocked: ${esc(SU[x.stop].city)}</b>${suWas(x) ? "" : ` <span class="chip c-red">New</span>`}<small>${esc(o.short)}, stay ${suNo(x.stop)} of ${STOPS.length}. In at ${esc(trClock(Date.parse(x.at)))} today.</small>`,
+      `<button class="btn ${suWas(x) ? "ghost" : "red"} sm" data-suagain="${x.stop}">${suWas(x) ? "See it again" : "See it"}</button>${ME === "Amine" ? `<button class="linkbtn tiny" data-suundo="${x.stop}">Undo</button>` : ""}`); }));
 }
 /* on the stay's own card, for good once it is unlocked */
 const suAgainBtn = (id, cls) => SU[id] && suIn(id) ? `<button class="${cls || "btn ghost sm"}" data-suagain="${id}">See "New stay unlocked" again</button>` : "";
@@ -12391,7 +12454,7 @@ async function suSend(stay, on){
 document.addEventListener("click", e => {
   const t = e.target; let b;
   if((b = t.closest("[data-sutry]"))){ suPlay(b.dataset.sutry, true); return; }
-  if((b = t.closest("[data-suagain]"))){ suPlay(b.dataset.suagain); return; }
+  if((b = t.closest("[data-suagain]"))){ const x = suIns().find(y => y.stop === b.dataset.suagain); if(x && !suWas(x)){ suMark(x); ptCardPaint(); } suPlay(b.dataset.suagain); return; }
   if((b = t.closest("[data-suundo]"))){ b.disabled = true; suSend(b.dataset.suundo, false); return; }
   if((b = t.closest("[data-suin]"))){ const id = b.dataset.suin; clearTimeout(suArmT);
     if(suArm === id){ b.disabled = true; suSend(id, true); } else { suArm = id; ptCardPaint(); suArmT = setTimeout(() => { suArm = ""; ptCardPaint(); }, 6000); } }
@@ -12451,7 +12514,7 @@ function cityCard(){
   const p = cityPick(), auto = cityAuto(), on = cityNow(), opt = (k, t, s) => `<button class="city-o${p === k ? " on" : ""}" data-city="${k}" aria-pressed="${p === k}"><span class="city-sw c-${k === "auto" ? (auto || "orig") : k}" aria-hidden="true"></span><span><b>${t}</b><small>${s}</small></span></button>`;
   return `<section class="card city-card" id="cityCard"><div class="city-h"><span class="hanko sm ind" aria-hidden="true">色</span><div><b>Theme</b><small class="muted" style="display:block">The look changes with the city. This choice is kept on this phone only.</small></div></div>
     <div class="city-os" role="group" aria-label="Theme">${opt("auto", "Follow the trip", auto ? `${esc(CITY[auto].name)} now` : "The original look for now")}${opt("orig", "Original", "The look from the first days in Tokyo")}${CITY_LIST.map(k => opt(k, `${esc(CITY[k].name)} <span lang="ja">${CITY[k].kan}</span>`, esc(CITY[k].line))).join("")}</div>
-    <p class="tiny muted" style="margin:10px 0 0">${on ? `On now: ${esc(CITY[on].name)}.` : "On now: the original."} Only the colors change. Every button is where it was.</p>${typeof kyRow === "function" ? kyRow() : ""}</section>`;
+    <p class="tiny muted" style="margin:10px 0 0">${on ? `On now: ${esc(CITY[on].name)}.` : "On now: the original."} Only the colors change. Every button is where it was.</p></section>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest(".city-o[data-city]"); if(!b) return; store.set("j26-city", b.dataset.city); cityApply(); const c = document.getElementById("cityCard"); if(c) c.outerHTML = cityCard(); toast(b.dataset.city === "orig" ? "Back to the original look." : b.dataset.city === "auto" ? "The look follows the trip." : `${CITY[b.dataset.city].name} look is on.`); });
 cityApply();
@@ -12527,10 +12590,9 @@ document.addEventListener("click", e => {
    animation with the color and just like some nice scenery from here, like animated graphics, just making it look special").
    v206 (Amine, Dec 31 night: "Make sure you have the same for tomorrow when we go to Nara and Kobe, respectively"): Nara and Kobe
    each have their own scene, and the app shows the one for the city the plan has us in (cityDay in citytheme.js).
-   A scene lasts about five seconds; a tap anywhere goes on at once. Each scene plays at most once in 30 minutes on a phone, never
-   over a pop-up or while someone is typing. The Theme box under More can play them again or turn them off. With reduced motion a
+   A scene lasts about five seconds; a tap anywhere goes on at once. Each scene plays once on a phone (v208), never over a pop-up or
+   while someone is typing. The Animations card under More can play them again or stop them. With reduced motion a
    scene is one still picture. Everything is drawn here from plain shapes: no photo, no logo, no real sign. ---- */
-const KY_GAP = 30 * 60e3;
 const SCENES = {
   kyoto: {seal: "京<br>都", name: "Kyoto", line: "Temples, bamboo and matcha", art: `<svg class='ky-hill h1' viewBox='0 0 390 200' preserveAspectRatio='none' aria-hidden='true'><path d='M0 200V96Q60 40 130 78T260 56T390 86V200Z' fill='#9db86a'/></svg><svg class='ky-hill h2' viewBox='0 0 390 200' preserveAspectRatio='none' aria-hidden='true'><path d='M0 200V120Q70 70 150 110T300 92T390 124V200Z' fill='#6d9148'/></svg><svg class='ky-hill h3' viewBox='0 0 390 200' preserveAspectRatio='none' aria-hidden='true'><path d='M0 200V150Q90 112 190 146T390 140V200Z' fill='#3f6a34'/></svg><svg class='ky-pagoda' viewBox='0 0 120 220' aria-hidden='true'><path d='M60 2v30' stroke='#12241a' stroke-width='3' stroke-linecap='round'/><circle cx='60' cy='10' r='3.4' fill='#12241a'/><circle cx='60' cy='18' r='4.2' fill='#12241a'/><circle cx='60' cy='26' r='5' fill='#12241a'/><path d='M27.0 44 Q35.0 41 45.0 32 L75.0 32 Q85.0 41 93.0 44 L87.0 46 L33.0 46Z' fill='#12241a'/><rect x='48.5' y='46' width='23.0' height='22' fill='#1c3526'/><rect x='57.0' y='51' width='6' height='10' rx='1' fill='#f2d58a' opacity='.85'/><path d='M19.5 80 Q27.5 77 37.5 68 L82.5 68 Q92.5 77 100.5 80 L94.5 82 L25.5 82Z' fill='#12241a'/><rect x='44.8' y='82' width='30.5' height='22' fill='#1c3526'/><rect x='57.0' y='87' width='6' height='10' rx='1' fill='#f2d58a' opacity='.85'/><path d='M12.0 116 Q20.0 113 30.0 104 L90.0 104 Q100.0 113 108.0 116 L102.0 118 L18.0 118Z' fill='#12241a'/><rect x='41.0' y='118' width='38.0' height='22' fill='#1c3526'/><rect x='57.0' y='123' width='6' height='10' rx='1' fill='#f2d58a' opacity='.85'/><path d='M4.5 152 Q12.5 149 22.5 140 L97.5 140 Q107.5 149 115.5 152 L109.5 154 L10.5 154Z' fill='#12241a'/><rect x='37.2' y='154' width='45.5' height='22' fill='#1c3526'/><rect x='57.0' y='159' width='6' height='10' rx='1' fill='#f2d58a' opacity='.85'/><path d='M-3.0 188 Q5.0 185 15.0 176 L105.0 176 Q115.0 185 123.0 188 L117.0 190 L3.0 190Z' fill='#12241a'/><rect x='33.5' y='190' width='53.0' height='22' fill='#1c3526'/><rect x='57.0' y='195' width='6' height='10' rx='1' fill='#f2d58a' opacity='.85'/><rect x='18' y='212' width='84' height='8' fill='#12241a'/></svg><div class='ky-gates'><svg class='ky-gate g3' style='--d:1.45s' viewBox='0 0 100 92' aria-hidden='true'><path d='M0 12 Q50 2 100 12 L97 21 Q50 12 3 21Z' fill='#2a1712'/><path d='M4 20 Q50 11 96 20 L95 26 Q50 17 5 26Z' fill='#c8452b'/><rect x='12' y='34' width='76' height='7' fill='#c8452b'/><rect x='46' y='22' width='8' height='14' fill='#c8452b'/><rect x='20' y='24' width='9' height='68' fill='#c8452b'/><rect x='71' y='24' width='9' height='68' fill='#c8452b'/><rect x='18' y='86' width='13' height='6' fill='#2a1712'/><rect x='69' y='86' width='13' height='6' fill='#2a1712'/></svg><svg class='ky-gate g2' style='--d:1.25s' viewBox='0 0 100 92' aria-hidden='true'><path d='M0 12 Q50 2 100 12 L97 21 Q50 12 3 21Z' fill='#2a1712'/><path d='M4 20 Q50 11 96 20 L95 26 Q50 17 5 26Z' fill='#c8452b'/><rect x='12' y='34' width='76' height='7' fill='#c8452b'/><rect x='46' y='22' width='8' height='14' fill='#c8452b'/><rect x='20' y='24' width='9' height='68' fill='#c8452b'/><rect x='71' y='24' width='9' height='68' fill='#c8452b'/><rect x='18' y='86' width='13' height='6' fill='#2a1712'/><rect x='69' y='86' width='13' height='6' fill='#2a1712'/></svg><svg class='ky-gate g1' style='--d:1.05s' viewBox='0 0 100 92' aria-hidden='true'><path d='M0 12 Q50 2 100 12 L97 21 Q50 12 3 21Z' fill='#2a1712'/><path d='M4 20 Q50 11 96 20 L95 26 Q50 17 5 26Z' fill='#c8452b'/><rect x='12' y='34' width='76' height='7' fill='#c8452b'/><rect x='46' y='22' width='8' height='14' fill='#c8452b'/><rect x='20' y='24' width='9' height='68' fill='#c8452b'/><rect x='71' y='24' width='9' height='68' fill='#c8452b'/><rect x='18' y='86' width='13' height='6' fill='#2a1712'/><rect x='69' y='86' width='13' height='6' fill='#2a1712'/></svg></div><svg class='ky-bamboo bl' viewBox='0 0 140 420' preserveAspectRatio='xMidYMax meet' aria-hidden='true'><rect x='10' y='103' width='10' height='317' rx='5.0' fill='#4f8f45'/><rect x='9' y='137' width='12' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='183' width='12' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='229' width='12' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='275' width='12' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='321' width='12' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='367' width='12' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='413' width='12' height='3' rx='1.5' fill='#24492d'/><ellipse cx='-1.0' cy='123' rx='15' ry='4' fill='#4f8f45' transform='rotate(28 -1.0 123)'/><ellipse cx='31.0' cy='161' rx='15' ry='4' fill='#4f8f45' transform='rotate(-28 31.0 161)'/><ellipse cx='-1.0' cy='199' rx='15' ry='4' fill='#4f8f45' transform='rotate(28 -1.0 199)'/><ellipse cx='31.0' cy='237' rx='15' ry='4' fill='#4f8f45' transform='rotate(-28 31.0 237)'/><rect x='38' y='50' width='9' height='370' rx='4.5' fill='#356a2c'/><rect x='37' y='84' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='37' y='141' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='37' y='198' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='37' y='255' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='37' y='312' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='37' y='369' width='11' height='3' rx='1.5' fill='#24492d'/><ellipse cx='58.5' cy='70' rx='15' ry='4' fill='#356a2c' transform='rotate(-28 58.5 70)'/><ellipse cx='26.5' cy='108' rx='15' ry='4' fill='#356a2c' transform='rotate(28 26.5 108)'/><ellipse cx='58.5' cy='146' rx='15' ry='4' fill='#356a2c' transform='rotate(-28 58.5 146)'/><ellipse cx='26.5' cy='184' rx='15' ry='4' fill='#356a2c' transform='rotate(28 26.5 184)'/><rect x='70' y='87' width='12' height='333' rx='6.0' fill='#5a9a4c'/><rect x='69' y='121' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='175' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='229' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='283' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='337' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='391' width='14' height='3' rx='1.5' fill='#24492d'/><ellipse cx='60.0' cy='107' rx='15' ry='4' fill='#5a9a4c' transform='rotate(28 60.0 107)'/><ellipse cx='92.0' cy='145' rx='15' ry='4' fill='#5a9a4c' transform='rotate(-28 92.0 145)'/><ellipse cx='60.0' cy='183' rx='15' ry='4' fill='#5a9a4c' transform='rotate(28 60.0 183)'/><ellipse cx='92.0' cy='221' rx='15' ry='4' fill='#5a9a4c' transform='rotate(-28 92.0 221)'/><rect x='102' y='34' width='11' height='386' rx='5.5' fill='#3f7a3a'/><rect x='101' y='68' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='101' y='119' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='101' y='170' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='101' y='221' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='101' y='272' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='101' y='323' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='101' y='374' width='13' height='3' rx='1.5' fill='#24492d'/><ellipse cx='123.5' cy='54' rx='15' ry='4' fill='#3f7a3a' transform='rotate(-28 123.5 54)'/><ellipse cx='91.5' cy='92' rx='15' ry='4' fill='#3f7a3a' transform='rotate(28 91.5 92)'/><ellipse cx='123.5' cy='130' rx='15' ry='4' fill='#3f7a3a' transform='rotate(-28 123.5 130)'/><ellipse cx='91.5' cy='168' rx='15' ry='4' fill='#3f7a3a' transform='rotate(28 91.5 168)'/></svg><svg class='ky-bamboo br' viewBox='0 0 114 420' preserveAspectRatio='xMidYMax meet' aria-hidden='true'><rect x='10' y='52' width='9' height='368' rx='4.5' fill='#3f7a3a'/><rect x='9' y='86' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='132' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='178' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='224' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='270' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='316' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='362' width='11' height='3' rx='1.5' fill='#24492d'/><rect x='9' y='408' width='11' height='3' rx='1.5' fill='#24492d'/><ellipse cx='-1.5' cy='72' rx='15' ry='4' fill='#3f7a3a' transform='rotate(28 -1.5 72)'/><ellipse cx='30.5' cy='110' rx='15' ry='4' fill='#3f7a3a' transform='rotate(-28 30.5 110)'/><ellipse cx='-1.5' cy='148' rx='15' ry='4' fill='#3f7a3a' transform='rotate(28 -1.5 148)'/><ellipse cx='30.5' cy='186' rx='15' ry='4' fill='#3f7a3a' transform='rotate(-28 30.5 186)'/><rect x='40' y='89' width='12' height='331' rx='6.0' fill='#4f8f45'/><rect x='39' y='123' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='39' y='180' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='39' y='237' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='39' y='294' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='39' y='351' width='14' height='3' rx='1.5' fill='#24492d'/><rect x='39' y='408' width='14' height='3' rx='1.5' fill='#24492d'/><ellipse cx='62.0' cy='109' rx='15' ry='4' fill='#4f8f45' transform='rotate(-28 62.0 109)'/><ellipse cx='30.0' cy='147' rx='15' ry='4' fill='#4f8f45' transform='rotate(28 30.0 147)'/><ellipse cx='62.0' cy='185' rx='15' ry='4' fill='#4f8f45' transform='rotate(-28 62.0 185)'/><ellipse cx='30.0' cy='223' rx='15' ry='4' fill='#4f8f45' transform='rotate(28 30.0 223)'/><rect x='70' y='36' width='11' height='384' rx='5.5' fill='#356a2c'/><rect x='69' y='70' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='124' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='178' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='232' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='286' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='340' width='13' height='3' rx='1.5' fill='#24492d'/><rect x='69' y='394' width='13' height='3' rx='1.5' fill='#24492d'/><ellipse cx='59.5' cy='56' rx='15' ry='4' fill='#356a2c' transform='rotate(28 59.5 56)'/><ellipse cx='91.5' cy='94' rx='15' ry='4' fill='#356a2c' transform='rotate(-28 91.5 94)'/><ellipse cx='59.5' cy='132' rx='15' ry='4' fill='#356a2c' transform='rotate(28 59.5 132)'/><ellipse cx='91.5' cy='170' rx='15' ry='4' fill='#356a2c' transform='rotate(-28 91.5 170)'/></svg>`, bits: `<i style='left:9%;--s:3px;--t:5.0s;--w:0.0s;--x:-30px'></i><i style='left:46%;--s:4px;--t:6.3s;--w:1.7s;--x:-1px'></i><i style='left:83%;--s:5px;--t:7.6s;--w:0.2s;--x:28px'></i><i style='left:20%;--s:6px;--t:5.9s;--w:1.9s;--x:-3px'></i><i style='left:57%;--s:3px;--t:7.2s;--w:0.4s;--x:26px'></i><i style='left:94%;--s:4px;--t:5.5s;--w:2.1s;--x:-5px'></i><i style='left:31%;--s:5px;--t:6.8s;--w:0.6s;--x:24px'></i><i style='left:68%;--s:6px;--t:5.1s;--w:2.3s;--x:-7px'></i><i style='left:5%;--s:3px;--t:6.4s;--w:0.8s;--x:22px'></i><i style='left:42%;--s:4px;--t:7.7s;--w:2.5s;--x:-9px'></i><i style='left:79%;--s:5px;--t:6.0s;--w:1.0s;--x:20px'></i><i style='left:16%;--s:6px;--t:7.3s;--w:2.7s;--x:-11px'></i><i style='left:53%;--s:3px;--t:5.6s;--w:1.2s;--x:18px'></i><i style='left:90%;--s:4px;--t:6.9s;--w:2.9s;--x:-13px'></i><i style='left:27%;--s:5px;--t:5.2s;--w:1.4s;--x:16px'></i><i style='left:64%;--s:6px;--t:6.5s;--w:3.1s;--x:-15px'></i><i style='left:1%;--s:3px;--t:7.8s;--w:1.6s;--x:14px'></i><i style='left:38%;--s:4px;--t:6.1s;--w:0.1s;--x:-17px'></i><i style='left:75%;--s:5px;--t:7.4s;--w:1.8s;--x:12px'></i><i style='left:12%;--s:6px;--t:5.7s;--w:0.3s;--x:-19px'></i><i style='left:49%;--s:3px;--t:7.0s;--w:2.0s;--x:10px'></i><i style='left:86%;--s:4px;--t:5.3s;--w:0.5s;--x:-21px'></i>`},
   nara:  {seal: "奈<br>良", name: "Nara", line: "Bowing deer and the great hall", art: `<svg class='ky-hill h1' viewBox='0 0 390 200' preserveAspectRatio='none' aria-hidden='true'><path d='M0 200V110Q90 30 200 70T390 96V200Z' fill='#d9b45a'/></svg><svg class='ky-hill h2' viewBox='0 0 390 200' preserveAspectRatio='none' aria-hidden='true'><path d='M0 200V128Q80 96 170 118T390 112V200Z' fill='#9a8a36'/></svg><svg class='ky-hill h3' viewBox='0 0 390 200' preserveAspectRatio='none' aria-hidden='true'><path d='M0 200V150Q100 126 200 148T390 142V200Z' fill='#55662a'/></svg><svg class='nr-hall ky-in' style='--d:.6s' viewBox='0 0 260 150' aria-hidden='true'><path d='M0 98 Q22 94 44 78 L216 78 Q238 94 260 98 L248 105 L12 105Z' fill='#241410'/><path d='M42 56 Q60 52 76 36 L184 36 Q200 52 218 56 L208 63 L52 63Z' fill='#241410'/><rect x='74' y='31' width='112' height='6' fill='#241410'/><path d='M76 33 Q70 20 80 14 Q78 24 86 31Z' fill='#f2c14e'/><path d='M184 33 Q190 20 180 14 Q182 24 174 31Z' fill='#f2c14e'/><rect x='60' y='63' width='140' height='16' fill='#3a2218'/><rect x='28' y='105' width='204' height='38' fill='#3a2218'/><rect x='40' y='105' width='5' height='38' fill='#241410'/><rect x='64' y='105' width='5' height='38' fill='#241410'/><rect x='88' y='105' width='5' height='38' fill='#241410'/><rect x='112' y='105' width='5' height='38' fill='#241410'/><rect x='136' y='105' width='5' height='38' fill='#241410'/><rect x='160' y='105' width='5' height='38' fill='#241410'/><rect x='184' y='105' width='5' height='38' fill='#241410'/><rect x='208' y='105' width='5' height='38' fill='#241410'/><rect x='116' y='112' width='28' height='31' fill='#f6c56b' opacity='.9'/><rect x='129' y='112' width='2' height='31' fill='#241410'/><rect x='70' y='116' width='14' height='12' fill='#f6c56b' opacity='.55'/><rect x='94' y='116' width='14' height='12' fill='#f6c56b' opacity='.55'/><rect x='164' y='116' width='14' height='12' fill='#f6c56b' opacity='.55'/><rect x='188' y='116' width='14' height='12' fill='#f6c56b' opacity='.55'/><rect x='10' y='143' width='240' height='7' fill='#241410'/></svg><svg class='nr-lamp l1 ky-in' style='--d:1.0s' viewBox='0 0 30 64' aria-hidden='true'><path d='M2 16 Q15 2 28 16 L24 19 L6 19Z' fill='#4a4038'/><rect x='13' y='2' width='4' height='6' rx='2' fill='#4a4038'/><rect x='8' y='19' width='14' height='14' fill='#5a4e44'/><rect class='nr-glow' x='11' y='22' width='8' height='8' fill='#ffd27a'/><rect x='6' y='33' width='18' height='4' fill='#4a4038'/><rect x='12' y='37' width='6' height='19' fill='#5a4e44'/><rect x='5' y='56' width='20' height='7' rx='1' fill='#4a4038'/></svg><svg class='nr-lamp l2 ky-in' style='--d:1.15s' viewBox='0 0 30 64' aria-hidden='true'><path d='M2 16 Q15 2 28 16 L24 19 L6 19Z' fill='#4a4038'/><rect x='13' y='2' width='4' height='6' rx='2' fill='#4a4038'/><rect x='8' y='19' width='14' height='14' fill='#5a4e44'/><rect class='nr-glow' x='11' y='22' width='8' height='8' fill='#ffd27a'/><rect x='6' y='33' width='18' height='4' fill='#4a4038'/><rect x='12' y='37' width='6' height='19' fill='#5a4e44'/><rect x='5' y='56' width='20' height='7' rx='1' fill='#4a4038'/></svg><div class='nr-deer d1 ky-in' style='--d:1.3s'><svg viewBox='0 0 110 100' aria-hidden='true'><rect x='26' y='62' width='4.5' height='34' rx='2' fill='#7d4f26'/><rect x='36' y='62' width='4.5' height='34' rx='2' fill='#7d4f26'/><rect x='62' y='62' width='4.5' height='34' rx='2' fill='#7d4f26'/><rect x='72' y='62' width='4.5' height='34' rx='2' fill='#7d4f26'/><ellipse cx='50' cy='54' rx='31' ry='15' fill='#9a6331'/><ellipse cx='24' cy='50' rx='10' ry='11' fill='#9a6331'/><path d='M16 44 L10 40 L14 49Z' fill='#f4ead6'/><circle cx='34' cy='47' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='44' cy='44' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='55' cy='47' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='64' cy='45' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='40' cy='54' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='52' cy='55' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='28' cy='53' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='60' cy='54' r='1.9' fill='#f4ead6' opacity='.85'/><g class='nr-neck' style='transform-origin:74px 50px'><path d='M68 50 L80 24 L90 26 L84 54Z' fill='#9a6331'/><ellipse cx='91' cy='21' rx='11' ry='6.5' transform='rotate(-12 91 21)' fill='#9a6331'/><path d='M84 15 L80 6 L87 13Z' fill='#7d4f26'/><circle cx='96' cy='19' r='1.3' fill='#1e120c'/><ellipse cx='101' cy='23' rx='2' ry='1.5' fill='#1e120c'/><path d='M88 15 Q86 4 92 0 M88 9 L83 3 M90 6 L95 2' stroke='#e9dcc0' stroke-width='1.8' fill='none' stroke-linecap='round'/></g></svg></div><div class='nr-deer d2 ky-in' style='--d:1.5s'><svg viewBox='0 0 110 100' aria-hidden='true' style='transform:scaleX(-1)'><rect x='26' y='62' width='4.5' height='34' rx='2' fill='#7d4f26'/><rect x='36' y='62' width='4.5' height='34' rx='2' fill='#7d4f26'/><rect x='62' y='62' width='4.5' height='34' rx='2' fill='#7d4f26'/><rect x='72' y='62' width='4.5' height='34' rx='2' fill='#7d4f26'/><ellipse cx='50' cy='54' rx='31' ry='15' fill='#9a6331'/><ellipse cx='24' cy='50' rx='10' ry='11' fill='#9a6331'/><path d='M16 44 L10 40 L14 49Z' fill='#f4ead6'/><circle cx='34' cy='47' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='44' cy='44' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='55' cy='47' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='64' cy='45' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='40' cy='54' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='52' cy='55' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='28' cy='53' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='60' cy='54' r='1.9' fill='#f4ead6' opacity='.85'/><g><path d='M68 50 L80 24 L90 26 L84 54Z' fill='#9a6331'/><ellipse cx='91' cy='21' rx='11' ry='6.5' transform='rotate(-12 91 21)' fill='#9a6331'/><path d='M84 15 L80 6 L87 13Z' fill='#7d4f26'/><circle cx='96' cy='19' r='1.3' fill='#1e120c'/><ellipse cx='101' cy='23' rx='2' ry='1.5' fill='#1e120c'/><path d='M88 15 Q86 4 92 0 M88 9 L83 3 M90 6 L95 2' stroke='#e9dcc0' stroke-width='1.8' fill='none' stroke-linecap='round'/></g></svg></div><div class='nr-deer d3 ky-in' style='--d:1.7s'><svg viewBox='0 0 110 100' aria-hidden='true'><rect x='26' y='62' width='4.5' height='34' rx='2' fill='#7d4f26'/><rect x='36' y='62' width='4.5' height='34' rx='2' fill='#7d4f26'/><rect x='62' y='62' width='4.5' height='34' rx='2' fill='#7d4f26'/><rect x='72' y='62' width='4.5' height='34' rx='2' fill='#7d4f26'/><ellipse cx='50' cy='54' rx='31' ry='15' fill='#9a6331'/><ellipse cx='24' cy='50' rx='10' ry='11' fill='#9a6331'/><path d='M16 44 L10 40 L14 49Z' fill='#f4ead6'/><circle cx='34' cy='47' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='44' cy='44' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='55' cy='47' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='64' cy='45' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='40' cy='54' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='52' cy='55' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='28' cy='53' r='1.9' fill='#f4ead6' opacity='.85'/><circle cx='60' cy='54' r='1.9' fill='#f4ead6' opacity='.85'/><g class='nr-neck' style='transform-origin:74px 50px'><path d='M68 50 L80 24 L90 26 L84 54Z' fill='#9a6331'/><ellipse cx='91' cy='21' rx='11' ry='6.5' transform='rotate(-12 91 21)' fill='#9a6331'/><path d='M84 15 L80 6 L87 13Z' fill='#7d4f26'/><circle cx='96' cy='19' r='1.3' fill='#1e120c'/><ellipse cx='101' cy='23' rx='2' ry='1.5' fill='#1e120c'/><path d='M88 15 Q86 4 92 0 M88 9 L83 3 M90 6 L95 2' stroke='#e9dcc0' stroke-width='1.8' fill='none' stroke-linecap='round'/></g></svg></div>`, bits: `<i style='left:7%;--s:3px;--t:6.0s;--w:0.0s;--x:-25px'></i><i style='left:48%;--s:4px;--t:7.3s;--w:1.9s;--x:6px'></i><i style='left:89%;--s:5px;--t:8.6s;--w:0.4s;--x:-13px'></i><i style='left:30%;--s:3px;--t:6.9s;--w:2.3s;--x:18px'></i><i style='left:71%;--s:4px;--t:8.2s;--w:0.8s;--x:-1px'></i><i style='left:12%;--s:5px;--t:6.5s;--w:2.7s;--x:-20px'></i><i style='left:53%;--s:3px;--t:7.8s;--w:1.2s;--x:11px'></i><i style='left:94%;--s:4px;--t:6.1s;--w:3.1s;--x:-8px'></i><i style='left:35%;--s:5px;--t:7.4s;--w:1.6s;--x:23px'></i><i style='left:76%;--s:3px;--t:8.7s;--w:0.1s;--x:4px'></i><i style='left:17%;--s:4px;--t:7.0s;--w:2.0s;--x:-15px'></i><i style='left:58%;--s:5px;--t:8.3s;--w:0.5s;--x:16px'></i><i style='left:99%;--s:3px;--t:6.6s;--w:2.4s;--x:-3px'></i><i style='left:40%;--s:4px;--t:7.9s;--w:0.9s;--x:-22px'></i>`},
@@ -12538,8 +12600,10 @@ const SCENES = {
 };
 const kyNowKey = (t = Date.now()) => { const k = typeof cityDay === "function" ? cityDay(t) : ""; return SCENES[k] ? k : ""; };
 const kyDay = (t = Date.now()) => kyNowKey(t) ? DAYS_ISO.indexOf(jstIso(t)) : -1;
-const kyOff = () => !!store.get("j26-ky-off", false);
-const kyAt = k => Number(store.get(k === "kyoto" ? "j26-ky-at" : "j26-ky-at-" + k, 0));
+/* v208: a city's scene plays once on a phone, on that city's day. It used to play at every open, at most once in 30 minutes, and that
+   was the replay people were tired of. */
+const kyOff = () => !animOk("city");
+const kySeenKey = k => "c:" + k + "|" + jstIso(Date.now());
 function kyPlay(test, which){
   const k = which && SCENES[which] ? which : kyNowKey(), S = SCENES[k]; if(ptOn || !S || document.querySelector(".ky")) return false;
   const i = test ? DAYS.findIndex(d => CITY[k] && d.cc === CITY[k].cc) : DAYS_ISO.indexOf(jstIso(Date.now())); if(i < 0) return false; ptOn = true;
@@ -12548,28 +12612,25 @@ function kyPlay(test, which){
   const ov = document.createElement("div"); ov.className = "ky s-" + k + (still ? " still" : ""); ov.dataset.scene = k; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", `${S.name}. Day ${i + 1} of ${DAYS.length}. Tap to go on.`); ov.tabIndex = -1;
   ov.innerHTML = `<div class="ky-sky" aria-hidden="true"></div><div class="ky-sun" aria-hidden="true"></div><div class="ky-mist" aria-hidden="true"></div>${S.art}<div class="ky-snow" aria-hidden="true">${S.bits}</div>
     <div class="ky-txt"><span class="ky-seal" lang="ja" aria-hidden="true">${S.seal}</span><p class="ky-hi">${hi}</p><h2>${S.name}</h2><p class="ky-day">Day ${i + 1} of ${DAYS.length} · ${esc(p.wd)} ${esc(p.mon)} ${p.d}</p><p class="ky-line">${S.line}</p></div>
-    <p class="ky-hint">${test ? "Preview. " : ""}Tap to go on</p>`;
+    <p class="ky-hint">${test ? "Preview. " : ""}Tap to go on</p>${animBtn("city", test)}`;
   document.body.appendChild(ov); document.body.classList.add("noscroll");
-  if(!test) store.set(k === "kyoto" ? "j26-ky-at" : "j26-ky-at-" + k, Date.now());
+  if(!test) animMark(kySeenKey(k));
   let done = false; const timers = [];
   const close = () => { if(done) return; done = true; timers.forEach(clearTimeout); document.removeEventListener("keydown", key); ov.classList.add("bye");
     setTimeout(() => { ov.remove(); ptOn = false; if(!document.querySelector(".bd-ov.open,.who-ov.open")) document.body.classList.remove("noscroll"); if(!test) setTimeout(() => { try{ ptNext(); suNext(); }catch(_){} }, 500); }, still ? 0 : 420); };
   const key = e => { if(e.key === "Escape" || e.key === "Enter" || e.key === " ") close(); };
+  ov._close = close;
   ov.addEventListener("click", close); document.addEventListener("keydown", key);
   timers.push(setTimeout(() => ov.classList.add("open"), 30), setTimeout(close, still ? 3200 : 5600));
   return true;
 }
 function kyNext(n = 0){
-  const k = kyNowKey(); if(kyOff() || !k || document.hidden || Date.now() - kyAt(k) < KY_GAP) return;
+  const k = kyNowKey(); if(!k || document.hidden || kyOff() || animSeen(kySeenKey(k))) return;
   if(ptOn || (typeof gateOn === "function" && gateOn()) || document.querySelector(".bd-ov.open,.who-ov.open,.lb.open") || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "")){ if(n < 6) setTimeout(() => kyNext(n + 1), 2500); return; }
   kyPlay();
 }
-/* in the Theme box under More */
-const kyRow = () => `<div class="ky-row"><b>Opening scenes</b><small class="muted" style="display:block">On a day trip the app opens with a short scene of that city, at most once in 30 minutes.</small><div class="row" style="margin-top:8px;flex-wrap:wrap">${Object.keys(SCENES).map(k => `<button class="btn ghost sm" data-kyplay="${k}">Play ${SCENES[k].name}</button>`).join("")}<button class="btn ghost sm" data-kyoff aria-pressed="${!kyOff()}">${kyOff() ? "They are off. Turn them on" : "Turn them off"}</button></div></div>`;
-document.addEventListener("click", e => {
-  const b = e.target.closest("[data-kyplay]"); if(b){ kyPlay(true, b.dataset.kyplay); return; }
-  if(e.target.closest("[data-kyoff]")){ store.set("j26-ky-off", !kyOff()); const c = document.getElementById("cityCard"); if(c && typeof cityCard === "function") c.outerHTML = cityCard(); toast(kyOff() ? "The opening scenes are off on this phone." : "The opening scenes are on."); }
-});
+/* "Play one now" sits in the Animations card under More (anim.js) */
+document.addEventListener("click", e => { const b = e.target.closest ? e.target.closest("[data-kyplay]") : null; if(b) kyPlay(true, b.dataset.kyplay); });
 setTimeout(kyNext, 900);
 document.addEventListener("visibilitychange", () => { if(!document.hidden) setTimeout(kyNext, 400); });
 
@@ -13839,5 +13900,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v207-->
+<!--j26-end:v208-->
 </html>
