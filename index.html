@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=210,done=0;
+(function(){var V=211,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -3323,7 +3323,7 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 210;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 211;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Jan 1, 2027';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -3611,13 +3611,13 @@ const DAYS = [
     {t:"Leave Tamachi by ~4 PM", b:"Maghrib at Shibuya PARCO 5F, then the karts", n:"Maghrib is 4:40 PM. Pray at PARCO 5F (PARCO is closed Jan 1 and 2 and reopens Jan 3; Jan 3 hours not posted yet; prayer room 11 AM to 9 PM), then walk about 10 min to Street Kart for the 5:30 PM check-in. Isha after the karts, at dinner. PARCO's Jan 3 hours get checked by Dec 18.", map:"Shibuya PARCO"},
     {t:"5:30 PM", b:"Street karts in costume, Shibuya", pic:"karts", n:"Bring your paper driving permit (the AAA booklet), your passport and your US license: copies and phone photos are refused, and there's no refund. Booked and paid: Street Kart's Shibuya #1 shop, all 6 of us. Check in at 5:30 PM and we leave at 6, all 6 together in one group with one guide, for 45 to 60 minutes past Shibuya Crossing, Harajuku and Omotesando. ¥19,000 each with full insurance. Bring your original AAA permit (the paper booklet) and your passport, plus your US license. Copies and phone photos are refused, and without them you can't drive and there's no refund. Pick a costume at the shop or bring your own, but no Mario costumes. Wear warm layers: it's open-air and cold at night.", link:"https://streetkart.com/en/", key:true},
     {t:"Night", b:"Shibuya crossing with the full group", pic:"shibuya-all", map:"Shibuya Scramble Crossing"},
-    {t:"After", b:"Cab or train back", n:"6 of us fit in 2 taxis, about ¥1,000 to ¥1,500 each to Tamachi, 20% more after 10 PM. Trains run until about midnight."},
+    {t:"8:00 PM", e:"10:00 PM", b:"Dinner at Zauo Shibuya: catch your own fish", n:"Booked: a table for 6 at 8:00 PM, under Amine's name. You fish from the tanks inside the restaurant and the kitchen cooks what you catch. Nothing is prepaid and no course is booked, so we pay for what we catch and order. The table is released if we are more than 15 minutes late, and the seating is 2 hours. It is about a 15 minute walk from the kart shop, past Shibuya Crossing. Address: Jinnan 1-19-3, basement floor.", map:"Zauo Shibuya", key:true},
+    {t:"~10 PM", b:"Cab or train back", n:"6 of us fit in 2 taxis, about ¥1,000 to ¥1,500 each to Tamachi, 20% more after 10 PM. Trains run until about midnight."},
    ],
    food:[
     "Breakfast: included at Lakeland.",
     "Lunch after the 1:35 PM bus into Shinjuku: a konbini, or whatever halal or seafood place is open near Busta Shinjuku or Tamachi. We decide on the day.",
-    ["Halal Wagyu Stall, Udagawa-cho","https://www.google.com/maps/search/?api=1&query=Halal+Wagyu+Stall+Udagawacho+Shibuya","halal","Dinner after the karts, about 7:30 PM, first pick. Has a prayer space with wudu. Two addresses are listed for it (29-3 and 20-7 Udagawa-cho); it gets checked before the trip."],
-    ["Gyumon Yakiniku Shibuya","https://www.google.com/maps/search/?api=1&query=Gyumon+Yakiniku+Shibuya","halal","Dinner fallback: halal-certified, open to 11 PM. Shinjuku-tei Shibuya (halal ramen) is the other fallback."],
+    ["Zauo Shibuya","https://www.google.com/maps/search/?api=1&query=Zauo+Shibuya","fish","Dinner, booked for 8:00 PM: a table for 6 under Amine's name. You fish from the tanks inside the restaurant and the kitchen cooks what you catch. Nothing is prepaid and no course is booked, so we pay for what we catch and order. Be on time: the table is released if we are more than 15 minutes late. This replaces the earlier dinner ideas for tonight."],
    ],
  },
  { id:"jan-4", leave:"Leave Tamachi by 9:00 AM.", pic:"capybara", city:"Tokyo", cc:"tok", kan:"東京", short:"Dojo, wanko soba, capybaras", title:"Akatsuki Dojo, wanko soba, capybaras", stay:"tokyo2", people:6,
@@ -4507,7 +4507,7 @@ const TIME_SRC = {
  "jan-1": {"Leave the house": ["7:25 AM", "7:35 AM"], "Kintetsu train": ["8:20 AM", "9 AM", 1], "Nara deer": ["9 AM", "10:15 AM"], "Leave Todai-ji": ["10:15 AM", "10:35 AM"], "Through train": ["10:36 AM", "11:58 AM", 1], "Jumu'ah": ["12:15 PM", "1:05 PM"], "Kobe: lunch": ["~1:15 PM", "5 PM"], "Hanshin": ["~5:20 PM", "6 PM"]},
  "jan-2": {"Check out in Osaka": ["6:20 AM", "6:35 AM"], "Hikari 640": ["7:36 AM", "9:57 AM", 1], "Fujikyu": ["10:20 AM", "11:50 AM", 1], "Bikes": ["~12 PM", "2:30 PM"], "Mt Fuji Panoramic": ["~3 PM", "4:15 PM"], "Check in at Lakeland": ["~5 PM", "5:20 PM"], "Maghrib at the stay": ["~5:20 PM", "5:35 PM"]},
  "jan-3": {"Sunrise": ["6:55 AM", "7:30 AM"], "Check out and take": ["10:00 AM", "10:10 AM"], "Fuji Lawson": ["~10:10 AM", "11:30 AM"], "At the bus stop": ["11:35 AM", "11:50 AM", 1], "Keio bus": ["11:50 AM", "1:35 PM", 1], "Check in at Tamachi": ["~3 PM", "4 PM"],
-  "Maghrib at Shibuya": ["~4:40 PM", "5:10 PM"], "Street karts": ["5:30 PM", "7 PM"], "Shibuya crossing": ["~7:15 PM", "8 PM"], "Cab or train": ["~8 PM", "8:30 PM"]},
+  "Maghrib at Shibuya": ["~4:40 PM", "5:10 PM"], "Street karts": ["5:30 PM", "7 PM"], "Shibuya crossing": ["~7:15 PM", "8 PM"], "Cab or train": ["~10 PM", "10:30 PM"]},
  "jan-4": {"Akatsuki": ["10:00 AM", "11:30 AM", 1], "Wanko": ["3:00 PM", "3:40 PM"], "Capybara": ["5:00 PM", "5:30 PM", 1], "Last dinner": ["7:30 PM", "9:30 PM"]},
  "jan-5": {"Check out of Tamachi": ["7:05 AM", "7:15 AM"], "teamLab": ["8:00 AM", "10 AM"], "Early lunch": ["10:30 AM", "11:15 AM"], "Sam heads back": ["~12 PM", "12:45 PM"], "Sam heads to Narita": ["~1:10 PM", "2:40 PM"], "Nezu": ["~12 PM", "2:30 PM"], "Sam heads to the tax": ["~2:45 PM", "3:15 PM"],
   "Amine, Eb and Mousa leave": ["3:45 PM", "4:20 PM"], "Amine, Eb and Mousa head": ["~4:25 PM", "4:50 PM"]}
@@ -13920,5 +13920,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v210-->
+<!--j26-end:v211-->
 </html>
