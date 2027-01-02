@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=212,done=0;
+(function(){var V=213,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -3330,7 +3330,7 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 212;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 213;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Jan 1, 2027';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -3480,7 +3480,7 @@ const DAYS = [
     {t:"~4:40 PM", b:"Maghrib at Shibuya PARCO 5F", n:"Prayer room with wudu, 11 AM to 9 PM, one floor below JoJo World. Maghrib is 4:35 PM. Sam reaches Shibuya about 6 PM and can pray on arrival (Isha is 6:02 PM).", map:"Shibuya PARCO"},
     {t:"Evening", b:"JoJo World Shibuya", pic:"jojo-shibuya", n:"PARCO 6F, plan 2 hours, open until 9 PM. Free entry, attractions ¥660 to ¥990. It may switch to numbered tickets over the holidays, so check @THE_JOJO_WORLD the night before. Leave at 5:20 PM to meet Sam. There is time to come back after Shibuya Sky: the Pokémon Center is on the same floor.", link:"https://bandainamco-am.co.jp/official_shop/jojo/tokyo/", key:true},
     {t:"5:30 PM", b:"Meet Sam at Shibuya Station, platform 3", n:"Everyone goes. Tap in with Suica, or buy a platform ticket (入場券, ¥160), and wait on platform 3 at the car number he texts. His train comes in at 5:37 PM. If he texts that he is on the later one, it comes in at 6:08 PM, so be there by 6:00. His suitcase goes in a large locker inside the Central Gate (中央改札), by the stairs to platforms 3 and 4, before we leave the station. The Shibuya Sky building has no lockers for it. Then go out the Central Gate and up.", go:"#arrive/sam", goLabel:"His guide", map:"JR Shibuya Station", key:true},
-    {t:"6:20 PM", b:"Shibuya Sky at night, with Sam", pic:"shibuya-sky", n:"Booked: entry is 6:20 to 6:39 PM, and late arrivals can be turned away. Bring your passport. A night view, moved from sunset so Sam can come (he reaches Shibuya at 5:37 or 6:08 PM). Suitcases can't go up and the building has no large lockers, so Sam's stays in a station locker.", link:"https://www.shibuya-scramble-square.com/sky/", key:true},
+    {t:"6:20 PM", bk:true, b:"Shibuya Sky at night, with Sam", pic:"shibuya-sky", n:"Booked: entry is 6:20 to 6:39 PM, and late arrivals can be turned away. Bring your passport. A night view, moved from sunset so Sam can come (he reaches Shibuya at 5:37 or 6:08 PM). Suitcases can't go up and the building has no large lockers, so Sam's stays in a station locker.", link:"https://www.shibuya-scramble-square.com/sky/", key:true},
     {t:"", b:"Pokémon Center Shibuya", pic:"pokecenter", n:"Same floor as JoJo World, so you can finish that one too.", link:"https://www.pokemon.co.jp/shop/en/"},
     {t:"", b:"Mugiwara Store Shibuya (One Piece)", n:"The biggest Straw Hat shop, on 6F of MAGNET by SHIBUYA109 at the crossing (not in PARCO). 10 AM to 9 PM.", map:"MAGNET by SHIBUYA109"},
     {t:"Night", b:"Shibuya crossing on the way out (we cross it again on Jan 3 with everyone)", pic:"shibuya-night", map:"Shibuya Scramble Crossing"},
@@ -3502,7 +3502,7 @@ const DAYS = [
     {t:"5 to 7 PM (optional)", b:"Language exchange cafe, Kanda", n:"Kopan Japan's free Japanese and English meetup at English Only Cafe (Kanda Ogawamachi, about 15 min from Asakusa). Small tables that rotate, so we meet locals and other travelers. One drink required, from about $3, and soft drinks count. You have to join their Meetup group and tap Attend first, and it may skip New Year week. Back in Asakusa for Fawwaz at 7:30."},
     {t:"3:00 PM", b:"Fawwaz lands at Narita", n:"He takes the Narita Express to Shinjuku and a taxi to the Kita-Shinjuku apartment to drop his bags. Amine texts him the door code that morning."},
     {t:"About 7:30 PM", b:"Fawwaz meets us at Kaminarimon gate", n:"Now we're all 6. Until then the afternoon in Asakusa is free.", key:true},
-    {t:"8:00 PM", b:"Halal Wagyu Yakiniku Panga", pic:"panga", n:"Booked: table for 6 at 8:00 PM. Kaminarimon 2-1-13, 4th floor, about a minute from Asakusa Station Exit 4. Halal certified; we order and pay at the table. Omar A's pick.", map:"Halal Wagyu Yakiniku Panga Asakusa", key:true},
+    {t:"8:00 PM", bk:true, b:"Halal Wagyu Yakiniku Panga", pic:"panga", n:"Booked: table for 6 at 8:00 PM. Kaminarimon 2-1-13, 4th floor, about a minute from Asakusa Station Exit 4. Halal certified; we order and pay at the table. Omar A's pick.", map:"Halal Wagyu Yakiniku Panga Asakusa", key:true},
    ],
    food:[
     ["Asakusa Sushi Ken","https://www.google.com/maps/search/?api=1&query=Asakusa+Sushi+Ken+halal","halal","Halal sushi in Asakusa, certified. Book ahead."],
@@ -3519,7 +3519,7 @@ const DAYS = [
    items:[
     {t:"7:05 AM", b:"Leave the apartment together for Shinagawa", n:"Check out and all go together. First the 7-Eleven by Higashi-Nakano (1-36-7, open 24 hours), where Fawwaz, and anyone else with a big suitcase, ships it to the Tamachi hotel for Jan 3 (about $20). Then the train from Higashi-Nakano to Shinagawa, to be at the Shinkansen gates by 8:25 for the tickets. Choice B bags can also go from this 7-Eleven. A bag shipped here comes back on Jan 3, so four days of clothes, your warm layers, medicine and chargers stay in your backpack."},
     {t:"~8:25 AM", b:"Tickets at Shinagawa", n:"Amine prints all 6 Dec 30 tickets at the EX-logo machine by the Shinkansen gates (pickup code + his Smart EX password; one reservation at a time). If the machine rejects the code, issue a new one in the app on the spot (one-time password by email) and scan that. Everyone takes their own ticket, puts it in the gate, and takes it back. Keep it until you exit at Shin-Osaka. A lost ticket means buying a new one on the spot."},
-    {t:"8:49 AM", k:"train-dec30", b:"Nozomi 335, Shinagawa to Shin-Osaka", pic:"shinkansen", n:"Booked for all 6, arriving 11:09 AM. Seats: Car 2, row 13 C, D, E and row 14 C, D, E. D and E face Mt Fuji (E is the window), so swap halfway if you like. We leave the apartment together at 7:05 AM.", key:true},
+    {t:"8:49 AM", k:"train-dec30", bk:true, b:"Nozomi 335, Shinagawa to Shin-Osaka", pic:"shinkansen", n:"Booked for all 6, arriving 11:09 AM. Seats: Car 2, row 13 C, D, E and row 14 C, D, E. D and E face Mt Fuji (E is the window), so swap halfway if you like. We leave the apartment together at 7:05 AM.", key:true},
     {t:"~11:15 AM", b:"Jan 2 tickets at Shin-Osaka", n:"Machines open for the Jan 2 train today (3 days ahead), so Amine prints all 6 Hikari 640 tickets now, before we leave the station. No ticket errand on Jan 2 morning."},
     {t:"Midday", b:"Drop bags at the Osaka stay", n:"The Kishinosato house takes bags around noon, and the host will try to let us in early."},
     {t:"Afternoon", b:"JoJo World Osaka", pic:"jojo-osaka", n:"LUCUA South 10F at Umeda, villain themed and bigger than Shibuya. Plan 2 hours. Umeda is one stop from Shin-Osaka. The Mugiwara Store (One Piece) and Nintendo OSAKA are in the same building, on 13F. Dec 30 is a normal day (10 AM to 8 PM). The floor closes early on Dec 31 and is shut Jan 1 and 2.", link:"https://bandainamco-am.co.jp/official_shop/jojo/osaka/", key:true},
@@ -3589,8 +3589,8 @@ const DAYS = [
    pins:["shinosaka","mishima","kawaguchiko","ropeway"],
    items:[
     {t:"6:35 AM", b:"Check out in Osaka", n:"Out the door by 6:35 AM for the 7:36 train. Anyone who shipped their big bag sent it on Jan 1, so today is backpacks only."},
-    {t:"7:36 AM", k:"train-jan2", b:"Hikari 640, Shin-Osaka to Mishima", pic:"shinkansen", n:"Booked for all 6, arriving 9:57 AM. Seats: Car 14, row 5 C, D, E and row 6 C, D, E. D and E face Mt Fuji (E is the window). Leave the Osaka house by 6:35 AM. Tickets were printed Dec 30; each person has their own.", key:true},
-    {t:"10:20 AM", k:"bus-jan2", b:"Fujikyu bus, Mishima to Kawaguchiko", n:"Fujikyu bus 10:20 AM from Mishima Station South Exit (stop 2) to Kawaguchiko Station, arrives 11:50. Booked for all 6, seats together. Be at the stop by 10:05.", map:"Mishima Station South Exit bus stop", key:true},
+    {t:"7:36 AM", k:"train-jan2", bk:true, b:"Hikari 640, Shin-Osaka to Mishima", pic:"shinkansen", n:"Booked for all 6, arriving 9:57 AM. Seats: Car 14, row 5 C, D, E and row 6 C, D, E. D and E face Mt Fuji (E is the window). Leave the Osaka house by 6:35 AM. Tickets were printed Dec 30; each person has their own.", key:true},
+    {t:"10:20 AM", k:"bus-jan2", bk:true, b:"Fujikyu bus, Mishima to Kawaguchiko", n:"Fujikyu bus 10:20 AM from Mishima Station South Exit (stop 2) to Kawaguchiko Station, arrives 11:50. Booked for all 6, seats together. Be at the stop by 10:05.", map:"Mishima Station South Exit bus stop", key:true},
     {t:"Afternoon", b:"Bikes around the lake", pic:"bikes", n:"Rent at the station and ride the shore with Fuji in view. Last rental is 3 PM in winter, with a 2-hour minimum; Soranoshita, across from the station, takes online reservations.", map:"bicycle rental Kawaguchiko Station", key:true},
     {t:"Afternoon", b:"Mt Fuji Panoramic Ropeway", pic:"ropeway", n:"Last ride up 4:20 PM in winter, last ride down 4:40 PM. ¥1,200 round trip from Nov 1.", link:"https://www.mtfujiropeway.jp/en/"},
     {t:"5 to 6 PM", b:"Check in at Lakeland", pic:"ryokan", n:"Be there by 6: dinner needs us in by 7, and book the private hot spring the moment we check in. At check-in, also tell the desk that 6 of us need the 10:00 AM shuttle to Kawaguchiko Station on Jan 3. It is the last morning run.", key:true},
@@ -3613,12 +3613,12 @@ const DAYS = [
     {t:"10:00 AM", b:"Check out and take Lakeland's free shuttle", n:"Check out and take Lakeland's free morning shuttle to Kawaguchiko Station (about 6 min; the 10:00 is its last run, so tell the desk at check-in on Jan 2 that 6 of us need it). Check-out is 10 AM sharp.", key:true},
     {t:"~10:10 to 11:30 AM", b:"Fuji Lawson photo", pic:"lawson", n:"The Lawson by the station. The low tarp barrier doesn't block the shot.", map:"Lawson Kawaguchiko Ekimae"},
     {t:"By 11:35 AM", b:"At the bus stop", n:"At Kawaguchiko Station, for the 11:50 Keio bus."},
-    {t:"11:50 AM", k:"bus-jan3", b:"Keio bus, Kawaguchiko to Shinjuku", n:"Keio bus 11:50 AM from Kawaguchiko Station to Busta Shinjuku (South Exit), arrives 1:35 PM. Booked for all 6, front two rows (1A to 2B). Be at the stop by 11:35. Amine shows the phone ticket.", map:"Kawaguchiko Station bus stop", key:true},
+    {t:"11:50 AM", k:"bus-jan3", bk:true, b:"Keio bus, Kawaguchiko to Shinjuku", n:"Keio bus 11:50 AM from Kawaguchiko Station to Busta Shinjuku (South Exit), arrives 1:35 PM. Booked for all 6, front two rows (1A to 2B). Be at the stop by 11:35. Amine shows the phone ticket.", map:"Kawaguchiko Station bus stop", key:true},
     {t:"~3 PM", b:"Check in at Tamachi", n:"Drop bags, rest and change. Check-in is 3 PM, and the desk holds bags if we're early. Shipped bags should be waiting at the desk."},
     {t:"Leave Tamachi by ~4 PM", b:"Maghrib at Shibuya PARCO 5F, then the karts", n:"Maghrib is 4:40 PM. Pray at PARCO 5F (PARCO is closed Jan 1 and 2 and reopens Jan 3; Jan 3 hours not posted yet; prayer room 11 AM to 9 PM), then walk about 10 min to Street Kart for the 5:30 PM check-in. Isha after the karts, at dinner. PARCO's Jan 3 hours get checked by Dec 18.", map:"Shibuya PARCO"},
-    {t:"5:30 PM", b:"Street karts in costume, Shibuya", pic:"karts", n:"Bring your paper driving permit (the AAA booklet), your passport and your US license: copies and phone photos are refused, and there's no refund. Booked and paid: Street Kart's Shibuya #1 shop, all 6 of us. Check in at 5:30 PM and we leave at 6, all 6 together in one group with one guide, for 45 to 60 minutes past Shibuya Crossing, Harajuku and Omotesando. ¥19,000 each with full insurance. Bring your original AAA permit (the paper booklet) and your passport, plus your US license. Copies and phone photos are refused, and without them you can't drive and there's no refund. Pick a costume at the shop or bring your own, but no Mario costumes. Wear warm layers: it's open-air and cold at night.", link:"https://streetkart.com/en/", key:true},
+    {t:"5:30 PM", bk:true, b:"Street karts in costume, Shibuya", pic:"karts", n:"Bring your paper driving permit (the AAA booklet), your passport and your US license: copies and phone photos are refused, and there's no refund. Booked and paid: Street Kart's Shibuya #1 shop, all 6 of us. Check in at 5:30 PM and we leave at 6, all 6 together in one group with one guide, for 45 to 60 minutes past Shibuya Crossing, Harajuku and Omotesando. ¥19,000 each with full insurance. Bring your original AAA permit (the paper booklet) and your passport, plus your US license. Copies and phone photos are refused, and without them you can't drive and there's no refund. Pick a costume at the shop or bring your own, but no Mario costumes. Wear warm layers: it's open-air and cold at night.", link:"https://streetkart.com/en/", key:true},
     {t:"Night", b:"Shibuya crossing with the full group", pic:"shibuya-all", map:"Shibuya Scramble Crossing"},
-    {t:"8:00 PM", e:"10:00 PM", b:"Dinner at Zauo Shibuya: catch your own fish", n:"Booked: a table for 6 at 8:00 PM, under Amine's name. You fish from the tanks inside the restaurant and the kitchen cooks what you catch. Nothing is prepaid and no course is booked, so we pay for what we catch and order. The table is released if we are more than 15 minutes late, and the seating is 2 hours. It is about a 15 minute walk from the kart shop, past Shibuya Crossing. Address: Jinnan 1-19-3, basement floor.", map:"Zauo Shibuya", key:true},
+    {t:"8:00 PM", e:"10:00 PM", bk:true, b:"Dinner at Zauo Shibuya: catch your own fish", n:"Booked: a table for 6 at 8:00 PM, under Amine's name. You fish from the tanks inside the restaurant and the kitchen cooks what you catch. Nothing is prepaid and no course is booked, so we pay for what we catch and order. The table is released if we are more than 15 minutes late, and the seating is 2 hours. It is about a 15 minute walk from the kart shop, past Shibuya Crossing. Address: Jinnan 1-19-3, basement floor.", map:"Zauo Shibuya", key:true},
     {t:"~10 PM", b:"Cab or train back", n:"6 of us fit in 2 taxis, about ¥1,000 to ¥1,500 each to Tamachi, 20% more after 10 PM. Trains run until about midnight."},
    ],
    food:[
@@ -3632,10 +3632,10 @@ const DAYS = [
    travel:"The dojo is 7 min on foot from Waseda station on the Tozai line, or 5 min from the Waseda stop on the Toden tram. Takadanobaba, on the Yamanote line, is 1 stop from Waseda. Shinjuku for the wanko soba and Harajuku for the capybaras are on the Yamanote line too, the same loop as the hotel.",
    pins:["akatsuki","harajuku"],
    items:[
-    {t:"10:00 to 11:30 AM", b:"Akatsuki Dojo: kickboxing and MMA basics", n:"A private lesson for our group, 10:00 to 11:30 AM. Waseda Trust Building B1F, 1-10-4 Nishi-Waseda, Shinjuku-ku: 5 min on foot from the Waseda stop on the Toden tram, or 7 min from Waseda station on the Tozai line. Five of us train: Amine, Eb, Mousa, Sam and Hadey. Fawwaz sits this one out. Booked and paid: ¥25,000 for the five who train, ¥5,000 each (about $31). Amine paid it, so Eb, Mousa, Sam and Hadey each have that share on their tab. Bring workout clothes, a towel and water. Five pairs of boxing gloves are lent free.", map:"早稲田総合格闘技ジム 暁道場", key:true},
-    {t:"3:00 PM", k:"wanko-soba", b:"Wanko soba challenge (Kuru Kuru Wanko, Shinjuku)", n:"All-you-can-eat bite-size soba for 40 minutes off a conveyor belt; stack your bowls to count your score. Standing counter, one soft drink or topping included. Booked for all six. Be there by 2:50 PM; Amine shows the booking on his phone. The regular broth is bonito (fish) stock with no mirin or sake, by the shop's own page. The shop calls itself halal-friendly, not certified, and says its vegetarian broth is not halal-compliant. Alcohol is sold as an extra drink, so just don't order it. J Gold Bldg 5F, 1-22-9 Kabukicho, 4 min from JR Shinjuku east exit.", map:"Kuru Kuru Wanko Kabukicho", key:true},
-    {t:"5:00 PM", b:"Capybara cafe, all six", pic:"capybara", n:"Booked: Capybara Cafe moffu, Harajuku (1-6-9 Jingumae, 1F). 30 minutes with the capybaras plus all-you-can-drink, ¥4,000 each, no refunds. Be at the door by 4:55: entry opens 5 minutes before the slot and there is no waiting area. From wanko soba in Shinjuku it is about 10 min on the Yamanote line.", map:"Capybara Cafe moffu Harajuku", key:true},
-    {t:"7:30 PM", b:"Last dinner together: Diyafa", n:"Booked on TableCheck: Mon Jan 4, 7:30 PM, all 6 of us. Everyone's meal picks are in. Certified halal A5 wagyu sukiyaki, 2F 2-18-4 Shiba, about 6 min on foot from Mita, by our Tamachi hotel. ¥10,000 to ¥22,000 ($63 to $139) each at dinner. Shoes off in the tatami room.", map:"Diyafa 2-18-4 Shiba Minato", key:true},
+    {t:"10:00 to 11:30 AM", bk:true, b:"Akatsuki Dojo: kickboxing and MMA basics", n:"A private lesson for our group, 10:00 to 11:30 AM. Waseda Trust Building B1F, 1-10-4 Nishi-Waseda, Shinjuku-ku: 5 min on foot from the Waseda stop on the Toden tram, or 7 min from Waseda station on the Tozai line. Five of us train: Amine, Eb, Mousa, Sam and Hadey. Fawwaz sits this one out. Booked and paid: ¥25,000 for the five who train, ¥5,000 each (about $31). Amine paid it, so Eb, Mousa, Sam and Hadey each have that share on their tab. Bring workout clothes, a towel and water. Five pairs of boxing gloves are lent free.", map:"早稲田総合格闘技ジム 暁道場", key:true},
+    {t:"3:00 PM", k:"wanko-soba", bk:true, b:"Wanko soba challenge (Kuru Kuru Wanko, Shinjuku)", n:"All-you-can-eat bite-size soba for 40 minutes off a conveyor belt; stack your bowls to count your score. Standing counter, one soft drink or topping included. Booked for all six. Be there by 2:50 PM; Amine shows the booking on his phone. The regular broth is bonito (fish) stock with no mirin or sake, by the shop's own page. The shop calls itself halal-friendly, not certified, and says its vegetarian broth is not halal-compliant. Alcohol is sold as an extra drink, so just don't order it. J Gold Bldg 5F, 1-22-9 Kabukicho, 4 min from JR Shinjuku east exit.", map:"Kuru Kuru Wanko Kabukicho", key:true},
+    {t:"5:00 PM", bk:true, b:"Capybara cafe, all six", pic:"capybara", n:"Booked: Capybara Cafe moffu, Harajuku (1-6-9 Jingumae, 1F). 30 minutes with the capybaras plus all-you-can-drink, ¥4,000 each, no refunds. Be at the door by 4:55: entry opens 5 minutes before the slot and there is no waiting area. From wanko soba in Shinjuku it is about 10 min on the Yamanote line.", map:"Capybara Cafe moffu Harajuku", key:true},
+    {t:"7:30 PM", bk:true, b:"Last dinner together: Diyafa", n:"Booked on TableCheck: Mon Jan 4, 7:30 PM, all 6 of us. Everyone's meal picks are in. Certified halal A5 wagyu sukiyaki, 2F 2-18-4 Shiba, about 6 min on foot from Mita, by our Tamachi hotel. ¥10,000 to ¥22,000 ($63 to $139) each at dinner. Shoes off in the tatami room.", map:"Diyafa 2-18-4 Shiba Minato", key:true},
    ],
    food:[
     ["Good Morning Cafe Nowadays (breakfast option)", "https://www.google.com/maps/search/?api=1&query=GOOD+MORNING+CAFE+NOWADAYS+Sendagaya", "", "From Tamachi, Sendagaya is on the way to Harajuku. Toast Plate: thick toast, an egg, yogurt and a drink, ¥830 (about $5), no meat; ¥680 (about $4) if ordered 7 to 8 AM. Skip the big Morning Plate (bacon or sausage). Year-end closing days aren't posted yet."],
@@ -3647,7 +3647,7 @@ const DAYS = [
    pins:["planets","nezu","hnd","nrt"],
    items:[
     {t:"7:15 AM", b:"Check out of Tamachi", n:"Leave bags at the desk (free storage) and go: about 40 minutes to teamLab Planets for the 8:00 to 8:30 AM entry. Put tax-free items and paper receipts in one bag you can open at the airport.", key:true},
-    {t:"8:00 AM", b:"teamLab Planets, Toyosu", n:"Booked for all 6: entry 8:00 to 8:30 AM. Amine shares the QR tickets before the day, and they can't be refunded. Walk-through digital art, partly in knee-deep water (shorts are lent free). About 1.5 to 2 hours.", link:"https://www.teamlab.art/e/planets/", key:true},
+    {t:"8:00 AM", bk:true, b:"teamLab Planets, Toyosu", n:"Booked for all 6: entry 8:00 to 8:30 AM. Amine shares the QR tickets before the day, and they can't be refunded. Walk-through digital art, partly in knee-deep water (shorts are lent free). About 1.5 to 2 hours.", link:"https://www.teamlab.art/e/planets/", key:true},
     {t:"10:30 AM", b:"Early lunch at Vegan Ramen UZU", n:"At teamLab Planets, opens 10:30."},
     {t:"~12 PM", b:"Sam heads back to Tamachi for his bag", n:"From Toyosu, about 40 minutes. The bag is at the hotel desk. Then he leaves Tamachi by 1:10 PM for Narita.", map:"Tamachi Station Tokyo"},
     {t:"~1:10 PM", b:"Sam heads to Narita", n:"From Tamachi, with his bag. His flight is at 6:00 PM. If he bought the Narita Express round trip: JR from Tamachi to Shinagawa, then the Narita Express to Narita Terminal 1. If not: from Mita, the Toei Asakusa Line through to the Keisei Access Express. Either way about 1.5 hours."},
@@ -9371,7 +9371,8 @@ function viewJournal(){
 /* ---- 3. Right now ---- */
 const SLOTS = [[/^late night/i, 22, 24], [/^early afternoon/i, 12.5, 15], [/^early morning|^early$/i, 6, 9], [/^late morning/i, 10, 12], [/^morning/i, 8.5, 12], [/^midday|^lunch/i, 11.5, 14], [/^afternoon/i, 13, 17],
   [/^sunset/i, 15.5, 17.5], [/^dusk/i, 16, 18], [/^evening/i, 17, 20.5], [/^night/i, 19, 23.5]];
-const BOOKED = /\bbooked\b|\bpaid\b|\breserved\b|\bbought\b/i;   // only what is actually booked; "tickets go on sale" is not
+/* v213 (Amine, Jan 2: the BOOKED tag showed on "Lunch by the station" because its note said "Not booked"). Booked is a flag on the
+   stop, bk:true, in the site's own rows (data.js) and in a saved plan's rows. The words of a note never decide it. */
 function planOf(iso){
   const d = DAYS[DAYS_ISO.indexOf(iso)]; if(!d) return [];
   let prev = [jstAt(iso, 9), jstAt(iso, 21)];
@@ -9386,7 +9387,7 @@ function planOf(iso){
       const to = /to (\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i.exec(t); if(to) e = jstAt(iso, +to[1] % 12 + (/pm/i.test(to[3]) ? 12 : 0) + (+to[2] || 0) / 60); }
     if(W[i]){ s = jstAt(iso, W[i][0]); e = jstAt(iso, W[i][1]); }
     prev = [s, e];
-    return {i, it, s, e, w: W[i], lab: tmLab(it, W[i]), fixed, booked: fixed && !it.free && (BOOKED.test(it.b + " " + (it.n || "")) || !!it.k), key: !!it.key};   // free: a set time that is a plan, not a booking
+    return {i, it, s, e, w: W[i], lab: tmLab(it, W[i]), fixed, booked: it.bk === true && !it.free, key: !!it.key};   // free: a set time that is a plan, not a booking
   });
 }
 const doneKey = "j26-nowdone";
@@ -12005,7 +12006,7 @@ const plOf = iso => plLocked().find(p => p.day === iso) || null;
 const plIdx = iso => DAYS_ISO.indexOf(iso);
 /* one day as a plan makes it (locked, or a draft that is only being copied): the plan's times and notes over the day's own rows */
 const plMake = (l, base, city) => ({
-  items: l ? l.items.map(r => { const o = r.src && base.items.find(x => x.b === r.src); return o ? Object.assign({}, o, {t: r.t, e: r.e, t0: r.t === o.t ? o.t0 : undefined, ex: r.t === o.t && r.e === o.e ? o.ex : undefined}, r.b !== o.b ? {b: r.b} : {}, r.map ? {map: r.map} : {}, r.note ? {n: r.n} : {}, r.legs ? {legs: r.legs} : {}, r.late ? {late: r.late} : {}, r.w ? {w: r.w} : {}, r.opts ? {opts: r.opts} : {}, r.pic ? {pic: r.pic, picBy: r.picBy} : {}, r.links ? {links: r.links} : {}) : {t: r.t, e: r.e, b: r.b, legs: r.legs, late: r.late, n: r.n || "", map: r.map || r.b + " " + city, w: r.w, opts: r.opts, pic: r.pic, picBy: r.picBy, links: r.links}; }) : base.items.slice(),   // v194: w and opts ride along
+  items: l ? l.items.map(r => { const o = r.src && base.items.find(x => x.b === r.src); return o ? Object.assign({}, o, {t: r.t, e: r.e, t0: r.t === o.t ? o.t0 : undefined, ex: r.t === o.t && r.e === o.e ? o.ex : undefined}, r.b !== o.b ? {b: r.b} : {}, r.map ? {map: r.map} : {}, r.note ? {n: r.n} : {}, r.legs ? {legs: r.legs} : {}, r.late ? {late: r.late} : {}, r.w ? {w: r.w} : {}, r.opts ? {opts: r.opts} : {}, r.pic ? {pic: r.pic, picBy: r.picBy} : {}, r.links ? {links: r.links} : {}, r.bk != null ? {bk: r.bk === true || r.bk === 1} : {}) : {t: r.t, e: r.e, b: r.b, bk: r.bk === true || r.bk === 1 ? true : undefined, legs: r.legs, late: r.late, n: r.n || "", map: r.map || r.b + " " + city, w: r.w, opts: r.opts, pic: r.pic, picBy: r.picBy, links: r.links}; }) : base.items.slice(),   // v194: w and opts ride along
   title: (l && l.title) || base.title, short: (l && l.title) || base.short, leave: (l && l.leave) || base.leave, home: (l && l.home) || base.home});
 function plApply(list){
   let changed = false;
@@ -12839,7 +12840,7 @@ function maTidy(s){
   return String(s || "").replace(/\*\*/g, "").replace(/\s*\([^()]*\)/g, m => MA_DROP.test(m) ? "" : m).split(/(?<=[.!?])\s+(?=[A-Z0-9¥"'(])/).filter(x => !MA_DROP.test(x)).join(" ").replace(/\.\)/g, ")").replace(/\bthe three of you\b/g, "Amine, Eb and Mousa").replace(/\s+/g, " ").trim();
 }
 const maEnd = s => !s || /[.!?]$/.test(s) ? s : s + ".";
-const maBooked = it => !tmSide(it) && (!!it.bk || /(?:^|[.:] )(?:Booked|Reserved)\b|\bBooked (?:for|and)\b/.test(it.n || ""));
+const maBooked = it => !tmSide(it) && (it.bk === true || it.bk === 1);   // v213: the flag on the stop, never the words of its note
 const maDate = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", {timeZone: "UTC", weekday: "long", month: "long", day: "numeric"});
 const maToday = (t = Date.now()) => jstIso(t);
 const maDays = (t = Date.now()) => { const l = DAYS.filter((d, i) => DAYS_ISO[i] >= maToday(t)); return l.length ? l : DAYS.slice(-1); };
@@ -13948,5 +13949,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v212-->
+<!--j26-end:v213-->
 </html>
