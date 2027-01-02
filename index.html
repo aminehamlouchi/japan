@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=208,done=0;
+(function(){var V=209,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -3308,7 +3308,7 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 208;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 209;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Jan 1, 2027';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -12464,12 +12464,12 @@ setTimeout(() => { try{ const today = jstIso(Date.now()); Object.keys(SU).forEac
 
 /* ---- v202 (Amine, Dec 30: "Make the site have a new theme like a new coat of paint a redesign now that we're in a new city").
    The look follows the stay: Osaka from Dec 30, the lake and Fuji from Jan 2, and a last-stop Tokyo look from Jan 3. A new look goes on
-   when Amine taps "We're in" for that stay (stayin.js), or by itself at 9 PM in Japan on the check-in day if he never taps. Osaka is on
+   when Amine taps "We're in" for that stay (stayin.js), or by itself on the check-in day if he never taps: 9 PM in Japan, and for the lake 11:50 AM, when the bus reaches Kawaguchiko Station (v209, Amine, Jan 2). Osaka is on
    from the start of Dec 30, since we were already there. It is paint only: colors, the header, patterns, the feel of cards and
    buttons. Nothing moves. Each phone can pick a look by hand, or the original, under More (kept in "j26-city"). ---- */
 const CITY = {
   osaka: {name: "Osaka", kan: "大阪", stop: "osaka", bar: "#2a0f3a", line: "Neon, canals and food stalls", from: "T00:00:00+09:00"},
-  fuji:  {name: "Lake and Fuji", kan: "富士", stop: "lake", bar: "#0e2a3b", line: "Cold air, water and the mountain", from: "T21:00:00+09:00"},
+  fuji:  {name: "Lake and Fuji", kan: "富士", stop: "lake", bar: "#0e2a3b", line: "Cold air, water and the mountain", from: "T11:50:00+09:00"},
   last:  {name: "Last Tokyo", kan: "東京", stop: "tokyo2", bar: "#15132e", line: "The home stretch", from: "T21:00:00+09:00"},
   /* v203 (Amine, Dec 31, in Kyoto: "you didn't change the color or theme"; Dec 30: "isn't it like a matcha kind of thing?"). Kyoto is a
      day trip, not a stay, so its look goes by the day: it is on for the whole Kyoto day and the stay's look comes back after. */
@@ -13900,5 +13900,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v208-->
+<!--j26-end:v209-->
 </html>
