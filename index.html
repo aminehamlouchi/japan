@@ -30,7 +30,7 @@
 <script id="j26guard">/* Safety net (v108). The page sets window.J26_OK as its very last step. If it never gets there
    (a script error, a cut-off download), this asks the phone's saved copy to go back to the last version
    that started, once per version per visit, and reloads. Nothing happens on a page without a service worker. */
-(function(){var V=211,done=0;
+(function(){var V=212,done=0;
 function fail(){ if(done||window.J26_OK)return; done=1;
   var sw=navigator.serviceWorker; if(!sw||!sw.controller)return;
   try{ if(sessionStorage.getItem("j26-rb")===String(V))return; sessionStorage.setItem("j26-rb",String(V)); }catch(e){return;}
@@ -3289,6 +3289,13 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 .fj-boat{position:absolute;left:38%;bottom:10%;width:20%;max-width:96px;z-index:5}.fj-boat svg{display:block;width:100%}
 .ky.open .fj-boat svg{animation:kbSail 9s 1.8s ease-in-out infinite alternate}
 @media (max-height:700px){.ky.s-fuji .ky-sun{bottom:46%;width:96px;height:96px;margin-left:-48px}}
+/* v212: the characters show a little more (crew.js castNow, castCard) */
+.tr-cast{width:30px;height:30px;margin:-8px 0 -8px auto;border-radius:50%;object-fit:cover;background:var(--paper2);border:1.5px solid var(--line2);flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tr-cast[src^="img/bukku/"],.cast-face[src^="img/bukku/"],.tr-tkimg[src^="img/bukku/"]{background:#f3ead8}
+.tr-tool .tr-tk .tr-tkimg{display:block;width:26px;height:26px;border-radius:50%;object-fit:cover;background:var(--paper2);border:1px solid var(--line2);margin:-2px 0 -2px}
+.cast-rows{margin-top:6px}.cast-row{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1.5px dashed var(--line2)}.cast-row:first-child{border-top:0}
+.cast-row b{display:block;font-size:16px}.cast-row small{display:block;font-size:14px;color:var(--muted);line-height:1.35}
+.cast-face{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--paper2);border:1.5px solid var(--line2);flex:none;cursor:pointer}
 </style>
 </head>
 <body>
@@ -3323,7 +3330,7 @@ details[open]>summary .lg-chev{transform:rotate(-135deg);margin-top:4px}
 <div class="who-ov" id="whoOv"></div>
 
 <script>
-const SITE_V = 211;   // the version, from the cache name in sw.js; shown in the footer
+const SITE_V = 212;   // the version, from the cache name in sw.js; shown in the footer
 const BUILT_ON = 'Jan 1, 2027';   // the build day in Eastern time; data.js uses it for Updated
 /* =====================================================================
    JAPAN 26/27 TRIP SITE
@@ -5958,7 +5965,7 @@ function viewMore(){
   const items = [...MORE_NOW.map(pick).filter(Boolean), ...(voteOn ? [["vote","票","Vote","The votes and what the group decided"]] : [])];
   const lock = pdMore().map(x => `<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("");
   const door = `<button class="card" data-door style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">鍵</span><div><b>Door code</b><small>For tonight's stay. Your phone keeps it for when there's no signal</small></div></button>`;
-  return secHead("More","他") + `<div class="morelist">${door}${lock}${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>` + (typeof cityCard === "function" ? cityCard() : "") + (typeof animCard === "function" ? animCard() : "");
+  return secHead("More","他") + `<div class="morelist">${door}${lock}${items.map(x=>`<a class="card" href="#${x[0]}"><span class="hanko ind" aria-hidden="true">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></a>`).join("")}<button class="card" data-pickme style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center"><span class="hanko" aria-hidden="true">私</span><div><b>Switch person</b><small>${meP()?`Showing the site for ${esc(meP().name)}`:"Pick who you are"}</small></div></button>${meP()?`<button class="card" data-photo style="text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center">${face(ME,"lgm")}<div><b>Your photo</b><small>${hasPf(ME)?"Change or remove it":"Add one. It shows up all over the site"}</small></div></button>`:""}</div>` + (typeof castCard === "function" ? castCard() : "") + (typeof cityCard === "function" ? cityCard() : "") + (typeof animCard === "function" ? animCard() : "");
 }
 
 
@@ -6624,6 +6631,21 @@ const AGENT_LOOK = {
 };
 const agentFace = (id, cls = "pu-face") => AGENT_LOOK[id] ? `<img class="${cls}" data-agpic="${id}" draggable="false" src="img/${AGENT_LOOK[id].dir}/face.webp" alt="" width="20" height="20" loading="lazy" decoding="async">` : "";
 const agentPose = (id, moment) => { const L = AGENT_LOOK[id] || AGENT_LOOK.Puran; return `<img class="pu-pose${L.cls}" src="img/${L.dir}/${L.pose[moment]}.webp" alt="" width="180" height="240" loading="lazy" decoding="async">`; };
+/* ---- v212 (Amine, Jan 2: "Can we have the ai characters show up more on the app? Don't overdo it but they're very hidden away rn").
+   Four small, still places, all with pictures the site already has:
+   1. the Now card: the face of whoever looks after that kind of stop, at the end of its "Now" or "Up next" line (it takes no room);
+   2. the "Ask Puran" tile on Now carries Puran's face;
+   3. What changed: each line starts with the face of the agent who wrote it;
+   4. More has a "Meet the crew" card, one line per character.
+   Nothing moves, and nothing new opens by itself. ---- */
+const castFor = it => { const s = String((it && it.b) || ""); return /check[- ]?in|check out|\bstay\b|hotel|ryokan|lakeland|villa fontaine|apartment|\bhouse\b/i.test(s) ? "Chekku" : /\b(?:fly|flies|flight|flights|lands?|airport|haneda|narita|takes? off)\b/i.test(s) ? "Bukku" : "Puran"; };
+const castNow = it => { const id = castFor(it), a = rpAgent(id); return AGENT_LOOK[id] ? `<img class="tr-cast" data-agpic="${id}" draggable="false" src="img/${AGENT_LOOK[id].dir}/face.webp" alt="" title="${esc(a.name)}: ${esc(CAST_DOES[id])}" width="30" height="30" decoding="async">` : ""; };
+const CAST_DOES = {Puran: "Plans each day: what we do, where we eat and the tickets. Answers in the chat.", Chekku: "Where we sleep: the stays, the rooms and checking in.", Bukku: "Flights: times, seats and changes.", Kodu: "Builds this app and fixes what breaks.", Nihon: "The lead. Keeps the whole trip on track."};
+function castCard(){
+  const rows = RP_AGENTS.concat(RP_LEAD).filter(a => AGENT_LOOK[a.id]);
+  return `<section class="card city-card cast-card" id="castCard"><div class="city-h"><span class="hanko sm ind" aria-hidden="true">組</span><div><b>Meet the crew</b><small class="muted" style="display:block">The helpers behind this trip. Tap a face to see more of them.</small></div></div>
+    <div class="cast-rows">${rows.map(a => `<div class="cast-row">${agentFace(a.id, "cast-face").replace('width="20" height="20"', 'width="44" height="44"')}<div><b>${esc(a.name)}</b><small>${esc(CAST_DOES[a.id])}</small></div></div>`).join("")}</div></section>`;
+}
 /* a byline: the agent's face before the name when the author is Puran or Chekku */
 const puranBy = name => { const n = String(name || ""), id = /^puran/i.test(n) ? "Puran" : /^chekku/i.test(n) ? "Chekku" : /^kodu/i.test(n) ? "Kodu" : /^bukku/i.test(n) ? "Bukku" : /^nihon/i.test(n) ? "Nihon" : null; return id ? `${agentFace(id)}${esc(n)}` : esc(n); };
 /* ---- v98: the agents' pictures (Amine, Dec 3: "let them have a way to see the agents pics, maybe if they hold down on
@@ -8507,6 +8529,8 @@ function updToday(){
   return line + (qn ? `<a class="upd-today" href="#updates"><span class="hanko sm" aria-hidden="true">問</span><span><b>${qn} question${qn === 1 ? "" : "s"} waiting</b><span class="small muted">People asked about the plan. Puran answers on the item.</span></span><span aria-hidden="true">›</span></a>` : "");
 }
 /* #updates: the last 14 days across every item. #updates/<key>: one item's whole story. */
+/* v212: the face of the agent who wrote the line (no picture viewer here: the whole row is a link) */
+const updFace = name => { const n = String(name || ""), id = /^puran/i.test(n) ? "Puran" : /^chekku/i.test(n) ? "Chekku" : /^kodu/i.test(n) ? "Kodu" : /^bukku/i.test(n) ? "Bukku" : /^nihon/i.test(n) ? "Nihon" : ""; return id && typeof agentFace === "function" ? agentFace(id).replace(' data-agpic="' + id + '"', "") : ""; };
 function viewUpdates(sub){
   updLoad();
   const head = secHead("What changed", "新", upd.all ? `<button class="linkbtn" data-updreload>Refresh</button>` : "");
@@ -8516,7 +8540,7 @@ function viewUpdates(sub){
     return head + `<p class="small"><a href="#updates">‹ All updates</a></p><div class="card"><h3 style="margin:0 0 8px">${esc(t)}</h3>${itemPics(k)}${updBody(k, t)}${w ? `<p style="margin:10px 0 0"><a class="btn ghost sm" href="${w.href}">${esc(w.label)}</a></p>` : ""}</div>`;
   }
   const since = Date.now() - 14 * 864e5, recent = upd.all.filter(u => Date.parse(u.created_at) >= since);
-  const list = recent.length ? `<ul class="upd-feed">${recent.map(u => `<li><a href="#updates/${esc(u.item_key)}"><span class="upd-fd">${updDate(u.created_at)}</span><span><b>${esc(updTitle(u.item_key))}</b> ${updChip(u.status)}<span class="small">${esc(u.text)}</span></span><span aria-hidden="true">›</span></a></li>`).join("")}</ul>` : `<p class="small muted" style="margin:0">Nothing changed in the last two weeks.</p>`;
+  const list = recent.length ? `<ul class="upd-feed">${recent.map(u => `<li><a href="#updates/${esc(u.item_key)}"><span class="upd-fd">${updDate(u.created_at)}</span><span><b>${updFace(u.author)}${esc(updTitle(u.item_key))}</b> ${updChip(u.status)}<span class="small">${esc(u.text)}</span></span><span aria-hidden="true">›</span></a></li>`).join("")}</ul>` : `<p class="small muted" style="margin:0">Nothing changed in the last two weeks.</p>`;
   return head + `<p class="small muted" style="margin:-4px 2px 10px">The latest on every part of the plan from the last two weeks, newest first. Tap one for its whole story, or to ask about it.</p>`
     + updQsForAmine() + `<div class="card tight">${list}</div>`;
 }
@@ -11515,7 +11539,8 @@ function trNowCard(m, t, pv){
   if(!x) return `<section class="card tr-now tr-free"><div class="tr-lab">That's the plan for today</div>${trHome(m)}<p class="small" style="margin:6px 0 0">Nothing else is set. Add an idea to the <a href="#bucket">bucket lists</a>, ask Puran, or rest.</p></section>`;
   const isNow = x === m.cur, nx = isNow ? m.next : m.mine.find(y => !y.done && y.s > x.s && y !== x) || null;
   const wait = x.at - t, tight = !isNow && wait < 45 * 60e3;
-  const lab = isNow ? `<div class="tr-lab now"><i></i>Now</div>` : `<div class="tr-lab next">Up next · <span data-trin="${x.at}">in ${inHm(Math.max(0, wait))}</span></div>`;
+  const cast = !x.priv && typeof castNow === "function" ? castNow(x.it) : "";   // v212
+  const lab = isNow ? `<div class="tr-lab now"><i></i>Now${cast}</div>` : `<div class="tr-lab next">Up next · <span data-trin="${x.at}">in ${inHm(Math.max(0, wait))}</span>${cast}</div>`;
   const chip = x.priv ? "" : x.booked ? `<span class="chip c-red">Booked</span>` : x.fixed ? `<span class="chip c-gold">Set time</span>` : "";
   const th = x.priv ? "" : pic(x.it.pic, "thumb tr-th", "day:" + m.d.id);
   const soon = isNow && nx && nx.fixed && nx.at - t < 45 * 60e3;
@@ -11601,7 +11626,7 @@ function trTools(ti){
   return `<div class="tr-tools">`
     + (a && a.o.addrJp ? tile(k("車", "Taxi card", "Tonight's address, in Japanese"), `data-show="${esc(a.o.nameJp ? a.o.nameJp + "\n" + a.o.addrJp : a.o.addrJp)}" data-title="Please take us here" data-sub="${esc(a.o.addrEn)}"`, "button") : tile(k("宿", "Stays", "Every address and how to get in"), `href="#where"`))
     + tile(k("言", "Phrases", "Show or say it in Japanese"), `href="#phrases"`)
-    + (chat ? tile(k("聞", "Ask Puran", "Live chat, answers now"), `data-aiopen`, "button") : tile(k("聞", "Note to Puran", "He answers when he's on"), `data-tellpuran="" data-cititle=""`, "button"))
+    + (chat ? tile(k(typeof agentFace === "function" && agentFace("Puran") ? agentFace("Puran", "tr-tkimg").replace(' data-agpic="Puran"', "").replace('width="20" height="20"', 'width="26" height="26"') : "聞", "Ask Puran", "Live chat, answers now"), `data-aiopen`, "button") : tile(k("聞", "Note to Puran", "He answers when he's on"), `data-tellpuran="" data-cititle=""`, "button"))
     + tile(k("近", "Near me", "Konbini, halal places, mosques"), `data-trnear`, "button")
     + tile(k("地", "Map", "Our pins, day by day"), `href="#map"`)
     + tile(k("急", "Emergency", "Police 110, ambulance 119"), `href="#info"`)
@@ -12286,7 +12311,8 @@ const ptWas = j => ptSeen().includes(ptKey(j)) || animSeen("p:" + ptKey(j));
 function ptMark(j){ store.set("j26-partyseen", ptSeen().concat(ptKey(j)).slice(-12)); animMark("p:" + ptKey(j)); }
 let ptOn = false, ptPulling = false, ptTries = 0;
 /* v199: the same answer also carries which stays Amine has marked "We're in" (stayin.js) */
-function ptStore(j){ const was = JSON.stringify([ptJoins(), store.get("j26-stayin", [])]); store.set("j26-party", j.joins || []); if(Array.isArray(j.stays)) store.set("j26-stayin", j.stays); if(typeof cityApply === "function") cityApply(); return JSON.stringify([ptJoins(), store.get("j26-stayin", [])]) !== was; }
+let ptGot = false;   // v212: true once this visit has the group's arrivals and check-ins from the server
+function ptStore(j){ ptGot = true; const was = JSON.stringify([ptJoins(), store.get("j26-stayin", [])]); store.set("j26-party", j.joins || []); if(Array.isArray(j.stays)) store.set("j26-stayin", j.stays); if(typeof cityApply === "function") cityApply(); return JSON.stringify([ptJoins(), store.get("j26-stayin", [])]) !== was; }
 async function ptPull(){
   if(ptPulling || document.hidden || !ME) return; ptPulling = true; let got = false;
   try{ const j = await crewFetch("/party", null); if(Array.isArray(j.joins)){ got = true; if(ptStore(j)) ptCardPaint(); } }catch(_){}
@@ -12618,7 +12644,7 @@ const SCENES = {
    Fuji is not a day trip, so its scene goes by the clock: from the hour the lake look starts (citytheme.js) to the end of that day. */
 const kyFujiAt = () => { try{ return Date.parse(suDay("lake") + CITY.fuji.from); }catch(_){ return NaN; } };
 const kyNowKey = (t = Date.now()) => { const k = typeof cityDay === "function" ? cityDay(t) : ""; if(SCENES[k]) return k;
-  const f = kyFujiAt(); return t >= f && jstIso(t) === jstIso(f) ? "fuji" : ""; };
+  const f = kyFujiAt(); return t >= f && jstIso(t) === jstIso(f) && !(typeof suIn === "function" && suIn("lake")) ? "fuji" : ""; };   // once we are checked in, "New stay unlocked" is the news: no two scenes in a row
 const kyDay = (t = Date.now()) => kyNowKey(t) ? DAYS_ISO.indexOf(jstIso(t)) : -1;
 /* v208: a city's scene plays once on a phone, on that city's day. It used to play at every open, at most once in 30 minutes, and that
    was the replay people were tired of. */
@@ -12646,6 +12672,8 @@ function kyPlay(test, which){
 }
 function kyNext(n = 0){
   const k = kyNowKey(); if(!k || document.hidden || kyOff() || animSeen(kySeenKey(k))) return;
+  /* the Fuji scene first waits a moment for the check-ins from the server, so a phone opened after the Lakeland tap gets that scene and not this one */
+  if(k === "fuji" && typeof ptGot !== "undefined" && !ptGot && n < 3){ setTimeout(() => kyNext(n + 1), 1200); return; }
   if(ptOn || (typeof gateOn === "function" && gateOn()) || document.querySelector(".bd-ov.open,.who-ov.open,.lb.open") || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "")){ if(n < 6) setTimeout(() => kyNext(n + 1), 2500); return; }
   kyPlay();
 }
@@ -13920,5 +13948,5 @@ if(document.querySelector("#app") && document.querySelector("#app").children.len
 
 </script>
 </body>
-<!--j26-end:v211-->
+<!--j26-end:v212-->
 </html>
